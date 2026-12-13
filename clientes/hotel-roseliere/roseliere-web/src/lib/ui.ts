@@ -184,7 +184,7 @@ function updateMobileBar(s: Stay | null) {
 function sortCards() {
   const list = document.querySelector<HTMLElement>('[data-rs-list]');
   if (!list) return;
-  const mode = document.querySelector<HTMLSelectElement>('[data-rs-sort]')?.value || 'feat';
+  const mode = document.querySelector<HTMLInputElement>('[data-rs-sort]')?.value || 'feat';
   const rc = Array.from(list.querySelectorAll<HTMLElement>(':scope > .rc[data-room-card]'));
   const out = (c: HTMLElement) => c.classList.contains('is-soldout') || c.classList.contains('is-occ') || c.hidden;
   const price = (c: HTMLElement) => Number(c.dataset.sortp || c.dataset.ref || 0);
@@ -197,14 +197,37 @@ function sortCards() {
   }).forEach((c) => list.appendChild(c));
 }
 function initSort() {
-  const sel = document.querySelector<HTMLSelectElement>('[data-rs-sort]');
-  if (!sel) return;
-  try { const v = sessionStorage.getItem('rh_sort'); if (v && [...sel.options].some((o) => o.value === v)) sel.value = v; } catch { /* sin almacenamiento */ }
-  sel.addEventListener('change', () => {
-    try { sessionStorage.setItem('rh_sort', sel.value); } catch { /* sin almacenamiento */ }
-    sortCards();
-    track('sort_results', { sort: sel.value });
+  const input = document.querySelector<HTMLInputElement>('[data-rs-sort]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-rs-sort-btn]');
+  const list = document.querySelector<HTMLElement>('[data-rs-sort-list]');
+  const label = document.querySelector<HTMLElement>('[data-rs-sort-label]');
+  if (!input || !btn || !list || !label) return;
+  const opts = Array.from(list.querySelectorAll<HTMLElement>('[role=option]'));
+  const set = (v: string, user = false) => {
+    const o = opts.find((x) => x.dataset.v === v) || opts[0];
+    input.value = o.dataset.v!; label.textContent = o.textContent;
+    opts.forEach((x) => x.setAttribute('aria-selected', String(x === o)));
+    if (user) {
+      try { sessionStorage.setItem('rh_sort', input.value); } catch { /* sin almacenamiento */ }
+      sortCards(); track('sort_results', { sort: input.value });
+    }
+  };
+  const open = (on: boolean) => {
+    list.hidden = !on; btn.setAttribute('aria-expanded', String(on));
+    if (on) (opts.find((x) => x.getAttribute('aria-selected') === 'true') || opts[0]).focus();
+  };
+  try { const v = sessionStorage.getItem('rh_sort'); if (v) set(v); } catch { /* sin almacenamiento */ }
+  btn.addEventListener('click', () => open(list.hidden));
+  opts.forEach((o, i) => {
+    o.addEventListener('click', () => { set(o.dataset.v!, true); open(false); btn.focus(); });
+    o.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(i + 1, opts.length - 1)].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); opts[Math.max(i - 1, 0)].focus(); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); o.click(); }
+      else if (e.key === 'Escape' || e.key === 'Tab') { open(false); if (e.key === 'Escape') btn.focus(); }
+    });
   });
+  document.addEventListener('pointerdown', (e) => { if (!list.hidden && !(e.target as HTMLElement).closest('.rs-dd')) open(false); });
 }
 
 /* ---------- Precios en vivo + botón Reservar ---------- */

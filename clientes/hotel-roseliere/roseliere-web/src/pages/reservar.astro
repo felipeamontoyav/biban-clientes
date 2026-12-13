@@ -27,13 +27,18 @@ import { GOOGLE } from '../data/reviews';
         <a class="rs-rv-m" href={GOOGLE.url} target="_blank" rel="noopener" data-track="resenas-reservar"><span class="rs-rv-s" aria-hidden="true">★★★★★</span> <b>{GOOGLE.rating}</b> · {GOOGLE.count} reseñas en Google</a>
         <div class="rs-bar">
           <p class="rs-from" data-rs-from hidden></p>
-          <label class="rs-sort">Ordenar por
-            <select data-rs-sort aria-label="Ordenar habitaciones">
-              <option value="feat">Destacadas</option>
-              <option value="asc">Menor precio</option>
-              <option value="desc">Mayor precio</option>
-            </select>
-          </label>
+          <div class="rs-sort">
+            <span class="rs-sort-l" id="rs-sort-l">Ordenar por</span>
+            <div class="rs-dd">
+              <button type="button" class="rs-dd-btn" data-rs-sort-btn aria-haspopup="listbox" aria-expanded="false" aria-labelledby="rs-sort-l rs-sort-v"><span id="rs-sort-v" data-rs-sort-label>Destacadas</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+              <ul class="rs-dd-list" role="listbox" aria-labelledby="rs-sort-l" data-rs-sort-list hidden>
+                <li role="option" data-v="feat" aria-selected="true" tabindex="-1">Destacadas</li>
+                <li role="option" data-v="asc" aria-selected="false" tabindex="-1">Menor precio</li>
+                <li role="option" data-v="desc" aria-selected="false" tabindex="-1">Mayor precio</li>
+              </ul>
+            </div>
+            <input type="hidden" data-rs-sort value="feat" />
+          </div>
         </div>
         {ROOMS.map((r, i) => <RoomCard room={r} layout="row" eager={i === 0} />)}
       </div>
@@ -118,9 +123,20 @@ import { GOOGLE } from '../data/reviews';
   .rs-rv-m b { color: var(--color-amatista); }
   @media (min-width: 1100px) { .rs-rv-m { display: none; } }
   .rs-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
-  .rs-sort { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-azul); }
-  .rs-sort select { font-family: var(--font-body); font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--color-tinta); background: #fff; border: 1px solid #cdbfa3; padding: 8px 32px 8px 12px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--color-amatista) 50%), linear-gradient(135deg, var(--color-amatista) 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; cursor: pointer; }
-  .rs-sort select:focus { outline: 2px solid var(--color-amatista); outline-offset: 1px; }
+  .rs-sort { margin-left: auto; display: inline-flex; align-items: center; gap: 12px; }
+  .rs-sort-l { font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-azul); }
+  .rs-dd { position: relative; }
+  .rs-dd-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 172px; font-family: var(--font-body); font-size: 14px; color: var(--color-tinta); background: #fff; border: 0; border-bottom: 1px solid #cdbfa3; padding: 9px 4px 9px 2px; cursor: pointer; }
+  .rs-dd-btn svg { color: var(--color-amatista); transition: transform .2s; }
+  .rs-dd-btn[aria-expanded='true'] { border-bottom: 2px solid var(--color-amatista); }
+  .rs-dd-btn[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .rs-dd-btn:focus-visible { outline: 2px solid var(--color-amatista); outline-offset: 2px; }
+  .rs-dd-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 100%; background: #fff; border: 1px solid #e3d6bb; box-shadow: 0 18px 40px -18px rgba(30,21,41,.45); padding: 6px 0; }
+  .rs-dd-list[hidden] { display: none; }
+  .rs-dd-list li { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 16px; font-size: 14px; color: var(--color-tinta); cursor: pointer; white-space: nowrap; }
+  .rs-dd-list li:hover, .rs-dd-list li:focus { background: var(--color-papel); color: var(--color-amatista); outline: none; }
+  .rs-dd-list li[aria-selected='true'] { color: var(--color-amatista); font-weight: 600; }
+  .rs-dd-list li[aria-selected='true']::after { content: ''; width: 10px; height: 6px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg) translateY(-2px); }
   .rs-from { font-size: 14px; color: var(--color-azul); font-weight: 600; }
   .rs-body { padding: 36px 0 90px; }
   .rs-grid { display: grid; gap: 28px; }
