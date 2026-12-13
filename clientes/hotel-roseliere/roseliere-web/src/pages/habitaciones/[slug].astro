@@ -15,7 +15,7 @@ const { room } = Astro.props as { room: Room };
 const others = ROOMS.filter((r) => r.slug !== room.slug);
 const faqs = [
   { q: `¿Cuántas personas caben en la ${room.name}?`, a: `Recibe ${room.guests}.` },
-  { q: '¿Qué incluye la tarifa?', a: 'Desayuno, 2 horas de coworking, piscina y acceso al Sky Bar del piso 21 y al Restaurante Vértigo del piso 22.' },
+  { q: '¿Qué incluye la tarifa?', a: 'Desayuno, 2 horas de coworking, piscina y acceso al Vértigo Sky Bar del piso 21 y al Restaurante Vértigo del piso 22.' },
   { q: '¿Cuál es la política de cancelación?', a: 'La verás antes de pagar, junto a cada tarifa en el motor de reservas. También puedes consultarla en la página de cancelación y reservas.' },
 ];
 const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: room.name, description: room.lead, floorSize: { '@type': 'QuantitativeValue', value: room.m2, unitCode: 'MTK' }, occupancy: { '@type': 'QuantitativeValue', maxValue: 3 } }];

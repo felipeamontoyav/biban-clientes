@@ -13,11 +13,11 @@ const REMOTE = 'https://hotelroseliere.com/wp-content/uploads/';
 export const img = (path: string) => REMOTE + path;
 
 export const MEDIA = {
-  // Portada: Sky Bar piso 21 desde el dron (terraza al aire libre, sofás turquesa)
+  // Portada: Vértigo Sky Bar piso 21 desde el dron (terraza al aire libre, sofás turquesa)
   hero: foto('skybar21-01', 1600),
   heroFoto: 'skybar21-01',
   heroVideo: 'dron-skybar-atardecer',
-  heroAlt: 'Sky Bar al aire libre en el piso 21 de Hotel Roseliere, visto desde el dron al atardecer',
+  heroAlt: 'Vértigo Sky Bar al aire libre en el piso 21 de Hotel Roseliere, visto desde el dron al atardecer',
   skybarNoche: 'skybar21-noche',
   // Restaurante Vértigo piso 22 = rooftop de cristal con barandas y tensores (confirmado por Felipe, 13 dic 2026)
   vertigoNoche: 'rooftop-cristal-noche',

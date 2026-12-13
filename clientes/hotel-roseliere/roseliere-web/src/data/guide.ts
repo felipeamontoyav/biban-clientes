@@ -4,7 +4,7 @@ import { foto, NEARBY_IMG } from './media';
 export interface Topic { slug: string; name: string; title: string; lead: string; img: string; money: { text: string; href: string }; upcoming: string[] }
 
 export const TOPICS: Topic[] = [
-  { slug: 'que-hacer', name: 'Qué hacer', title: 'Qué hacer en Bucaramanga y Floridablanca', lead: 'Miradores, parques, cultura y planes de un día, contados por un hotel local.', img: NEARBY_IMG.santisimo, money: { text: 'Subir al Sky Bar del piso 21', href: '/espacios/sky-bar' },
+  { slug: 'que-hacer', name: 'Qué hacer', title: 'Qué hacer en Bucaramanga y Floridablanca', lead: 'Miradores, parques, cultura y planes de un día, contados por un hotel local.', img: NEARBY_IMG.santisimo, money: { text: 'Subir al Vértigo Sky Bar del piso 21', href: '/espacios/sky-bar' },
     upcoming: ['Cerro del Santísimo: cómo subir, horarios y el mejor atardecer', 'Jardín Botánico Eloy Valenzuela: guía para visitarlo', 'Parapente en Bucaramanga: precios, mejores horas y qué llevar', 'Miradores de Bucaramanga: los 7 mejores para ver la ciudad'] },
   { slug: 'escapadas', name: 'Escapadas', title: 'Escapadas desde Bucaramanga', lead: 'Barichara, el Cañón del Chicamocha, la Mesa de los Santos y más, con tiempos y rutas desde Floridablanca.', img: NEARBY_IMG.barichara, money: { text: 'Dormir antes y después en Roseliere', href: '/reservar' },
     upcoming: ['Barichara desde Bucaramanga: cómo ir y volver en un día', 'Cañón del Chicamocha desde Floridablanca: teleférico y tiempos', 'Mesa de los Santos: qué hacer en un fin de semana', 'Girón y Piedecuesta en un día desde Floridablanca'] },

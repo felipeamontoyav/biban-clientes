@@ -35,7 +35,7 @@ export const ROOMS: Room[] = [
     slug: 'ejecutiva', name: 'Habitación Ejecutiva', smName: 'ejecutiva', roomTypeUuid: '', roomType: '442995', ratePlanId: '',
     m2: 26, guests: '2 adultos + 1 niño', refPrice: 347600,
     cover: 'suite-01', gallery: ['suite-01', 'hab-detalle-03'],
-    lead: 'Cabecero capitoné, sillón de lectura y luz cálida. El refugio perfecto después de un día de trabajo, con el Sky Bar a unos pisos.',
+    lead: 'Cabecero capitoné, sillón de lectura y luz cálida. El refugio perfecto después de un día de trabajo, con el Vértigo Sky Bar a unos pisos.',
     tags: ['26 m²', 'Sillón de lectura', 'Vista'],
     features: ['Sillón de lectura', ...BASE_FEATURES],
   },

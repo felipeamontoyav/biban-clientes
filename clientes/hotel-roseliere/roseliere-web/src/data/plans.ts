@@ -23,9 +23,9 @@ export const PLANS: Plan[] = [
   {
     slug: 'romantico', name: 'Plan Romántico', segment: 'Parejas',
     title: 'Una noche para celebrarse',
-    lead: 'Spa, jacuzzi y la ciudad iluminada solo para ustedes. Termina la noche con un cóctel en el Sky Bar del piso 21.',
+    lead: 'Spa, jacuzzi y la ciudad iluminada solo para ustedes. Termina la noche con un cóctel en el Vértigo Sky Bar del piso 21.',
     hero: 'suite-03', price: '$600.000', priceNote: 'Plan Romántico Deluxe · por noche',
-    includes: ['Noche en habitación Deluxe', 'Spa y jacuzzi', 'Desayuno para dos', 'Acceso al Sky Bar y a Vértigo'],
+    includes: ['Noche en habitación Deluxe', 'Spa y jacuzzi', 'Desayuno para dos', 'Acceso al Vértigo Sky Bar y al Restaurante Vértigo'],
     extras: [
       { name: 'Noche Romántica en la Suite Presidencial', price: '$800.000' },
       { name: 'Ambientación Platino', price: '$50.000' },

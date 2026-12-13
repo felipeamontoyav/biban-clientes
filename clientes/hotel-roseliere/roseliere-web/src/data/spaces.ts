@@ -25,9 +25,9 @@ export interface Space {
 
 export const SPACES: Space[] = [
   {
-    slug: 'sky-bar', href: '/espacios/sky-bar', name: 'Sky Bar', floor: '21', pageType: 'space_skybar',
+    slug: 'sky-bar', href: '/espacios/sky-bar', name: 'Vértigo Sky Bar', floor: '21', pageType: 'space_skybar',
     kicker: 'Piso 21 · al aire libre',
-    title: 'Sky Bar: el atardecer más alto de Floridablanca',
+    title: 'Vértigo Sky Bar: el atardecer más alto de Floridablanca',
     lead: 'Una terraza abierta en el piso 21, con sofás capitoné, palmas y la ciudad a tus pies. Aquí el día termina con un cóctel en la mano.',
     card: 'Terraza al aire libre, atardeceres y coctelería',
     hero: 'skybar21-01', heroVideo: 'dron-skybar-atardecer',
@@ -43,10 +43,10 @@ export const SPACES: Space[] = [
       { title: 'Un piso más arriba', text: 'El Restaurante Vértigo, en el piso 22, completa la noche con cocina de autor.' },
     ],
     cta: { text: 'Reservar mi estadía', href: '/reservar' },
-    cta2: { text: 'Preguntar por WhatsApp', href: waLink('Hola, quiero información del Sky Bar del piso 21.'), external: true },
-    bridge: 'Quédate esta noche y sube al Sky Bar incluido en tu estadía.',
+    cta2: { text: 'Preguntar por WhatsApp', href: waLink('Hola, quiero información del Vértigo Sky Bar del piso 21.'), external: true },
+    bridge: 'Quédate esta noche y sube al Vértigo Sky Bar incluido en tu estadía.',
     faqs: [
-      { q: '¿El Sky Bar está incluido en la reserva?', a: 'Sí. Todos los huéspedes tienen acceso a los dos rooftops: el Sky Bar del piso 21 y el Restaurante Vértigo del piso 22. El consumo se paga aparte.' },
+      { q: '¿El Vértigo Sky Bar está incluido en la reserva?', a: 'Sí. Todos los huéspedes tienen acceso a los dos rooftops: el Vértigo Sky Bar del piso 21 y el Restaurante Vértigo del piso 22. El consumo se paga aparte.' },
       { q: '¿Está al aire libre?', a: 'Sí, es una terraza abierta con vista a toda el área metropolitana de Bucaramanga.' },
     ],
   },
@@ -72,7 +72,7 @@ export const SPACES: Space[] = [
     cta2: { text: 'Cotizar un evento', href: '/eventos' },
     bridge: 'Cena en Vértigo y baja a dormir: quédate en Roseliere.',
     faqs: [
-      { q: '¿Vértigo está en el mismo hotel?', a: 'Sí. Vértigo ocupa el piso 22 de la torre de Hotel Roseliere y el Sky Bar está en el piso 21.' },
+      { q: '¿Vértigo está en el mismo hotel?', a: 'Sí. El Restaurante Vértigo ocupa el piso 22 de la torre de Hotel Roseliere y el Vértigo Sky Bar, al aire libre, el piso 21.' },
       { q: '¿Cómo reservo una mesa?', a: 'Las mesas se reservan en vertigorooftop.co o por WhatsApp. Los huéspedes pueden pedir ayuda en recepción.' },
     ],
   },
@@ -144,7 +144,7 @@ export const SPACES: Space[] = [
     blocks: [
       { title: 'Marsella', text: 'Salón versátil para reuniones de trabajo, capacitaciones y comités.' },
       { title: 'Versalles', text: 'Ambiente elegante para cenas, celebraciones y eventos sociales.' },
-      { title: 'Todo en un lugar', text: 'Hospeda a tus invitados y cierra el día en el Sky Bar o en Vértigo.' },
+      { title: 'Todo en un lugar', text: 'Hospeda a tus invitados y cierra el día en el Vértigo Sky Bar o en el Restaurante Vértigo.' },
     ],
     cta: { text: 'Cotizar mi evento', href: '/eventos#cotizar' },
     cta2: { text: 'WhatsApp de eventos', href: waLink('Hola, quiero cotizar un salón para un evento.', 'eventos'), external: true },

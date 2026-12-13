@@ -29,7 +29,7 @@ export const INCLUDED = [
   { icon: 'breakfast', title: 'Desayuno incluido', text: 'Empieza el día con calma, sin costo adicional.' },
   { icon: 'cowork', title: '2 h de coworking gratis', text: 'Un espacio para trabajar con buena conexión.' },
   { icon: 'pool', title: 'Piscina con vista', text: 'En el piso 6, con la ciudad de fondo.' },
-  { icon: 'rooftop', title: 'Dos rooftops', text: 'Sky Bar (piso 21) y Restaurante Vértigo (piso 22).' },
+  { icon: 'rooftop', title: 'Dos rooftops', text: 'Vértigo Sky Bar (piso 21) y Restaurante Vértigo (piso 22).' },
 ];
 
 export const DIRECT_PERKS = ['Mejor precio garantizado al reservar directo', 'Atención personal por WhatsApp', 'Pago seguro'];
