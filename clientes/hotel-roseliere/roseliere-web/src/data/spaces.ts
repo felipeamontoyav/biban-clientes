@@ -34,7 +34,7 @@ export const SPACES: Space[] = [
     gallery: ['skybar21-noche', 'skybar21-01', 'skybar21-03', 'skybar21-06', 'skybar21-02', 'skybar21-04'],
     facts: [
       { label: 'Ubicación', value: 'Piso 21, terraza al aire libre' },
-      { label: 'Acceso', value: 'Incluido en tu estadía' },
+      { label: 'Acceso', value: 'Abierto al público · consumo aparte' },
       { label: 'Ideal para', value: 'Atardecer, cócteles, celebrar' },
     ],
     blocks: [
@@ -44,9 +44,9 @@ export const SPACES: Space[] = [
     ],
     cta: { text: 'Reservar mi estadía', href: '/reservar' },
     cta2: { text: 'Preguntar por WhatsApp', href: waLink('Hola, quiero información del Vértigo Sky Bar del piso 21.'), external: true },
-    bridge: 'Quédate esta noche y sube al Vértigo Sky Bar incluido en tu estadía.',
+    bridge: 'Quédate esta noche y sube al Vértigo Sky Bar sin salir del edificio.',
     faqs: [
-      { q: '¿El Vértigo Sky Bar está incluido en la reserva?', a: 'Sí. Todos los huéspedes tienen acceso a los dos rooftops: el Vértigo Sky Bar del piso 21 y el Restaurante Vértigo del piso 22. El consumo se paga aparte.' },
+      { q: '¿El Vértigo Sky Bar está incluido en la reserva?', a: 'El Vértigo Sky Bar (piso 21) y el Restaurante Vértigo (piso 22) están en el mismo edificio y abiertos al público, también para los huéspedes. No están incluidos en la tarifa: el consumo se paga aparte.' },
       { q: '¿Está al aire libre?', a: 'Sí, es una terraza abierta con vista a toda el área metropolitana de Bucaramanga.' },
     ],
   },

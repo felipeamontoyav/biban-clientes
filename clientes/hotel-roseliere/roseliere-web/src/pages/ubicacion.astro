@@ -13,7 +13,8 @@ const facts = [
   { i: 'plane', t: 'Aeropuerto', d: 'Ruta desde el aeropuerto Palonegro sin peaje al llegar.' },
 ];
 const faqs = [
-  { q: '¿Cuál es la dirección del hotel?', a: SITE.address.full + '.' },
+  { q: '¿Cuál es la dirección del hotel?', a: SITE.address.full + ', frente al Parque La Pera.' },
+  { q: '¿Cómo encuentro el hotel?', a: 'La referencia más fácil es el Parque La Pera, en Floridablanca: el hotel queda justo enfrente.' },
   { q: '¿Qué hay cerca del hotel?', a: 'En el primer piso de la torre hay restaurantes, minimercado, droguería y oficinas. A pie tienes tres centros comerciales, los restaurantes de Cañaveral y, muy cerca, el clúster de salud FOSCAL.' },
 ];
 ---
@@ -29,6 +30,7 @@ const faqs = [
       <div class="border border-[#e3d6bb] bg-crema p-8 md:p-12">
         <p class="eyebrow text-amatista-2">Dirección</p>
         <p class="mt-3 font-display text-3xl text-amatista md:text-4xl">{SITE.address.full}</p>
+        <p class="mt-2 text-tinta/75">{SITE.address.landmark}</p>
         <div class="mt-6 flex flex-wrap gap-3"><a href={SITE.mapsUrl} target="_blank" rel="noopener" class="btn btn-primary"><Icon name="pin" size={18} /> Abrir en Google Maps</a><a href="/guia-local/viajero" class="btn btn-outline text-amatista">Del aeropuerto al hotel</a></div>
       </div>
     </div>

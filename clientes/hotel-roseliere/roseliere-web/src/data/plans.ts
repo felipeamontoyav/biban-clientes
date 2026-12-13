@@ -25,7 +25,7 @@ export const PLANS: Plan[] = [
     title: 'Una noche para celebrarse',
     lead: 'Spa, jacuzzi y la ciudad iluminada solo para ustedes. Termina la noche con un cóctel en el Vértigo Sky Bar del piso 21.',
     hero: 'suite-03', price: '$600.000', priceNote: 'Plan Romántico Deluxe · por noche',
-    includes: ['Noche en habitación Deluxe', 'Spa y jacuzzi', 'Desayuno para dos', 'Acceso al Vértigo Sky Bar y al Restaurante Vértigo'],
+    includes: ['Noche en habitación Deluxe', 'Spa y jacuzzi', 'Desayuno para dos'],
     extras: [
       { name: 'Noche Romántica en la Suite Presidencial', price: '$800.000' },
       { name: 'Ambientación Platino', price: '$50.000' },
@@ -37,7 +37,7 @@ export const PLANS: Plan[] = [
     cta: { text: 'Reservar el plan por WhatsApp', href: waLink('Hola, quiero reservar el Plan Romántico.'), external: true },
     wa: 'Hola, quiero reservar el Plan Romántico.',
     faqs: [
-      { q: '¿Qué incluye el Plan Romántico Deluxe?', a: 'Una noche en habitación Deluxe con spa y jacuzzi, además del desayuno y el acceso a los rooftops que incluye toda estadía. Confirma los detalles por WhatsApp.' },
+      { q: '¿Qué incluye el Plan Romántico Deluxe?', a: 'Una noche en habitación Deluxe con spa y jacuzzi, y el desayuno para dos. El Vértigo Sky Bar y el Restaurante Vértigo están en el mismo edificio, con consumo aparte. Confirma los detalles por WhatsApp.' },
       { q: '¿Puedo decorar la habitación?', a: 'Sí. Hay ambientaciones Platino ($50.000), Gold ($100.000) y Diamante ($150.000).' },
     ],
   },
@@ -46,7 +46,7 @@ export const PLANS: Plan[] = [
     title: 'Un ritual y tu noche en lo alto',
     lead: 'Empieza con un ritual en el Express Spa y sube a dormir con la ciudad a tus pies.',
     hero: 'spa-04', price: 'A tu medida', priceNote: 'El ritual se cotiza con el spa y la noche según tus fechas',
-    includes: ['Ritual en el Express Spa', 'Piscina y circuito hídrico', 'Noche en la habitación que elijas', 'Desayuno, coworking y rooftops'],
+    includes: ['Ritual en el Express Spa', 'Piscina y circuito hídrico', 'Noche en la habitación que elijas', 'Desayuno y coworking'],
     gallery: ['spa-04', 'spa-03', 'piscina-03', 'hab-01'],
     cta: { text: 'Cotizar con el spa por WhatsApp', href: waLink('Hola, quiero cotizar un ritual con noche de hotel (plan Spa + noche).', 'spa'), external: true },
     wa: 'Hola, quiero el plan Spa + noche.',

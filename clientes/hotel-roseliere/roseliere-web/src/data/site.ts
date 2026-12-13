@@ -3,13 +3,14 @@ export const SITE = {
   name: 'Hotel Roseliere',
   tagline: 'Hotel boutique en Floridablanca, a 15 minutos de Bucaramanga', // ⚠️ validar el tiempo (tarea S-01)
   description:
-    'Hotel boutique en Cañaveral, Floridablanca: habitaciones con vista 360°, desayuno incluido, coworking, piscina, spa y dos rooftops. Reserva directo y obtén el mejor precio que ofrece el hotel.',
+    'Hotel boutique en Cañaveral, Floridablanca: habitaciones con vista 360°, desayuno incluido, coworking, piscina, spa y dos rooftops en el edificio. Reserva directo y obtén el mejor precio que ofrece el hotel.',
   address: {
     street: 'Cl. 30 #24-38, Cañaveral',
     city: 'Floridablanca',
     region: 'Santander',
     country: 'CO',
     full: 'Cl. 30 #24-38, Cañaveral, Floridablanca, Santander, Colombia',
+    landmark: 'Frente al Parque La Pera, en Floridablanca', // referencia confirmada por Felipe (13 dic 2026)
   },
   phones: {
     reservas: { display: '+57 300 474 7694', e164: '573004747694' },
@@ -38,7 +39,7 @@ export const INCLUDED = [
   { icon: 'breakfast', title: 'Desayuno incluido', text: 'Empieza el día con calma, sin costo adicional.' },
   { icon: 'cowork', title: '2 h de coworking gratis', text: 'Un espacio para trabajar con buena conexión.' },
   { icon: 'pool', title: 'Piscina con vista', text: 'En el piso 6, con la ciudad de fondo.' },
-  { icon: 'rooftop', title: 'Dos rooftops', text: 'Vértigo Sky Bar (piso 21) y Restaurante Vértigo (piso 22).' },
+  { icon: 'wifi', title: 'Wifi', text: 'Conexión en todo el edificio, también en el coworking.' },
   { icon: 'pin', title: 'Parqueadero', text: 'Incluido en tu reserva, sujeto a disponibilidad.' },
 ];
 

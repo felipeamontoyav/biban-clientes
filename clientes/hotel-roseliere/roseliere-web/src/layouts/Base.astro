@@ -32,6 +32,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const _p = Astro.url.pathname.replace(/\/$/, '') || '/';
 const altEs = new URL(_p, Astro.site).toString();
 const altEn = new URL('/en' + (_p === '/' ? '/' : _p), Astro.site).toString();
+const noEn = /^\/(blog|guia-local\/[^/]+\/[^/]+)(\/|$)/.test(_p); // blog y artículos: solo español
 const SITE_ENV = import.meta.env.SITE_ENV || process.env.SITE_ENV || 'staging';
 const isProd = SITE_ENV === 'production';
 const GTM_ID = 'GTM-58786PTM';
@@ -68,9 +69,9 @@ const hotelSchema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="es" href={altEs} />
-    <link rel="alternate" hreflang="en" href={altEn} />
-    <link rel="alternate" hreflang="x-default" href={altEs} />
+    {!noEn && <link rel="alternate" hreflang="es" href={altEs} />}
+    {!noEn && <link rel="alternate" hreflang="en" href={altEn} />}
+    {!noEn && <link rel="alternate" hreflang="x-default" href={altEs} />}
     {!isProd && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#441d70" />
     <meta property="og:type" content="website" />

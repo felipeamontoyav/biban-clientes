@@ -66,7 +66,7 @@ const ROOMS_RAW: Room[] = [
   {
     slug: 'twin-doble', name: 'Habitación Twin Doble', smName: 'twin doble', roomTypeUuid: '', roomType: '442994', ratePlanId: '',
     beds: '2 camas semidobles (120 × 190 cm)', bedsEn: '2 full beds (120 × 190 cm)',
-    m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 347600,
+    m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 347600, label: 'Ideal para familias',
     cover: 'hab-06', gallery: ['hab-06', 'hab-05'],
     lead: 'Dos camas para compartir el viaje sin renunciar al espacio propio. Ideal para familia o amigos.',
     tags: ['26 m²', 'Dos camas', 'Smart TV'],
@@ -75,7 +75,7 @@ const ROOMS_RAW: Room[] = [
   {
     slug: 'twin-sencilla', name: 'Habitación Twin Sencilla', smName: 'twin sencilla', roomTypeUuid: '', roomType: '442993', ratePlanId: '',
     beds: '2 camas sencillas (100 × 190 cm)', bedsEn: '2 single beds (100 × 190 cm)',
-    m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 330000,
+    m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 330000, label: 'Ideal para amigos o colegas',
     cover: 'hab-twin-01', gallery: ['hab-twin-01', 'hab-05'],
     lead: 'Dos camas sencillas y todo lo necesario para un viaje de trabajo o de amigos.',
     tags: ['26 m²', 'Dos camas', 'Smart TV'],
@@ -85,6 +85,8 @@ const ROOMS_RAW: Room[] = [
 
 // Orden de menor a mayor precio (decisión de Felipe, 13 dic 2026); en /reservar se reordena con el precio en vivo
 const PRICE_ORDER = ['deluxe', 'twin-sencilla', 'twin-doble', 'ejecutiva', 'suite-presidencial'];
+// Orden «Destacadas» en /reservar: la más reservada, la de mayor valor y la ejecutiva primero (decisión de conversión, 13 dic 2026)
+export const FEATURED_ORDER = ['deluxe', 'suite-presidencial', 'ejecutiva', 'twin-doble', 'twin-sencilla'];
 export const ROOMS: Room[] = [...ROOMS_RAW].sort((a, b) => PRICE_ORDER.indexOf(a.slug) - PRICE_ORDER.indexOf(b.slug));
 
 export const roomBySlug = (s: string) => ROOMS.find((r) => r.slug === s);

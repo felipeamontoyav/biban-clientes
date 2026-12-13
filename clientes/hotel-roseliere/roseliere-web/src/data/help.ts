@@ -77,14 +77,14 @@ export const HELP: HelpCat[] = [
   },
   {
     slug: 'que-incluye-tu-reserva', name: 'Qué incluye tu reserva', icon: 'breakfast',
-    intro: 'Desayuno, coworking, piscina y los dos rooftops Vértigo: todo lo que viene con tu habitación.',
+    intro: 'Desayuno, coworking, piscina, wifi y parqueadero: lo que viene con tu habitación, y lo que tienes a un ascensor de distancia.',
     seoTitle: 'Qué incluye la reserva · Centro de ayuda Hotel Roseliere',
     seoDesc: 'Toda reserva en Hotel Roseliere incluye desayuno, 2 horas de coworking, piscina y acceso al Vértigo Sky Bar (piso 21) y al Restaurante Vértigo (piso 22).',
     items: [
       { q: '¿El desayuno está incluido?', a: 'Sí. Todas las reservas incluyen desayuno.' },
-      { q: '¿Qué incluye mi reserva además de la habitación?', a: 'Desayuno, 2 horas de coworking, acceso a la piscina y la terraza del piso 6, y acceso a los dos rooftops: el Vértigo Sky Bar del piso 21 y el Restaurante Vértigo del piso 22.' },
+      { q: '¿Qué incluye mi reserva además de la habitación?', a: 'Desayuno, 2 horas de coworking, acceso a la piscina y la terraza del piso 6, wifi y parqueadero sujeto a disponibilidad. Los rooftops Vértigo, en los pisos 21 y 22, están en el mismo edificio y abiertos al público: no están incluidos y el consumo se paga aparte.' },
       { q: '¿El coworking tiene costo?', a: 'Cada reserva incluye 2 horas de coworking gratis, con wifi y sala de reuniones.', link: { text: 'Conocer el coworking', href: '/espacios/coworking' } },
-      { q: '¿Puedo subir a los rooftops si me hospedo?', a: 'Sí. Los huéspedes tienen acceso al Vértigo Sky Bar y al Restaurante Vértigo; el consumo se paga aparte.' },
+      { q: '¿Puedo subir a los rooftops si me hospedo?', a: 'Sí. El Vértigo Sky Bar y el Restaurante Vértigo están abiertos al público, así que puedes subir cuando estén abiertos; no están incluidos en la tarifa y el consumo se paga aparte.' },
       { q: '¿La piscina está incluida?', a: 'Sí, todos los huéspedes tienen acceso a la piscina y la terraza del piso 6.' },
       { q: '¿Hay wifi en el hotel?', a: 'Sí, todas las habitaciones y el coworking tienen wifi.' },
     ],
@@ -136,7 +136,7 @@ export const HELP: HelpCat[] = [
     seoTitle: 'Ubicación en Cañaveral, Floridablanca · Centro de ayuda Hotel Roseliere',
     seoDesc: 'Hotel Roseliere está en Cl. 30 #24-38, Cañaveral, Floridablanca, a 15 minutos de Bucaramanga: centros comerciales, FOSCAL y cómo llegar.',
     items: [
-      { q: '¿Dónde queda Hotel Roseliere?', a: `En ${SITE.address.full}, en el área metropolitana de Bucaramanga, a unos 15 minutos del centro de Bucaramanga.`, link: { text: 'Ver mapa y rutas', href: '/ubicacion' } },
+      { q: '¿Dónde queda Hotel Roseliere?', a: `En ${SITE.address.full}, frente al Parque La Pera, en el área metropolitana de Bucaramanga, a unos 15 minutos del centro de Bucaramanga.`, link: { text: 'Ver mapa y rutas', href: '/ubicacion' } },
       { q: '¿Qué hay cerca del hotel?', a: 'En el primer piso de la torre hay restaurantes, minimercado, droguería y oficinas. A pie tienes tres centros comerciales y la zona de restaurantes de Cañaveral.' },
       { q: '¿El hotel queda cerca de FOSCAL?', a: 'Sí, el hotel está en Cañaveral, cerca del clúster de salud FOSCAL. Es una opción cómoda para pacientes y acompañantes.', link: { text: 'Estancias de salud', href: '/estancias-salud' } },
       { q: '¿Es segura la zona?', a: 'Cañaveral es uno de los sectores con menores índices de hurto y violencia del área metropolitana de Bucaramanga, con centros comerciales y servicios a pocos pasos.' },

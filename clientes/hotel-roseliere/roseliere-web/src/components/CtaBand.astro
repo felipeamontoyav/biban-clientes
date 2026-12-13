@@ -6,7 +6,7 @@ import Icon from './Icon.astro';
 import { waLink } from '../data/site';
 import { noWidow } from '../lib/text';
 interface Props { image?: string; title?: string; text?: string; wa?: string }
-const { image = 'skybar21-noche', title = 'Tu noche en lo más alto empieza aquí', text = 'Desayuno, coworking, piscina y dos rooftops incluidos. El mejor precio que ofrece el hotel, al reservar directo.', wa = 'Hola, quiero consultar disponibilidad en Hotel Roseliere.' } = Astro.props;
+const { image = 'skybar21-noche', title = 'Tu noche en lo más alto empieza aquí', text = 'Desayuno, coworking y piscina incluidos, con dos rooftops en el mismo edificio. El mejor precio que ofrece el hotel, al reservar directo.', wa = 'Hola, quiero consultar disponibilidad en Hotel Roseliere.' } = Astro.props;
 ---
 <section class="cb">
   <Img name={image} alt="" class="cb-img" />

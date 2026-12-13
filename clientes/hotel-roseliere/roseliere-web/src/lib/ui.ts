@@ -179,7 +179,7 @@ function updateMobileBar(s: Stay | null) {
 }
 
 /* ---------- Orden de resultados en /reservar ---------- */
-// Destacadas (por defecto): primero las habitaciones con etiqueta comercial y luego las demás, cada grupo de menor a mayor precio.
+// Destacadas (por defecto): orden comercial de FEATURED_ORDER (rooms.ts).
 // Las agotadas o que no admiten la ocupación van siempre al final.
 function sortCards() {
   const list = document.querySelector<HTMLElement>('[data-rs-list]');
@@ -188,11 +188,11 @@ function sortCards() {
   const rc = Array.from(list.querySelectorAll<HTMLElement>(':scope > .rc[data-room-card]'));
   const out = (c: HTMLElement) => c.classList.contains('is-soldout') || c.classList.contains('is-occ') || c.hidden;
   const price = (c: HTMLElement) => Number(c.dataset.sortp || c.dataset.ref || 0);
-  const feat = (c: HTMLElement) => (c.querySelector('.rc-label') ? 0 : 1);
+  const feat = (c: HTMLElement) => Number(c.dataset.feat ?? 99);
   rc.sort((a, b) => {
     if (out(a) !== out(b)) return out(a) ? 1 : -1;
     if (mode === 'desc') return price(b) - price(a);
-    if (mode === 'feat' && feat(a) !== feat(b)) return feat(a) - feat(b);
+    if (mode === 'feat') return feat(a) - feat(b);
     return price(a) - price(b);
   }).forEach((c) => list.appendChild(c));
 }

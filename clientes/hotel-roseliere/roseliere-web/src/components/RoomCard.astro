@@ -3,7 +3,7 @@
 // Los precios en vivo los pone src/lib/ui.ts (data-room-card). Sin fechas, el botón abre el buscador con la habitación elegida.
 import Img from './Img.astro';
 import Icon from './Icon.astro';
-import { formatCOP, type Room, FEATURE_ICON } from '../data/rooms';
+import { formatCOP, type Room, FEATURE_ICON, FEATURED_ORDER } from '../data/rooms';
 interface Props { room: Room; layout?: 'row' | 'tile'; eager?: boolean }
 const { room, layout = 'tile', eager = false } = Astro.props;
 ---
@@ -11,6 +11,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
   class:list={['rc', `rc-${layout}`, 'is-loading']}
   data-room-card
   data-slug={room.slug}
+  data-feat={FEATURED_ORDER.indexOf(room.slug)}
   data-name={room.name}
   data-smname={room.smName}
   data-uuid={room.roomTypeUuid}
@@ -37,7 +38,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
         <li><Icon name="cowork" size={16} /> 2 h de coworking</li>
         <li><Icon name="pin" size={16} /> Parqueadero (sujeto a disponibilidad)</li>
         <li><Icon name="pool" size={16} /> Piscina</li>
-        <li><Icon name="rooftop" size={16} /> 2 rooftops</li>
+        <li><Icon name="wifi" size={16} /> Wifi</li>
       </ul>
     </div>
     <div class="rc-buy">

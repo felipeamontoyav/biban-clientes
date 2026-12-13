@@ -1,4 +1,4 @@
-// Guía local (blog SEO): 7 temas. Plan editorial: cerebro/12-seo-plan-editorial.md
+// Guía local (blog SEO): 10 temas. Artículos en src/content/blog/<tema>/<slug>.md. Plan editorial: cerebro/12-seo-plan-editorial.md
 import { foto, NEARBY_IMG } from './media';
 
 export interface Topic { slug: string; name: string; title: string; lead: string; img: string; money: { text: string; href: string }; upcoming: string[] }
@@ -18,4 +18,10 @@ export const TOPICS: Topic[] = [
     upcoming: ['Cómo llegar a CENFER desde Cañaveral', 'Neomundo: cómo llegar y hoteles cerca para expositores', 'Salones de eventos en Bucaramanga: checklist'] },
   { slug: 'bienestar', name: 'Bienestar', title: 'Spa, piscinas y planes para desconectarse', lead: 'Rituales, masajes y pasadías con vista sin salir de la ciudad.', img: foto('spa-04', 960), money: { text: 'Conocer el Express Spa', href: '/spa' },
     upcoming: ['Spa en Bucaramanga: cómo elegir un ritual', 'Piscinas en Bucaramanga: pasadías con vista', 'Masajes en Bucaramanga: tipos y beneficios', 'Planes románticos en Bucaramanga'] },
+  { slug: 'parejas', name: 'Parejas', title: 'Planes en pareja en Bucaramanga', lead: 'Aniversarios, propuestas y escapadas de dos: ideas con vista para celebrar sin salir del área metropolitana.', img: foto('romance-01', 960), money: { text: 'Ver el Plan Romántico', href: '/planes/romantico' },
+    upcoming: ['Dónde celebrar un aniversario en Bucaramanga', 'Atardeceres para ver en pareja en Floridablanca'] },
+  { slug: 'familias', name: 'Familias', title: 'Bucaramanga con niños', lead: 'Parques, planes de agua y rutas pensadas para viajar en familia, con tiempos reales y tips de logística.', img: foto('piscina-01', 960), money: { text: 'Habitaciones para 3 huéspedes', href: '/habitaciones' },
+    upcoming: ['Planes de agua con niños en Santander', 'Bucaramanga en familia: itinerario de 3 días'] },
+  { slug: 'noticias', name: 'Noticias', title: 'Novedades del turismo en Santander', lead: 'Eventos, ferias, temporadas y cambios que conviene saber antes de viajar al área metropolitana de Bucaramanga.', img: foto('torre-02', 960), money: { text: 'Reservar con cancelación gratis', href: '/reservar' },
+    upcoming: ['Agenda de eventos y ferias en Bucaramanga'] },
 ];

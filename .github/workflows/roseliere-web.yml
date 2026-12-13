@@ -39,6 +39,11 @@ jobs:
           cache-dependency-path: clientes/hotel-roseliere/roseliere-web/package-lock.json
 
       - run: npm ci
+
+      # Ilustraciones del blog: se descargan desde Higgsfield (src/content/blog-imagenes.json) en cada build
+      - name: Ilustraciones del blog
+        run: node scripts/blog-images.mjs
+
       - run: npm run build
 
       - name: Reglas de staging (noindex + contraseña)
