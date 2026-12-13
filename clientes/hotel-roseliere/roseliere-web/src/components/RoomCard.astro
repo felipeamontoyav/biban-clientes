@@ -28,6 +28,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
       <p class="rc-meta">{room.m2} m² · 2 huéspedes incluidos</p>
       <p class="rc-beds" data-rc-beds hidden></p>
       {layout === 'row' && <p class="rc-lead">{room.lead}</p>}
+      <p class="rc-am">{room.slug === 'suite-presidencial' ? 'Jacuzzi · ' : ''}Baño privado · Smart TV · Aire acondicionado · Escritorio · Caja de seguridad</p>
       <ul class="rc-inc">
         <li><Icon name="breakfast" size={16} /> Desayuno incluido</li>
         <li><Icon name="cowork" size={16} /> 2 h coworking</li>
@@ -62,6 +63,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
   .rc-meta { margin-top: 4px; font-size: 13px; color: rgba(30,21,41,.65); }
   .rc-beds { margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--color-amatista); }
   .rc-lead { margin-top: 10px; font-size: 14px; line-height: 1.6; color: rgba(30,21,41,.8); }
+  .rc-am { margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: rgba(30,21,41,.72); }
   .rc-inc { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--color-azul); }
   .rc-inc li { display: inline-flex; align-items: center; gap: 5px; }
   .rc-buy { margin-top: auto; border-top: 1px solid #f0e7d6; padding-top: 16px; }

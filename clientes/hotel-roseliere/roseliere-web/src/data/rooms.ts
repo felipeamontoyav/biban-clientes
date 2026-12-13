@@ -21,7 +21,8 @@ export interface Room {
   features: string[];
 }
 
-const BASE_FEATURES = ['Wifi', 'Vista a la ciudad', 'Domótica de energía y agua', 'Desayuno incluido'];
+// Dotación confirmada por Felipe (13 dic 2026) para todas las habitaciones
+const BASE_FEATURES = ['Baño privado', 'Escritorio', 'Aire acondicionado', 'Smart TV', 'Wifi', 'Cortinas de piso a techo', 'Clóset', 'Caja de seguridad', 'Acceso con tarjeta inteligente', 'Desayuno incluido'];
 
 export const ROOMS: Room[] = [
   {
@@ -36,16 +37,16 @@ export const ROOMS: Room[] = [
     slug: 'ejecutiva', name: 'Habitación Ejecutiva', smName: 'ejecutiva', roomTypeUuid: '', roomType: '442995', ratePlanId: '',
     m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 347600,
     cover: 'suite-01', gallery: ['suite-01', 'hab-detalle-03'],
-    lead: 'Cabecero capitoné, sillón de lectura y luz cálida. El refugio perfecto después de un día de trabajo, con el Vértigo Sky Bar a unos pisos.',
-    tags: ['26 m²', 'Sillón de lectura', 'Vista'],
-    features: ['Sillón de lectura', ...BASE_FEATURES],
+    lead: 'Cabecero capitoné, escritorio y luz cálida. El refugio perfecto después de un día de trabajo, con el Vértigo Sky Bar a unos pisos.',
+    tags: ['26 m²', 'Escritorio', 'Smart TV'],
+    features: BASE_FEATURES,
   },
   {
     slug: 'deluxe', name: 'Habitación Deluxe', smName: 'delux', roomTypeUuid: '', roomType: '442999', ratePlanId: '',
     m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 330000,
     cover: 'hab-01', gallery: ['hab-01', 'hab-04', 'hab-detalle-01'],
     lead: 'Cama amplia, grandes ventanales y la calma de un piso alto. La puerta de entrada a Roseliere.',
-    tags: ['26 m²', 'Cama amplia', 'Vista'],
+    tags: ['26 m²', 'Escritorio', 'Smart TV'],
     features: BASE_FEATURES,
   },
   {
@@ -53,16 +54,16 @@ export const ROOMS: Room[] = [
     m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 347600,
     cover: 'hab-06', gallery: ['hab-06', 'hab-05'],
     lead: 'Dos camas para compartir el viaje sin renunciar al espacio propio. Ideal para familia o amigos.',
-    tags: ['26 m²', 'Dos camas', 'Vista'],
-    features: ['Dos camas', ...BASE_FEATURES],
+    tags: ['26 m²', 'Dos camas', 'Smart TV'],
+    features: BASE_FEATURES,
   },
   {
     slug: 'twin-sencilla', name: 'Habitación Twin Sencilla', smName: 'twin sencilla', roomTypeUuid: '', roomType: '442993', ratePlanId: '',
     m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 330000,
     cover: 'hab-twin-01', gallery: ['hab-twin-01', 'hab-05'],
     lead: 'Dos camas sencillas y todo lo necesario para un viaje de trabajo o de amigos.',
-    tags: ['26 m²', 'Dos camas', 'Vista'],
-    features: ['Dos camas sencillas', ...BASE_FEATURES],
+    tags: ['26 m²', 'Dos camas', 'Smart TV'],
+    features: BASE_FEATURES,
   },
 ];
 
