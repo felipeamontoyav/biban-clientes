@@ -19,6 +19,18 @@ const facts = [
   { n: '5', l: 'Tipos de habitación' },
   { n: GOOGLE.rating, l: `En Google · ${GOOGLE.count} opiniones` },
 ];
+const editorial = [
+  { n: 'fachada-02', c: 'La torre de vidrio en Cañaveral', cls: 'ed-tall' },
+  { n: 'rooftop-cristal-noche', c: 'Restaurante Vértigo, piso 22, de noche', cls: 'ed-wide' },
+  { n: 'suite-03', c: 'El jacuzzi de la Suite Presidencial', cls: '' },
+  { n: 'skybar21-noche', c: 'Vértigo Sky Bar, piso 21', cls: '' },
+  { n: 'hab-03', c: 'Suite Presidencial, 43 m²', cls: 'ed-wide' },
+  { n: 'piscina-03', c: 'Atardecer en la piscina del piso 6', cls: 'ed-tall' },
+  { n: 'vertigo-02', c: 'La barra de Vértigo', cls: '' },
+  { n: 'spa-04', c: 'Express Spa', cls: '' },
+  { n: 'boda-02', c: 'Una celebración en Vértigo', cls: 'ed-wide' },
+  { n: 'rooftop-cristal-atardecer', c: 'La ciudad desde el piso 22', cls: 'ed-wide' },
+];
 const explore = [
   { icon: 'view', t: 'Habitaciones con vista', href: '/habitaciones' },
   { icon: 'rooftop', t: 'Vértigo Sky Bar y Restaurante', href: '/vertigo' },
@@ -27,15 +39,31 @@ const explore = [
   { icon: 'pin', t: 'Roseliere Recomienda', href: '/guia-local' },
 ];
 ---
-<Base title="Sobre Hotel Roseliere · Hotel boutique en Floridablanca desde 2018" description="Hotel Roseliere abrió en 2018 en Cañaveral, Floridablanca: una torre boutique con talento santandereano, concepto amatista, habitaciones con vista, spa, piscina y dos rooftops." pageType="about" overlay>
-  <PageHero image="fachada-02" alt="Fachada de vidrio de Hotel Roseliere" kicker="El hotel" title="Un hotel que te eleva" lead="Roseliere nace de la amatista: elevación, renovación y armonía. Cada piso de la torre está pensado para que descanses mejor." size="tall" />
+<Base title="Sobre Hotel Roseliere · Hotel boutique en Floridablanca desde 2018" description="Roseliere es Cañaveral en francés: el hotel boutique que nació en 2018 en Cañaveral, Floridablanca, con talento santandereano, concepto amatista, habitaciones con vista, spa, piscina y dos rooftops." pageType="about" overlay>
+  <PageHero image="fachada-01" videoName="dron-torre-atardecer" alt="Torre de Hotel Roseliere al atardecer en Cañaveral, Floridablanca" kicker="Sobre nosotros · desde 2018" title="Un hotel que te eleva" lead="Nacimos en Cañaveral y llevamos su nombre en francés. Una torre de 22 pisos pensada para que descanses mejor y veas la ciudad desde lo más alto." size="full" cta={{ text: 'Ver habitaciones', href: '/habitaciones' }} />
+
+  <section class="ab-name">
+    <div class="wrap ab-name-in">
+      <div class="ab-dict" aria-label="Significado de Roseliere">
+        <p class="ab-dict-w" data-noi18n>roselière</p>
+        <p class="ab-dict-p" data-noi18n>[ʁo.zə.ljɛʁ] · <i>s. f., francés</i></p>
+        <p class="ab-dict-d"><span data-noi18n>1.</span> <span>Cañaveral: terreno poblado de cañas que crecen juntas, altas y flexibles junto al agua.</span></p>
+      </div>
+      <div>
+        <p class="eyebrow text-amatista-2">El nombre</p>
+        <h2 class="sec-title">Roseliere es Cañaveral en francés</h2>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-tinta/80">Abrimos en 2018 en el barrio Cañaveral de Floridablanca, frente al Parque La Pera, y quisimos llevar ese origen en el nombre. <i>Roselière</i> es la palabra francesa para cañaveral: así nació Roseliere, una identidad elegante con raíces en Santander.</p>
+        <p class="mt-4 max-w-xl leading-relaxed text-tinta/80">Como las cañas, la torre crece hacia arriba. Y como la amatista que te recibe en la entrada, busca que llegues cansado del viaje y salgas renovado.</p>
+      </div>
+    </div>
+  </section>
 
   <section class="sec">
     <div class="wrap grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
       <div>
-        <p class="eyebrow text-amatista-2">Nuestra historia</p>
+        <p class="eyebrow text-amatista-2">Nuestro propósito</p>
         <h2 class="sec-title">Tu segundo hogar en Santander</h2>
-        <p class="mt-5 max-w-xl text-lg leading-relaxed text-tinta/80">Abrimos en 2018 en Cañaveral, Floridablanca, frente al Parque La Pera, con una idea sencilla: cambiar la experiencia de dormir fuera de casa. Queremos que cada viajero, ya venga por trabajo, por salud o a celebrar, sienta que llegó a su segundo hogar, con la calidez de la hospitalidad santandereana.</p>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-tinta/80">Desde el primer día tuvimos una idea sencilla: cambiar la experiencia de dormir fuera de casa. Queremos que cada viajero, ya venga por trabajo, por salud o a celebrar, sienta que llegó a su segundo hogar, con la calidez de la hospitalidad santandereana.</p>
         <dl class="ab-facts">
           {facts.map((f) => <div><dt data-noi18n>{f.n}</dt><dd>{f.l}</dd></div>)}
         </dl>
@@ -56,6 +84,32 @@ const explore = [
       </div>
     </div>
   </section>
+
+  <section class="sec bg-tinta text-white">
+    <div class="wrap">
+      <div class="ab-ed-h">
+        <div><p class="eyebrow text-crema">Roseliere en imágenes</p><h2 class="sec-title text-white">Así se vive en lo alto</h2></div>
+        <button type="button" class="ab-ed-all" data-lb-open="0">Ver en pantalla completa</button>
+      </div>
+      <div class="ab-ed">
+        {editorial.map((e, i) => (
+          <button type="button" class:list={['ab-ed-i', e.cls]} data-lb-open={i} aria-label={`Ampliar: ${e.c}`}>
+            <Img name={e.n} alt={e.c} sizes="(min-width: 900px) 40vw, 90vw" class="ab-ed-img" />
+            <span class="ab-ed-c">{e.c}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="lb" data-lb hidden role="dialog" aria-modal="true" aria-label="Fotos de Hotel Roseliere">
+    <div class="lb-top"><span data-lb-n data-noi18n></span><button type="button" class="lb-x" data-lb-close aria-label="Cerrar fotos">✕</button></div>
+    <div class="lb-track" data-lb-track>
+      {editorial.map((e) => <figure class="lb-slide"><Img name={e.n} alt={e.c} sizes="100vw" class="lb-img" /><figcaption>{e.c}</figcaption></figure>)}
+    </div>
+    <button type="button" class="lb-nav lb-prev" data-lb-prev aria-label="Foto anterior">‹</button>
+    <button type="button" class="lb-nav lb-next" data-lb-next aria-label="Foto siguiente">›</button>
+  </div>
 
   <section class="sec">
     <div class="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
@@ -99,7 +153,62 @@ const explore = [
   </section>
   <CtaBand />
 </Base>
+<script>
+  const lb = document.querySelector<HTMLElement>('[data-lb]');
+  const track = lb?.querySelector<HTMLElement>('[data-lb-track]');
+  const n = lb?.querySelector<HTMLElement>('[data-lb-n]');
+  if (lb && track && n) {
+    const total = track.children.length;
+    const cur = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number, smooth = true) => track.scrollTo({ left: Math.max(0, Math.min(total - 1, i)) * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    const upd = () => { n.textContent = `${cur() + 1} / ${total}`; };
+    let last: HTMLElement | null = null;
+    const open = (i: number) => { last = document.activeElement as HTMLElement; lb.hidden = false; document.documentElement.style.overflow = 'hidden'; go(i, false); upd(); lb.querySelector<HTMLElement>('[data-lb-close]')?.focus(); };
+    const close = () => { lb.hidden = true; document.documentElement.style.overflow = ''; last?.focus(); };
+    document.querySelectorAll<HTMLElement>('[data-lb-open]').forEach((b) => b.addEventListener('click', () => open(+(b.dataset.lbOpen || 0))));
+    lb.querySelector('[data-lb-close]')?.addEventListener('click', close);
+    lb.querySelector('[data-lb-prev]')?.addEventListener('click', () => go(cur() - 1));
+    lb.querySelector('[data-lb-next]')?.addEventListener('click', () => go(cur() + 1));
+    track.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+    document.addEventListener('keydown', (e) => { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(cur() + 1); if (e.key === 'ArrowLeft') go(cur() - 1); });
+  }
+</script>
+
 <style>
+  .ab-name { background: var(--color-papel); padding: 72px 0; }
+  @media (min-width: 1024px) { .ab-name { padding: 110px 0; } }
+  .ab-name-in { display: grid; gap: 44px; align-items: center; }
+  @media (min-width: 1024px) { .ab-name-in { grid-template-columns: 1fr 1.15fr; gap: 72px; } }
+  .ab-dict { border-left: 3px solid var(--color-amatista); padding: 8px 0 8px 28px; }
+  .ab-dict-w { font-family: var(--font-display); font-style: italic; font-size: clamp(52px, 7vw, 96px); line-height: 1; color: var(--color-amatista); }
+  .ab-dict-p { margin-top: 12px; font-size: 14px; color: var(--color-azul); }
+  .ab-dict-d { margin-top: 18px; max-width: 420px; font-family: var(--font-display); font-size: 21px; line-height: 1.4; color: var(--color-tinta); }
+  .ab-ed-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-bottom: 28px; }
+  .ab-ed-all { font-family: var(--font-cta); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-crema); background: transparent; border: 1px solid rgba(239,225,195,.5); padding: 10px 16px; cursor: pointer; }
+  .ab-ed-all:hover { background: var(--color-crema); color: var(--color-tinta); }
+  .ab-ed { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 44vw; gap: 8px; }
+  @media (min-width: 900px) { .ab-ed { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 10px; grid-auto-flow: dense; } }
+  .ab-ed-i { position: relative; overflow: hidden; padding: 0; border: 0; cursor: zoom-in; background: #2a2035; }
+  .ab-ed-wide { grid-column: span 2; }
+  @media (min-width: 900px) { .ab-ed-tall { grid-row: span 2; } }
+  .ab-ed-i :global(.ab-ed-img) { width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .ab-ed-i:hover :global(.ab-ed-img) { transform: scale(1.05); }
+  .ab-ed-c { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 12px; text-align: left; font-family: var(--font-display); font-size: 15px; color: #fff; background: rgba(20,13,28,.55); opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+  .ab-ed-i:hover .ab-ed-c, .ab-ed-i:focus-visible .ab-ed-c { opacity: 1; transform: none; }
+  @media (hover: none) { .ab-ed-c { opacity: 1; transform: none; font-size: 13px; padding: 16px 10px 8px; } }
+  .lb { position: fixed; inset: 0; z-index: 200; background: rgba(20,13,28,.96); display: flex; flex-direction: column; color: #fff; }
+  .lb[hidden] { display: none; }
+  .lb-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; font-family: var(--font-cta); font-size: 13px; }
+  .lb-x { width: 44px; height: 44px; color: #fff; font-size: 20px; background: transparent; border: 1px solid rgba(255,255,255,.3); cursor: pointer; }
+  .lb-track { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .lb-track::-webkit-scrollbar { display: none; }
+  .lb-slide { flex: 0 0 100%; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 0 24px; }
+  .lb-slide :global(.lb-img) { max-width: min(100%, 1400px); max-height: calc(100vh - 140px); width: auto; height: auto; object-fit: contain; }
+  .lb-slide figcaption { font-family: var(--font-display); font-size: 17px; color: rgba(255,255,255,.85); }
+  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; background: rgba(255,255,255,.12); color: #fff; font-size: 30px; line-height: 1; border: 0; cursor: pointer; display: none; }
+  @media (min-width: 768px) { .lb-nav { display: block; } }
+  .lb-nav:hover { background: var(--color-amatista); }
+  .lb-prev { left: 16px; } .lb-next { right: 16px; }
   .ab-facts { margin-top: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 24px; max-width: 520px; }
   @media (min-width: 640px) { .ab-facts { grid-template-columns: repeat(4, 1fr); } }
   .ab-facts dt { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--color-amatista); }
