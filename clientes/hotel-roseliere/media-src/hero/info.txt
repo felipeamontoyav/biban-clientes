@@ -12,3 +12,5 @@
 846432 public/assets/media/hero/salones-m.mp4
 1147923 public/assets/media/hero/salones-d.mp4
 525895 public/assets/media/hero/salones-m.mp4
+2549640 public/assets/media/hero/piscina6-d.mp4
+1208706 public/assets/media/hero/piscina6-m.mp4
