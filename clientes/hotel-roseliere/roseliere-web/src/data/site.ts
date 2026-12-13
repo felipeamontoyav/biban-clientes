@@ -15,7 +15,12 @@ export const SITE = {
     reservas: { display: '+57 300 474 7694', e164: '573004747694' },
     eventos: { display: '+57 304 267 1223', e164: '573042671223' },
   },
-  rnt: '', // ⚠️ pendiente: número de RNT
+  rnt: '53963',
+  legalName: 'Cañaveral Inversiones S.A.S.',
+  nit: '900.364.266-9',
+  dataEmail: 'contacto@hotelroseliere.com',
+  checkIn: '3:00 p. m.',
+  checkOut: '1:00 p. m.',
   social: {
     instagram: 'https://www.instagram.com/hotelroseliere/', // ⚠️ confirmar
     vertigo: 'https://vertigorooftop.co',

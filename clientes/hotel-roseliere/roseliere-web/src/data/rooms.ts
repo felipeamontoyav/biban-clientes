@@ -19,6 +19,7 @@ export interface Room {
   lead: string;
   tags: string[];
   features: string[];
+  beds?: string; // dato del hotel; tiene prioridad sobre el de SiteMinder
 }
 
 // Dotación confirmada por Felipe (13 dic 2026) para todas las habitaciones
@@ -34,6 +35,7 @@ export const ROOMS: Room[] = [
     features: ['Jacuzzi', 'Zona de estar', ...BASE_FEATURES],
   },
   {
+    beds: '1 cama de 180 cm de ancho',
     slug: 'ejecutiva', name: 'Habitación Ejecutiva', smName: 'ejecutiva', roomTypeUuid: '', roomType: '442995', ratePlanId: '',
     m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 347600,
     cover: 'suite-01', gallery: ['suite-01', 'hab-detalle-03'],
@@ -50,6 +52,7 @@ export const ROOMS: Room[] = [
     features: BASE_FEATURES,
   },
   {
+    beds: '2 camas semidobles de 120 cm de ancho',
     slug: 'twin-doble', name: 'Habitación Twin Doble', smName: 'twin doble', roomTypeUuid: '', roomType: '442994', ratePlanId: '',
     m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 347600,
     cover: 'hab-06', gallery: ['hab-06', 'hab-05'],

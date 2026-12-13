@@ -173,7 +173,7 @@ async function priceCards(chosen: Stay | null) {
     const btn = c.querySelector<HTMLElement>('[data-book]')!;
     c.classList.remove('is-soldout'); badge.hidden = true;
     const bedsEl = c.querySelector<HTMLElement>('[data-rc-beds]');
-    if (bedsEl && live?.beds) { bedsEl.textContent = bedsEs(live.beds); bedsEl.title = 'Medida estándar'; bedsEl.hidden = false; }
+    if (bedsEl && (d.beds || live?.beds)) { bedsEl.textContent = d.beds ? d.beds.charAt(0).toUpperCase() + d.beds.slice(1) : bedsEs(live!.beds!); bedsEl.hidden = false; }
     if (live && live.available > 0) {
       const g = stay.ad + stay.ch;
       label.textContent = implicit ? `Desde · precio para el ${fmtDay(stay.in)}` : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${g} ${g === 1 ? 'huésped' : 'huéspedes'} · por noche`;

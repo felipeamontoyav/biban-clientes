@@ -44,7 +44,7 @@ const ext = (c?: Cta) => (c?.external ? { target: '_blank', rel: 'noopener' } : 
   @media (min-width: 1024px) { .ph-copy { padding: 140px clamp(40px, 3.6vw, 72px) 80px; } }
   .ph-kicker { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--color-crema); }
   .ph-kicker span { width: 32px; height: 1px; background: var(--color-crema); }
-  .ph-title { margin-top: 18px; font-size: clamp(40px, 6.6vw, 96px); line-height: 1; max-width: 15ch; font-weight: 400; text-shadow: 0 4px 40px rgba(8,5,12,.4); }
+  .ph-title { margin-top: 18px; font-size: clamp(32px, min(5.2vw, 9svh), 84px); line-height: 1.03; max-width: 22ch; font-weight: 400; text-shadow: 0 4px 40px rgba(8,5,12,.4); }
   .ph-lead { margin-top: 20px; max-width: 38rem; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.65; color: rgba(255,255,255,.88); }
   .ph-ctas { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
   @media (prefers-reduced-motion: reduce) { .ph-media :global(.ph-img) { animation: none; } }

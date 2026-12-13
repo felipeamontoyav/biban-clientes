@@ -17,6 +17,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
   data-roomtype={room.roomType}
   data-rateplan={room.ratePlanId}
   data-ref={room.refPrice}
+  data-beds={room.beds || undefined}
 >
   <a href={`/habitaciones/${room.slug}`} class="rc-media" aria-label={`Ver ${room.name}`}>
     <Img name={room.cover} alt={room.name} sizes={layout === 'row' ? '(min-width: 900px) 460px, 100vw' : '(min-width: 1100px) 380px, (min-width: 700px) 50vw, 100vw'} class="rc-img" eager={eager} />
