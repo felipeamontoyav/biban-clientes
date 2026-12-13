@@ -1,6 +1,7 @@
 import { img } from './media';
 
 // Contenido local de habitaciones. roomTypeUuid se completa con la API de SiteMinder (tarea T-04).
+// ⚠️ Fotos limpias elegidas del WordPress (las de 2024 traían texto y marcos encima). Confirmar con el hotel que cada foto corresponde a su tipo de habitación.
 // Los precios de referencia son los "desde" publicados (dic 2026); el precio real llega de /api/quote.php.
 export interface Room {
   slug: string;
@@ -25,25 +26,25 @@ export const ROOMS: Room[] = [
   {
     slug: 'habitacion-ejecutiva', name: 'Habitación Ejecutiva', roomTypeUuid: '', smName: 'ejecutiva',
     m2: 26, guests: '2 adultos + 1 niño', highlights: ['Escritorio', 'Ideal negocios', 'Vista a la ciudad'],
-    refPrice: 319500, image: img('2024/02/ejecutiva.webp'),
+    refPrice: 319500, image: img('2019/09/se3.jpg'),
     imageAlt: 'Habitación Ejecutiva con escritorio en Hotel Roseliere',
   },
   {
     slug: 'habitacion-deluxe', name: 'Habitación Deluxe', roomTypeUuid: '', smName: 'delux',
     m2: 26, guests: '2 adultos + 1 niño', highlights: ['Cama doble', 'Ambiente cálido', 'Vista a la ciudad'],
-    refPrice: 289800, image: img('2024/02/delux.webp'),
+    refPrice: 289800, image: img('2019/09/se5.jpg'),
     imageAlt: 'Habitación Deluxe de Hotel Roseliere',
   },
   {
     slug: 'habitacion-twin-doble', name: 'Habitación Twin Doble', roomTypeUuid: '', smName: 'twin doble',
     m2: 26, guests: '2 adultos + 1 niño', highlights: ['Dos camas dobles', 'Familias y amigos', 'Vista a la ciudad'],
-    refPrice: 319500, image: img('2024/02/doble_140.webp'),
+    refPrice: 319500, image: img('2019/09/hdp1.jpg'),
     imageAlt: 'Habitación Twin Doble con dos camas en Hotel Roseliere',
   },
   {
     slug: 'habitacion-twin-sencilla', name: 'Habitación Twin Sencilla', roomTypeUuid: '', smName: 'twin sencilla',
     m2: 26, guests: '2 adultos + 1 niño', highlights: ['Dos camas sencillas', 'Viaje de trabajo', 'Vista a la ciudad'],
-    refPrice: 299700, image: img('2024/03/Twin-sencilla.png'),
+    refPrice: 299700, image: img('2023/03/doble-plus-1-scaled.jpg'),
     imageAlt: 'Habitación Twin Sencilla con dos camas en Hotel Roseliere',
   },
 ];
