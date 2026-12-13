@@ -3,7 +3,7 @@ export const SITE = {
   name: 'Hotel Roseliere',
   tagline: 'Hotel boutique en Floridablanca, a 15 minutos de Bucaramanga', // ⚠️ validar el tiempo (tarea S-01)
   description:
-    'Hotel boutique en Cañaveral, Floridablanca: habitaciones con vista 360°, desayuno incluido, coworking, piscina, spa y dos rooftops. Reserva directo y obtén el mejor precio garantizado.',
+    'Hotel boutique en Cañaveral, Floridablanca: habitaciones con vista 360°, desayuno incluido, coworking, piscina, spa y dos rooftops. Reserva directo y obtén el mejor precio que ofrece el hotel.',
   address: {
     street: 'Cl. 30 #24-38, Cañaveral',
     city: 'Floridablanca',
@@ -41,7 +41,7 @@ export const INCLUDED = [
   { icon: 'rooftop', title: 'Dos rooftops', text: 'Vértigo Sky Bar (piso 21) y Restaurante Vértigo (piso 22).' },
 ];
 
-export const DIRECT_PERKS = ['Mejor precio garantizado al reservar directo', 'Atención personal por WhatsApp', 'Pago seguro'];
+export const DIRECT_PERKS = ['El mejor precio que ofrece el hotel, al reservar directo', 'Atención personal por WhatsApp', 'Pago seguro'];
 
 export function waLink(message: string, line: 'reservas' | 'eventos' | 'spa' = 'reservas') {
   return `https://wa.me/${SITE.phones[line].e164}?text=${encodeURIComponent(message)}`;

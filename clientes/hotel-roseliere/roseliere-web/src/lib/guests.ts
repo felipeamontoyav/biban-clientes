@@ -62,7 +62,7 @@ function render() {
       </div>`).join('')}
     </div>
     ${rs.length < MAX_ROOMS ? `<button type="button" class="gp-add" data-gp-add>+ ${T('Agregar habitación', 'Add room')}</button>` : `<p class="gp-note">${T('¿Más de 4 habitaciones?', 'More than 4 rooms?')} <a href="${WA + encodeURIComponent(T('Hola, queremos reservar más de 4 habitaciones.', 'Hi, we would like to book more than 4 rooms.'))}" target="_blank" rel="noopener">${T('Escríbenos', 'Message us')}</a></p>`}
-    <div class="dp-foot"><span>${T('Máximo 3 huéspedes por habitación; los bebés no cuentan.', 'Up to 3 guests per room; infants do not count.')}</span>
+    <div class="dp-foot"><span>${T('La tarifa incluye 2 huéspedes; el tercero (niño) tiene un valor por noche. Máx. 3 por habitación; los bebés no cuentan.', 'The rate includes 2 guests; a third guest (child) has a nightly charge. Up to 3 per room; infants don\'t count.')}</span>
       <button type="button" class="dp-ok" data-gp-close>${T('Listo', 'Done')}</button></div>`;
   place();
 }

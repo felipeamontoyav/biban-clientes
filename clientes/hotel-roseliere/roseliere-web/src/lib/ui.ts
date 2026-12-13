@@ -169,10 +169,12 @@ function updateMobileBar(s: Stay | null) {
   const el = document.querySelector('[data-mb-dates]');
   const go = document.querySelector<HTMLAnchorElement>('[data-mb-go]');
   if (!el) return;
+  // En /reservar los precios ya están en pantalla: el botón de la barra sirve para cambiar la búsqueda
+  if (go && document.body.dataset.pageType === 'results') { go.textContent = L('Cambiar', 'Change'); go.setAttribute('data-open-search', ''); go.setAttribute('href', '#buscar'); }
   if (s) {
     const t = totalsOf(s);
     el.textContent = `${fmtDay(s.in)} – ${fmtDay(s.out)} · ${t.rooms > 1 ? `${t.rooms} ${L('hab.', 'rooms')} · ` : ''}${t.ad + t.ch + t.inf} ${L('huésp.', 'guests')}`;
-    if (go) go.href = P('/reservar') + '?' + stayQuery(s);
+    if (go && document.body.dataset.pageType !== 'results') go.href = P('/reservar') + '?' + stayQuery(s);
   }
 }
 
@@ -190,6 +192,7 @@ async function priceCards(chosen: Stay | null) {
   if (!implicit) cards.forEach((c) => { c.querySelector('[data-rc-note]')!.textContent = 'Buscando la mejor tarifa para ti…'; });
   LIVE = await fetchQuotes(stay);
   const shown: Record<string, unknown>[] = [];
+  let fromMin = Infinity;
   cards.forEach((c, i) => {
     const d = c.dataset;
     const live = LIVE ? matchLive(LIVE, d.uuid || '', d.smname || '') : undefined;
@@ -204,29 +207,36 @@ async function priceCards(chosen: Stay | null) {
     const bedsEl = c.querySelector<HTMLElement>('[data-rc-beds]');
     if (bedsEl && (d.beds || live?.beds)) { bedsEl.textContent = d.beds ? (EN ? (d.bedsEn || d.beds) : d.beds.charAt(0).toUpperCase() + d.beds.slice(1)) : (EN ? bedsEn(live!.beds!) : bedsEs(live!.beds!)); bedsEl.hidden = false; }
     if (live && live.available > 0) {
+      // Precio principal CON impuestos (Ley 1480, art. 26). La proporción impuestos/neto sale de la API para cada habitación.
       const g = stay.ad + stay.ch; // primera habitación (sin varias habitaciones, la única)
       const gAll = T.ad + T.ch + T.inf;
-      label.textContent = implicit ? L(`Desde · precio para el ${fmtDay(stay.in)}`, `From · rate for ${fmtDay(stay.in)}`) : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${multi ? occTxt + ' · ' : ''}${gAll} ${guestsWord(gAll)} · ${L('por noche', 'per night')}`;
+      const tax = live.net && live.net > 0 ? live.total / live.net : 1;
+      const withKids = T.ch > 0 || g > 2;
+      label.textContent = implicit
+        ? L(`Desde · precio para el ${fmtDay(stay.in)} · impuestos incluidos`, `From · rate for ${fmtDay(stay.in)} · taxes included`)
+        : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${multi ? occTxt + ' · ' : ''}${gAll} ${guestsWord(gAll)} · ${L('por noche, impuestos incluidos', 'per night, taxes included')}`;
       const ex = c.querySelector<HTMLElement>('.rc-extra, .rm-extra');
-      // Huésped adicional: valores en vivo de SiteMinder (nada fijo en el sitio)
-      const xg = live.extraGuest || 0;
-      const who = stay.ch > 0 ? L('niño adicional', 'additional child') : L('adulto adicional', 'additional adult');
-      const kid = (live as LiveRoom & { withChild?: number | null }).withChild;
+      // Huésped adicional: valores en vivo de SiteMinder (nada fijo en el sitio); solo se muestra cuando aplica
+      const xg = (live.extraGuest || 0) * tax;
       const babies = T.inf ? L(` · ${T.inf === 1 ? 'bebé' : 'bebés'} sin costo`, ` · ${T.inf === 1 ? 'infant' : 'infants'} free of charge`) : '';
-      if (ex && !implicit && multi) ex.textContent = L(`Precio por noche de las ${T.rooms} habitaciones juntas (${T.ad} ${T.ad === 1 ? 'adulto' : 'adultos'}${T.ch ? `, ${T.ch} ${T.ch === 1 ? 'niño' : 'niños'}` : ''})`, `Nightly rate for all ${T.rooms} rooms (${T.ad} ${T.ad === 1 ? 'adult' : 'adults'}${T.ch ? `, ${T.ch} ${T.ch === 1 ? 'child' : 'children'}` : ''})`) + (xg ? L(` · incluye huéspedes adicionales: +${COP(xg)} por noche`, ` · includes additional guests: +${COP(xg)} per night`) : '') + babies;
-      else if (ex) ex.textContent = (!implicit && g > 2
-        ? (xg ? L(`Precio para 3 huéspedes · incluye ${who}: +${COP(xg)} por noche${live.pct ? ` (con ${live.pct} % de descuento)` : ''}`, `Rate for 3 guests · includes ${who}: +${COP(xg)} per night${live.pct ? ` (with ${live.pct}% off)` : ''}`) : L('Precio para 3 huéspedes', 'Rate for 3 guests'))
-        : (kid ? L(`Precio para 2 huéspedes · con 1 niño: ${COP(kid)} por noche`, `Rate for 2 guests · with 1 child: ${COP(kid)} per night`) : L('Precio para 2 huéspedes · admite máximo 2 huéspedes', 'Rate for 2 guests · takes up to 2 guests'))) + (implicit ? '' : babies);
-      price.textContent = COP(live.perNight); unit.textContent = L(' / noche', ' / night');
-      note.textContent = implicit ? L(`${COP(live.total)} con impuestos · elige tus fechas para ver tu total`, `${COP(live.total)} with taxes · choose your dates to see your total`) : L(`Total ${n} ${n === 1 ? 'noche' : 'noches'} con impuestos: ${COP(live.total)}`, `Total for ${n} ${n === 1 ? 'night' : 'nights'} with taxes: ${COP(live.total)}`);
-      // Descuento real del motor (deal del hotel o código promocional): precio normal tachado + % + ahorro
-      const saved = (live.discount || 0) + (live.promoDiscount || 0);
+      if (ex) {
+        let t = '';
+        if (!implicit && multi) t = L(`Precio de las ${T.rooms} habitaciones juntas (${T.ad} ${T.ad === 1 ? 'adulto' : 'adultos'}${T.ch ? `, ${T.ch} ${T.ch === 1 ? 'niño' : 'niños'}` : ''})`, `Price for all ${T.rooms} rooms (${T.ad} ${T.ad === 1 ? 'adult' : 'adults'}${T.ch ? `, ${T.ch} ${T.ch === 1 ? 'child' : 'children'}` : ''})`) + (xg ? L(` · incluye huéspedes adicionales: +${COP(xg)} por noche`, ` · includes additional guests: +${COP(xg)} per night`) : '') + babies;
+        else if (!implicit && g > 2) t = xg ? L(`Incluye niño adicional: +${COP(xg)} por noche`, `Includes additional child: +${COP(xg)} per night`) + babies : L('Precio para 3 huéspedes', 'Rate for 3 guests') + babies;
+        else if (!implicit && withKids) t = L('Precio para 2 huéspedes', 'Rate for 2 guests') + babies;
+        else if (!implicit && T.inf) t = babies.replace(/^ · /, '').replace(/^./, (m) => m.toUpperCase());
+        ex.textContent = t; ex.hidden = !t;
+      }
+      price.textContent = COP(live.total / n); unit.textContent = L(' / noche', ' / night');
+      note.textContent = implicit ? L('Elige tus fechas para ver tu total', 'Choose your dates to see your total') : L(`Total ${n} ${n === 1 ? 'noche' : 'noches'}: ${COP(live.total)}`, `Total for ${n} ${n === 1 ? 'night' : 'nights'}: ${COP(live.total)}`);
+      // Descuento real del motor frente a la tarifa estándar (o código promocional): precio normal tachado + % + ahorro
+      const saved = ((live.discount || 0) + (live.promoDiscount || 0)) * tax;
       if (saved > 0 && live.netBefore && live.pct) {
-        if (was) { was.textContent = COP(live.netBefore / n); was.hidden = false; }
+        if (was) { was.textContent = COP((live.netBefore * tax) / n); was.hidden = false; }
         if (off) { off.textContent = `-${live.pct} %`; off.hidden = false; }
         if (save) {
-          const why = live.promoDiscount && live.promoCode ? L(`con el código ${live.promoCode}`, `with code ${live.promoCode}`) : L('reservando directo', 'by booking direct');
-          save.textContent = L(`Ahorras ${COP(saved)} ${why} · oferta por tiempo limitado`, `You save ${COP(saved)} ${why} · limited-time offer`); save.hidden = false;
+          const why = live.promoDiscount && live.promoCode ? L(`con el código ${live.promoCode}`, `with code ${live.promoCode}`) : L('frente a la tarifa estándar', 'vs. the standard rate');
+          save.textContent = L(`Ahorras ${COP(saved)} ${why}`, `You save ${COP(saved)} ${why}`); save.hidden = false;
         }
       }
       if (!implicit && !multi && g > 2 && !(saved > 0) && save) {
@@ -235,6 +245,7 @@ async function priceCards(chosen: Stay | null) {
       }
       if (!implicit && live.available <= Math.max(3, T.rooms)) { badge.textContent = L(`Quedan ${live.available} para tus fechas`, `Only ${live.available} left for your dates`); badge.hidden = false; }
       btn.textContent = multi ? L(`Reservar ${T.rooms} habitaciones`, `Book ${T.rooms} rooms`) : L('Reservar esta habitación', 'Book this room');
+      if (!implicit) fromMin = Math.min(fromMin, live.total / n);
       shown.push({ item_id: d.slug, item_name: d.name, price: live.total, index: i });
     } else if (LIVE && !live && !implicit && (multi || stay.ad + stay.ch > 2)) {
       // El motor no acepta esta ocupación en esta habitación (según la configuración de SiteMinder) o no hay cupo para todas
@@ -256,12 +267,21 @@ async function priceCards(chosen: Stay | null) {
     } else {
       const ref = Number(d.ref || 0);
       label.textContent = implicit ? L('Desde', 'From') : L(`Desde · ${n} ${n === 1 ? 'noche' : 'noches'}`, `From · ${n} ${n === 1 ? 'night' : 'nights'}`);
-      price.textContent = COP(ref); unit.textContent = L(' / noche', ' / night');
+      price.textContent = COP(ref); unit.textContent = L(' / noche + impuestos', ' / night + taxes');
       note.textContent = implicit ? L('Elige fechas para ver el total exacto', 'Choose dates to see the exact total') : L('Precio de referencia. Al continuar verás la tarifa exacta.', 'Reference rate. You will see the exact rate when you continue.');
       shown.push({ item_id: d.slug, item_name: d.name, price: ref * n, index: i });
     }
   });
   renderPayment(LIVE);
+  // Resumen arriba de los resultados: cuántas habitaciones sirven y desde cuánto (con impuestos)
+  const fromEl = document.querySelector<HTMLElement>('[data-rs-from]');
+  if (fromEl) {
+    const ok = cards.filter((c) => !c.hidden && !c.classList.contains('is-soldout') && !c.classList.contains('is-occ')).length;
+    fromEl.textContent = !implicit && Number.isFinite(fromMin) && ok
+      ? L(`${ok} ${ok === 1 ? 'habitación disponible' : 'habitaciones disponibles'} desde ${COP(fromMin)} por noche, impuestos incluidos`, `${ok} ${ok === 1 ? 'room' : 'rooms'} available from ${COP(fromMin)} per night, taxes included`)
+      : '';
+    fromEl.hidden = !fromEl.textContent;
+  }
   if (!implicit) track('view_item_list', { stay: stayPayload(stay), ecommerce: { currency: 'COP', items: shown } });
   document.dispatchEvent(new CustomEvent('rh:prices', { detail: { live: !!LIVE } }));
 }
@@ -307,7 +327,7 @@ function renderPayment(live: LiveRoom[] | null) {
     }
     b.hidden = false;
   });
-  document.querySelectorAll<HTMLElement>('[data-pay-short]').forEach((el) => { if (noDeposit) { el.textContent = L('Pagas en el hotel · sin cargo al reservar', 'Pay at the hotel · no charge when booking'); el.hidden = false; } });
+  document.querySelectorAll<HTMLElement>('[data-pay-short]').forEach((el) => { el.textContent = noDeposit ? L('Cancelación gratis hasta 72 h antes · pagas en el hotel', 'Free cancellation up to 72 h before · pay at the hotel') : L('Cancelación gratis hasta 72 h antes de tu llegada', 'Free cancellation up to 72 h before arrival'); el.hidden = false; });
 }
 
 function initBook() {
