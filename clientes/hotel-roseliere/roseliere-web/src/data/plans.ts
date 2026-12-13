@@ -33,7 +33,7 @@ export const PLANS: Plan[] = [
       { name: 'Ambientación Diamante', price: '$150.000' },
       { name: 'Noche de bodas', price: '$150.000' },
     ],
-    gallery: ['suite-03', 'suite-01', 'romance-01', 'skybar21-noche'],
+    gallery: ['suite-03', 'hab-03', 'romance-01', 'skybar21-noche'],
     cta: { text: 'Reservar el plan por WhatsApp', href: waLink('Hola, quiero reservar el Plan Romántico.'), external: true },
     wa: 'Hola, quiero reservar el Plan Romántico.',
     faqs: [

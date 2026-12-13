@@ -160,7 +160,7 @@ export const SPACES: Space[] = [
     lead: 'Cada reserva incluye 2 horas de coworking: un espacio luminoso con buena conexión para no perder el ritmo del viaje.',
     card: '2 horas incluidas en cada reserva',
     hero: 'coworking-01',
-    gallery: ['coworking-01', 'hab-03'],
+    gallery: ['coworking-01'],
     facts: [
       { label: 'Incluido', value: '2 horas por reserva' },
       { label: 'Conexión', value: 'Wifi' },
