@@ -44,14 +44,14 @@ export const PLANS: Plan[] = [
   {
     slug: 'spa-y-noche', name: 'Spa + noche', segment: 'Bienestar',
     title: 'Un ritual y tu noche en lo alto',
-    lead: 'Empieza con el ritual Pareja Primavera Relax en el Express Spa y sube a dormir con la ciudad a tus pies.',
-    hero: 'spa-04', price: 'Desde $350.000', priceNote: 'Ritual para dos · la noche se cotiza según tus fechas',
-    includes: ['2 h de protocolo para dos', '2 h de piscina con circuito hídrico', 'Noche en la habitación que elijas', 'Desayuno, coworking y rooftops'],
+    lead: 'Empieza con un ritual en el Express Spa y sube a dormir con la ciudad a tus pies.',
+    hero: 'spa-04', price: 'A tu medida', priceNote: 'El ritual se cotiza con el spa y la noche según tus fechas',
+    includes: ['Ritual en el Express Spa', 'Piscina y circuito hídrico', 'Noche en la habitación que elijas', 'Desayuno, coworking y rooftops'],
     gallery: ['spa-04', 'spa-03', 'piscina-03', 'hab-01'],
-    cta: { text: 'Armar mi plan por WhatsApp', href: waLink('Hola, quiero el plan Spa + noche.'), external: true },
+    cta: { text: 'Cotizar con el spa por WhatsApp', href: waLink('Hola, quiero cotizar un ritual con noche de hotel (plan Spa + noche).', 'spa'), external: true },
     wa: 'Hola, quiero el plan Spa + noche.',
     faqs: [
-      { q: '¿Cómo reservo el ritual y la noche?', a: 'Elige tus fechas y escríbenos por WhatsApp: te confirmamos el horario del ritual y la tarifa de la habitación.' },
+      { q: '¿Cómo reservo el ritual y la noche?', a: 'Cotiza el ritual con la línea del spa (+57 320 817 1932) y reserva tu habitación aquí con tus fechas.' },
     ],
   },
   {

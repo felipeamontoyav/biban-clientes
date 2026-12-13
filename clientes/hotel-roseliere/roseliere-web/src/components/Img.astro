@@ -5,8 +5,8 @@ interface Props { name: string; alt: string; sizes?: string; class?: string; eag
 const { name, alt, sizes = '100vw', class: cls = '', eager = false, w = 1600, h = 900 } = Astro.props;
 ---
 <img
-  src={foto(name, 1600)}
-  srcset={srcset(name)}
+  src={name.startsWith('/') ? name : foto(name, 1600)}
+  srcset={name.startsWith('/') ? undefined : srcset(name)}
   sizes={sizes}
   alt={alt}
   width={w}

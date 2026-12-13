@@ -14,6 +14,7 @@ export const SITE = {
   phones: {
     reservas: { display: '+57 300 474 7694', e164: '573004747694' },
     eventos: { display: '+57 304 267 1223', e164: '573042671223' },
+    spa: { display: '+57 320 817 1932', e164: '573208171932' }, // línea propia del Express Spa (perfil de Google)
   },
   rnt: '53963',
   legalName: 'Cañaveral Inversiones S.A.S.',
@@ -39,6 +40,6 @@ export const INCLUDED = [
 
 export const DIRECT_PERKS = ['Mejor precio garantizado al reservar directo', 'Atención personal por WhatsApp', 'Pago seguro'];
 
-export function waLink(message: string, line: 'reservas' | 'eventos' = 'reservas') {
+export function waLink(message: string, line: 'reservas' | 'eventos' | 'spa' = 'reservas') {
   return `https://wa.me/${SITE.phones[line].e164}?text=${encodeURIComponent(message)}`;
 }

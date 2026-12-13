@@ -86,20 +86,20 @@ export const SPACES: Space[] = [
     gallery: ['spa-03', 'spa-04', 'piscina-03', 'piscina-01'],
     facts: [
       { label: 'Ubicación', value: 'Piso 6, junto a la piscina' },
-      { label: 'Ritual destacado', value: 'Pareja Primavera Relax · $350.000' },
-      { label: 'Reservas', value: 'Por WhatsApp' },
+      { label: 'Rituales', value: 'Para pareja e individuales' },
+      { label: 'Reservas', value: 'WhatsApp del spa · +57 320 817 1932' },
     ],
     blocks: [
-      { title: 'Pareja Primavera Relax', text: '2 horas de protocolo para dos y 2 horas de piscina, con circuito hídrico de tres zonas. $350.000 para dos.' },
+      { title: 'Rituales para pareja', text: 'Protocolos para compartir, con tiempo de piscina y circuito hídrico de tres zonas. Consulta rituales y horarios con el equipo del spa.' },
       { title: 'Circuito hídrico', text: 'Tres zonas de agua para soltar el cuerpo antes o después del masaje.' },
       { title: 'Con tu estadía', text: 'Combínalo con una noche en la Suite Presidencial o con el Plan Romántico.' },
     ],
-    cta: { text: 'Reservar un ritual', href: waLink('Hola, quiero reservar un ritual en el Express Spa.'), external: true },
+    cta: { text: 'Reservar por WhatsApp del spa', href: waLink('Hola, quiero reservar un ritual en el Express Spa Roseliere.', 'spa'), external: true },
     cta2: { text: 'Ver Spa + noche', href: '/planes/spa-y-noche' },
     bridge: 'Termina el ritual y sube a tu habitación: quédate esta noche.',
     faqs: [
-      { q: '¿Necesito estar hospedado para usar el spa?', a: 'No. Los rituales están abiertos a visitantes con reserva previa por WhatsApp.' },
-      { q: '¿Qué incluye el ritual Pareja Primavera Relax?', a: '2 horas de protocolo para dos personas y 2 horas de piscina con circuito hídrico de tres zonas.' },
+      { q: '¿Necesito estar hospedado para usar el spa?', a: 'No. Los rituales están abiertos a visitantes con reserva previa.' },
+      { q: '¿Cómo reservo un ritual?', a: 'El Express Spa tiene su propia línea de WhatsApp: +57 320 817 1932. Allí te informan rituales, valores y horarios.' },
     ],
   },
   {
@@ -159,8 +159,8 @@ export const SPACES: Space[] = [
     title: 'Trabaja con vista, 2 horas incluidas',
     lead: 'Cada reserva incluye 2 horas de coworking: un espacio luminoso con buena conexión para no perder el ritmo del viaje.',
     card: '2 horas incluidas en cada reserva',
-    hero: 'coworking-01',
-    gallery: ['coworking-01'],
+    hero: '/assets/media/hero/coworking-d.webp', // fotograma real del coworking (clips crudos oct-2026)
+    gallery: ['/assets/media/hero/coworking-d.webp', '/assets/media/hero/coworking2-d.webp'],
     facts: [
       { label: 'Incluido', value: '2 horas por reserva' },
       { label: 'Conexión', value: 'Wifi' },
