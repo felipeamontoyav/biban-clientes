@@ -118,11 +118,35 @@ $qPlus = http_build_query(['checkIn' => $in, 'checkOut' => $outD, 'adults' => 2,
 $base2 = $minNet(cached("$cacheDir/q_" . md5($qBase) . '.json', 120, fn() => sm_get("$base/quotes?$qBase", $key)));
 $plus1 = $minNet(cached("$cacheDir/q_" . md5($qPlus) . '.json', 120, fn() => sm_get("$base/quotes?$qPlus", $key)));
 
-// Una fila por tipo de habitación con la tarifa más baja disponible
+// ---------- Ocupación que acepta el motor (verificado en direct-book.com, 13 dic 2026) ----------
+// La API cotiza cualquier ocupación, pero el motor bloquea algunas tarifas. Con 3 huéspedes (2 adultos + 1 niño):
+//  · Deluxe: capacidad 2 → no se ofrece.
+//  · Twin Sencilla, Ejecutiva y Suite: solo la «Tarifa Estandar» (la tarifa con descuento admite máx. 2 huéspedes).
+//  · Twin Doble: ambas tarifas.
+// Más de 2 adultos, más de 1 niño o más de 3 huéspedes: ninguna habitación en línea → el sitio deriva a WhatsApp.
+// ⚠️ Si el hotel cambia la ocupación de habitaciones o tarifas en SiteMinder, actualizar estas listas.
+$occ = $ad + $ch;
+$RT_DELUXE = '67b950f2-2e46-49b4-8227-914ca9800800';
+$RATE_MAX2 = [ // tarifas con descuento que solo admiten 2 huéspedes
+  'cbb3b861-837b-49ef-9299-9533ab82a273', // Deluxe
+  '90764cff-70b6-4b18-9559-0b2ddcae54ae', // Ejecutiva
+  '864c84af-5223-49a1-b078-e2ae7a7f25bd', // Suite Presidencial
+  '34d00676-1f4c-4c72-877d-8135e915df30', // Twin Sencilla
+];
+$occupancyOnline = !($ad > 2 || $ch > 1 || $occ > 3);
+$allowed = function (array $qt) use ($occ, $occupancyOnline, $RT_DELUXE, $RATE_MAX2): bool {
+  if (!$occupancyOnline) return false;
+  if ($occ <= 2) return true;
+  if (($qt['roomTypeUuid'] ?? '') === $RT_DELUXE) return false;
+  return !in_array($qt['roomRateUuid'] ?? '', $RATE_MAX2, true);
+};
+
+// Una fila por tipo de habitación con la tarifa más baja que el motor acepta para esta ocupación
 $rooms = [];
 foreach ($quotes as $qt) {
   $avail = (int)($qt['availability'] ?? 0);
   if ($avail < 1) continue;
+  if (!$allowed($qt)) continue;
   $t = $qt['roomTypeUuid'] ?? '';
   $gross = (float)($qt['price']['gross'] ?? 0);
   if ($t === '' || $gross <= 0) continue;
@@ -159,4 +183,4 @@ foreach ($quotes as $qt) {
 // Tarjetas aceptadas por el motor (iguales en todas las cotizaciones)
 $cards = [];
 foreach ((($quotes[0] ?? [])['creditCardSurcharges'] ?? []) as $cc) { if (!empty($cc['cardType'])) $cards[] = ['type' => $cc['cardType'], 'surcharge' => $cc['surchargePercentage'] ?? 0]; }
-out(200, ['nights' => $nights, 'rooms' => array_values($rooms), 'cards' => $cards]);
+out(200, ['nights' => $nights, 'occupancy' => $occupancyOnline ? 'ok' : 'contact', 'rooms' => array_values($rooms), 'cards' => $cards]);
