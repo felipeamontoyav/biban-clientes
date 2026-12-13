@@ -84,3 +84,11 @@
 - 13 dic 2026: Staging en el **subdominio** `nuevo.hotelroseliere.com` (no en una carpeta), protegido con contraseña y noindex. Producción solo en el lanzamiento.
 - 13 dic 2026: Blog en `/blog/` con 7 clusters y 3 pilares; 2 artículos por semana. Posicionamiento: "hotel moderno en Floridablanca a ~15 min de Bucaramanga" + experto local.
 - 13 dic 2026: MotionSites aporta estructura y movimiento; los protagonistas visuales son fotos y videos reales del hotel.
+
+### 13 dic 2026 — Reserva de varias habitaciones con niños y bebés
+- El buscador ahora tiene un selector de «Habitaciones y huéspedes»: hasta 4 habitaciones; cada una con 1–2 adultos, 0–2 niños (máx. 3 huéspedes) y 0–1 bebé. Son las mismas reglas que tiene configuradas SiteMinder.
+- Los bebés no cuentan para el máximo de huéspedes ni tienen cargo en el motor (verificado). Se envían en `items[i][infants]`.
+- Precios: una consulta a la API por cada ocupación distinta; se suman por tipo de habitación. El impuesto se aplica sobre la suma, igual que el motor (2 Twin Doble 2A + 1A2N + bebé = $913.983,59, idéntico al checkout).
+- El enlace al motor lleva `items[0..n]`, cada uno con su `rateId`. Abre directo en «Sus datos» con todas las habitaciones.
+- En la URL del sitio la ocupación va en `r=2-0-0,1-2-1` (adultos-niños-bebés por habitación). Si se piden 2 o más habitaciones, solo aparecen los tipos de habitación que admiten todas las ocupaciones y tienen cupo para todas.
+- Limitación: todas las habitaciones de una reserva deben ser del mismo tipo. Para combinar tipos distintos, el huésped lo hace en el motor o por WhatsApp.
