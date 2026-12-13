@@ -213,6 +213,10 @@ async function priceCards(chosen: Stay | null) {
           save.textContent = L(`Ahorras ${COP(saved)} ${why} · oferta por tiempo limitado`, `You save ${COP(saved)} ${why} · limited-time offer`); save.hidden = false;
         }
       }
+      if (!implicit && g > 2 && !(saved > 0) && save) {
+        save.textContent = L('El descuento del motor aplica para 2 huéspedes; con 3 se cobra la tarifa estándar.', 'The engine discount applies to 2 guests; with 3 the standard rate is charged.');
+        save.hidden = false;
+      }
       if (!implicit && live.available <= 3) { badge.textContent = L(`Quedan ${live.available} para tus fechas`, `Only ${live.available} left for your dates`); badge.hidden = false; }
       btn.textContent = L('Reservar esta habitación', 'Book this room');
       shown.push({ item_id: d.slug, item_name: d.name, price: live.total, index: i });

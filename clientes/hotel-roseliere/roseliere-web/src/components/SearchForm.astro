@@ -6,7 +6,7 @@ interface Props { variant?: 'hero' | 'sheet' | 'compact' | 'band'; id?: string }
 const { variant = 'hero', id } = Astro.props;
 const dark = variant === 'compact';
 ---
-<form id={id} class:list={['sf', `sf-${variant}`]} data-search novalidate>
+<form id={id} class:list={['sf', `sf-${variant}`]} data-search novalidate autocomplete="off">
   <input type="hidden" name="room" value="" />
   <div class="sf-field">
     <span class="sf-label" aria-hidden="true">Llegada</span>
