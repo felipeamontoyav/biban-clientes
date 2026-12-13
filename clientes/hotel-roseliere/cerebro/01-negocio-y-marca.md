@@ -3,7 +3,7 @@
 ## El hotel
 - **Hotel Roseliere** · Cl. 30 #24-38, Cañaveral, Floridablanca, Santander (área metropolitana de Bucaramanga), Colombia.
 - Hotel boutique en torre: **habitaciones con vista 360° de la ciudad**, piscina y terraza, **Express Spa (piso 6)**,
-  salones de eventos **Marsella** y **Versalles**, y **Vértigo** (restaurante en el piso 22 y skybar al aire libre en el piso 21).
+  salones de eventos **Marsella** y **Versalles**, y **Vértigo**, con dos espacios que llevan su nombre: **Vértigo Sky Bar** (piso 21, al aire libre) y **Restaurante Vértigo** (piso 22, rodeado de vidrio).
 - Diferenciales de la propuesta de valor (BMC del hotel):
   - Lobby con ambiente natural: paredes de piedra por donde escurre agua como un manantial; espacio tipo galería o cava.
   - Vistas panorámicas y atardeceres desde las alturas.
