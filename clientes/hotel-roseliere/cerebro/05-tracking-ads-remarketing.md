@@ -118,7 +118,7 @@ El contenedor está pensado para el **sitio nuevo** (escucha los eventos del dat
 ## 6. Meta: Pixel + Conversions API
 1. Business Manager del hotel → Administrador de eventos → crear el dataset/Pixel "Hotel Roseliere" → copiar el ID → variable `CONST - Meta Pixel ID`.
 2. Verificar el dominio `hotelroseliere.com` en Business Manager (registro TXT en Hostinger).
-3. **CAPI en el servidor** (`public/api/capi.php`): recibe `{event_name, event_id, value, fbp, fbc, url}` desde el navegador y lo reenvía a `graph.facebook.com/v21.0/<PIXEL_ID>/events` con el token guardado en `/home/u165461641/config/roseliere.php`. El mismo `event_id` que el Pixel → Meta deduplica.
+3. **CAPI en el servidor** (`public/api/capi.php`): recibe `{event_name, event_id, value, fbp, fbc, url}` desde el navegador y lo reenvía a `graph.facebook.com/v21.0/<PIXEL_ID>/events` con el token guardado en `/home/u165461641/domains/hotelroseliere.com/config/roseliere.php`. El mismo `event_id` que el Pixel → Meta deduplica.
 4. **Purchase**: ⚠️ verificar si el motor SiteMinder admite el Meta Pixel. Si no, el Purchase llega por **conversiones offline** (§8).
 5. Optimización: InitiateCheckout al inicio → Purchase cuando haya ≥ 50 por semana.
 
@@ -137,7 +137,7 @@ Además: **conversiones avanzadas** (enhanced conversions) en la integración de
 ## 8. Conversiones offline desde WhatsApp y Kommo (la palanca escondida)
 La mayoría de las reservas que se cierran por WhatsApp hoy no le enseñan nada a la pauta.
 1. **Captura**: al aterrizar, el sitio guarda `gclid`/`gbraid`/`wbraid`/`fbclid` + UTM (90 días, cookie propia).
-2. **Código de referencia en el mensaje**: el botón de WhatsApp agrega al texto prellenado un código corto, por ejemplo `Ref: R7K2`. `/api/ref.php` guarda en la base MySQL de Hostinger (conexión a `127.0.0.1`, credenciales en `/home/u165461641/config/roseliere.php`, nunca en el repo) el par `R7K2 → {gclid, fbclid, utm, landing, fecha}`.
+2. **Código de referencia en el mensaje**: el botón de WhatsApp agrega al texto prellenado un código corto, por ejemplo `Ref: R7K2`. `/api/ref.php` guarda en la base MySQL de Hostinger (conexión a `127.0.0.1`, credenciales en `/home/u165461641/domains/hotelroseliere.com/config/roseliere.php`, nunca en el repo) el par `R7K2 → {gclid, fbclid, utm, landing, fecha}`.
 3. **Kommo**: un campo "Ref web" en el lead (el bot lo extrae del primer mensaje con una regla). Al pasar el lead a **"Reserva confirmada"** se registran el valor y la fecha.
 4. **Retorno** (semanal al inicio; automático después con Make o n8n):
    - Google Ads → *Conversiones → Subidas* → CSV `Google Click ID, Conversion Name, Conversion Time, Conversion Value, Currency`.

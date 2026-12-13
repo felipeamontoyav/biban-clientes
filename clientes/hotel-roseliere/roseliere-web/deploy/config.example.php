@@ -1,5 +1,5 @@
 <?php
-// PLANTILLA. Copiar a /home/u165461641/config/roseliere.php (fuera de public_html) con el Administrador de archivos de Hostinger.
+// PLANTILLA. Copiar a /home/u165461641/domains/hotelroseliere.com/config/roseliere.php (fuera de public_html) con el Administrador de archivos de Hostinger.
 // NUNCA subir el archivo real a GitHub ni pegar estos valores en un chat.
 return [
   'sm_api_key'       => 'PEGAR_API_KEY_DE_SITEMINDER',

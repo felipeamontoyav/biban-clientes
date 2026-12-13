@@ -57,7 +57,7 @@ Cada decisión de diseño o código se justifica contra esa métrica.
 **Técnica**
 - Stack: **Astro (estático) + Tailwind + PHP para el proxy**, alojado en **Hostinger Cloud**. Código en **GitHub** (`felipeamontoyav/biban-clientes`, carpeta `clientes/hotel-roseliere/`); GitHub Actions compila y el auto-deploy de Git de Hostinger publica.
 - Ramas: `develop` → staging `nuevo.hotelroseliere.com` (protegido, noindex) · `main` → producción (solo en el lanzamiento, con aprobación).
-- La API key de SiteMinder **nunca** va al navegador ni a GitHub. Vive en `/home/u165461641/config/roseliere.php` y la lee `api/quote.php`.
+- La API key de SiteMinder **nunca** va al navegador ni a GitHub. Vive en `/home/u165461641/domains/hotelroseliere.com/config/roseliere.php` y la lee `api/quote.php`.
 - Hostinger es Linux y distingue **mayúsculas/minúsculas** en los nombres de archivo.
 - **Modo conversacional**: Felipe trabaja desde el chat de Claude (proyecto "Hotel Roseliere"); Claude escribe, prueba, hace commit y push. Felipe no usa terminal.
 - Presupuesto de rendimiento: LCP < 2,5 s en móvil 4G, CLS < 0,1, INP < 200 ms.

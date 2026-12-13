@@ -63,7 +63,7 @@ Nosotros controlamos el 90 % de la experiencia (búsqueda, comparación, persuas
 Navegador ── GET /api/quote?in=2027-01-10&out=2027-01-12&ad=2&ch=0&promo=
    │
    ▼
-public/api/quote.php en Hostinger   ← API key en /home/u165461641/config/roseliere.php (fuera del repo); código en 08 §7
+public/api/quote.php en Hostinger   ← API key en /home/u165461641/domains/hotelroseliere.com/config/roseliere.php (fuera del repo); código en 08 §7
    │  · valida parámetros (fechas futuras, ≤31 noches, ocupación ≤ máximo)
    │  · caché de 120 s por combinación (fechas+huéspedes+promo)
    │  · llama a SiteMinder con x-sm-api-key

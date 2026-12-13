@@ -29,7 +29,7 @@ que consume recursos del plan. El HTML estático + PHP es más rápido, más bar
 | Cerebro (estos .md) | Proyecto de Claude "Hotel Roseliere" (`cerebro-web/`) **y** la raíz del repo |
 | Código | GitHub `felipeamontoyav/biban-clientes` (privado) → `clientes/hotel-roseliere/roseliere-web` |
 | Material crudo (logos, fotos sin editar, contratos, respaldo de WordPress) | Google Drive de Biban → `Clientes/Hotel Roseliere/` (no va a GitHub) |
-| Credenciales (API key de SiteMinder, token de Meta CAPI, MySQL) | `/home/u165461641/config/roseliere.php` en Hostinger (fuera de la web y del repo) |
+| Credenciales (API key de SiteMinder, token de Meta CAPI, MySQL) | `/home/u165461641/domains/hotelroseliere.com/config/roseliere.php` en Hostinger (fuera de la web y del repo) |
 | Convención para todos los clientes de Biban | **Un repo principal** `biban-clientes` con una carpeta por cliente y una subcarpeta por proyecto `<cliente>-<tipo>`; un workflow por proyecto (ver `README.md` y `_estandares/` del repo) |
 
 > Opcional: si algún día se quiere trabajar en local con Claude Code, la carpeta sugerida es `C:\Users\<usuario>\biban-clientes\<cliente>\<repo>`, fuera de OneDrive.
@@ -142,9 +142,9 @@ jobs:
 > QA del primer deploy: confirmar que `.htaccess` (archivo oculto) llegó al servidor; si no, se agrega con el conector de archivos de Hostinger.
 
 ## 7. Proxy PHP de SiteMinder: `public/api/quote.php`
-La key **no** está en el repo. Vive en `/home/u165461641/config/roseliere.php` (fuera de `public_html`, inaccesible desde la web):
+La key **no** está en el repo. Vive en `/home/u165461641/domains/hotelroseliere.com/config/roseliere.php` (fuera de `public_html`, inaccesible desde la web):
 ```php
-<?php // /home/u165461641/config/roseliere.php  (se crea a mano en el Administrador de archivos; NUNCA va a GitHub)
+<?php // /home/u165461641/domains/hotelroseliere.com/config/roseliere.php  (se crea a mano en el Administrador de archivos; NUNCA va a GitHub)
 return [
   'sm_api_key'       => 'PEGAR_API_KEY',
   'sm_property_uuid' => 'PEGAR_UUID',
@@ -157,7 +157,7 @@ return [
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');
 
-$cfgFile = '/home/u165461641/config/roseliere.php';
+$cfgFile = '/home/u165461641/domains/hotelroseliere.com/config/roseliere.php';
 if (!is_file($cfgFile)) { http_response_code(503); echo json_encode(['fallback' => true]); exit; }
 $cfg = require $cfgFile;
 
@@ -214,7 +214,7 @@ Header set X-Robots-Tag "noindex, nofollow"
 
 AuthType Basic
 AuthName "Roseliere staging"
-AuthUserFile /home/u165461641/config/.htpasswd-nuevo
+AuthUserFile /home/u165461641/domains/hotelroseliere.com/config/.htpasswd-nuevo
 Require valid-user
 
 # La API debe responder aunque haya contraseña (el navegador ya va autenticado; esto evita bloqueos de herramientas de prueba)
@@ -224,7 +224,7 @@ Require valid-user
 
 ErrorDocument 404 /404.html
 ```
-El archivo `.htpasswd-nuevo` se crea una vez (usuario `roseliere` + contraseña) con un generador htpasswd y se sube a `/home/u165461641/config/`.
+El archivo `.htpasswd-nuevo` se crea una vez (usuario `roseliere` + contraseña) con un generador htpasswd y se sube a `/home/u165461641/domains/hotelroseliere.com/config/`.
 
 ## 9. Configuración inicial (una sola vez, ≈ 15 min de Felipe; todo desde el navegador)
 | # | Quién | Paso |
@@ -234,7 +234,7 @@ El archivo `.htpasswd-nuevo` se crea una vez (usuario `roseliere` + contraseña)
 | 3 | Felipe | hPanel → sitio hotelroseliere.com → **Avanzado → Git / GitHub** → conectar la cuenta de GitHub (una vez por cuenta de Hostinger) |
 | 4 | Claude | Conecta el repo en el chat, sube el proyecto Astro base con el cerebro y crea `develop` |
 | 5 | Claude (con tu OK) | Crea el subdominio `nuevo.hotelroseliere.com` + SSL y conecta el auto-deploy de `deploy/roseliere-staging` → carpeta `nuevo` |
-| 6 | Felipe | Administrador de archivos de Hostinger → crear `/home/u165461641/config/roseliere.php` con la API key de SiteMinder (plantilla en §7) y `.htpasswd-nuevo` (usuario y contraseña de staging) |
+| 6 | Felipe | Administrador de archivos de Hostinger → crear `/home/u165461641/domains/hotelroseliere.com/config/roseliere.php` con la API key de SiteMinder (plantilla en §7) y `.htpasswd-nuevo` (usuario y contraseña de staging) |
 | 7 | Claude | Primer deploy y verificación: sitio en staging, `.htaccess` activo, `/api/quote.php` respondiendo |
 
 ## 10. Lanzamiento a producción (checklist)

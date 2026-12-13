@@ -7,7 +7,7 @@
 |---|---|---|---|
 | ✅ T-01 | Formato del deep link verificado (04 §5) | Felipe | Hecho 13 dic |
 | ✅ T-02 | El hotel está en la **SiteMinder Platform** → la API está disponible | Felipe | Confirmado 13 dic |
-| 🔴 T-03 | Generar la **API key de propiedad** (Platform → Direct Booking → Configuration → API Integration). **No pegarla en el chat**: va al `.env` local (fuera de Git) y a `/home/u165461641/config/roseliere.php` | Felipe | En curso |
+| 🔴 T-03 | Generar la **API key de propiedad** (Platform → Direct Booking → Configuration → API Integration). **No pegarla en el chat**: va al `.env` local (fuera de Git) y a `/home/u165461641/domains/hotelroseliere.com/config/roseliere.php` | Felipe | En curso |
 | 🔴 T-04 | Obtener el **propertyUuid** y los `roomTypeUuid` / `roomRateUuid` (Claude lo lee con un endpoint temporal `api/catalogo.php` en staging, que se borra después) | Claude | Depende de T-03 |
 | 🟠 T-05 | Revisar en SiteMinder → Integrations: plug-in GA4, integración con Google Ads, **¿soporta Meta Pixel / GTM?**, metabuscadores (Google free booking links) | Felipe | Pendiente |
 | 🟠 T-06 | Crear o confirmar el **Meta Pixel** y el acceso al Business Manager del hotel | Felipe | Pendiente |
@@ -15,7 +15,7 @@
 | 🔴 T-10 | Crear en GitHub el repo privado vacío **`biban-clientes`** (agrupa a todos los clientes) y darle acceso a la app de Claude (08 §9 pasos 1–2) | Felipe | Pendiente |
 | 🔴 T-11 | Conectar GitHub en hPanel (Avanzado → Git) | Felipe | Pendiente |
 | 🟠 T-12 | ✅ Subdominio `nuevo.hotelroseliere.com` creado el 13 dic (carpeta `public_html/nuevo`, SSL instalándose). Falta: auto-deploy de `deploy-staging` (requiere T-10 y T-11) | Claude | En curso |
-| 🔴 T-13 | Crear `/home/u165461641/config/roseliere.php` (API key de SiteMinder + Property UUID si el panel lo muestra junto a la key) y `.htpasswd-nuevo` en el Administrador de archivos | Felipe | Pendiente |
+| 🔴 T-13 | Crear `/home/u165461641/domains/hotelroseliere.com/config/roseliere.php` (API key de SiteMinder + Property UUID si el panel lo muestra junto a la key) y `.htpasswd-nuevo` en el Administrador de archivos | Felipe | Pendiente |
 | 🟠 T-14 | Permitir la extensión de Claude en Chrome para `analytics.google.com` y `tagmanager.google.com` (para que Claude arregle GA4 y GTM con tu sesión) | Felipe | Pendiente |
 | 🟢 T-08 | Descargar e inventariar las imágenes de hotelroseliere.com (archivo 06 §1) | Claude | Listo para empezar |
 | 🟢 T-09 | Elegir el hero de MotionSites y 2 fondos de acento (shortlist en el archivo 06 §3) | Felipe | Listo para empezar |
