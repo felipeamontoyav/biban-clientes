@@ -58,10 +58,14 @@ export const ENGINE_RATE: Record<string, { rateId: string; roomType: string }> =
   '864c84af-5223-49a1-b078-e2ae7a7f25bd': { rateId: '883814', roomType: '442996' }, // Suite Presidencial
   'e149c0bd-2789-4842-9e92-365f8da16cee': { rateId: '883816', roomType: '442994' }, // Twin Doble
   '34d00676-1f4c-4c72-877d-8135e915df30': { rateId: '883817', roomType: '442993' }, // Twin Sencilla
+  // «Tarifa Estandar» (sin descuento): la que el motor acepta con 3 huéspedes en estas habitaciones
+  '5aadeb84-e1d8-4f1e-82ce-7ed7eda21cd7': { rateId: '1071959', roomType: '442995' }, // Ejecutiva
+  'ce05a2ef-2ee6-49d9-a842-507bd327ad8c': { rateId: '1071960', roomType: '442996' }, // Suite Presidencial
+  'f105bd82-363e-4289-a0a5-fc8b0fc46381': { rateId: '1071964', roomType: '442993' }, // Twin Sencilla
 };
 export function buildBookingUrl(s: Stay | null, opts: { roomType?: string; ratePlanId?: string; rateUuid?: string } = {}) {
-  // Con niños el motor no ofrece la tarifa con descuento (solo la estándar), así que ahí se usa la página de selección.
-  const direct = s && s.ch === 0 && opts.rateUuid ? ENGINE_RATE[opts.rateUuid] : undefined;
+  // La API (quote.php) ya devuelve solo tarifas que el motor acepta para la ocupación, así que el paso directo vale también con niños.
+  const direct = s && opts.rateUuid ? ENGINE_RATE[opts.rateUuid] : undefined;
   const u = new URL(BOOKING_BASE + (direct ? '/book' : ''));
   u.searchParams.set('locale', typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'es');
   if (s) {

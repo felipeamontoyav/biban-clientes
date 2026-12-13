@@ -1133,5 +1133,16 @@
  "Restaurante Vértigo · foto 5": "Vértigo Restaurant · photo 5",
  "Cena en Vértigo y baja a dormir: quédate en Roseliere.": "Dine at Vértigo and go downstairs to sleep: stay at Roseliere.",
  "¿Vértigo está en el mismo hotel?<span aria-hidden=\"true\">+</span>": "Is Vértigo in the same hotel?<span aria-hidden=\"true\">+</span>",
- "¿Cómo reservo una mesa?<span aria-hidden=\"true\">+</span>": "How do I book a table?<span aria-hidden=\"true\">+</span>"
+ "¿Cómo reservo una mesa?<span aria-hidden=\"true\">+</span>": "How do I book a table?<span aria-hidden=\"true\">+</span>",
+ "Suite Presidencial: 1 cama King (200 × 200 cm). Ejecutiva: 1 cama doble (180 × 190 cm). Deluxe: 1 cama Queen (160 × 190 cm). Twin Doble: 2 camas semidobles (120 × 190 cm). Twin Sencilla: 2 camas sencillas (100 × 190 cm).": "Presidential Suite: 1 King bed (200 × 200 cm). Executive: 1 double bed (180 × 190 cm). Deluxe: 1 Queen bed (160 × 190 cm). Twin Double: 2 full beds (120 × 190 cm). Twin Single: 2 single beds (100 × 190 cm).",
+ "No disponible para 3 huéspedes": "Not available for 3 guests",
+ "Ver habitaciones para 3": "See rooms for 3",
+ "1 cama King (200 × 200 cm)": "1 King bed (200 × 200 cm)",
+ "1 cama doble (180 × 190 cm)": "1 double bed (180 × 190 cm)",
+ "1 cama Queen (160 × 190 cm)": "1 Queen bed (160 × 190 cm)",
+ "2 camas semidobles (120 × 190 cm)": "2 full beds (120 × 190 cm)",
+ "2 camas sencillas (100 × 190 cm)": "2 single beds (100 × 190 cm)",
+ "Fecha de llegada": "Check-in date",
+ "Elige fecha": "Choose date",
+ "Fecha de salida": "Check-out date"
 }

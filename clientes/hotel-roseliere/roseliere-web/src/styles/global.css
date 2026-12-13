@@ -112,3 +112,39 @@ ul.card-tiles { display: flex !important; flex-direction: row; flex-wrap: nowrap
 .card-up i { font-style: normal; font-family: var(--font-cta); font-weight: 800; font-size: 6.5px; letter-spacing: -.01em; color: #00447C; margin-left: 2px; }
 .card-tile--wide { width: 56px; }
 .card-sur { margin-top: 6px; font-size: 12px; color: var(--color-azul); }
+
+/* Calendario de fechas (src/lib/datepicker.ts) · identidad Roseliere: amatista, crema, Playfair, sin bordes redondeados */
+.dp { position: fixed; z-index: 1000; width: 680px; max-width: calc(100vw - 24px); background: #fff; color: var(--color-tinta); border: 1px solid #e3d6bb; box-shadow: 0 24px 60px -20px rgba(30,21,41,.45); padding: 20px 22px 16px; font-family: var(--font-body); }
+.dp-top { display: flex; justify-content: space-between; align-items: center; }
+.dp-step { font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--color-amatista-2); }
+.dp-x { font-size: 28px; line-height: 1; color: var(--color-amatista); background: none; border: 0; cursor: pointer; padding: 0 4px; }
+.dp-sum { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: flex-end; margin-top: 10px; padding-bottom: 14px; border-bottom: 1px solid #efe6d4; font-size: 15px; }
+.dp-sum span { display: flex; flex-direction: column; border-bottom: 2px solid transparent; padding-bottom: 4px; }
+.dp-sum span.is-on { border-bottom-color: var(--color-amatista); }
+.dp-sum small { font-family: var(--font-cta); font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--color-azul); }
+.dp-sum .dp-n { margin-left: auto; font-family: var(--font-display); font-size: 18px; color: var(--color-amatista); text-transform: none; }
+.dp-nav { position: relative; height: 0; }
+.dp-nav button { position: absolute; top: 14px; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; font-size: 26px; line-height: 1; color: var(--color-amatista); background: none; border: 1px solid #e3d6bb; cursor: pointer; }
+.dp-nav button:hover:not(:disabled) { background: var(--color-amatista); color: #fff; border-color: var(--color-amatista); }
+.dp-nav button:disabled { opacity: .3; cursor: default; }
+.dp-nav [data-dp-prev] { left: 0; }
+.dp-nav [data-dp-next] { right: 0; }
+.dp-months { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 14px; }
+.dp-title { text-align: center; font-family: var(--font-display); font-size: 21px; color: var(--color-amatista); height: 36px; line-height: 36px; }
+.dp-dows, .dp-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.dp-dows span { text-align: center; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--color-azul); padding: 10px 0 6px; }
+.dp-c { aspect-ratio: 1; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; background: none; border: 0; color: var(--color-tinta); cursor: pointer; position: relative; }
+.dp-c:hover:not(:disabled):not(.dp-start):not(.dp-end) { outline: 1px solid var(--color-amatista); outline-offset: -1px; }
+.dp-c:disabled { color: #c9c0d2; cursor: default; text-decoration: line-through; text-decoration-color: rgba(201,192,210,.6); }
+.dp-c:focus-visible { outline: 2px solid var(--color-amatista); outline-offset: -2px; }
+.dp-today::after { content: ''; position: absolute; bottom: 6px; left: 50%; width: 4px; height: 4px; margin-left: -2px; background: var(--color-amatista-2); }
+.dp-in { background: var(--color-crema); }
+.dp-start, .dp-end { background: var(--color-amatista); color: #fff; font-weight: 600; }
+.dp-start::after, .dp-end::after { background: var(--color-crema); }
+.dp-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #efe6d4; font-size: 12.5px; color: rgba(30,21,41,.65); }
+.dp-ok { font-family: var(--font-cta); font-weight: 600; font-size: 13px; letter-spacing: .04em; background: var(--color-amatista); color: #fff; border: 0; padding: 10px 22px; cursor: pointer; }
+.dp-ok:hover { background: var(--color-amatista-2); }
+/* Móvil: hoja inferior con un mes */
+.dp.dp-sheet { left: 0 !important; right: 0; bottom: 0; top: auto !important; width: 100%; max-width: none; max-height: 88svh; overflow: auto; border: 0; border-top: 3px solid var(--color-amatista); padding: 18px 18px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -20px 50px -20px rgba(30,21,41,.5); }
+.dp.dp-sheet .dp-months { grid-template-columns: 1fr; }
+.dp.dp-sheet .dp-c { font-size: 15px; }

@@ -1,5 +1,6 @@
 // Lógica de interfaz compartida: header, menú móvil, buscadores, hoja de búsqueda, precios en vivo y botón Reservar.
 import { CARD_ALIAS, CARD_NAMES } from '../data/card-icons';
+import { initDatepickers, syncDates } from './datepicker';
 // Flujo de reserva: el huésped elige fechas y habitación UNA vez; el motor abre con room_type + ratePlanId.
 import {
   captureAttribution, defaultStay, getStay, saveStay, track, stayPayload, buildBookingUrl, iso,
@@ -74,6 +75,7 @@ function fillForm(form: HTMLFormElement, s: Stay) {
   if ($('ad')) $('ad')!.value = String(s.ad);
   if ($('ch')) $('ch')!.value = String(s.ch);
   if ($('promo') && s.promo) $('promo')!.value = s.promo;
+  syncDates(form);
 }
 
 function initSearch() {
@@ -88,6 +90,7 @@ function initSearch() {
       const next = new Date(a); next.setDate(a.getDate() + 1);
       $('out').min = iso(next);
       if (!$('out').value || $('out').value <= $('in').value) $('out').value = iso(next);
+      syncDates(form);
     });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -346,6 +349,7 @@ export function initUI() {
   initHeader();
   initSheet();
   initSearch();
+  initDatepickers();
   initBook();
   initVideos();
   initReveal();

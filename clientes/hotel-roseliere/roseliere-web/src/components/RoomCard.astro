@@ -28,7 +28,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
     <div class="rc-main">
       <h3 class="rc-name"><a href={`/habitaciones/${room.slug}`}>{room.name}</a></h3>
       <p class="rc-meta">{room.m2} m² · 2 huéspedes incluidos</p>
-      <p class="rc-beds" data-rc-beds hidden></p>
+      <p class="rc-beds" data-rc-beds>{room.beds}</p>
       {layout === 'row' && <p class="rc-lead">{room.lead}</p>}
       <ul class="rc-am">{[...(room.slug === 'suite-presidencial' ? ['Jacuzzi'] : []), 'Baño privado', 'Smart TV', 'Aire acondicionado', 'Escritorio', 'Caja de seguridad'].map((f) => <li><Icon name={FEATURE_ICON[f]} size={15} /> {f}</li>)}</ul>
       <ul class="rc-inc">

@@ -1,20 +1,23 @@
 ---
 // Buscador de fechas. La lógica vive en src/lib/ui.ts (una sola para todos los buscadores).
 // Al enviar: guarda la estadía, dispara `search` y va a /reservar (o directo al motor si trae habitación).
+import Icon from './Icon.astro';
 interface Props { variant?: 'hero' | 'sheet' | 'compact' | 'band'; id?: string }
 const { variant = 'hero', id } = Astro.props;
 const dark = variant === 'compact';
 ---
 <form id={id} class:list={['sf', `sf-${variant}`]} data-search novalidate>
   <input type="hidden" name="room" value="" />
-  <label class="sf-field">
-    <span class="sf-label">Llegada</span>
-    <input class="sf-input" type="date" name="in" required />
-  </label>
-  <label class="sf-field">
-    <span class="sf-label">Salida</span>
-    <input class="sf-input" type="date" name="out" required />
-  </label>
+  <div class="sf-field">
+    <span class="sf-label" aria-hidden="true">Llegada</span>
+    <input type="hidden" name="in" />
+    <button type="button" class="sf-input sf-date" data-date-for="in" aria-label="Fecha de llegada"><span data-date-text>Elige fecha</span><Icon name="calendar" size={18} /></button>
+  </div>
+  <div class="sf-field">
+    <span class="sf-label" aria-hidden="true">Salida</span>
+    <input type="hidden" name="out" />
+    <button type="button" class="sf-input sf-date" data-date-for="out" aria-label="Fecha de salida"><span data-date-text>Elige fecha</span><Icon name="calendar" size={18} /></button>
+  </div>
   <label class="sf-field">
     <span class="sf-label">Adultos</span>
     <select class="sf-input" name="ad">{[1, 2].map((n) => <option value={n} selected={n === 2}>{n}</option>)}</select>
@@ -43,6 +46,11 @@ const dark = variant === 'compact';
   .sf-label { display: block; font-family: var(--font-cta); font-size: .64rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--color-azul); }
   .sf-input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid #cdbfa3; padding: .55rem 0; color: var(--color-tinta); font-size: 15px; min-height: 42px; }
   .sf-input:focus { outline: none; border-bottom-color: var(--color-amatista); }
+  .sf-date { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; cursor: pointer; font-family: inherit; }
+  .sf-date :global(svg) { color: var(--color-amatista); flex: none; }
+  .sf-date.is-open { border-bottom: 2px solid var(--color-amatista); }
+  .sf-compact .sf-date :global(svg) { color: var(--color-crema); }
+  .sf-compact .sf-date.is-open { border-bottom-color: var(--color-crema); }
   .sf-btn { grid-column: 1 / -1; width: 100%; }
   .sf-promo { grid-column: 1 / -1; font-size: 12px; color: var(--color-azul); }
   .sf-promo summary { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; width: max-content; }
