@@ -2,6 +2,7 @@
 // roomType: ID del motor (direct-book.com) leído el 13 dic 2026; abre solo esa habitación. ratePlanId vacío = muestra todas sus tarifas.
 // ⚠️ En el motor la suite figura como "SUIT PRESIDENCIAL": corregir el nombre en SiteMinder.
 // refPrice: muestra del motor (15-ene-2027, promo -12 %); se reemplaza en vivo cuando hay fechas.
+// Tarifa = 2 huéspedes incluidos; el huésped adicional tiene costo (lo calcula el motor; configurar el cargo en SiteMinder para todas las habitaciones).
 // ⚠️ Confirmar con el hotel: tipo de cama, vista y dotación de cada habitación, y que cada foto corresponda a su tipo.
 export interface Room {
   slug: string;
@@ -25,7 +26,7 @@ const BASE_FEATURES = ['Wifi', 'Vista a la ciudad', 'Domótica de energía y agu
 export const ROOMS: Room[] = [
   {
     slug: 'suite-presidencial', name: 'Suite Presidencial', smName: 'presidencial', roomTypeUuid: '', roomType: '442996', ratePlanId: '',
-    m2: 43, guests: '2 adultos + 1 niño', refPrice: 484000,
+    m2: 43, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 484000,
     cover: 'hab-03', gallery: ['hab-03', 'suite-03', 'hab-02', 'suite-02', 'hab-detalle-02'],
     lead: 'La más amplia del hotel: 43 m², jacuzzi, zona de estar y la ciudad entera detrás de los ventanales. Para celebrar sin prisa.',
     tags: ['43 m²', 'Jacuzzi', 'Zona de estar'],
@@ -33,7 +34,7 @@ export const ROOMS: Room[] = [
   },
   {
     slug: 'ejecutiva', name: 'Habitación Ejecutiva', smName: 'ejecutiva', roomTypeUuid: '', roomType: '442995', ratePlanId: '',
-    m2: 26, guests: '2 adultos + 1 niño', refPrice: 347600,
+    m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 347600,
     cover: 'suite-01', gallery: ['suite-01', 'hab-detalle-03'],
     lead: 'Cabecero capitoné, sillón de lectura y luz cálida. El refugio perfecto después de un día de trabajo, con el Vértigo Sky Bar a unos pisos.',
     tags: ['26 m²', 'Sillón de lectura', 'Vista'],
@@ -41,7 +42,7 @@ export const ROOMS: Room[] = [
   },
   {
     slug: 'deluxe', name: 'Habitación Deluxe', smName: 'delux', roomTypeUuid: '', roomType: '442999', ratePlanId: '',
-    m2: 26, guests: '2 adultos + 1 niño', refPrice: 330000,
+    m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 330000,
     cover: 'hab-01', gallery: ['hab-01', 'hab-04', 'hab-detalle-01'],
     lead: 'Cama amplia, grandes ventanales y la calma de un piso alto. La puerta de entrada a Roseliere.',
     tags: ['26 m²', 'Cama amplia', 'Vista'],
@@ -49,7 +50,7 @@ export const ROOMS: Room[] = [
   },
   {
     slug: 'twin-doble', name: 'Habitación Twin Doble', smName: 'twin doble', roomTypeUuid: '', roomType: '442994', ratePlanId: '',
-    m2: 26, guests: '2 adultos + 1 niño', refPrice: 347600,
+    m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 347600,
     cover: 'hab-06', gallery: ['hab-06', 'hab-05'],
     lead: 'Dos camas para compartir el viaje sin renunciar al espacio propio. Ideal para familia o amigos.',
     tags: ['26 m²', 'Dos camas', 'Vista'],
@@ -57,7 +58,7 @@ export const ROOMS: Room[] = [
   },
   {
     slug: 'twin-sencilla', name: 'Habitación Twin Sencilla', smName: 'twin sencilla', roomTypeUuid: '', roomType: '442993', ratePlanId: '',
-    m2: 26, guests: '2 adultos + 1 niño', refPrice: 330000,
+    m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 330000,
     cover: 'hab-twin-01', gallery: ['hab-twin-01', 'hab-05'],
     lead: 'Dos camas sencillas y todo lo necesario para un viaje de trabajo o de amigos.',
     tags: ['26 m²', 'Dos camas', 'Vista'],

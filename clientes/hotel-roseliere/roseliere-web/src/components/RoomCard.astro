@@ -25,7 +25,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
   <div class="rc-body">
     <div class="rc-main">
       <h3 class="rc-name"><a href={`/habitaciones/${room.slug}`}>{room.name}</a></h3>
-      <p class="rc-meta">{room.m2} m² · {room.guests}</p>
+      <p class="rc-meta">{room.m2} m² · 2 huéspedes incluidos</p>
       <p class="rc-beds" data-rc-beds hidden></p>
       {layout === 'row' && <p class="rc-lead">{room.lead}</p>}
       <ul class="rc-inc">
@@ -42,6 +42,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
       <p class="rc-price"><span data-rc-price>{formatCOP(room.refPrice)}</span><small data-rc-unit> / noche</small></p>
       <p class="rc-save" data-rc-save hidden></p>
       <p class="rc-note" data-rc-note>Elige fechas para ver el total exacto</p>
+      <p class="rc-extra">Precio para 2 huéspedes · huésped adicional con costo</p>
       <p class="rc-pay" data-pay-short hidden></p>
       <a href="/reservar" class="btn btn-primary rc-btn" data-book>Reservar esta habitación</a>
     </div>
@@ -74,6 +75,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
   .rc-off { background: var(--color-amatista-2); color: #fff; font-family: var(--font-cta); font-size: 11px; font-weight: 600; padding: 3px 7px; letter-spacing: .04em; }
   .rc-save { margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--color-amatista-2); }
   .rc-note { font-size: 12px; color: rgba(30,21,41,.6); margin-top: 4px; }
+  .rc-extra { margin-top: 4px; font-size: 11.5px; color: rgba(30,21,41,.58); }
   .rc-pay { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--color-azul); }
   .rc-btn { margin-top: 14px; width: 100%; }
   @media (min-width: 900px) {

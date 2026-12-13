@@ -175,7 +175,10 @@ async function priceCards(chosen: Stay | null) {
     const bedsEl = c.querySelector<HTMLElement>('[data-rc-beds]');
     if (bedsEl && live?.beds) { bedsEl.textContent = bedsEs(live.beds); bedsEl.hidden = false; }
     if (live && live.available > 0) {
-      label.textContent = implicit ? `Desde · precio para el ${fmtDay(stay.in)}` : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · precio por noche`;
+      const g = stay.ad + stay.ch;
+      label.textContent = implicit ? `Desde · precio para el ${fmtDay(stay.in)}` : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${g} ${g === 1 ? 'huésped' : 'huéspedes'} · por noche`;
+      const ex = c.querySelector<HTMLElement>('.rc-extra, .rm-extra');
+      if (ex) ex.textContent = !implicit && g > 2 ? `Incluye el huésped adicional según la tarifa del hotel` : 'Precio para 2 huéspedes · huésped adicional con costo';
       price.textContent = COP(live.perNight); unit.textContent = ' / noche';
       note.textContent = implicit ? `${COP(live.total)} con impuestos · elige tus fechas para ver tu total` : `Total ${n} ${n === 1 ? 'noche' : 'noches'} con impuestos: ${COP(live.total)}`;
       // Descuento real del motor (deal del hotel o código promocional): precio normal tachado + % + ahorro

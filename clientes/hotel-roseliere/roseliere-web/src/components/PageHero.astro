@@ -40,8 +40,8 @@ const ext = (c?: Cta) => (c?.external ? { target: '_blank', rel: 'noopener' } : 
   @keyframes ph-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
   .ph-shade { position: absolute; inset: 0; background: rgba(18, 10, 28, .46); }
   .ph-floor { position: absolute; right: clamp(12px, 4vw, 64px); top: clamp(70px, 12vh, 140px); font-family: var(--font-display); font-size: clamp(120px, 24vw, 360px); line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(239,225,195,.55); pointer-events: none; }
-  .ph-copy { position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 120px 20px 56px; }
-  @media (min-width: 1024px) { .ph-copy { padding: 140px 40px 80px; } }
+  .ph-copy { position: relative; width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 120px 20px 56px; }
+  @media (min-width: 1024px) { .ph-copy { padding: 140px clamp(40px, 3.6vw, 72px) 80px; } }
   .ph-kicker { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--color-crema); }
   .ph-kicker span { width: 32px; height: 1px; background: var(--color-crema); }
   .ph-title { margin-top: 18px; font-size: clamp(40px, 6.6vw, 96px); line-height: 1; max-width: 15ch; font-weight: 400; text-shadow: 0 4px 40px rgba(8,5,12,.4); }

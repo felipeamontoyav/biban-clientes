@@ -2,6 +2,7 @@
 
 /* Tokens de marca Hotel Roseliere (01-negocio-y-marca.md). Sin degradados, esquinas rectas. */
 @theme {
+  --maxw: 1680px;
   --color-amatista: #441d70;
   --color-amatista-2: #5e1c5e;
   --color-azul: #3b5c75;
@@ -69,8 +70,7 @@
 
 /* Estructura de secciones compartida */
 @layer components {
-  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
-  @media (min-width: 1024px) { .wrap { padding: 0 40px; } }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(20px, 3.6vw, 72px); }
   .sec { padding: 80px 0; }
   @media (min-width: 1024px) { .sec { padding: 120px 0; } }
   .sec-dark { background: var(--color-tinta); }

@@ -64,8 +64,8 @@ const H = (n: string, k: 'd' | 'm', ext: 'mp4' | 'webp') => `/assets/media/hero/
   .hr-slide video { opacity: 0; transition: opacity .8s; }
   .hr-slide video.is-ready { opacity: 1; }
   .hr-shade { position: absolute; inset: 0; z-index: 2; background: rgba(18,10,28,.44); }
-  .hr-in { position: relative; z-index: 3; width: 100%; max-width: 1280px; margin: 0 auto; padding: 96px 20px calc(24px + env(safe-area-inset-bottom)); }
-  @media (min-width: 1024px) { .hr-in { padding: 140px 40px 34px; } }
+  .hr-in { position: relative; z-index: 3; width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 96px 20px calc(24px + env(safe-area-inset-bottom)); }
+  @media (min-width: 1024px) { .hr-in { padding: 140px clamp(40px, 3.6vw, 72px) 34px; } }
   .hr-seo { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--color-crema); max-width: 34rem; line-height: 1.6; }
   .hr-seo span { width: 28px; height: 1px; background: var(--color-crema); flex: none; }
   .hr-copy { display: grid; margin-top: 16px; }
@@ -80,7 +80,7 @@ const H = (n: string, k: 'd' | 'm', ext: 'mp4' | 'webp') => `/assets/media/hero/
   .hr-title { margin-top: 12px; font-family: var(--font-display); font-size: clamp(38px, min(7vw, 10svh), 104px); line-height: .98; font-weight: 400; max-width: 13ch; text-shadow: 0 6px 50px rgba(8,5,12,.45); }
   .hr-sub { margin-top: 14px; max-width: 36rem; font-size: clamp(14.5px, 1.25vw, 17px); line-height: 1.6; color: rgba(255,255,255,.9); }
   .hr-link { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; color: var(--color-crema); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
-  .hr-form { margin-top: 26px; max-width: 1100px; }
+  .hr-form { margin-top: 26px; max-width: 1240px; }
   @media (max-width: 899px) { .hr-form :global(.sf-promo) { display: none; } }
   .hr-tabs { margin-top: 22px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
   .hr-tab { background: none; border: 0; padding: 6px 0 0; text-align: left; color: rgba(255,255,255,.7); cursor: pointer; font: inherit; }
