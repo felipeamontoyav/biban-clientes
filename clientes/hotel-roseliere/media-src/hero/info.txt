@@ -1,0 +1,12 @@
+4141661 public/assets/media/hero/skybar21-d.mp4
+1735606 public/assets/media/hero/skybar21-m.mp4
+1194428 public/assets/media/hero/vertigo22-d.mp4
+461285 public/assets/media/hero/vertigo22-m.mp4
+2212054 public/assets/media/hero/habitaciones-d.mp4
+744168 public/assets/media/hero/habitaciones-m.mp4
+5901148 public/assets/media/hero/piscina6-d.mp4
+2082133 public/assets/media/hero/piscina6-m.mp4
+1307304 public/assets/media/hero/spa6-d.mp4
+489747 public/assets/media/hero/spa6-m.mp4
+1904526 public/assets/media/hero/salones-d.mp4
+846432 public/assets/media/hero/salones-m.mp4
