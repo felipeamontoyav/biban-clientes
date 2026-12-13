@@ -1,4 +1,5 @@
 ---
+import { v } from '../data/media';
 // Hero en video: recorre los espacios del hotel, cada uno con su propio texto.
 // Escritorio: clips horizontales 1920 · Móvil: clips verticales 720x1280. Solo se carga el clip activo y el siguiente.
 // Con "reducir movimiento" o ahorro de datos: posters fijos y sin avance automático.
@@ -15,7 +16,7 @@ export const SLIDES = [
   { n: 'spa6', floor: '6', place: 'Express Spa', title: 'Un ritual para volver a ti', sub: 'Protocolos para pareja y circuito hídrico de tres zonas.', href: '/spa', cta: 'Descubrir el spa' },
   { n: 'salones', floor: '', place: 'Salones Versalles y Marsella', title: 'Celebraciones que se recuerdan', sub: 'Bodas, grados y eventos de empresa con un equipo que lo coordina todo.', href: '/salones', cta: 'Conocer los salones' },
 ];
-const H = (n: string, k: 'd' | 'm', ext: 'mp4' | 'webp') => `/assets/media/hero/${n}-${k}.${ext}`;
+const H = (n: string, k: 'd' | 'm', ext: 'mp4' | 'webp') => v(`/assets/media/hero/${n}-${k}.${ext}`);
 ---
 <section class="hr" data-hero data-reel>
   <div class="hr-media" aria-hidden="true">

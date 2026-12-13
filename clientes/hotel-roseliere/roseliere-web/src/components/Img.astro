@@ -1,11 +1,11 @@
 ---
 // Foto propia en 3 anchos (960/1600/2560, webp). El navegador elige según `sizes`.
-import { foto, srcset } from '../data/media';
+import { foto, srcset, v } from '../data/media';
 interface Props { name: string; alt: string; sizes?: string; class?: string; eager?: boolean; w?: number; h?: number }
 const { name, alt, sizes = '100vw', class: cls = '', eager = false, w = 1600, h = 900 } = Astro.props;
 ---
 <img
-  src={name.startsWith('/') ? name : foto(name, 1600)}
+  src={name.startsWith('/') ? v(name) : foto(name, 1600)}
   srcset={name.startsWith('/') ? undefined : srcset(name)}
   sizes={sizes}
   alt={alt}

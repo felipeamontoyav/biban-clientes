@@ -1,3 +1,16 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+// Versión por contenido: si un archivo cambia conserva su nombre pero cambia ?v=, así el navegador no muestra la copia vieja.
+const _v = new Map<string, string>();
+export function v(url: string) {
+  if (!url.startsWith('/')) return url;
+  if (!_v.has(url)) {
+    try { _v.set(url, createHash('md5').update(readFileSync(new URL('../../public' + url, import.meta.url))).digest('hex').slice(0, 8)); }
+    catch { _v.set(url, ''); }
+  }
+  const h = _v.get(url);
+  return h ? `${url}?v=${h}` : url;
+}
 // Medios propios del sitio (4K, generados por el workflow "Roseliere · importar medios").
 // Banco de medios clasificado: cerebro/14-banco-de-medios.md
 // ⛔ Nunca usar el restaurante viejo del piso 6 (sillas turquesa, baldosa azul, ventana redonda).
@@ -5,8 +18,8 @@
 export type Ancho = 960 | 1600 | 2560;
 export const foto = (n: string, w: Ancho = 1600) => `/assets/media/fotos/${n}-${w}.webp`;
 export const srcset = (n: string) => `${foto(n, 960)} 960w, ${foto(n, 1600)} 1600w, ${foto(n, 2560)} 2560w`;
-export const video = (n: string, q: 1080 | 540 = 1080) => `/assets/media/video/${n}-${q}.mp4`;
-export const poster = (n: string) => `/assets/media/video/${n}-poster.webp`;
+export const video = (n: string, q: 1080 | 540 = 1080) => v(`/assets/media/video/${n}-${q}.mp4`);
+export const poster = (n: string) => v(`/assets/media/video/${n}-poster.webp`);
 
 // Imágenes remotas del WordPress actual (solo la Guía local, mientras llegan fotos propias)
 const REMOTE = 'https://hotelroseliere.com/wp-content/uploads/';
