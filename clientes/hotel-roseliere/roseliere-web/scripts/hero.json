@@ -22,10 +22,11 @@
  },
  {
   "n": "piscina6",
-  "id": "1dxmq84CPMp35Xzn8cCvjNRRleq2jnDhx",
-  "ini": 3,
-  "dur": 7,
-  "orient": "h"
+  "id": "1o8BV2TWh4TltPSO2_8oQ0lZBazrzC1Lf",
+  "ini": 23.3,
+  "dur": 3.2,
+  "orient": "v",
+  "rehacer": true
  },
  {
   "n": "spa6",
@@ -39,7 +40,6 @@
   "id": "1o8BV2TWh4TltPSO2_8oQ0lZBazrzC1Lf",
   "ini": 34.6,
   "dur": 3.3,
-  "orient": "v",
-  "rehacer": true
+  "orient": "v"
  }
 ]

@@ -108,8 +108,8 @@ export const SPACES: Space[] = [
     title: 'Una piscina con la ciudad de fondo',
     lead: 'Agua, palmas y atardecer en el piso 6. Incluida en tu estadía, y abierta de lunes a miércoles con el pasadía.',
     card: 'Piscina con vista y pasadía entre semana',
-    hero: 'piscina-dron-01', heroVideo: 'dron-piscina-atardecer',
-    gallery: ['piscina-03', 'piscina-01', 'piscina-04', 'piscina-02'],
+    hero: 'piscina-03',
+    gallery: ['piscina-01', 'piscina-04', 'piscina-02', 'piscina-03'],
     facts: [
       { label: 'Ubicación', value: 'Piso 6, terraza' },
       { label: 'Huéspedes', value: 'Incluida en tu estadía' },
