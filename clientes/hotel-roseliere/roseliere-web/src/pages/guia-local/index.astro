@@ -15,8 +15,8 @@ const topics = topicsWithPosts(posts);
 const [first, ...rest] = posts;
 const recent = rest.slice(0, 3);
 ---
-<Base title="Roseliere Recomienda: guía local de Bucaramanga y Floridablanca" description="Qué hacer, escapadas, dónde comer, negocios, salud y planes en pareja o en familia en Bucaramanga y Floridablanca, recomendados por Hotel Roseliere." pageType="guide">
-  <GuideHero title="Roseliere Recomienda" lead="La guía local de Bucaramanga y Floridablanca, contada por quienes reciben viajeros todos los días: planes, rutas, tiempos reales y lo que les recomendamos a nuestros huéspedes." img={GUIDE_IMG} imgAlt="Ilustración de un mapa de la ciudad con teleférico, brújula, café y una amatista" brand="Guía local · Bucaramanga y Floridablanca" meta={`${nArticulos(posts.length)} · ${topics.length} temas`}>
+<Base title="Roseliere Recomienda: guía local de Bucaramanga y Santander" description="Qué hacer en Bucaramanga, Floridablanca, Girón y Piedecuesta, pueblos y escapadas por Santander, dónde comer y planes en pareja o en familia, recomendados por Hotel Roseliere." pageType="guide">
+  <GuideHero title="Roseliere Recomienda" lead="La guía del área metropolitana de Bucaramanga y de todo Santander, contada por quienes reciben viajeros todos los días en Floridablanca: planes, pueblos, rutas, tiempos reales y lo que les recomendamos a nuestros huéspedes." img={GUIDE_IMG} imgAlt="Ilustración de un mapa de la ciudad con teleférico, brújula, café y una amatista" brand="Guía local · Bucaramanga y Santander" meta={`${nArticulos(posts.length)} · ${topics.length} temas`}>
     <a href="#temas" class="btn btn-primary mt-7">Explorar por tema</a>
   </GuideHero>
   <GuideNav topics={topics} current="inicio" total={posts.length} />

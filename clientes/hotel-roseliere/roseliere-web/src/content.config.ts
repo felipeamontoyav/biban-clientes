@@ -3,7 +3,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const TEMAS = ['que-hacer', 'escapadas', 'gastronomia', 'viajero', 'salud', 'negocios', 'bienestar', 'parejas', 'familias', 'noticias'] as const;
+const TEMAS = ['que-hacer', 'escapadas', 'gastronomia', 'viajero', 'salud', 'negocios', 'bienestar', 'parejas', 'familias', 'noticias', 'pueblos'] as const;
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
