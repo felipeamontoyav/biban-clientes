@@ -13,7 +13,7 @@ function stayFromUrl(): Stay | null {
   const p = new URLSearchParams(location.search);
   const a = p.get('in'), b = p.get('out');
   if (!a || !b || b <= a || a < iso(new Date())) return null;
-  return { in: a, out: b, ad: +(p.get('ad') || 2), ch: +(p.get('ch') || 0), promo: p.get('promo') || undefined };
+  return { in: a, out: b, ad: Math.min(2, Math.max(1, +(p.get('ad') || 2))), ch: Math.min(1, +(p.get('ch') || 0)), promo: p.get('promo') || undefined };
 }
 export function currentStay(): Stay | null {
   const u = stayFromUrl();
@@ -172,6 +172,8 @@ async function priceCards(chosen: Stay | null) {
     [was, off, save].forEach((el) => { if (el) el.hidden = true; });
     const btn = c.querySelector<HTMLElement>('[data-book]')!;
     c.classList.remove('is-soldout'); badge.hidden = true;
+    const bedsEl = c.querySelector<HTMLElement>('[data-rc-beds]');
+    if (bedsEl && live?.beds) { bedsEl.textContent = `Cama: ${live.beds}`; bedsEl.hidden = false; }
     if (live && live.available > 0) {
       label.textContent = implicit ? `Desde · precio para el ${fmtDay(stay.in)}` : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · precio por noche`;
       price.textContent = COP(live.perNight); unit.textContent = ' / noche';
@@ -203,8 +205,30 @@ async function priceCards(chosen: Stay | null) {
       shown.push({ item_id: d.slug, item_name: d.name, price: ref * n, index: i });
     }
   });
+  renderPayment(LIVE);
   if (!implicit) track('view_item_list', { stay: stayPayload(stay), ecommerce: { currency: 'COP', items: shown } });
   document.dispatchEvent(new CustomEvent('rh:prices', { detail: { live: !!LIVE } }));
+}
+
+/* ---------- Condiciones de pago y tarjetas (datos del motor) ---------- */
+const CARD_NAMES: Record<string, string> = { visa: 'Visa', mastercard: 'Mastercard', 'master-card': 'Mastercard', amex: 'American Express', 'american-express': 'American Express', diners: 'Diners Club', 'diners-club': 'Diners Club', discover: 'Discover', jcb: 'JCB', unionpay: 'UnionPay' };
+function renderPayment(live: LiveRoom[] | null) {
+  const boxes = document.querySelectorAll<HTMLElement>('[data-pay]');
+  if (!boxes.length || !live || !live.length) return;
+  const noDeposit = live.every((r) => !r.depositType);
+  const cards = ((window as unknown as { RH_CARDS?: { type: string; surcharge: number }[] }).RH_CARDS || []);
+  boxes.forEach((b) => {
+    const t = b.querySelector<HTMLElement>('[data-pay-text]'), list = b.querySelector<HTMLElement>('[data-pay-cards]');
+    if (t) t.textContent = noDeposit
+      ? 'Pagas en el hotel. Te pedimos una tarjeta de crédito solo para garantizar la reserva: no hacemos ningún cargo al reservar.'
+      : 'Esta tarifa pide un depósito al reservar; el motor te muestra el monto antes de confirmar.';
+    if (list && cards.length) {
+      list.innerHTML = cards.map((c) => `<li>${CARD_NAMES[c.type.toLowerCase()] || c.type}${c.surcharge ? ` <small>(+${c.surcharge} %)</small>` : ''}</li>`).join('');
+      list.hidden = false;
+    }
+    b.hidden = false;
+  });
+  document.querySelectorAll<HTMLElement>('[data-pay-short]').forEach((el) => { if (noDeposit) { el.textContent = 'Pagas en el hotel · sin cargo al reservar'; el.hidden = false; } });
 }
 
 function initBook() {

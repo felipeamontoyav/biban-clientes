@@ -80,6 +80,21 @@ $roomNames = cached("$cacheDir/room-types.json", 86400, function () use ($base, 
   return $names;
 }) ?? [];
 
+// ---------- Camas por tipo de habitación (24 h): /room-types/{uuid}/bedrooms ----------
+$bedsMap = cached("$cacheDir/beds.json", 86400, function () use ($base, $key, $roomNames) {
+  $out = [];
+  foreach (array_keys($roomNames) as $uuid) {
+    $j = sm_get("$base/room-types/" . rawurlencode($uuid) . "/bedrooms", $key);
+    if ($j === null) continue;
+    $parts = [];
+    foreach ($j as $bedroom) foreach (($bedroom['beds'] ?? []) as $bd) {
+      if (!empty($bd['bedType'])) $parts[] = ((int)($bd['quantity'] ?? 1)) . ' ' . trim((string)$bd['bedType']);
+    }
+    $out[$uuid] = implode(' + ', $parts);
+  }
+  return $out;
+}) ?? [];
+
 // ---------- Cotización (120 s) ----------
 $q = http_build_query(array_filter([
   'checkIn' => $in, 'checkOut' => $outD, 'adults' => $ad, 'children' => $ch, 'promocode' => $promo ?: null,
@@ -117,9 +132,15 @@ foreach ($quotes as $qt) {
       'promoCode' => $promo ?: null,
       // Precio antes del descuento = neto + descuentos (los montos del breakdown vienen sin impuestos)
       'netBefore' => round(((float)($qt['price']['net'] ?? $gross)) + $disc + $promoDisc),
+      'beds' => $bedsMap[$t] ?? '',
+      'depositType' => $qt['depositType'] ?? null,     // null = sin depósito (paga en el hotel)
+      'depositAmount' => $qt['depositAmount'] ?? null,
       'pct' => ($disc + $promoDisc) > 0 ? (int)round(100 * ($disc + $promoDisc) / (((float)($qt['price']['net'] ?? $gross)) + $disc + $promoDisc)) : 0,
       'currency' => $qt['price']['currency'] ?? 'COP',
     ];
   }
 }
-out(200, ['nights' => $nights, 'rooms' => array_values($rooms)]);
+// Tarjetas aceptadas por el motor (iguales en todas las cotizaciones)
+$cards = [];
+foreach ((($quotes[0] ?? [])['creditCardSurcharges'] ?? []) as $cc) { if (!empty($cc['cardType'])) $cards[] = ['type' => $cc['cardType'], 'surcharge' => $cc['surchargePercentage'] ?? 0]; }
+out(200, ['nights' => $nights, 'rooms' => array_values($rooms), 'cards' => $cards]);

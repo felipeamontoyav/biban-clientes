@@ -60,7 +60,6 @@ const active = (p: string) => path === p || path.startsWith(p + '/');
     </nav>
 
     <div class="hd-actions">
-      <a href={waLink('Hola, quiero consultar disponibilidad en Hotel Roseliere.')} class="hd-wa" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-track="header"><Icon name="whatsapp" size={22} /></a>
       <a href="/reservar" class="btn hd-book" data-open-search>Reservar</a>
       <button type="button" class="hd-burger" aria-label="Abrir menú" aria-expanded="false" data-menu-open><Icon name="menu" size={26} /></button>
     </div>
@@ -104,7 +103,7 @@ const active = (p: string) => path === p || path.startsWith(p + '/');
   .hd-nav { display: none; align-items: center; gap: 30px; margin-left: auto; height: 100%; }
   @media (min-width: 1100px) { .hd-nav { display: flex; } }
   .hd-item { height: 100%; display: flex; align-items: center; }
-  .hd-link { font-family: var(--font-cta); font-size: 13px; font-weight: 500; letter-spacing: .06em; position: relative; padding: 6px 0; color: rgba(255,255,255,.92); }
+  .hd-link { font-family: var(--font-display); font-size: 17px; font-weight: 400; letter-spacing: .01em; position: relative; padding: 6px 0; color: rgba(255,255,255,.94); }
   .hd-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--color-crema); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
   .hd-link:hover::after, .hd-link.is-active::after, .hd-item:hover .hd-link::after, .hd-item:focus-within .hd-link::after { transform: scaleX(1); }
   .hd-actions { display: flex; align-items: center; gap: 14px; margin-left: auto; }

@@ -8,7 +8,7 @@ import SearchForm from '../components/SearchForm.astro';
 import Included from '../components/Included.astro';
 import RoomCard from '../components/RoomCard.astro';
 import SpaceGrid from '../components/SpaceGrid.astro';
-import FloorsStory from '../components/FloorsStory.astro';
+import HeroReel from '../components/HeroReel.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import { ROOMS } from '../data/rooms';
@@ -30,24 +30,10 @@ const guide = [
   title="Hotel Roseliere · Hotel boutique en Floridablanca, a 15 minutos de Bucaramanga"
   pageType="home"
   overlay
-  preload={foto(MEDIA.heroFoto, 1600)}
+  preload="/assets/media/hero/skybar21-d.webp"
 >
-  <!-- 1 · Hero -->
-  <section class="hero" data-hero>
-    <div class="hero-media">
-      <img src={foto(MEDIA.heroFoto, 1600)} srcset={`${foto(MEDIA.heroFoto, 960)} 960w, ${foto(MEDIA.heroFoto, 1600)} 1600w, ${foto(MEDIA.heroFoto, 2560)} 2560w`} sizes="100vw" alt={MEDIA.heroAlt} fetchpriority="high" decoding="async" class="hero-img" />
-      <video data-bg data-lg={video(MEDIA.heroVideo, 1080)} data-sm={video(MEDIA.heroVideo, 540)} muted loop playsinline preload="none" poster={poster(MEDIA.heroVideo)} aria-hidden="true"></video>
-    </div>
-    <div class="hero-shade" aria-hidden="true"></div>
-    <span class="hero-floor" aria-hidden="true">21</span>
-    <div class="hero-in">
-      <h1 class="hero-seo"><span></span>{SITE.tagline}</h1>
-      <p class="hero-title">Eleva tu manera<br /> de <em>descansar</em></p>
-      <p class="hero-sub">Habitaciones con vista, piscina, spa y dos rooftops: el Sky Bar al aire libre del piso 21 y el Restaurante Vértigo del 22.</p>
-      <div class="hero-form"><SearchForm variant="hero" /></div>
-    </div>
-    <a href="#incluido" class="hero-scroll" aria-label="Bajar"><span></span></a>
-  </section>
+  <!-- 1 · Hero en video: un espacio por toma, cada uno con su texto -->
+  <HeroReel />
 
   <!-- 2 · Incluido -->
   <div id="incluido"><Included /></div>
@@ -87,9 +73,6 @@ const guide = [
       <SpaceGrid />
     </div>
   </section>
-
-  <!-- 5 · La torre, piso por piso -->
-  <FloorsStory />
 
   <!-- 6 · Confianza -->
   <section class="sec">
@@ -180,30 +163,6 @@ const guide = [
 </Base>
 
 <style>
-  .hero { position: relative; min-height: 100svh; color: #fff; background: var(--color-tinta); overflow: hidden; display: flex; align-items: flex-end; }
-  .hero-media { position: absolute; inset: 0; }
-  .hero-img, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
-  .hero-img { animation: hz 20s ease-out both; }
-  @keyframes hz { from { transform: scale(1.1); } to { transform: scale(1); } }
-  .hero-media video { opacity: 0; transition: opacity 1.6s; }
-  @media (max-width: 768px) { .hero-img { object-position: 74% 50%; } .hero-media video { object-position: 22% 78%; } }
-  .hero-media video.is-ready { opacity: 1; }
-  .hero-shade { position: absolute; inset: 0; background: rgba(18,10,28,.42); }
-  .hero-floor { position: absolute; right: clamp(-10px, 3vw, 60px); top: clamp(60px, 9vh, 120px); font-family: var(--font-display); font-size: clamp(180px, 34vw, 520px); line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(239,225,195,.45); pointer-events: none; }
-  .hero-in { position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 110px 20px 40px; }
-  @media (min-width: 1024px) { .hero-in { padding: 140px 40px 64px; } }
-  .hero-seo { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--color-crema); max-width: 34rem; line-height: 1.6; }
-  .hero-seo span { width: 32px; height: 1px; background: var(--color-crema); flex: none; }
-  .hero-title { margin-top: 18px; font-family: var(--font-display); font-size: clamp(46px, 8.2vw, 124px); line-height: .96; font-weight: 400; letter-spacing: -.015em; text-shadow: 0 6px 50px rgba(8,5,12,.45); }
-  .hero-title em { font-style: italic; color: var(--color-crema); }
-  .hero-sub { margin-top: 18px; max-width: 34rem; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.6; color: rgba(255,255,255,.88); }
-  .hero-form { margin-top: 30px; max-width: 1100px; }
-  .hero-scroll { position: absolute; left: 50%; bottom: 14px; width: 1px; height: 46px; background: rgba(239,225,195,.3); display: none; }
-  .hero-scroll span { position: absolute; left: 0; top: 0; width: 1px; height: 16px; background: var(--color-crema); animation: sc 2.2s ease-in-out infinite; }
-  @keyframes sc { from { transform: translateY(0); } to { transform: translateY(30px); opacity: 0; } }
-  @media (min-width: 1024px) { .hero-scroll { display: block; } }
-  @media (max-width: 899px) { .hero-form :global(.sf-promo) { display: none; } }
-
   .rooms-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
   @media (min-width: 700px) { .rooms-grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1100px) { .rooms-grid { grid-template-columns: repeat(6, 1fr); } .rooms-grid > :global(*) { grid-column: span 2; } .rooms-grid > :global(:nth-child(-n+2)) { grid-column: span 3; } }

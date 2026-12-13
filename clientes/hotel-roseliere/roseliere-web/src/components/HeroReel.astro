@@ -1,0 +1,143 @@
+---
+// Hero en video: recorre los espacios del hotel, cada uno con su propio texto.
+// Escritorio: clips horizontales 1920 · Móvil: clips verticales 720x1280. Solo se carga el clip activo y el siguiente.
+// Con "reducir movimiento" o ahorro de datos: posters fijos y sin avance automático.
+import SearchForm from './SearchForm.astro';
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+
+export const SLIDES = [
+  { n: 'skybar21', floor: '21', place: 'Sky Bar', title: 'El atardecer más alto de Floridablanca', sub: 'Una terraza al aire libre en el piso 21, incluida en tu estadía.', href: '/espacios/sky-bar', cta: 'Conocer el Sky Bar' },
+  { n: 'vertigo22', floor: '22', place: 'Restaurante Vértigo', title: 'La ciudad iluminada alrededor de tu mesa', sub: 'Cocina de autor rodeada de vidrio, en lo más alto de la torre.', href: '/vertigo', cta: 'Conocer Vértigo' },
+  { n: 'habitaciones', floor: '', place: 'Habitaciones', title: 'Despierta con la ciudad a tus pies', sub: 'Cinco formas de quedarte, con desayuno y coworking incluidos.', href: '/habitaciones', cta: 'Ver habitaciones' },
+  { n: 'piscina6', floor: '6', place: 'Piscina', title: 'Un día de sol sin salir de la ciudad', sub: 'Piscina con vista y terraza en el piso 6, incluidas en tu estadía.', href: '/espacios/piscina', cta: 'Ver la piscina' },
+  { n: 'spa6', floor: '6', place: 'Express Spa', title: 'Un ritual para volver a ti', sub: 'Protocolos para pareja y circuito hídrico de tres zonas.', href: '/spa', cta: 'Descubrir el spa' },
+  { n: 'salones', floor: '', place: 'Salones Versalles y Marsella', title: 'Celebraciones que se recuerdan', sub: 'Bodas, grados y eventos de empresa con un equipo que lo coordina todo.', href: '/salones', cta: 'Conocer los salones' },
+];
+const H = (n: string, k: 'd' | 'm', ext: 'mp4' | 'webp') => `/assets/media/hero/${n}-${k}.${ext}`;
+---
+<section class="hr" data-hero data-reel>
+  <div class="hr-media" aria-hidden="true">
+    {SLIDES.map((s, i) => (
+      <div class:list={['hr-slide', i === 0 && 'is-on']} data-reel-slide={i}>
+        <picture>
+          <source media="(max-width: 768px)" srcset={H(s.n, 'm', 'webp')} />
+          <img src={H(s.n, 'd', 'webp')} alt="" {...(i === 0 ? { fetchpriority: 'high', decoding: 'async' } : { loading: 'lazy', decoding: 'async' })} />
+        </picture>
+        <video muted playsinline loop preload="none" data-d={H(s.n, 'd', 'mp4')} data-m={H(s.n, 'm', 'mp4')}></video>
+      </div>
+    ))}
+  </div>
+  <div class="hr-shade" aria-hidden="true"></div>
+
+  <div class="hr-in">
+    <h1 class="hr-seo"><span></span>{SITE.tagline}</h1>
+    <div class="hr-copy" aria-live="polite">
+      {SLIDES.map((s, i) => (
+        <div class:list={['hr-text', i === 0 && 'is-on']} data-reel-text={i} aria-hidden={i === 0 ? 'false' : 'true'}>
+          <p class="hr-place">{s.floor && <b>{s.floor}</b>}{s.place}</p>
+          <p class="hr-title">{s.title}</p>
+          <p class="hr-sub">{s.sub} <a href={s.href} class="hr-link" tabindex={i === 0 ? 0 : -1}>{s.cta} <Icon name="arrow" size={14} /></a></p>
+        </div>
+      ))}
+    </div>
+    <div class="hr-form"><SearchForm variant="hero" /></div>
+    <div class="hr-tabs" role="tablist" aria-label="Espacios del hotel">
+      {SLIDES.map((s, i) => (
+        <button type="button" role="tab" class:list={['hr-tab', i === 0 && 'is-on']} data-reel-tab={i} aria-selected={i === 0 ? 'true' : 'false'}>
+          <span class="hr-bar"><span></span></span>
+          <span class="hr-tab-t">{s.floor ? `${s.floor} · ` : ''}{s.place}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hr { --dur: 7s; position: relative; min-height: 100svh; color: #fff; background: var(--color-tinta); overflow: hidden; display: flex; align-items: flex-end; }
+  .hr-media, .hr-slide { position: absolute; inset: 0; }
+  .hr-slide { opacity: 0; transition: opacity 1.2s ease; }
+  .hr-slide.is-on { opacity: 1; z-index: 1; }
+  .hr-slide img, .hr-slide video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+  .hr-slide img { transform: scale(1.06); transition: transform var(--dur) linear; }
+  .hr-slide.is-on img { transform: scale(1); }
+  .hr-slide video { opacity: 0; transition: opacity .8s; }
+  .hr-slide video.is-ready { opacity: 1; }
+  .hr-shade { position: absolute; inset: 0; z-index: 2; background: rgba(18,10,28,.44); }
+  .hr-in { position: relative; z-index: 3; width: 100%; max-width: 1280px; margin: 0 auto; padding: 96px 20px calc(24px + env(safe-area-inset-bottom)); }
+  @media (min-width: 1024px) { .hr-in { padding: 140px 40px 34px; } }
+  .hr-seo { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--color-crema); max-width: 34rem; line-height: 1.6; }
+  .hr-seo span { width: 28px; height: 1px; background: var(--color-crema); flex: none; }
+  .hr-copy { display: grid; margin-top: 16px; }
+  .hr-text { grid-area: 1 / 1; pointer-events: none; }
+  .hr-text > * { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .hr-text.is-on { pointer-events: auto; }
+  .hr-text.is-on > * { opacity: 1; transform: none; }
+  .hr-text.is-on > :nth-child(2) { transition-delay: .12s; }
+  .hr-text.is-on > :nth-child(3) { transition-delay: .24s; }
+  .hr-place { display: flex; align-items: baseline; gap: 12px; font-family: var(--font-cta); font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--color-crema); }
+  .hr-place b { font-family: var(--font-display); font-weight: 400; font-size: 44px; letter-spacing: 0; line-height: .8; color: transparent; -webkit-text-stroke: 1px var(--color-crema); }
+  .hr-title { margin-top: 12px; font-family: var(--font-display); font-size: clamp(40px, 7vw, 104px); line-height: .98; font-weight: 400; max-width: 13ch; text-shadow: 0 6px 50px rgba(8,5,12,.45); }
+  .hr-sub { margin-top: 14px; max-width: 36rem; font-size: clamp(14.5px, 1.25vw, 17px); line-height: 1.6; color: rgba(255,255,255,.9); }
+  .hr-link { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; color: var(--color-crema); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+  .hr-form { margin-top: 26px; max-width: 1100px; }
+  @media (max-width: 899px) { .hr-form :global(.sf-promo) { display: none; } }
+  .hr-tabs { margin-top: 22px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .hr-tab { background: none; border: 0; padding: 6px 0 0; text-align: left; color: rgba(255,255,255,.7); cursor: pointer; font: inherit; }
+  .hr-tab.is-on, .hr-tab:hover { color: #fff; }
+  .hr-bar { display: block; height: 2px; background: rgba(239,225,195,.28); overflow: hidden; }
+  .hr-bar span { display: block; height: 100%; width: 0; background: var(--color-crema); }
+  .hr-tab.is-on .hr-bar span { animation: hr-fill var(--dur) linear forwards; }
+  .hr.is-paused .hr-tab.is-on .hr-bar span { animation-play-state: paused; }
+  .hr.is-static .hr-tab.is-on .hr-bar span { animation: none; width: 100%; }
+  @keyframes hr-fill { to { width: 100%; } }
+  .hr-tab-t { display: block; margin-top: 8px; font-family: var(--font-cta); font-size: 11px; font-weight: 500; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 899px) { .hr-tab-t { display: none; } .hr-tabs { gap: 6px; margin-top: 16px; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-reel]');
+  if (root) {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-reel-slide]'));
+    const texts = Array.from(root.querySelectorAll<HTMLElement>('[data-reel-text]'));
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-reel-tab]'));
+    const conn = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lite = !!(conn && (conn.saveData || /2g/.test(conn.effectiveType || '')));
+    const small = matchMedia('(max-width: 768px)').matches;
+    const DUR = 7000;
+    let cur = 0, timer = 0, paused = false;
+    if (reduce || lite) root.classList.add('is-static');
+
+    const load = (i: number) => {
+      if (reduce || lite) return;
+      const v = slides[i]?.querySelector('video');
+      if (v && !v.src) { v.src = small ? v.dataset.m! : v.dataset.d!; v.addEventListener('playing', () => v.classList.add('is-ready'), { once: true }); }
+    };
+    const go = (i: number) => {
+      const prev = cur; cur = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        s.classList.toggle('is-on', k === cur);
+        const v = s.querySelector('video')!;
+        if (k === cur) { load(k); v.currentTime = 0; v.play().catch(() => {}); } else if (k === prev) { setTimeout(() => v.pause(), 1200); }
+      });
+      texts.forEach((t, k) => { const on = k === cur; t.classList.toggle('is-on', on); t.setAttribute('aria-hidden', on ? 'false' : 'true'); t.querySelector('a')?.setAttribute('tabindex', on ? '0' : '-1'); });
+      tabs.forEach((t, k) => { t.classList.toggle('is-on', k === cur); t.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
+      load(cur + 1);
+      schedule();
+    };
+    const schedule = () => { clearTimeout(timer); if (!reduce && !paused) timer = window.setTimeout(() => go(cur + 1), DUR); };
+    tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+    // Pausa al interactuar con el buscador o al salir de pantalla
+    const form = root.querySelector('form');
+    form?.addEventListener('focusin', () => { paused = true; root.classList.add('is-paused'); clearTimeout(timer); });
+    form?.addEventListener('focusout', () => { paused = false; root.classList.remove('is-paused'); schedule(); });
+    new IntersectionObserver(([en]) => {
+      const v = slides[cur].querySelector('video')!;
+      if (en.isIntersecting) { v.play().catch(() => {}); schedule(); } else { v.pause(); clearTimeout(timer); }
+    }, { threshold: 0.2 }).observe(root);
+    load(0); load(1);
+    slides[0].querySelector('video')!.play().catch(() => {});
+    schedule();
+  }
+</script>

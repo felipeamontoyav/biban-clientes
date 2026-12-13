@@ -17,7 +17,7 @@ const dark = variant === 'compact';
   </label>
   <label class="sf-field">
     <span class="sf-label">Adultos</span>
-    <select class="sf-input" name="ad">{[1, 2, 3].map((n) => <option value={n} selected={n === 2}>{n}</option>)}</select>
+    <select class="sf-input" name="ad">{[1, 2].map((n) => <option value={n} selected={n === 2}>{n}</option>)}</select>
   </label>
   <label class="sf-field">
     <span class="sf-label">Niños</span>
@@ -33,6 +33,7 @@ const dark = variant === 'compact';
     </details>
   )}
   {variant === 'compact' && <input type="hidden" name="promo" value="" />}
+  {variant !== 'compact' && <p class="sf-occ">Máximo 2 adultos y 1 niño por habitación. ¿Son más? <a href="https://wa.me/573004747694?text=Hola%2C%20somos%20m%C3%A1s%20de%203%20personas%20y%20queremos%20reservar." target="_blank" rel="noopener" data-track="ocupacion">Escríbenos</a> y armamos tu reserva.</p>}
   <p class="sf-msg" data-sf-msg aria-live="polite"></p>
 </form>
 
@@ -45,6 +46,8 @@ const dark = variant === 'compact';
   .sf-btn { grid-column: 1 / -1; width: 100%; }
   .sf-promo { grid-column: 1 / -1; font-size: 12px; color: var(--color-azul); }
   .sf-promo summary { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; width: max-content; }
+  .sf-occ { grid-column: 1 / -1; font-size: 11.5px; color: rgba(30,21,41,.62); }
+  .sf-occ a { color: var(--color-amatista); text-decoration: underline; }
   .sf-msg { grid-column: 1 / -1; font-size: 12px; color: var(--color-amatista-2); min-height: 0; }
   .sf-msg:empty { display: none; }
 

@@ -48,17 +48,20 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
 
       <aside class="rm-buy" data-room-card data-slug={room.slug} data-name={room.name} data-smname={room.smName} data-uuid={room.roomTypeUuid} data-roomtype={room.roomType} data-rateplan={room.ratePlanId} data-ref={room.refPrice}>
         <span class="rc-badge rm-badge" data-rc-badge hidden></span>
+        <p class="rm-beds" data-rc-beds hidden></p>
         <p class="rm-buy-l" data-rc-label>Desde</p>
         <p class="rc-deal"><s class="rc-was" data-rc-was hidden></s><span class="rc-off" data-rc-off hidden></span></p>
         <p class="rm-buy-p"><span data-rc-price>{formatCOP(room.refPrice)}</span><small data-rc-unit> / noche</small></p>
         <p class="rc-save" data-rc-save hidden></p>
         <p class="rm-buy-n" data-rc-note>Elige fechas para ver el total exacto</p>
+        <p class="rc-pay" data-pay-short hidden></p>
         <button type="button" class="btn btn-outline text-amatista w-full mt-5" data-open-search>Cambiar fechas</button>
         <a href="/reservar" class="btn btn-primary w-full mt-2" data-book>Reservar esta habitación</a>
         <ul class="rm-buy-perks">
           <li><Icon name="star" size={16} /> Mejor precio garantizado</li>
           <li><Icon name="shield" size={16} /> Pago seguro en el motor oficial</li>
         </ul>
+        <div class="pay-box" data-pay hidden><p data-pay-text></p><ul class="pay-cards" data-pay-cards hidden></ul></div>
         <a href={waLink(`Hola, me interesa la ${room.name}.`)} target="_blank" rel="noopener" class="rm-wa" data-track={`habitacion-${room.slug}`}><Icon name="whatsapp" size={16} /> Preguntar por WhatsApp</a>
       </aside>
     </div>
@@ -113,5 +116,10 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
   .rc-was { font-size: 15px; color: rgba(30,21,41,.55); text-decoration: line-through; }
   .rc-off { background: var(--color-amatista-2); color: #fff; font-family: var(--font-cta); font-size: 11px; font-weight: 600; padding: 3px 7px; }
   .rc-save { margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--color-amatista-2); }
+  .rm-beds { font-size: 14px; font-weight: 600; color: var(--color-amatista); margin-bottom: 10px; }
+  .rc-pay { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--color-azul); }
+  .pay-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid #f0e7d6; font-size: 12.5px; line-height: 1.55; color: rgba(30,21,41,.78); }
+  .pay-cards { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pay-cards :global(li) { border: 1px solid #e3d6bb; padding: 3px 8px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; color: var(--color-tinta); }
   .rc-badge { background: var(--color-amatista); color: #fff; font-family: var(--font-cta); font-size: 11px; font-weight: 600; padding: 6px 10px; }
 </style>

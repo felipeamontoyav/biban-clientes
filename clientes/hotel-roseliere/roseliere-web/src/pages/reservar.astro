@@ -33,7 +33,13 @@ import { SITE, waLink } from '../data/site';
             <li><Icon name="pool" size={18} /> Piscina y dos rooftops</li>
             <li><Icon name="shield" size={18} /> Pago seguro en el motor oficial</li>
           </ul>
-          <p class="rs-box-note">Eliges tu habitación aquí y en el siguiente paso solo confirmas tus datos y pagas.</p>
+          <p class="rs-box-note">Eliges tu habitación aquí y en el siguiente paso solo confirmas tus datos.</p>
+          <div class="rs-pay" data-pay hidden>
+            <p class="rs-box-h2">Pago y garantía</p>
+            <p data-pay-text></p>
+            <p class="rs-box-h3">Tarjetas aceptadas para garantizar</p>
+            <ul class="rs-cards" data-pay-cards hidden></ul>
+          </div>
         </div>
         <div class="rs-box rs-help">
           <p class="rs-box-h">¿Dudas?</p>
@@ -78,5 +84,10 @@ import { SITE, waLink } from '../data/site';
   .rs-box li { display: flex; gap: 10px; align-items: center; }
   .rs-box li :global(svg) { color: var(--color-amatista); }
   .rs-box-note { margin-top: 16px; font-size: 12.5px; color: rgba(30,21,41,.72); line-height: 1.5; }
+  .rs-pay { margin-top: 18px; padding-top: 16px; border-top: 1px solid #d8c6a0; font-size: 13px; line-height: 1.55; }
+  .rs-box-h2 { font-family: var(--font-display); font-size: 18px; color: var(--color-amatista); margin-bottom: 6px; }
+  .rs-box-h3 { margin-top: 12px; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-azul); }
+  .rs-cards { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .rs-cards :global(li) { background: #fff; border: 1px solid #e3d6bb; padding: 4px 9px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; }
   .rs-help { background: #fff; border: 1px solid #ece1cb; font-size: 14px; }
 </style>
