@@ -31,6 +31,7 @@ const year = new Date().getFullYear();
     </nav>
     <div class="ft-col">
       <p class="ft-h">Hablemos</p>
+      <a href="/centro-de-ayuda" class="ft-help" data-track="footer-ayuda"><Icon name="shield" size={16} /> <span>Centro de ayuda</span></a>
       <a href={waLink('Hola, quiero consultar disponibilidad en Hotel Roseliere.')} target="_blank" rel="noopener" data-track="footer-reservas">WhatsApp Reservas<br /><b>{SITE.phones.reservas.display}</b></a>
       <a href={waLink('Hola, quiero cotizar un evento.', 'eventos')} target="_blank" rel="noopener" data-track="footer-eventos">WhatsApp Eventos<br /><b>{SITE.phones.eventos.display}</b></a>
       <div class="ft-social" aria-label="Síguenos">
@@ -51,7 +52,7 @@ const year = new Date().getFullYear();
     <p>© {year} Hotel Roseliere · {SITE.legalName} · NIT {SITE.nit} · RNT {SITE.rnt}</p>
     <nav aria-label="Legal">
       <a href="/legal/terminos-y-condiciones">Términos</a><a href="/legal/politica-de-privacidad">Privacidad</a>
-      <a href="/legal/cookies">Cookies</a><a href="/legal/cancelacion-y-reservas">Cancelación</a><a href="/legal/escnna">ESCNNA</a><a href="/legal/proteccion-contra-el-fraude">Protección contra el fraude</a>
+      <a href="/legal/cookies">Cookies</a><a href="/legal/cancelacion-y-reservas">Cancelación</a><a href="/centro-de-ayuda">Centro de ayuda</a><a href="/legal/escnna">ESCNNA</a><a href="/legal/proteccion-contra-el-fraude">Protección contra el fraude</a>
     </nav>
     <p class="ft-biban">Sitio por <a href="https://biban.co" target="_blank" rel="noopener">Biban</a></p>
   </div>
@@ -74,6 +75,8 @@ const year = new Date().getFullYear();
   .ft-social { display: flex; gap: 10px; margin-top: 8px; }
   .ft-social a { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(239,225,195,.35); color: var(--color-crema); transition: background .2s, color .2s, border-color .2s; }
   .ft-social a:hover { background: var(--color-crema); color: var(--color-tinta); border-color: var(--color-crema); }
+  .ft-help { display: inline-flex; align-items: center; gap: 8px; color: var(--color-crema); font-weight: 600; }
+  .ft-help:hover { color: #fff; }
   .ft-col b { color: #fff; font-weight: 500; }
   .ft-h { font-family: var(--font-cta); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--color-crema); margin-bottom: 4px; }
   .ft-pay { max-width: var(--maxw); margin: 48px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
