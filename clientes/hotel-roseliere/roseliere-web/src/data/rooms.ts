@@ -35,7 +35,7 @@ export const ROOMS: Room[] = [
     features: ['Jacuzzi', 'Zona de estar', ...BASE_FEATURES],
   },
   {
-    beds: '1 cama de 180 cm de ancho',
+    beds: '1 cama de 180 × 190 cm',
     slug: 'ejecutiva', name: 'Habitación Ejecutiva', smName: 'ejecutiva', roomTypeUuid: '', roomType: '442995', ratePlanId: '',
     m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 347600,
     cover: 'suite-01', gallery: ['suite-01', 'hab-detalle-03'],
