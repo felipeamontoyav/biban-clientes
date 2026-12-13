@@ -3,6 +3,8 @@
 > Revisado el 13 dic 2026: 213 imágenes de *Hotel Roseliere* (Biban), 238 archivos de *Videos_Hotel Roseliere 2025* (unidad compartida) y 65 de *Videos_Vértigo Rooftop 2025*. Códigos: D1 = carpeta Hotel Roseliere, D2 = Videos Hotel Roseliere 2025, D3 = Videos Vértigo Rooftop 2025. Se listan los mejores por espacio, en orden de preferencia.
 
 ## Reglas de uso
+- ⛔ **NO USAR el restaurante viejo del piso 6** (sillas turquesa, mesas blancas, piso de baldosa geométrica azul, muro verde, ventana redonda). Ya no representa el hotel. Vértigo es el piso 22 y el Sky Bar es el piso 21 al aire libre.
+- ⭐ Prioridad visual: tomas de dron del piso 21 (Sky Bar al aire libre) y la torre al atardecer.
 - Solo material real del hotel. Sin IA para inventar espacios; la IA solo para escalar a 4K o dar movimiento de cámara a fotos reales.
 - Las fotos de la carpeta 2025 (Presidencial, Delux, Zonas) vienen comprimidas por WhatsApp (30–80 KB): solo para miniaturas.
 - Las de mejor calidad: sesión de carruseles nov-2026 en D2 (10–28 MB) y boda en D3 (9–33 MB); habitaciones D1-60 a 63, 191, 192 (1–4 MB); piscina D1-79 a 82 (4–16 MB).
@@ -77,23 +79,12 @@
 - D1-79 · Piscina - personas - vertical - medio- · 16162 KB · `1o_QlWHtCXJcA23GoDYUWZTWYMfhpV9Eo`
 
 ## Sky Bar piso 21 (aire libre)
-- D1-132 · 38dc1995-b7cd-4405-b781-49229da853f8.j · 59 KB · `1CFgUYGXo1s_d67npsbKOmMiHKdIsosbt`
-- D1-167 · 38dc1995-b7cd-4405-b781-49229da853f8.j · 59 KB · `1WDNyB88EZEkgOkB8B2yNJJGhpFGCodm6`
-- D1-131 · 1cad8cd4-e753-4dfc-9bcc-c329ddaa07c2.j · 59 KB · `1F4pR8APwtZ_hy3KnxaZ2HjTrZ_pxpNph`
-- D1-166 · 1cad8cd4-e753-4dfc-9bcc-c329ddaa07c2.j · 59 KB · `1Y1dW__hIP5DfKLzTxi8X-3JfoH98yL8P`
 - D1-189 · vista_vertigo.jpg · 610 KB · `1Q_DpdC5e_Wc4_k03Xzjr58q6z7PxUVaX`
 
 ## Restaurante Vértigo piso 22
-- D1-127 · 499118859.jpg · 148 KB · `1DCsfIfUIc6ao4BDyQ2mWDLugCLz3mNgp`
-- D1-128 · 499118908.jpg · 122 KB · `1nvp79_dDA551m1nBDfrkSrEVxc6TfXpH`
-- D1-136 · 88a93ce8-561e-44a1-bd29-87f4c742d0fa.j · 62 KB · `1AFlcjwmwgzSPB1qzyp4wlJY4kMmV5Z9O`
-- D1-129 · 499119041.jpg · 72 KB · `1GBSwfTaz8ciip82gWeMZuQnGnHfY8UK5`
-- D1-233 · Facette vertical general.jpg · 95 KB · `1rpieX-1mWoZG1RQrmN2lJSgRZ-bP_ICc`
-- D1-234 · Facette vertical general@2x.jpg · 337 KB · `1Yqwfu2D1ByvBxMyj3nFK2C6CrIsX3MXM`
 - D1-86 · Social-Sunset-Parque-Caracolí-Florida · 531 KB · `1NesuVMYSTvC2n3UzYtNiF2ZbFBN18o3Q`
 - D1-180 · ambientes_vertigo.jpg · 396 KB · `1HGraeZcNjQHZrjU1c-8Feix8lPbXna0K`
 - D1-244 · Social-Sunset-Parque-Caracolí-Florida · 698 KB · `1-O2J5WXAZ2WWpwOY0Zuhs3sXkDKHsQOX`
-- D1-135 · 731b6de3-c79d-4ab5-89d3-5af59c4fbfbb.j · 80 KB · `1InqCcDu3SiX-I0XKSgkOSLSfgW-kLeCt`
 - D2-14 · DSC04069.jpg · 21 MB · `1zFCf-e48AUU1POkYOOrhL2YGHE5036Ic`
 - D2-15 · DSC04070.jpg · 20 MB · `1a3t7rLkEJOypGc5Xhr1TwKJiprBbqD8z`
 - D2-10 · DSC04034.jpg · 18 MB · `1tWp_PYOMqjGsrSnTMw_Yz_z9KRUTzO3K`
@@ -186,3 +177,16 @@
 - Coworking: no hay fotos claras del espacio.
 - Sky Bar de noche con gente (piso 21) en alta resolución.
 - Desayuno servido en Vértigo (piso 22) en alta.
+
+## Descartadas (restaurante viejo piso 6 — no usar)
+- D1-132 · 38dc1995-b7cd-4405-b781-49229da853f8.j · 59 KB · `1CFgUYGXo1s_d67npsbKOmMiHKdIsosbt`
+- D1-167 · 38dc1995-b7cd-4405-b781-49229da853f8.j · 59 KB · `1WDNyB88EZEkgOkB8B2yNJJGhpFGCodm6`
+- D1-131 · 1cad8cd4-e753-4dfc-9bcc-c329ddaa07c2.j · 59 KB · `1F4pR8APwtZ_hy3KnxaZ2HjTrZ_pxpNph`
+- D1-166 · 1cad8cd4-e753-4dfc-9bcc-c329ddaa07c2.j · 59 KB · `1Y1dW__hIP5DfKLzTxi8X-3JfoH98yL8P`
+- D1-127 · 499118859.jpg · 148 KB · `1DCsfIfUIc6ao4BDyQ2mWDLugCLz3mNgp`
+- D1-128 · 499118908.jpg · 122 KB · `1nvp79_dDA551m1nBDfrkSrEVxc6TfXpH`
+- D1-136 · 88a93ce8-561e-44a1-bd29-87f4c742d0fa.j · 62 KB · `1AFlcjwmwgzSPB1qzyp4wlJY4kMmV5Z9O`
+- D1-129 · 499119041.jpg · 72 KB · `1GBSwfTaz8ciip82gWeMZuQnGnHfY8UK5`
+- D1-233 · Facette vertical general.jpg · 95 KB · `1rpieX-1mWoZG1RQrmN2lJSgRZ-bP_ICc`
+- D1-234 · Facette vertical general@2x.jpg · 337 KB · `1Yqwfu2D1ByvBxMyj3nFK2C6CrIsX3MXM`
+- D1-135 · 731b6de3-c79d-4ab5-89d3-5af59c4fbfbb.j · 80 KB · `1InqCcDu3SiX-I0XKSgkOSLSfgW-kLeCt`

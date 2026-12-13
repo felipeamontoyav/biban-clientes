@@ -162,11 +162,6 @@
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162645_e4d40a20-d0b1-4165-ae41-2dad5c381740.png"
   },
   {
-   "nombre": "skybar-01",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162833_b3305d87-f93b-4496-b0ea-18c599943dbc.png"
-  },
-  {
    "nombre": "skybar-03",
    "origen": "higgsfield-4k",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162831_6d3d7cb5-e9b4-4458-a774-a93abe222b7b.png"
@@ -222,19 +217,19 @@
    "url": "https://drive.usercontent.google.com/download?id=13Z6iO-iePsmCH29SGAjd32PsyoaMhw35&export=download&confirm=t"
   },
   {
-   "nombre": "vertigo-04",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162804_35ae9bf2-eef1-4d68-b69f-a1f1533c51f0.png"
-  },
-  {
-   "nombre": "vertigo-05",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162651_28dd661d-40fe-4d4c-b735-6b7e60523b95.png"
-  },
-  {
    "nombre": "vertigo-06",
    "origen": "higgsfield-4k",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162650_2891a26a-413d-45cb-93f8-750fb2c1c3d3.png"
+  },
+  {
+   "nombre": "skybar-noche",
+   "origen": "higgsfield-noche-4k (recreación nocturna de la foto real del piso 21)",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_164703_f90b5f8f-725e-4ec0-ab5f-bb24e299f56b.png"
+  },
+  {
+   "nombre": "skybar-atardecer",
+   "origen": "higgsfield-4k",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_153503_89cca94d-3cde-4295-aa9b-d96db43b2a0b.png"
   }
  ],
  "videos": [

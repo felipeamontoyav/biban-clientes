@@ -26,13 +26,15 @@ jobs:
           ref: develop
 
       - name: Herramientas
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick webp jq
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick webp jq
+          pip install -q gdown
 
       - name: Fotos (webp 2560 / 1600 / 960 + jpg de respaldo)
         run: |
           set -e
           mkdir -p public/assets/media/fotos /tmp/src
-          jq -c '.fotos[]' scripts/medios.json | while read -r f; do
+          for f in $(jq -c '.fotos[]' scripts/medios.json | tr ' ' '\001'); do f=$(echo "$f" | tr '\001' ' ')
             n=$(echo "$f" | jq -r .nombre); u=$(echo "$f" | jq -r .url)
             if [ -f "public/assets/media/fotos/$n-1600.webp" ] && [ "${FORZAR:-0}" != "1" ]; then echo "= $n ya existe"; continue; fi
             echo "↓ $n"
@@ -50,12 +52,13 @@ jobs:
         run: |
           set -e
           mkdir -p public/assets/media/video /tmp/vid
-          jq -c '.videos[]' scripts/medios.json | while read -r v; do
+          for v in $(jq -c '.videos[]' scripts/medios.json); do
             n=$(echo "$v" | jq -r .nombre); id=$(echo "$v" | jq -r .drive_id)
             ini=$(echo "$v" | jq -r '.inicio // 2'); dur=$(echo "$v" | jq -r '.duracion // 10')
             if [ -f "public/assets/media/video/$n-1080.mp4" ] && [ "${FORZAR:-0}" != "1" ]; then echo "= $n ya existe"; continue; fi
             echo "↓ $n"
-            curl -sSL --retry 3 -o "/tmp/vid/$n.src" "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
+            gdown -q --fuzzy "https://drive.google.com/uc?id=$id" -O "/tmp/vid/$n.src"
+            ls -la "/tmp/vid/$n.src"
             ffmpeg -loglevel error -y -ss "$ini" -t "$dur" -i "/tmp/vid/$n.src" -an \
               -vf "scale=1920:-2:flags=lanczos,fps=30,format=yuv420p" \
               -c:v libx264 -preset slow -crf 24 -movflags +faststart "public/assets/media/video/$n-1080.mp4"
