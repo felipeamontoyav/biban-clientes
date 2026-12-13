@@ -59,6 +59,12 @@
 10. ¿Exportan las reservas desde SiteMinder (email/teléfono) para subirlas como audiencias y conversiones offline? (con la autorización de datos vigente)
 
 ## Decisiones tomadas (registro)
+- 13 dic 2026: Hero en video por espacios (Sky Bar 21, Vértigo 22, Habitaciones, Piscina 6, Spa 6, Salones), cada toma con su texto; se elimina el recorrido "piso por piso" con scroll fijo. Clips en `public/assets/media/hero/` (workflow roseliere-hero).
+- 13 dic 2026: Pago en el hotel; tarjeta solo como garantía (API: depositType null). Tarjetas aceptadas leídas de la API: Mastercard, Visa, American Express, Diners Club, Discover, JCB, UnionPay.
+- 13 dic 2026: Ocupación máxima por habitación 2 adultos + 1 niño en el buscador; grupos mayores → WhatsApp.
+- 13 dic 2026: Reseñas reales de Google (5★, extractos) + puntaje 4,6 · 574 reseñas. Actualizar cada trimestre.
+- 13 dic 2026: Existe **tarifa para miembros** en el motor (Google Hotels muestra "Tarifa para miembros. Ahorra un 3%"). Pendiente definir cómo comunicarla.
+- ⚠️ Camas según SiteMinder: Deluxe 1 Queen · Ejecutiva 1 doble · Suite 1 King · Twin Doble 2 sencillas · Twin Sencilla 2 sencillas. Confirmar Twin Doble con el hotel.
 - 13 dic 2026: Se muestra el **precio normal tachado, el % y el ahorro** solo con el descuento real que devuelve el motor (`breakdown` de la API: deal del hotel o código promocional). Hoy: deal de 12 % en todas las habitaciones desde 1 noche. Sigue prohibido tachar precios de OTAs.
 - 13 dic 2026: Las tarjetas muestran el **precio por noche sin impuestos** (`price.net`, igual al motor) y el **total de la estadía con impuestos** (`price.gross`).
 - 13 dic 2026: Se usa **Direct Booking API** (solo lectura) + **deep link** al motor de SiteMinder. El motor embebido se evalúa en la fase 6.
