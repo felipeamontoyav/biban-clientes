@@ -1,38 +1,77 @@
 ---
+// Portada de Roseliere Recomienda · Guía local: lo más reciente + todos los temas con contenido.
+// Un solo concepto: "Guía local" es la sección y "Roseliere Recomienda" la firma editorial. Nunca se muestran temas vacíos.
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { TOPICS } from '../../data/guide';
+import GuideHero from '../../components/guide/GuideHero.astro';
+import GuideNav from '../../components/guide/GuideNav.astro';
+import PostCard from '../../components/guide/PostCard.astro';
+import { GUIDE_IMG } from '../../data/guide';
+import { publishedPosts, topicsWithPosts, nArticulos } from '../../lib/guide';
+
+const posts = await publishedPosts();
+const topics = topicsWithPosts(posts);
+const [first, ...rest] = posts;
+const recent = rest.slice(0, 3);
 ---
-<Base title="Guía local de Bucaramanga y Floridablanca · Hotel Roseliere" description="Qué hacer, escapadas, dónde comer y guías prácticas de Bucaramanga y Floridablanca, escritas por el equipo de Hotel Roseliere." pageType="guide">
-  <section class="bg-amatista pb-14 pt-32 text-white lg:pt-40">
+<Base title="Guía local de Bucaramanga y Floridablanca · Roseliere Recomienda" description="Qué hacer, escapadas, dónde comer, negocios, salud y planes en pareja o en familia en Bucaramanga y Floridablanca, recomendados por Hotel Roseliere." pageType="guide">
+  <GuideHero title="Lo que sabemos de aquí" lead="Bucaramanga y Floridablanca contadas por quienes reciben viajeros todos los días: planes, rutas, tiempos reales y lo que les recomendamos a nuestros huéspedes." img={GUIDE_IMG} imgAlt="Ilustración de un mapa de la ciudad con teleférico, brújula, café y una amatista" meta={`${nArticulos(posts.length)} · ${topics.length} temas`}>
+    <a href="#temas" class="btn btn-primary mt-7">Explorar por tema</a>
+  </GuideHero>
+  <GuideNav topics={topics} current="inicio" total={posts.length} />
+
+  {first && (
+    <section class="sec">
+      <div class="wrap">
+        <div class="gl-head">
+          <div><p class="eyebrow text-amatista-2">Lo más reciente</p><h2 class="sec-title">Recién recomendado</h2></div>
+          <a href="/blog" class="link-arrow">Ver todos los artículos <Icon name="arrow" size={16} /></a>
+        </div>
+        <p class="mt-2 text-sm text-tinta/60" data-en-only data-noi18n hidden>Articles are available in Spanish.</p>
+        <div class="mt-8"><PostCard post={first} big eager /></div>
+        {recent.length > 0 && <div class="gl-grid mt-6">{recent.map((p) => <PostCard post={p} />)}</div>}
+      </div>
+    </section>
+  )}
+
+  <section id="temas" class="sec bg-papel">
     <div class="wrap">
-      <p class="eyebrow text-crema">Guía local</p>
-      <h1 class="mt-3 max-w-4xl text-[clamp(40px,6vw,84px)] font-normal leading-none">Lo que sabemos de aquí</h1>
-      <p class="mt-5 max-w-xl text-white/85">Bucaramanga y Floridablanca contadas por quienes reciben viajeros todos los días.</p>
-      <a href="/blog" class="btn btn-light mt-7">Leer Roseliere Recomienda</a>
-    </div>
-  </section>
-  <section class="sec">
-    <div class="wrap grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {TOPICS.map((t, i) => (
-        <a href={`/guia-local/${t.slug}`} class:list={['gi reveal', i === 0 && 'lg:col-span-2']}>
-          <span class="gi-img"><img src={t.img} alt="" loading="lazy" decoding="async" /></span>
-          <span class="gi-k">{t.name}</span>
-          <span class="gi-t">{t.title}</span>
-          <span class="gi-go">Leer la guía <Icon name="arrow" size={16} /></span>
-        </a>
-      ))}
+      <p class="eyebrow text-amatista-2">Por tema</p>
+      <h2 class="sec-title">¿Qué tipo de viaje estás planeando?</h2>
+      <div class="gl-topics mt-10">
+        {topics.map((t) => (
+          <a href={`/guia-local/${t.slug}`} class="gt">
+            <span class="gt-img"><img src={t.img} alt={t.imgAlt} width="1200" height="800" loading="lazy" decoding="async" /></span>
+            <span class="gt-body">
+              <span class="gt-k"><span>{t.name}</span> · <span data-noi18n>{t.count}</span> <span>{t.count === 1 ? 'artículo' : 'artículos'}</span></span>
+              <span class="gt-t">{t.title}</span>
+              <span class="gt-x">{t.lead}</span>
+              <span class="gt-go">Ver la guía <Icon name="arrow" size={16} /></span>
+            </span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
   <CtaBand />
 </Base>
 <style>
-  .gi { display: block; }
-  .gi-img { display: block; aspect-ratio: 3/2; overflow: hidden; background: var(--color-crema); }
-  .gi-img img { width: 100%; height: 100%; object-fit: cover; max-width: none; transition: transform 1.2s; }
-  .gi:hover .gi-img img { transform: scale(1.05); }
-  .gi-k { display: block; margin-top: 16px; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--color-amatista-2); }
-  .gi-t { display: block; margin-top: 6px; font-family: var(--font-display); font-size: 26px; line-height: 1.15; color: var(--color-tinta); }
-  .gi-go { margin-top: 10px; display: inline-flex; gap: 6px; align-items: center; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-amatista); }
+  .gl-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+  .gl-head .link-arrow { margin-top: 0; }
+  .gl-grid { display: grid; gap: 24px; }
+  @media (min-width: 700px) { .gl-grid { grid-template-columns: repeat(3, 1fr); } }
+  .gl-topics { display: grid; gap: 24px; }
+  @media (min-width: 640px) { .gl-topics { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .gl-topics { grid-template-columns: repeat(3, 1fr); } }
+  .gt { display: flex; flex-direction: column; background: #fff; border: 1px solid #ece1cb; transition: border-color .25s; }
+  .gt:hover { border-color: var(--color-amatista); }
+  .gt-img { display: block; aspect-ratio: 3/2; overflow: hidden; background: var(--color-crema); }
+  .gt-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s; }
+  .gt:hover .gt-img img { transform: scale(1.04); }
+  .gt-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+  .gt-k { font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-amatista-2); }
+  .gt-t { margin-top: 6px; font-family: var(--font-display); font-size: 23px; line-height: 1.2; color: var(--color-tinta); }
+  .gt-x { margin-top: 8px; font-size: 14px; line-height: 1.55; color: rgba(30,21,41,.7); }
+  .gt-go { margin-top: auto; padding-top: 14px; display: inline-flex; gap: 6px; align-items: center; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-amatista); }
 </style>

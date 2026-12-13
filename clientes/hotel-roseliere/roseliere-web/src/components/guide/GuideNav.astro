@@ -1,0 +1,33 @@
+---
+// Barra de temas común de la Guía local: inicio, todos los artículos y cada tema con contenido (enlaces reales, buenos para SEO).
+// Se queda pegada bajo el encabezado al hacer scroll y en celular se desliza horizontalmente.
+import type { Topic } from '../../data/guide';
+interface Props { topics: (Topic & { count: number })[]; current: string; total: number }
+const { topics, current, total } = Astro.props;
+---
+<nav class="gn" aria-label="Temas de la guía">
+  <div class="wrap gn-in">
+    <a href="/guia-local" class:list={['gn-a', current === 'inicio' && 'is-on']} aria-current={current === 'inicio' ? 'page' : undefined}>Inicio</a>
+    <a href="/blog" class:list={['gn-a', current === 'todos' && 'is-on']} aria-current={current === 'todos' ? 'page' : undefined}><span>Todos</span> <span data-noi18n>{total}</span></a>
+    <span class="gn-sep" aria-hidden="true"></span>
+    {topics.map((t) => (
+      <a href={`/guia-local/${t.slug}`} class:list={['gn-a', current === t.slug && 'is-on']} aria-current={current === t.slug ? 'page' : undefined}><span class="gn-l">{t.name}</span> <span data-noi18n>{t.count}</span></a>
+    ))}
+  </div>
+</nav>
+<script>
+  // Lleva a la vista el tema activo cuando la barra se desliza (celular).
+  const on = document.querySelector<HTMLElement>('.gn .is-on');
+  on?.parentElement && on.offsetLeft > on.parentElement.clientWidth - 80 && (on.parentElement.scrollLeft = on.offsetLeft - 24);
+</script>
+<style>
+  .gn { background: #fff; border-bottom: 1px solid #ece1cb; }
+  .gn-in { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; padding-top: 12px; padding-bottom: 12px; }
+  .gn-in::-webkit-scrollbar { display: none; }
+  .gn-a { flex: none; font-family: var(--font-cta); font-size: 12.5px; font-weight: 600; color: var(--color-amatista); border: 1px solid transparent; padding: 7px 12px; white-space: nowrap; transition: border-color .2s, background .2s; }
+  .gn-a span + span { font-weight: 500; color: var(--color-azul); margin-left: 2px; }
+  .gn-a:hover { border-color: #cdbfa3; }
+  .gn-a.is-on { background: var(--color-amatista); color: #fff; }
+  .gn-a.is-on span + span { color: var(--color-celeste); }
+  .gn-sep { flex: none; width: 1px; height: 20px; background: #e3d6bb; margin: 0 4px; }
+</style>

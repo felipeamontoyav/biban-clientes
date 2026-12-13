@@ -1,10 +1,12 @@
 # Roseliere Recomienda · cola de publicación diaria
 
-> La tarea programada «Roseliere Recomienda · artículo diario» toma **el primer tema sin marcar** de la tabla, lo escribe,
+> La tarea programada «Roseliere Recomienda · artículo diario» toma **el primer tema sin marcar** (ignora los marcados [x]) de la tabla, lo escribe,
 > lo ilustra, lo publica en staging y lo marca con `[x]` y la fecha. Felipe o Claude pueden reordenar, agregar o quitar temas aquí.
 > Los artículos viven en `roseliere-web/src/content/blog/<tema>/<slug>.md` y las ilustraciones en `src/content/blog-imagenes.json`.
 
 ## Reglas obligatorias (no negociables)
+
+0. **Guía local = Roseliere Recomienda: una sola sección.** Cada tema solo aparece cuando tiene artículos (no hay "próximos"). La ilustración de cada tema vive en `blog-imagenes.json` como `tema-<slug>`; un tema nuevo necesita su ilustración y su entrada en `src/data/guide.ts`.
 
 1. **Cero datos inventados.** Cada precio, horario, distancia, fecha o cifra sale de una fuente consultada ese día (WebSearch/WebFetch),
    va en `fuentes:` y se redacta con su fecha ("a diciembre de 2026"). Si un dato no se puede verificar, **no se publica**: se omite o
@@ -38,8 +40,8 @@
 
 | Estado | Tema | Título de trabajo | Keyword objetivo (vol./mes CO) | Enlaza a |
 |---|---|---|---|---|
-| [ ] | noticias | Navidad 2026 en Bucaramanga y Floridablanca: alumbrados, ferias y planes hasta el 11 de enero | alumbrados bucaramanga | /guia-local/familias, /reservar |
-| [ ] | bienestar | Spa en Bucaramanga: cómo elegir un ritual y qué preguntar antes de reservar | spa bucaramanga (1.900) | /spa |
+| [x] 2026-12-13 | noticias | Navidad 2026 en Bucaramanga y Floridablanca: alumbrados, ferias y planes hasta el 11 de enero | alumbrados bucaramanga | /guia-local/familias, /reservar |
+| [x] 2026-12-13 | bienestar | Spa en Bucaramanga: cómo elegir un ritual y qué preguntar antes de reservar | spa bucaramanga (1.900) | /spa |
 | [ ] | que-hacer | Jardín Botánico Eloy Valenzuela: guía para visitarlo (y ver perezosos) | jardín botánico eloy valenzuela (720) | /guia-local/que-hacer |
 | [ ] | viajero | Clima en Bucaramanga mes a mes: la mejor época para viajar | clima bucaramanga (33.100) | /reservar |
 | [ ] | que-hacer | Parapente en Bucaramanga: cómo es el vuelo, mejores horas y qué llevar | parapente bucaramanga (720) | /guia-local/que-hacer |
@@ -73,3 +75,5 @@
 | 2026-12-13 | escapadas/canon-del-chicamocha-desde-floridablanca |
 | 2026-12-13 | escapadas/barichara-desde-bucaramanga-en-un-dia |
 | 2026-12-13 | gastronomia/hormigas-culonas-y-comida-santandereana |
+| 2026-12-13 | noticias/navidad-en-bucaramanga-y-floridablanca |
+| 2026-12-13 | bienestar/spa-en-bucaramanga-como-elegir-masaje |

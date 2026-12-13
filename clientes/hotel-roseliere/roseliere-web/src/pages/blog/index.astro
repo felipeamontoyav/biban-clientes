@@ -1,71 +1,34 @@
 ---
-// Blog: todos los artículos de la Guía local, del más reciente al más antiguo, con filtro por tema (sin recargar).
+// Roseliere Recomienda · todos los artículos de la Guía local, del más reciente al más antiguo.
+// Misma cabecera, barra de temas y tarjetas que la portada de la guía y las páginas de cada tema.
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { getCollection } from 'astro:content';
-import { TOPICS } from '../../data/guide';
+import GuideHero from '../../components/guide/GuideHero.astro';
+import GuideNav from '../../components/guide/GuideNav.astro';
+import PostCard from '../../components/guide/PostCard.astro';
+import { publishedPosts, topicsWithPosts, nArticulos, postHref } from '../../lib/guide';
 
-const posts = (await getCollection('blog')).filter((p) => !p.data.borrador).sort((a, b) => +b.data.publicado - +a.data.publicado || Number(b.data.destacado) - Number(a.data.destacado));
-const temas = TOPICS.filter((t) => posts.some((p) => p.data.tema === t.slug));
-const fecha = (x: Date) => x.toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const posts = await publishedPosts();
+const topics = topicsWithPosts(posts);
+const hero = posts[0];
 const schema = [{
   '@context': 'https://schema.org', '@type': 'Blog', name: 'Roseliere Recomienda · Guía local de Bucaramanga y Floridablanca',
   url: new URL('/blog', Astro.site).toString(), inLanguage: 'es-CO',
-  blogPost: posts.slice(0, 20).map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: new URL(`/guia-local/${p.data.tema}/${p.id.split('/').pop()}`, Astro.site).toString(), datePublished: p.data.publicado.toISOString() })),
+  blogPost: posts.slice(0, 20).map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: new URL(postHref(p), Astro.site).toString(), datePublished: p.data.publicado.toISOString() })),
 }];
 ---
-<Base title="Roseliere Recomienda: turismo en Bucaramanga y Floridablanca" description="Qué hacer, escapadas, gastronomía, negocios, salud y planes en pareja o en familia en Bucaramanga y Floridablanca, contados por un hotel local." pageType="blog_index" schema={schema}>
-  <section class="bg-amatista pb-12 pt-32 text-white lg:pt-40">
-    <div class="wrap">
-      <p class="eyebrow text-crema">Roseliere Recomienda · Guía local</p>
-      <h1 class="mt-3 max-w-4xl text-[clamp(40px,6vw,84px)] font-normal leading-none">Historias de Santander, contadas desde Floridablanca</h1>
-      <p class="mt-5 max-w-xl text-white/85">Planes, rutas y datos prácticos del área metropolitana de Bucaramanga, escritos por quienes reciben viajeros todos los días.</p>
-    </div>
-  </section>
+<Base title="Roseliere Recomienda: todos los artículos de la Guía local" description="Todos los artículos de Roseliere Recomienda: qué hacer, escapadas, gastronomía, negocios, salud y planes en pareja o en familia en Bucaramanga y Floridablanca." pageType="blog_index" schema={schema}>
+  <GuideHero title="Todos los artículos" lead="Planes, rutas y datos prácticos del área metropolitana de Bucaramanga, del más reciente al más antiguo." img={hero?.data.imagen || '/assets/blog/tema-guia.webp'} imgAlt={hero?.data.imagenAlt || ''} crumbs={[{ label: 'Guía local', href: '/guia-local' }, { label: 'Todos los artículos' }]} meta={`${nArticulos(posts.length)} · ${topics.length} temas`} />
+  <GuideNav topics={topics} current="todos" total={posts.length} />
   <section class="sec">
-    <div class="wrap">
-      <div class="bl-chips" role="group" aria-label="Filtrar por tema">
-        <button type="button" class="bl-chip is-on" data-f="">Todos</button>
-        {temas.map((t) => <button type="button" class="bl-chip" data-f={t.slug}>{t.name}</button>)}
-      </div>
-      <div class="bl-grid">
-        {posts.map((p, i) => (
-          <a href={`/guia-local/${p.data.tema}/${p.id.split('/').pop()}`} class:list={['bl-card', i === 0 && 'bl-first']} data-tema={p.data.tema}>
-            <span class="bl-img"><img src={p.data.imagen} alt={p.data.imagenAlt} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" /></span>
-            <span class="bl-k">{TOPICS.find((t) => t.slug === p.data.tema)?.name} · {fecha(p.data.publicado)}</span>
-            <span class="bl-t">{p.data.title}</span>
-            <span class="bl-x">{p.data.description}</span>
-          </a>
-        ))}
-      </div>
+    <div class="wrap bl-grid">
+      {posts.map((p, i) => <PostCard post={p} eager={i < 3} />)}
     </div>
   </section>
   <CtaBand />
 </Base>
-
-<script>
-  const chips = document.querySelectorAll<HTMLButtonElement>('.bl-chip');
-  chips.forEach((c) => c.addEventListener('click', () => {
-    chips.forEach((x) => x.classList.toggle('is-on', x === c));
-    document.querySelectorAll<HTMLElement>('.bl-card').forEach((a) => { a.hidden = !!c.dataset.f && a.dataset.tema !== c.dataset.f; });
-  }));
-</script>
-
 <style>
-  .bl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
-  .bl-chip { font-family: var(--font-cta); font-size: 12.5px; font-weight: 600; color: var(--color-amatista); background: #fff; border: 1px solid #cdbfa3; padding: 8px 14px; cursor: pointer; }
-  .bl-chip:hover { border-color: var(--color-amatista); }
-  .bl-chip.is-on { background: var(--color-amatista); border-color: var(--color-amatista); color: #fff; }
-  .bl-grid { display: grid; gap: 26px; }
+  .bl-grid { display: grid; gap: 24px; }
   @media (min-width: 700px) { .bl-grid { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1100px) { .bl-grid { grid-template-columns: repeat(3, 1fr); } .bl-first { grid-column: span 2; } }
-  .bl-card { display: block; background: #fff; border: 1px solid #ece1cb; }
-  .bl-card[hidden] { display: none; }
-  .bl-img { display: block; aspect-ratio: 3/2; overflow: hidden; background: var(--color-crema); }
-  .bl-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
-  .bl-card:hover .bl-img img { transform: scale(1.04); }
-  .bl-k { display: block; padding: 16px 20px 0; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-amatista-2); }
-  .bl-t { display: block; padding: 6px 20px 0; font-family: var(--font-display); font-size: 23px; line-height: 1.22; color: var(--color-tinta); }
-  .bl-first .bl-t { font-size: 30px; }
-  .bl-x { display: block; padding: 8px 20px 22px; font-size: 14px; line-height: 1.55; color: rgba(30,21,41,.7); }
+  @media (min-width: 1100px) { .bl-grid { grid-template-columns: repeat(3, 1fr); } }
 </style>

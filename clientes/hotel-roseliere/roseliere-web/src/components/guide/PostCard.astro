@@ -1,0 +1,36 @@
+---
+// Tarjeta de artículo de Roseliere Recomienda (misma en portada de la guía, temas, listado y "Sigue leyendo").
+import { postHref, topicName, fechaCorta, minutosLectura, type Post } from '../../lib/guide';
+interface Props { post: Post; big?: boolean; showTema?: boolean; eager?: boolean }
+const { post: p, big = false, showTema = true, eager = false } = Astro.props;
+---
+<a href={postHref(p)} class:list={['pc', big && 'pc-big']} data-tema={p.data.tema} data-noi18n>
+  <span class="pc-img"><img src={p.data.imagen} alt={p.data.imagenAlt} width="1200" height="800" loading={eager ? 'eager' : 'lazy'} decoding="async" /></span>
+  <span class="pc-body">
+    <span class="pc-k">{showTema && <>{topicName(p.data.tema)} · </>}{minutosLectura(p)} min de lectura</span>
+    <span class="pc-t">{p.data.title}</span>
+    <span class="pc-x">{p.data.description}</span>
+    <span class="pc-d">{fechaCorta(p.data.publicado)}</span>
+  </span>
+</a>
+<style>
+  .pc { display: flex; flex-direction: column; background: #fff; border: 1px solid #ece1cb; height: 100%; transition: border-color .25s; }
+  .pc:hover { border-color: var(--color-amatista); }
+  .pc:focus-visible { outline: 2px solid var(--color-amatista); outline-offset: 3px; }
+  .pc-img { display: block; aspect-ratio: 3/2; overflow: hidden; background: var(--color-crema); }
+  .pc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+  .pc:hover .pc-img img { transform: scale(1.04); }
+  .pc-body { display: flex; flex-direction: column; flex: 1; padding: 16px 20px 18px; }
+  .pc-k { font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-amatista-2); }
+  .pc-t { margin-top: 6px; font-family: var(--font-display); font-size: 22px; line-height: 1.22; color: var(--color-tinta); }
+  .pc-x { margin-top: 8px; font-size: 14px; line-height: 1.55; color: rgba(30,21,41,.7); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pc-d { margin-top: auto; padding-top: 14px; font-size: 12px; color: var(--color-azul); }
+  @media (min-width: 1024px) {
+    .pc-big { display: grid; grid-template-columns: 1.25fr 1fr; }
+    .pc-big .pc-img { aspect-ratio: auto; min-height: 100%; }
+    .pc-big .pc-body { padding: 32px 34px; justify-content: center; }
+    .pc-big .pc-t { font-size: 34px; line-height: 1.12; }
+    .pc-big .pc-x { font-size: 15.5px; -webkit-line-clamp: 4; }
+    .pc-big .pc-d { margin-top: 18px; }
+  }
+</style>
