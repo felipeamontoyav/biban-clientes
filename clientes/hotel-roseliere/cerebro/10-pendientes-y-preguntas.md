@@ -95,3 +95,5 @@
 - Edades (iguales a SiteMinder, decisión de Felipe 13 dic): adultos 13+, niños 2–12, bebés < 2. Antes el centro de ayuda decía 11 años; se corrigió en el selector, el centro de ayuda y los términos.
 - El hotel sí tiene cunas: el selector invita a pedirla (WhatsApp o «petición especial»). Pendiente: cantidad de cunas y si tienen costo.
 - Selector propio del motor (direct-book.com): con un bebé, a veces bloquea agregar adultos o niños, porque calcula el límite de 3 contando al bebé y no siempre lo recalcula. El motor sí reserva 2A+1N+1 bebé cuando llega desde nuestro enlace. Nuestro formulario no tiene ese problema.
+- 13 dic (verificado en el checkout): la Deluxe ya admite 3 huéspedes (2A+1N y 1A+2N) y todas las habitaciones admiten hasta 2 bebés. Se quitó el bloqueo fijo de la Deluxe en quote.php y el selector permite 2 bebés.
+- Niño adicional: Felipe lo cambió a 50.000 en las tarifas de «Oferta por tiempo limitado». En el momento de la verificación, el motor seguía cobrando 35.200 (40.000 − 12 %). Las tarifas de «Tarifa Estandar» siguen en 40.000 y conviene alinearlas. El sitio toma el valor del motor, sin cambios de código.
