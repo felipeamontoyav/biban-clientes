@@ -104,8 +104,8 @@ $quotes = cached("$cacheDir/q_" . md5($q) . '.json', 120, fn() => sm_get("$base/
 if ($quotes === null) out(502, ['fallback' => true]);
 
 // ---------- Huésped adicional (SiteMinder «Planes tarifarios», verificado 13 dic 2026) ----------
-// Huéspedes incluidos: 2 · adulto adicional $80.000 · niño adicional $40.000 por noche, en ambas tarifas directas.
-// En la tarifa con descuento el 12 % también se aplica al adicional (p. ej. niño: 40.000 × 0,88 = 35.200).
+// Huéspedes incluidos: 2; los cargos por adulto y niño adicional los define SiteMinder (no se fijan en el sitio).
+// En la tarifa con descuento, el descuento también se aplica al adicional.
 // Se calcula el valor real: precio con esta ocupación − precio de la MISMA tarifa para 2 adultos (sin impuestos, por noche).
 $baseByRate = [];
 if ($ad + $ch > 2) {
@@ -132,12 +132,25 @@ $RATE_MAX2 = [ // tarifas con descuento que solo admiten 2 huéspedes
   '34d00676-1f4c-4c72-877d-8135e915df30', // Twin Sencilla
 ];
 $occupancyOnline = !($ad > 2 || $ch > 1 || $occ > 3);
-$allowed = function (array $qt) use ($occ, $occupancyOnline, $RT_DELUXE, $RATE_MAX2): bool {
-  if (!$occupancyOnline) return false;
-  if ($occ <= 2) return true;
+$allowedFor = function (array $qt, int $o) use ($RT_DELUXE, $RATE_MAX2): bool {
+  if ($o <= 2) return true;
   if (($qt['roomTypeUuid'] ?? '') === $RT_DELUXE) return false;
   return !in_array($qt['roomRateUuid'] ?? '', $RATE_MAX2, true);
 };
+$allowed = fn(array $qt): bool => $occupancyOnline && $allowedFor($qt, $occ);
+
+// ---------- Precio con 1 niño (en vivo, sin valores fijos) ----------
+// Para 2 huéspedes se informa cuánto cuesta cada habitación con 1 niño (2 adultos + 1 niño), con la tarifa que el
+// motor acepta para 3 huéspedes. Así el valor sigue siempre lo que esté parametrizado en SiteMinder.
+$withChild = []; // roomTypeUuid → precio por noche (sin impuestos) con 2 adultos + 1 niño
+if ($occ <= 2) {
+  $qKid = http_build_query(['checkIn' => $in, 'checkOut' => $outD, 'adults' => 2, 'children' => 1]);
+  foreach ((cached("$cacheDir/q_" . md5($qKid) . '.json', 120, fn() => sm_get("$base/quotes?$qKid", $key)) ?? []) as $x) {
+    if ((int)($x['availability'] ?? 0) < 1 || !$allowedFor($x, 3)) continue;
+    $t = $x['roomTypeUuid'] ?? ''; $n = (float)($x['price']['net'] ?? 0) / max(1, $nights);
+    if ($t !== '' && $n > 0 && (!isset($withChild[$t]) || $n < $withChild[$t])) $withChild[$t] = round($n, 2);
+  }
+}
 
 // Una fila por tipo de habitación con la tarifa más baja que el motor acepta para esta ocupación
 $rooms = [];
@@ -172,7 +185,7 @@ foreach ($quotes as $qt) {
       'beds' => $bedsMap[$t] ?? '',
       // Valor real del huésped adicional por noche (sin impuestos), con el descuento de la tarifa si aplica
       'extraGuest' => (isset($baseByRate[$qt['roomRateUuid'] ?? '']) && (float)($qt['price']['net'] ?? 0) > $baseByRate[$qt['roomRateUuid']]) ? round(((float)$qt['price']['net'] - $baseByRate[$qt['roomRateUuid']]) / max(1, $nights), 2) : 0,
-      'extraChildFee' => 40000, 'extraAdultFee' => 80000, // tarifa parametrizada en SiteMinder, por noche
+      'withChild' => $withChild[$t] ?? null, // precio por noche con 2 adultos + 1 niño (null: no admite 3 huéspedes)
       'depositType' => $qt['depositType'] ?? null,     // null = sin depósito (paga en el hotel)
       'depositAmount' => $qt['depositAmount'] ?? null,
       'pct' => ($disc + $promoDisc) > 0 ? (int)round(100 * ($disc + $promoDisc) / (((float)($qt['price']['net'] ?? $gross)) + $disc + $promoDisc)) : 0,
