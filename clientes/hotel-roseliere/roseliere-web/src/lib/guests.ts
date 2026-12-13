@@ -55,9 +55,9 @@ function render() {
     <div class="gp-rooms">${rs.map((r, i) => `
       <div class="gp-room">
         <div class="gp-head"><span>${T('Habitación', 'Room')} ${i + 1}</span>${rs.length > 1 ? `<button type="button" data-gp-del="${i}">${T('Quitar', 'Remove')}</button>` : ''}</div>
-        ${stepper(i, 'ad', T('Adultos', 'Adults'), T('Desde 11 años', 'Age 11+'), r.ad, 1, Math.min(2, 3 - r.ch))}
-        ${stepper(i, 'ch', T('Niños', 'Children'), T('Menores de 11 años', 'Under 11'), r.ch, 0, Math.min(2, 3 - r.ad))}
-        ${stepper(i, 'inf', T('Bebés', 'Infants'), T('Sin costo · tenemos cunas', 'Free of charge · cribs available'), r.inf, 0, 1)}
+        ${stepper(i, 'ad', T('Adultos', 'Adults'), T('13 años o más', 'Age 13+'), r.ad, 1, Math.min(2, 3 - r.ch))}
+        ${stepper(i, 'ch', T('Niños', 'Children'), T('Entre 2 y 12 años', 'Ages 2 to 12'), r.ch, 0, Math.min(2, 3 - r.ad))}
+        ${stepper(i, 'inf', T('Bebés', 'Infants'), T('Menos de 2 años · sin costo · tenemos cunas', 'Under 2 · free of charge · cribs available'), r.inf, 0, 1)}
         ${r.inf ? `<p class="gp-crib">${T('¿Necesitas cuna?', 'Need a crib?')} <a href="${WA + encodeURIComponent(T(`Hola, voy a reservar con un bebé y quisiera pedir una cuna para la habitación ${i + 1}.`, `Hi, I am booking with an infant and would like to request a crib for room ${i + 1}.`))}" target="_blank" rel="noopener" data-track="cuna">${T('Pídela por WhatsApp', 'Request it on WhatsApp')}</a> ${T('o escríbelo en «petición especial» al reservar.', 'or add it under “special request” when booking.')}</p>` : ''}
       </div>`).join('')}
     </div>

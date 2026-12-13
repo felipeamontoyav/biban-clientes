@@ -92,3 +92,6 @@
 - El enlace al motor lleva `items[0..n]`, cada uno con su `rateId`. Abre directo en «Sus datos» con todas las habitaciones.
 - En la URL del sitio la ocupación va en `r=2-0-0,1-2-1` (adultos-niños-bebés por habitación). Si se piden 2 o más habitaciones, solo aparecen los tipos de habitación que admiten todas las ocupaciones y tienen cupo para todas.
 - Limitación: todas las habitaciones de una reserva deben ser del mismo tipo. Para combinar tipos distintos, el huésped lo hace en el motor o por WhatsApp.
+- Edades (iguales a SiteMinder, decisión de Felipe 13 dic): adultos 13+, niños 2–12, bebés < 2. Antes el centro de ayuda decía 11 años; se corrigió en el selector, el centro de ayuda y los términos.
+- El hotel sí tiene cunas: el selector invita a pedirla (WhatsApp o «petición especial»). Pendiente: cantidad de cunas y si tienen costo.
+- Selector propio del motor (direct-book.com): con un bebé, a veces bloquea agregar adultos o niños, porque calcula el límite de 3 contando al bebé y no siempre lo recalcula. El motor sí reserva 2A+1N+1 bebé cuando llega desde nuestro enlace. Nuestro formulario no tiene ese problema.
