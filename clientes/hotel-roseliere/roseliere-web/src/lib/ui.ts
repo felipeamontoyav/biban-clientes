@@ -183,7 +183,8 @@ async function priceCards(chosen: Stay | null) {
     const was = c.querySelector<HTMLElement>('[data-rc-was]'), off = c.querySelector<HTMLElement>('[data-rc-off]'), save = c.querySelector<HTMLElement>('[data-rc-save]');
     [was, off, save].forEach((el) => { if (el) el.hidden = true; });
     const btn = c.querySelector<HTMLElement>('[data-book]')!;
-    c.classList.remove('is-soldout'); badge.hidden = true;
+    c.classList.remove('is-soldout', 'is-occ'); badge.hidden = true;
+    if (c.matches('.rc')) c.hidden = false;
     const bedsEl = c.querySelector<HTMLElement>('[data-rc-beds]');
     if (bedsEl && (d.beds || live?.beds)) { bedsEl.textContent = d.beds ? (EN ? (d.bedsEn || d.beds) : d.beds.charAt(0).toUpperCase() + d.beds.slice(1)) : (EN ? bedsEn(live!.beds!) : bedsEs(live!.beds!)); bedsEl.hidden = false; }
     if (live && live.available > 0) {
@@ -212,6 +213,14 @@ async function priceCards(chosen: Stay | null) {
       if (!implicit && live.available <= 3) { badge.textContent = L(`Quedan ${live.available} para tus fechas`, `Only ${live.available} left for your dates`); badge.hidden = false; }
       btn.textContent = L('Reservar esta habitación', 'Book this room');
       shown.push({ item_id: d.slug, item_name: d.name, price: live.total, index: i });
+    } else if (LIVE && !live && !implicit && stay.ad + stay.ch > 2) {
+      // El motor no acepta esta ocupación en esta habitación (p. ej. Deluxe: máx. 2 huéspedes)
+      if (c.matches('.rc')) { c.hidden = true; return; } // en listados solo se muestran las que sí la aceptan
+      c.classList.add('is-occ');
+      label.textContent = L('No disponible para 3 huéspedes', 'Not available for 3 guests'); price.textContent = '—'; unit.textContent = '';
+      note.textContent = L('Esta habitación admite máximo 2 huéspedes. Para 2 adultos y 1 niño elige la Twin Doble, Twin Sencilla, Ejecutiva o Suite Presidencial.', 'This room takes up to 2 guests. For 2 adults and 1 child choose the Twin Double, Twin Single, Executive or Presidential Suite.');
+      btn.textContent = L('Ver habitaciones para 3', 'See rooms for 3');
+      btn.setAttribute('href', P('/reservar') + '?' + stayQuery(stay)); btn.removeAttribute('data-book');
     } else if (live && live.available === 0 && !implicit) {
       c.classList.add('is-soldout');
       label.textContent = L('Sin disponibilidad', 'Not available'); price.textContent = '—'; unit.textContent = '';
