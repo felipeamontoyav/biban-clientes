@@ -1,263 +1,254 @@
 ---
+// Inicio · "Booking de un solo hotel": Habitaciones + Espacios, buscador siempre a mano.
+// Orden aprobado (Docs "Roseliere · Arquitectura y experiencia del nuevo sitio", 13 dic 2026).
 import Base from '../layouts/Base.astro';
-import Pass from '../components/Pass.astro';
-import FloorsStory from '../components/FloorsStory.astro';
-import RoomDive from '../components/RoomDive.astro';
+import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, INCLUDED, waLink } from '../data/site';
-import { MEDIA } from '../data/media';
-import { ROOMS, formatCOP } from '../data/rooms';
-import { PLANS, NEARBY } from '../data/plans';
+import SearchForm from '../components/SearchForm.astro';
+import Included from '../components/Included.astro';
+import RoomCard from '../components/RoomCard.astro';
+import SpaceGrid from '../components/SpaceGrid.astro';
+import FloorsStory from '../components/FloorsStory.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { ROOMS } from '../data/rooms';
+import { SITE, waLink } from '../data/site';
+import { MEDIA, foto, video, poster, NEARBY_IMG } from '../data/media';
 
 const faqs = [
-  { q: '¿A cuánto queda Hotel Roseliere de Bucaramanga?', a: 'Estamos en Cañaveral, Floridablanca, a unos 15 minutos en carro de Bucaramanga en horario normal, cerca de tres centros comerciales y del clúster de salud FOSCAL.' },
-  { q: '¿Qué incluye la reserva?', a: 'Cada estadía incluye desayuno, 2 horas de coworking, acceso a la piscina y a nuestros dos rooftops: el Sky Bar (piso 21) y el Restaurante Vértigo (piso 22).' },
-  { q: '¿Por qué reservar en la web oficial?', a: 'Reservando directo obtienes el mejor precio garantizado, atención personal por WhatsApp y pago seguro en nuestro motor de reservas.' },
-  { q: '¿Tienen salones para eventos?', a: 'Sí. Los salones Marsella y Versalles tienen equipos audiovisuales y planeación personalizada para reuniones, celebraciones y bodas.' },
+  { q: '¿Qué incluye la reserva?', a: 'Cada estadía incluye desayuno, 2 horas de coworking, acceso a la piscina y a los dos rooftops: el Sky Bar al aire libre del piso 21 y el Restaurante Vértigo del piso 22.' },
+  { q: '¿Dónde queda Hotel Roseliere?', a: 'En Cañaveral, Floridablanca (Cl. 30 #24-38), en el área metropolitana de Bucaramanga, junto a tres centros comerciales conectados por puente peatonal.' },
+  { q: '¿Por qué reservar en el sitio oficial?', a: 'Reservando directo tienes el mejor precio garantizado y atención personal por WhatsApp antes y durante tu estadía.' },
 ];
-const faqSchema = {
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
+const guide = [
+  { href: '/guia-local/que-hacer', kicker: 'Qué hacer', title: 'Qué hacer en Bucaramanga y Floridablanca', img: NEARBY_IMG.santisimo },
+  { href: '/guia-local/escapadas', kicker: 'Escapadas', title: 'Barichara, Chicamocha y Mesa de los Santos', img: NEARBY_IMG.barichara },
+  { href: '/guia-local/gastronomia', kicker: 'Gastronomía', title: 'Dónde comer en Cañaveral y Floridablanca', img: foto('desayuno-01', 960) },
+];
 ---
-<Base title="Hotel en Floridablanca a 15 min de Bucaramanga | Hotel Roseliere" pageType="home" schema={[faqSchema]}>
-
-  <!-- HERO cinematográfico -->
-  <section class="hero relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-tinta text-crema">
-    <video class="absolute inset-0 -z-20 h-full w-full object-cover" src={MEDIA.heroVideo} poster={MEDIA.hero} autoplay muted loop playsinline preload="metadata" aria-hidden="true" data-hero-video></video>
-    <div class="absolute inset-0 -z-10 bg-tinta/50"></div>
-    <div class="mx-auto w-full max-w-5xl px-5 pb-[clamp(120px,22vh,220px)] text-center">
-      <h1 class="rv eyebrow text-[clamp(11px,1.2vw,14px)] tracking-[.22em] text-crema/85">{SITE.tagline}</h1>
-      <p class="rv mt-6 font-display text-[clamp(40px,7vw,96px)] leading-[1.02] text-white">Reserva tu habitación,<br class="hidden sm:block" /> <em class="font-normal italic text-crema">mira la ciudad desde arriba.</em></p>
-      <p class="rv mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-white/85 md:text-lg">Desayuno y coworking incluidos · Piscina y spa · Dos rooftops en los pisos 21 y 22</p>
+<Base
+  title="Hotel Roseliere · Hotel boutique en Floridablanca, a 15 minutos de Bucaramanga"
+  pageType="home"
+  overlay
+  preload={foto(MEDIA.heroFoto, 1600)}
+>
+  <!-- 1 · Hero -->
+  <section class="hero" data-hero>
+    <div class="hero-media">
+      <img src={foto(MEDIA.heroFoto, 1600)} srcset={`${foto(MEDIA.heroFoto, 960)} 960w, ${foto(MEDIA.heroFoto, 1600)} 1600w, ${foto(MEDIA.heroFoto, 2560)} 2560w`} sizes="100vw" alt={MEDIA.heroAlt} fetchpriority="high" decoding="async" class="hero-img" />
+      <video data-bg data-lg={video(MEDIA.heroVideo, 1080)} data-sm={video(MEDIA.heroVideo, 540)} muted loop playsinline preload="none" poster={poster(MEDIA.heroVideo)} aria-hidden="true"></video>
     </div>
-    <a href="#altitud" class="rv absolute bottom-[clamp(90px,10vh,110px)] left-1/2 -translate-x-1/2 text-center text-[11px] tracking-[.28em] text-crema/70 md:bottom-8" aria-label="Bajar para recorrer el hotel">
-      DESLIZA PARA SUBIR<span class="mx-auto mt-3 block h-10 w-px animate-pulse bg-crema/60"></span>
-    </a>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <span class="hero-floor" aria-hidden="true">21</span>
+    <div class="hero-in">
+      <h1 class="hero-seo"><span></span>{SITE.tagline}</h1>
+      <p class="hero-title">Eleva tu manera<br /> de <em>descansar</em></p>
+      <p class="hero-sub">Habitaciones con vista, piscina, spa y dos rooftops: el Sky Bar al aire libre del piso 21 y el Restaurante Vértigo del 22.</p>
+      <div class="hero-form"><SearchForm variant="hero" /></div>
+    </div>
+    <a href="#incluido" class="hero-scroll" aria-label="Bajar"><span></span></a>
   </section>
 
-  <!-- PASE DE RESERVA (sube sobre el hero) -->
-  <section id="reservar" class="relative z-10 -mt-[clamp(70px,12vh,120px)] scroll-mt-24 px-3 pb-16 md:px-8" aria-label="Buscar disponibilidad">
-    <div class="pass-rise mx-auto max-w-3xl">
-      <Pass variant="hero" />
-      <p class="mt-4 text-center text-xs text-tinta/60">Mejor precio garantizado al reservar directo · Pago seguro en nuestro motor oficial</p>
+  <!-- 2 · Incluido -->
+  <div id="incluido"><Included /></div>
+
+  <!-- 3 · Habitaciones -->
+  <section class="sec" id="habitaciones">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow text-amatista-2">Habitaciones</p>
+          <h2 class="sec-title">La ciudad a tus pies,<br />desde tu cama</h2>
+        </div>
+        <div class="sec-aside">
+          <p>Cinco formas de quedarte, todas con desayuno, coworking, piscina y los dos rooftops incluidos.</p>
+          <a href="/reservar" class="link-arrow">Comparar con mis fechas <Icon name="arrow" size={16} /></a>
+        </div>
+      </div>
+      <div class="rooms-grid">
+        {ROOMS.map((r) => <RoomCard room={r} />)}
+      </div>
     </div>
   </section>
 
-  <!-- ALTITUD: del lobby al piso 22 -->
+  <!-- 4 · Espacios -->
+  <section class="sec sec-dark" id="espacios">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow text-crema">Espacios</p>
+          <h2 class="sec-title text-white">Un hotel que se vive<br />de abajo hacia arriba</h2>
+        </div>
+        <div class="sec-aside text-white/80">
+          <p>Del spa del piso 6 al Sky Bar del 21 y Vértigo en el 22. Seis lugares para quedarse más de lo previsto.</p>
+          <a href="/espacios" class="link-arrow text-crema">Ver todos los espacios <Icon name="arrow" size={16} /></a>
+        </div>
+      </div>
+      <SpaceGrid />
+    </div>
+  </section>
+
+  <!-- 5 · La torre, piso por piso -->
   <FloorsStory />
 
-  <!-- HABITACIONES -->
-  <section id="habitaciones" aria-labelledby="hab-title" class="scroll-mt-20 bg-tinta text-crema">
-    <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-      <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+  <!-- 6 · Confianza -->
+  <section class="sec">
+    <div class="wrap trust">
+      <div class="trust-copy reveal">
+        <p class="eyebrow text-amatista-2">Reserva con confianza</p>
+        <h2 class="sec-title">Directo con el hotel,<br />sin intermediarios</h2>
+        <p class="trust-text">Reservas en el motor oficial de Hotel Roseliere, con pago seguro, y hablas con nuestro equipo cuando lo necesites.</p>
+        <a href={SITE.mapsUrl} target="_blank" rel="noopener" class="btn btn-outline text-amatista mt-8">Leer reseñas en Google</a>
+      </div>
+      <ul class="trust-list">
+        <li class="reveal"><Icon name="star" size={28} class="text-amatista" /><b>Mejor precio garantizado</b><span>Al reservar en este sitio oficial.</span></li>
+        <li class="reveal"><Icon name="shield" size={28} class="text-amatista" /><b>Pago seguro</b><span>En el motor de reservas oficial del hotel.</span></li>
+        <li class="reveal"><Icon name="whatsapp" size={28} class="text-amatista" /><b>Atención personal</b><span>WhatsApp {SITE.phones.reservas.display}, antes y durante tu estadía.</span></li>
+        <li class="reveal"><Icon name="breakfast" size={28} class="text-amatista" /><b>Todo incluido lo importante</b><span>Desayuno, coworking, piscina y dos rooftops.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7 · Planes -->
+  <section class="sec sec-crema">
+    <div class="wrap">
+      <div class="sec-head">
         <div>
-          <p class="eyebrow text-celeste">Habitaciones · Pisos 07 – 20</p>
-          <h2 id="hab-title" class="mt-3 max-w-2xl text-[clamp(36px,4.6vw,60px)] leading-[1.05] text-white">Elige tu vista. Entra y mírala.</h2>
+          <p class="eyebrow text-amatista-2">Planes</p>
+          <h2 class="sec-title">Una razón para venir</h2>
         </div>
-        <p class="max-w-sm text-sm leading-relaxed text-crema/70">Toca una habitación para entrar en ella y ver el precio real para tus fechas.</p>
+        <a href="/planes" class="link-arrow">Ver todos los planes <Icon name="arrow" size={16} /></a>
       </div>
-      <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
-        {ROOMS.map((r, i) => (
-          <li class:list={['reveal', i < 2 ? 'lg:col-span-3' : 'lg:col-span-2']}>
-            <button type="button" class="room-tile group relative block w-full overflow-hidden text-left" data-open-room={r.slug} aria-label={`Ver ${r.name}`}>
-              <img src={r.image} alt={r.imageAlt} loading="lazy" decoding="async" class:list={['w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]', i < 2 ? 'aspect-[16/10]' : 'aspect-[4/5]']} />
-              <span class="absolute inset-0 bg-tinta/25 transition-colors duration-500 group-hover:bg-tinta/10"></span>
-              <span class="room-card absolute bottom-4 left-4 right-4 flex items-stretch justify-between bg-[rgba(251,249,246,.94)] px-4 py-3 text-tinta shadow-[0_10px_30px_rgba(30,21,41,.22)] transition-transform duration-500 group-hover:-translate-y-1">
-                <span class="flex flex-col pr-4">
-                  <span class="text-[10.5px] font-medium uppercase tracking-[.14em] text-[#7d7287]">{r.m2} m² · {r.guests}</span>
-                  <span class="mt-0.5 font-display text-[22px] leading-tight">{r.name.replace('Habitación ', '')}</span>
-                  <span class="mt-1 text-xs font-semibold text-amatista">Entrar y ver precio →</span>
-                </span>
-                <span class="flex flex-col items-center justify-center border-l border-tinta/10 pl-4">
-                  <span class="text-[10px] tracking-[.14em] text-[#7d7287]">DESDE</span>
-                  <span class="font-display text-xl text-amatista">{formatCOP(r.refPrice)}</span>
-                </span>
-              </span>
-            </button>
-          </li>
-        ))}
-        <li class="reveal sm:col-span-2 lg:col-span-6">
-          <div class="flex flex-col gap-6 border border-crema/20 p-7 md:flex-row md:items-center md:justify-between">
-            <div>
-              <p class="eyebrow text-crema/60">¿Grupo o empresa?</p>
-              <p class="mt-3 font-display text-3xl leading-tight text-white">Te armamos la estadía ideal</p>
-              <p class="mt-2 text-sm leading-relaxed text-crema/75">Tarifas corporativas, estancias largas cerca de FOSCAL y grupos.</p>
-            </div>
-            <a href={waLink('Hola, quiero una cotización para grupo o empresa en Hotel Roseliere.')} data-track="hab-grupos" class="btn btn-light shrink-0 self-start md:self-auto">Escribir por WhatsApp</a>
-          </div>
-        </li>
-      </ul>
+      <div class="plans">
+        <a href="/planes/romantico" class="plan reveal"><span class="plan-img"><Img name="suite-03" alt="Jacuzzi de la Suite Presidencial" sizes="(min-width: 900px) 33vw, 100vw" class="h-full w-full object-cover" /></span><span class="plan-k">Parejas</span><span class="plan-t">Una noche para celebrarse</span><span class="plan-p">Plan Romántico Deluxe · $600.000</span></a>
+        <a href="/planes/spa-y-noche" class="plan reveal"><span class="plan-img"><Img name="spa-03" alt="Cabina de masajes del Express Spa" sizes="(min-width: 900px) 33vw, 100vw" class="h-full w-full object-cover" /></span><span class="plan-k">Bienestar</span><span class="plan-t">Un ritual y tu noche</span><span class="plan-p">Ritual para dos desde $350.000</span></a>
+        <a href="/planes/pasadia" class="plan reveal"><span class="plan-img"><Img name="piscina-01" alt="Piscina del piso 6 al atardecer" sizes="(min-width: 900px) 33vw, 100vw" class="h-full w-full object-cover" /></span><span class="plan-k">Entre semana</span><span class="plan-t">Un día de sol sin salir de la ciudad</span><span class="plan-p">Pasadía para dos · $180.000</span></a>
+      </div>
     </div>
   </section>
 
-  <!-- INCLUIDO -->
-  <section aria-labelledby="incluido-title" class="bg-papel">
-    <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
-      <h2 id="incluido-title" class="text-3xl text-amatista md:text-4xl">Incluido en cada estadía</h2>
-      <ul class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {INCLUDED.map((i) => (
-          <li class="reveal flex gap-4">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center border border-amatista/30 text-amatista"><Icon name={i.icon} size={24} /></span>
-            <div><h3 class="font-sans text-[0.95rem] font-semibold text-tinta">{i.title}</h3><p class="mt-1 text-sm leading-relaxed text-tinta/70">{i.text}</p></div>
-          </li>
-        ))}
+  <!-- 8 · Ubicación -->
+  <section class="loc">
+    <div class="loc-media"><Img name="torre-01" alt="La torre de Hotel Roseliere en Cañaveral, vista desde el dron" sizes="(min-width: 1024px) 55vw, 100vw" class="h-full w-full object-cover" /></div>
+    <div class="loc-copy">
+      <p class="eyebrow text-amatista-2">Ubicación</p>
+      <h2 class="sec-title">Cañaveral, el lado tranquilo de la ciudad</h2>
+      <ul class="loc-list">
+        <li><Icon name="shield" size={22} /> La zona con menores índices de hurto y violencia interpersonal del área metropolitana (BMCV 2024).</li>
+        <li><Icon name="bag" size={22} /> Tres centros comerciales a pie, conectados por puente peatonal.</li>
+        <li><Icon name="health" size={22} /> Cerca del clúster de salud FOSCAL.</li>
+        <li><Icon name="plane" size={22} /> Ruta desde el aeropuerto sin peaje al llegar.</li>
       </ul>
+      <div class="flex flex-wrap gap-3"><a href={SITE.mapsUrl} target="_blank" rel="noopener" class="btn btn-primary">Cómo llegar</a><a href="/ubicacion" class="btn btn-outline text-amatista">Ver la zona</a></div>
     </div>
   </section>
 
-  <!-- VÉRTIGO -->
-  <section id="vertigo" aria-labelledby="vertigo-title" class="relative isolate scroll-mt-20 overflow-hidden bg-tinta text-white">
-    <img src={MEDIA.vertigo} alt="Vértigo Rooftop con vista a Bucaramanga" loading="lazy" class="absolute inset-0 -z-20 h-full w-full object-cover" />
-    <div class="absolute inset-0 -z-10 bg-tinta/60"></div>
-    <div class="mx-auto grid max-w-7xl gap-12 px-5 py-28 md:grid-cols-[1.1fr_.9fr] md:items-center md:px-8 md:py-40">
-      <div class="reveal">
-        <p class="eyebrow text-celeste">Pisos 21 y 22</p>
-        <h2 id="vertigo-title" class="mt-4 text-[clamp(44px,6.4vw,88px)] leading-[1.02]">Vértigo: la noche se ve desde aquí</h2>
-        <p class="mt-6 max-w-lg text-lg leading-relaxed text-white/85">El Sky Bar al aire libre del piso 21 y el Restaurante Vértigo del piso 22. Atardeceres, coctelería de autor y la ciudad iluminada a tu alrededor.</p>
-        <div class="mt-9 flex flex-wrap gap-4">
-          <a href={SITE.social.vertigo} target="_blank" rel="noopener" class="btn btn-light">Conoce Vértigo</a>
-          <a href="#reservar" class="btn btn-outline text-white">Quédate esta noche</a>
+  <!-- 9 · Eventos -->
+  <section class="ev">
+    <Img name="boda-04" alt="Montaje de boda en el Restaurante Vértigo" class="ev-img" />
+    <div class="ev-shade" aria-hidden="true"></div>
+    <div class="wrap ev-in">
+      <p class="eyebrow text-crema">Eventos y bodas</p>
+      <h2 class="ev-title">Celebraciones en lo más alto</h2>
+      <p class="ev-text">Bodas en Vértigo, cenas y reuniones en los salones Marsella y Versalles, con un equipo que lo coordina todo.</p>
+      <div class="flex flex-wrap gap-3"><a href="/eventos" class="btn btn-light">Cotizar mi evento</a><a href={waLink('Hola, quiero cotizar un evento.', 'eventos')} target="_blank" rel="noopener" class="btn btn-outline text-white" data-track="home-eventos">WhatsApp de eventos</a></div>
+    </div>
+  </section>
+
+  <!-- 10 · Guía local -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow text-amatista-2">Guía local</p>
+          <h2 class="sec-title">Lo que sabemos de aquí</h2>
         </div>
+        <a href="/guia-local" class="link-arrow">Ir a la Guía local <Icon name="arrow" size={16} /></a>
       </div>
-      <div class="reveal frame-offset hidden md:block">
-        <img src={MEDIA.vertigoRestaurante} alt="Restaurante Vértigo en el piso 22" loading="lazy" class="aspect-[4/5] w-full object-cover" />
-      </div>
-    </div>
-  </section>
-
-  <!-- PLANES -->
-  <section id="planes" aria-labelledby="planes-title" class="scroll-mt-20 bg-azul text-white">
-    <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-28">
-      <p class="eyebrow text-celeste">Planes</p>
-      <h2 id="planes-title" class="mt-3 max-w-2xl text-[clamp(34px,4.4vw,56px)] leading-tight">Momentos que se celebran en las alturas</h2>
-      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {PLANS.map((p) => (
-          <article class="reveal group flex flex-col bg-papel text-tinta">
-            <div class="overflow-hidden"><img src={p.image} alt={p.name} loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-[1.2s] group-hover:scale-[1.05]" /></div>
-            <div class="flex flex-1 flex-col p-6">
-              <h3 class="text-2xl leading-tight text-amatista">{p.name}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-tinta/75">{p.text}</p>
-              <p class="mt-auto pt-6 font-display text-2xl">{formatCOP(p.price)} <span class="font-sans text-xs text-tinta/60">{p.unit}</span></p>
-              <a href={waLink(p.wa)} data-track={`plan-${p.slug}`} class="btn btn-outline mt-4 text-amatista">Lo quiero</a>
-            </div>
-          </article>
+      <div class="guide">
+        {guide.map((g) => (
+          <a href={g.href} class="gd reveal"><span class="gd-img"><img src={g.img} alt="" loading="lazy" decoding="async" /></span><span class="gd-k">{g.kicker}</span><span class="gd-t">{g.title}</span></a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- UBICACIÓN -->
-  <section id="ubicacion" aria-labelledby="ubi-title" class="scroll-mt-20 bg-papel">
-    <div class="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:grid-cols-[.9fr_1.1fr] md:px-8 md:py-28">
-      <div class="reveal">
-        <p class="eyebrow text-amatista-2">Ubicación</p>
-        <h2 id="ubi-title" class="mt-3 text-4xl leading-tight text-amatista md:text-5xl">Cañaveral: cerca de todo, lejos del ruido</h2>
-        <p class="mt-6 text-lg leading-relaxed text-tinta/80">A unos 15 minutos de Bucaramanga, en la zona más tranquila del área metropolitana.</p>
-        <p class="mt-6 text-sm text-azul">{SITE.address.full}</p>
-        <a href={SITE.mapsUrl} target="_blank" rel="noopener" class="btn btn-outline mt-8 text-amatista">Ver en Google Maps</a>
-      </div>
-      <ul class="grid gap-px bg-crema sm:grid-cols-2">
-        {[
-          { i: 'shield', t: 'Zona segura', d: 'Cañaveral registra los menores índices de hurto y violencia interpersonal del área metropolitana (BMCV 2024).' },
-          { i: 'bag', t: 'Tres centros comerciales', d: 'Conectados a pie por puente peatonal: compras, cine y restaurantes.' },
-          { i: 'health', t: 'Clúster de salud', d: 'Cerca de FOSCAL: ideal para pacientes y acompañantes.' },
-          { i: 'plane', t: 'Aeropuerto Palonegro', d: 'Ruta directa y sin peaje al llegar.' },
-        ].map((f) => (
-          <li class="reveal bg-papel p-7">
-            <Icon name={f.i} class="text-amatista" />
-            <h3 class="mt-4 font-sans text-base font-semibold">{f.t}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-tinta/70">{f.d}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <section class="sec pt-0"><Faq items={faqs} /></section>
 
-  <!-- GUÍA LOCAL -->
-  <section id="guia" aria-labelledby="guia-title" class="scroll-mt-20 bg-crema/40">
-    <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-28">
-      <p class="eyebrow text-amatista-2">Guía local</p>
-      <h2 id="guia-title" class="mt-3 max-w-3xl text-4xl leading-tight text-amatista md:text-5xl">Lo mejor de Floridablanca y Santander, contado por quienes vivimos aquí</h2>
-      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {NEARBY.map((n) => (
-          <article class="reveal group">
-            <div class="overflow-hidden"><img src={n.image} alt={n.name} loading="lazy" class="aspect-[3/4] w-full object-cover transition-transform duration-[1.2s] group-hover:scale-[1.05]" /></div>
-            <h3 class="mt-4 text-xl text-amatista">{n.name}</h3>
-            <p class="mt-1 text-sm text-tinta/70">{n.text}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- EVENTOS -->
-  <section id="eventos" aria-labelledby="eventos-title" class="scroll-mt-20 bg-amatista text-crema">
-    <div class="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-2 md:items-center md:px-8">
-      <div class="reveal">
-        <p class="eyebrow text-crema/70">Eventos y bodas</p>
-        <h2 id="eventos-title" class="mt-3 text-4xl leading-tight text-white md:text-5xl">Salones Marsella y Versalles</h2>
-        <p class="mt-6 text-lg leading-relaxed text-crema/85">Reuniones, celebraciones y bodas con equipos audiovisuales y planeación personalizada. Y para los momentos más especiales, Vértigo en privado.</p>
-        <a href={waLink('Hola, quiero cotizar un evento en Hotel Roseliere.', 'eventos')} data-track="eventos" class="btn btn-light mt-9">Cotizar mi evento</a>
-      </div>
-      <div class="reveal grid grid-cols-2 gap-4">
-        <img src={MEDIA.versalles} alt="Salón Versalles decorado para evento" loading="lazy" class="aspect-[3/4] w-full object-cover" />
-        <img src={MEDIA.marsella} alt="Salón Marsella" loading="lazy" class="mt-10 aspect-[3/4] w-full object-cover" />
-      </div>
-    </div>
-  </section>
-
-  <!-- PREGUNTAS FRECUENTES -->
-  <section aria-labelledby="faq-title" class="bg-papel">
-    <div class="mx-auto max-w-3xl px-5 py-20 md:py-24">
-      <h2 id="faq-title" class="text-center text-4xl text-amatista">Preguntas frecuentes</h2>
-      <div class="mt-10 divide-y divide-crema border-y border-crema">
-        {faqs.map((f) => (
-          <details class="group py-5">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-xl text-tinta">
-              {f.q}<span class="text-amatista transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-            </summary>
-            <p class="mt-3 leading-relaxed text-tinta/75">{f.a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA FINAL -->
-  <section class="relative isolate overflow-hidden bg-tinta text-white">
-    <img src={MEDIA.piscina} alt="" loading="lazy" class="absolute inset-0 -z-20 h-full w-full object-cover" />
-    <div class="absolute inset-0 -z-10 bg-amatista/80"></div>
-    <div class="mx-auto max-w-5xl px-5 py-24 text-center md:py-32">
-      <p class="font-display text-4xl leading-tight md:text-6xl">Tu próxima escapada empieza más arriba</p>
-      <p class="mx-auto mt-5 max-w-xl text-white/85">Desayuno, coworking, piscina y dos rooftops incluidos. Mejor precio garantizado al reservar directo.</p>
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <a href="#reservar" class="btn btn-light">Ver disponibilidad</a>
-        <a href={waLink('Hola, quiero consultar disponibilidad en Hotel Roseliere.')} data-track="cta-final" class="btn btn-outline text-white">Escribir por WhatsApp</a>
-      </div>
-    </div>
-  </section>
-
-  <RoomDive />
+  <!-- 11 · Cierre -->
+  <CtaBand />
 </Base>
 
 <style>
-  .rv { opacity: 0; transform: translateY(18px); }
-  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
-</style>
+  .hero { position: relative; min-height: 100svh; color: #fff; background: var(--color-tinta); overflow: hidden; display: flex; align-items: flex-end; }
+  .hero-media { position: absolute; inset: 0; }
+  .hero-img, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+  .hero-img { animation: hz 20s ease-out both; }
+  @keyframes hz { from { transform: scale(1.1); } to { transform: scale(1); } }
+  .hero-media video { opacity: 0; transition: opacity 1.6s; }
+  @media (max-width: 768px) { .hero-img { object-position: 74% 50%; } .hero-media video { object-position: 22% 78%; } }
+  .hero-media video.is-ready { opacity: 1; }
+  .hero-shade { position: absolute; inset: 0; background: rgba(18,10,28,.42); }
+  .hero-floor { position: absolute; right: clamp(-10px, 3vw, 60px); top: clamp(60px, 9vh, 120px); font-family: var(--font-display); font-size: clamp(180px, 34vw, 520px); line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(239,225,195,.45); pointer-events: none; }
+  .hero-in { position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 110px 20px 40px; }
+  @media (min-width: 1024px) { .hero-in { padding: 140px 40px 64px; } }
+  .hero-seo { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--color-crema); max-width: 34rem; line-height: 1.6; }
+  .hero-seo span { width: 32px; height: 1px; background: var(--color-crema); flex: none; }
+  .hero-title { margin-top: 18px; font-family: var(--font-display); font-size: clamp(46px, 8.2vw, 124px); line-height: .96; font-weight: 400; letter-spacing: -.015em; text-shadow: 0 6px 50px rgba(8,5,12,.45); }
+  .hero-title em { font-style: italic; color: var(--color-crema); }
+  .hero-sub { margin-top: 18px; max-width: 34rem; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.6; color: rgba(255,255,255,.88); }
+  .hero-form { margin-top: 30px; max-width: 1100px; }
+  .hero-scroll { position: absolute; left: 50%; bottom: 14px; width: 1px; height: 46px; background: rgba(239,225,195,.3); display: none; }
+  .hero-scroll span { position: absolute; left: 0; top: 0; width: 1px; height: 16px; background: var(--color-crema); animation: sc 2.2s ease-in-out infinite; }
+  @keyframes sc { from { transform: translateY(0); } to { transform: translateY(30px); opacity: 0; } }
+  @media (min-width: 1024px) { .hero-scroll { display: block; } }
+  @media (max-width: 899px) { .hero-form :global(.sf-promo) { display: none; } }
 
-<script>
-  // Revelado del hero (Altitude: 700 / 1050 / 1180 ms) + el pase sube
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const els = Array.from(document.querySelectorAll<HTMLElement>('.hero .rv'));
-  const delays = [500, 750, 1050, 1400];
-  els.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
-    { duration: reduce ? 0 : 1000, delay: reduce ? 0 : delays[i] ?? 1400, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }));
-  const rise = document.querySelector<HTMLElement>('.pass-rise');
-  rise?.animate([{ opacity: 0, transform: 'translateY(34px)' }, { opacity: 1, transform: 'none' }],
-    { duration: reduce ? 0 : 700, delay: reduce ? 0 : 1250, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
-  // Ahorro de datos: sin video si el usuario lo pide o la conexión es lenta
-  const v = document.querySelector<HTMLVideoElement>('[data-hero-video]');
-  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  if (v && (reduce || c?.saveData || /2g/.test(c?.effectiveType || ''))) { v.removeAttribute('autoplay'); v.pause(); v.removeAttribute('src'); v.load(); }
-</script>
+  .rooms-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .rooms-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .rooms-grid { grid-template-columns: repeat(6, 1fr); } .rooms-grid > :global(*) { grid-column: span 2; } .rooms-grid > :global(:nth-child(-n+2)) { grid-column: span 3; } }
+
+  .trust { display: grid; gap: 48px; }
+  @media (min-width: 1024px) { .trust { grid-template-columns: 1fr 1.1fr; align-items: center; } }
+  .trust-text { margin-top: 16px; max-width: 30rem; line-height: 1.7; color: rgba(30,21,41,.78); }
+  .trust-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #e3d6bb; border: 1px solid #e3d6bb; }
+  .trust-list li { background: var(--color-papel); padding: 26px 22px; display: flex; flex-direction: column; gap: 8px; }
+  .trust-list b { font-family: var(--font-display); font-weight: 500; font-size: 20px; color: var(--color-amatista); line-height: 1.2; }
+  .trust-list span { font-size: 13px; color: rgba(30,21,41,.72); line-height: 1.5; }
+
+  .plans { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+  .plan { display: block; background: var(--color-papel); }
+  .plan-img { display: block; aspect-ratio: 4/3; overflow: hidden; }
+  .plan-img :global(img) { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); max-width: none; }
+  .plan:hover .plan-img :global(img) { transform: scale(1.05); }
+  .plan-k { display: block; padding: 20px 22px 0; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--color-amatista-2); }
+  .plan-t { display: block; padding: 6px 22px 0; font-family: var(--font-display); font-size: 26px; color: var(--color-amatista); line-height: 1.15; }
+  .plan-p { display: block; padding: 10px 22px 22px; font-size: 13px; color: rgba(30,21,41,.7); }
+
+  .loc { display: grid; background: var(--color-papel); }
+  @media (min-width: 1024px) { .loc { grid-template-columns: 1.15fr 1fr; min-height: 640px; } }
+  .loc-media { min-height: 320px; overflow: hidden; }
+  .loc-media :global(img) { max-width: none; }
+  .loc-copy { padding: 56px 20px; display: flex; flex-direction: column; justify-content: center; }
+  @media (min-width: 1024px) { .loc-copy { padding: 80px 64px; } }
+  .loc-list { margin: 26px 0 32px; display: grid; gap: 16px; }
+  .loc-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.55; color: rgba(30,21,41,.82); }
+  .loc-list li :global(svg) { color: var(--color-amatista); flex: none; margin-top: 1px; }
+
+  .ev { position: relative; color: #fff; overflow: hidden; background: var(--color-tinta); }
+  .ev :global(.ev-img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+  .ev-shade { position: absolute; inset: 0; background: rgba(18,10,28,.55); }
+  .ev-in { position: relative; padding-top: 120px; padding-bottom: 120px; }
+  .ev-title { margin-top: 12px; font-size: clamp(38px, 5.4vw, 76px); line-height: 1.02; font-weight: 400; max-width: 14ch; }
+  .ev-text { margin: 18px 0 30px; max-width: 32rem; color: rgba(255,255,255,.86); line-height: 1.65; }
+
+  .guide { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .guide { grid-template-columns: repeat(3, 1fr); } }
+  .gd { display: block; }
+  .gd-img { display: block; aspect-ratio: 3/2; overflow: hidden; background: var(--color-crema); }
+  .gd-img img { width: 100%; height: 100%; object-fit: cover; max-width: none; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .gd:hover .gd-img img { transform: scale(1.05); }
+  .gd-k { display: block; margin-top: 16px; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--color-amatista-2); }
+  .gd-t { display: block; margin-top: 6px; font-family: var(--font-display); font-size: 24px; line-height: 1.2; color: var(--color-tinta); }
+</style>

@@ -1,0 +1,33 @@
+---
+// Galería: mosaico en escritorio (la primera grande), carrusel deslizable en móvil.
+import Img from './Img.astro';
+interface Props { names: string[]; alt: string; title?: string }
+const { names: all, alt, title } = Astro.props;
+const names = all.slice(0, 5); // mosaico: 1 grande + 4
+---
+<section class="gl" aria-label={title || 'Galería'}>
+  {title && <h2 class="gl-title">{title}</h2>}
+  <div class="gl-track">
+    {names.map((n, i) => (
+      <figure class:list={['gl-item', i === 0 && 'gl-big']}>
+        <Img name={n} alt={`${alt} · foto ${i + 1}`} sizes={i === 0 ? '(min-width: 900px) 60vw, 86vw' : '(min-width: 900px) 30vw, 86vw'} class="gl-img" />
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .gl { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 1024px) { .gl { padding: 0 40px; } }
+  .gl-title { font-size: clamp(28px, 3.4vw, 44px); color: var(--color-amatista); margin-bottom: 24px; }
+  .gl-track { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px; scrollbar-width: none; }
+  .gl-track::-webkit-scrollbar { display: none; }
+  .gl-item { scroll-snap-align: start; aspect-ratio: 4/3; overflow: hidden; background: var(--color-crema); }
+  .gl-item :global(.gl-img) { width: 100%; height: 100%; object-fit: cover; max-width: none; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .gl-item:hover :global(.gl-img) { transform: scale(1.04); }
+  @media (min-width: 900px) {
+    .gl-track { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 240px; overflow: visible; margin: 0; padding: 0; gap: 12px; }
+    .gl-item { aspect-ratio: auto; }
+    .gl-big { grid-column: span 2; grid-row: span 2; }
+  }
+</style>

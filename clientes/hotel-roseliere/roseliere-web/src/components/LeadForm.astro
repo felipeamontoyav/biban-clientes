@@ -1,0 +1,51 @@
+---
+// Formulario corto (4 campos): abre WhatsApp con el resumen y dispara generate_lead. Sin datos guardados en el sitio.
+import { SITE } from '../data/site';
+interface Props { kind: 'evento' | 'corporativo' | 'contacto'; line?: 'reservas' | 'eventos'; title?: string; id?: string }
+const { kind, line = kind === 'evento' ? 'eventos' : 'reservas', title, id } = Astro.props;
+const phone = SITE.phones[line].e164;
+---
+<form class="lf" data-lead={kind} data-phone={phone} id={id} novalidate>
+  {title && <h3 class="lf-title">{title}</h3>}
+  <label class="lf-f"><span class="sf-label">Nombre</span><input class="lf-i" name="nombre" required autocomplete="name" /></label>
+  {kind === 'corporativo' && <label class="lf-f"><span class="sf-label">Empresa</span><input class="lf-i" name="empresa" required autocomplete="organization" /></label>}
+  {kind !== 'contacto' && <label class="lf-f"><span class="sf-label">{kind === 'evento' ? 'Fecha del evento' : 'Fecha aproximada'}</span><input class="lf-i" name="fecha" type="date" /></label>}
+  {kind === 'evento' && <label class="lf-f"><span class="sf-label">Número de personas</span><input class="lf-i" name="personas" type="number" min="1" inputmode="numeric" /></label>}
+  {kind === 'contacto' && <label class="lf-f lf-wide"><span class="sf-label">Mensaje</span><textarea class="lf-i" name="mensaje" rows="3" required></textarea></label>}
+  <label class="lf-ok lf-wide"><input type="checkbox" name="acepto" required /> <span>Autorizo el tratamiento de mis datos según la <a href="/legal/politica-de-privacidad" class="underline">política de privacidad</a>.</span></label>
+  <button type="submit" class="btn btn-primary lf-wide">Enviar por WhatsApp</button>
+  <p class="lf-msg lf-wide" data-lf-msg aria-live="polite"></p>
+</form>
+
+<script>
+  import { track } from '../lib/booking';
+  document.querySelectorAll<HTMLFormElement>('[data-lead]').forEach((f) => {
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = f.querySelector<HTMLElement>('[data-lf-msg]')!;
+      const d = Object.fromEntries(new FormData(f).entries()) as Record<string, string>;
+      if (!d.nombre || !d.acepto) { msg.textContent = 'Escribe tu nombre y acepta la política de datos.'; return; }
+      const kind = f.dataset.lead!;
+      const lines = [`Hola, soy ${d.nombre}.`];
+      if (kind === 'evento') lines.push(`Quiero cotizar un evento${d.personas ? ` para ${d.personas} personas` : ''}${d.fecha ? ` el ${d.fecha}` : ''}.`);
+      if (kind === 'corporativo') lines.push(`Escribo de ${d.empresa || 'mi empresa'} y quiero conocer la tarifa empresarial${d.fecha ? ` (viaje aprox. ${d.fecha})` : ''}.`);
+      if (kind === 'contacto') lines.push(d.mensaje || '');
+      track('generate_lead', { lead_type: kind });
+      window.open(`https://wa.me/${f.dataset.phone}?text=${encodeURIComponent(lines.join(' '))}`, '_blank', 'noopener');
+      msg.textContent = 'Abrimos WhatsApp con tu mensaje listo para enviar.';
+    });
+  });
+</script>
+
+<style>
+  .lf { display: grid; grid-template-columns: 1fr; gap: 18px; background: #fff; border: 1px solid #ece1cb; padding: 24px; }
+  @media (min-width: 700px) { .lf { grid-template-columns: 1fr 1fr; padding: 32px; } }
+  .lf-title { grid-column: 1 / -1; font-size: 26px; color: var(--color-amatista); }
+  .lf-wide { grid-column: 1 / -1; }
+  .lf-i { width: 100%; background: transparent; border: 0; border-bottom: 1px solid #cdbfa3; padding: .55rem 0; min-height: 42px; }
+  .lf-i:focus { outline: none; border-bottom-color: var(--color-amatista); }
+  .lf-ok { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: rgba(30,21,41,.75); }
+  .lf-ok input { margin-top: 3px; accent-color: var(--color-amatista); }
+  .lf-msg { font-size: 13px; color: var(--color-amatista-2); }
+  .lf-msg:empty { display: none; }
+</style>

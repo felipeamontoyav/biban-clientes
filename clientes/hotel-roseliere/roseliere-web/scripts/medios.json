@@ -235,6 +235,26 @@
    "nombre": "skybar21-noche",
    "origen": "higgsfield-noche-4k (recreación nocturna de la toma real de dron del piso 21)",
    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_170452_5ab4d2bf-fe6e-42dc-bf86-47d02580e014.png"
+  },
+  {
+   "nombre": "guia-santisimo",
+   "origen": "wordpress (guía local)",
+   "url": "https://hotelroseliere.com/wp-content/uploads/2024/04/tour-cerro-del-santisimo-y-city-tour-en-bucaramanga.webp"
+  },
+  {
+   "nombre": "guia-parapente",
+   "origen": "wordpress (guía local)",
+   "url": "https://hotelroseliere.com/wp-content/uploads/2024/04/Parapente.webp"
+  },
+  {
+   "nombre": "guia-botanico",
+   "origen": "wordpress (guía local)",
+   "url": "https://hotelroseliere.com/wp-content/uploads/2024/04/jardin_botanico_eloy_valenzulea.webp"
+  },
+  {
+   "nombre": "guia-barichara",
+   "origen": "wordpress (guía local)",
+   "url": "https://hotelroseliere.com/wp-content/uploads/2024/04/Pueblo-Barichara-Santander.webp"
   }
  ],
  "videos": [

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import CtaBand from '../components/CtaBand.astro';
+const pillars = [
+  { t: 'Elevación', d: 'Una torre de 22 pisos en Cañaveral, con vistas abiertas sobre toda el área metropolitana.' },
+  { t: 'Renovación', d: 'Un lobby donde el agua corre por la piedra como un manantial, spa y piscina para soltar el día.' },
+  { t: 'Armonía', d: 'Domótica que optimiza la energía y el agua de cada habitación.' },
+];
+---
+<Base title="Sobre Hotel Roseliere · Hotel boutique en Floridablanca" description="Hotel Roseliere: una torre boutique en Cañaveral con lobby de piedra y agua, habitaciones con vista, spa, piscina y dos rooftops." pageType="about" overlay>
+  <PageHero image="fachada-02" alt="Fachada de vidrio de Hotel Roseliere" kicker="El hotel" title="Un hotel que te eleva" lead="Roseliere nace de la amatista: elevación, renovación y armonía. Cada piso de la torre está pensado para que descanses mejor." size="tall" />
+  <section class="sec">
+    <div class="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div class="aspect-[4/5] overflow-hidden"><Img name="lobby-01" alt="Lobby de Hotel Roseliere" sizes="(min-width: 1024px) 50vw, 100vw" class="h-full w-full max-w-none object-cover" /></div>
+      <div>
+        <p class="eyebrow text-amatista-2">El concepto amatista</p>
+        <h2 class="sec-title">Tres ideas en cada piso</h2>
+        <div class="mt-8 grid gap-7">
+          {pillars.map((p, i) => <div class="reveal border-t border-[#e3d6bb] pt-6"><span class="font-display text-4xl text-amatista-2">0{i + 1}</span><h3 class="mt-2 text-3xl text-amatista">{p.t}</h3><p class="mt-2 leading-relaxed text-tinta/80">{p.d}</p></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

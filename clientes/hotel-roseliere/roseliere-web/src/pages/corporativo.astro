@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+const perks = [
+  { i: 'cowork', t: 'Coworking incluido', d: '2 horas de coworking con cada reserva, además del desayuno.' },
+  { i: 'shield', t: 'Factura electrónica', d: 'Facturación a nombre de tu empresa.' },
+  { i: 'calendar', t: 'Tarifa empresarial', d: 'Condiciones para equipos que viajan con frecuencia.' },
+  { i: 'bag', t: 'Todo a la mano', d: 'Tres centros comerciales a pie y ruta al aeropuerto sin peaje al llegar.' },
+];
+const faqs = [
+  { q: '¿Tienen tarifa corporativa?', a: 'Sí, por solicitud. Déjanos los datos de tu empresa y te enviamos la propuesta.' },
+  { q: '¿Emiten factura electrónica?', a: 'Sí, emitimos factura electrónica a nombre de la empresa.' },
+];
+---
+<Base title="Hotel para viajes de negocios en Floridablanca · Hotel Roseliere" description="Tarifa empresarial, factura electrónica y 2 horas de coworking incluidas en cada reserva. Hotel Roseliere, Cañaveral, Floridablanca." pageType="corporate" overlay>
+  <PageHero image="hab-03" alt="Habitación Ejecutiva con escritorio junto a la ventana" kicker="Empresas" title="Viaja por trabajo, descansa como en casa" lead="Tarifa empresarial, factura electrónica y coworking incluido, a minutos de CENFER y Neomundo." cta={{ text: 'Solicitar tarifa', href: '#tarifa' }} size="tall" />
+  <section class="sec">
+    <div class="wrap grid gap-px border border-[#e3d6bb] bg-[#e3d6bb] sm:grid-cols-2 lg:grid-cols-4">
+      {perks.map((p) => <div class="bg-papel p-7"><Icon name={p.i} size={30} class="text-amatista" /><h2 class="mt-4 text-2xl text-amatista">{p.t}</h2><p class="mt-2 text-sm leading-relaxed text-tinta/75">{p.d}</p></div>)}
+    </div>
+  </section>
+  <section class="sec sec-crema" id="tarifa">
+    <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
+      <div><p class="eyebrow text-amatista-2">Tarifa empresarial</p><h2 class="sec-title">Hablemos de tu equipo</h2><p class="mt-4 max-w-md leading-relaxed text-tinta/80">Te respondemos por WhatsApp con la tarifa y las condiciones para tu empresa.</p></div>
+      <LeadForm kind="corporativo" />
+    </div>
+  </section>
+  <section class="sec"><Faq items={faqs} /></section>
+  <CtaBand image="coworking-01" title="Reserva tu próximo viaje de trabajo" />
+</Base>

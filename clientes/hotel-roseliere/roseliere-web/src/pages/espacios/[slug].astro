@@ -1,0 +1,9 @@
+---
+import SpacePage from '../../components/SpacePage.astro';
+import { SPACES } from '../../data/spaces';
+export function getStaticPaths() {
+  return SPACES.filter((s) => s.href.startsWith('/espacios/')).map((s) => ({ params: { slug: s.slug }, props: { space: s } }));
+}
+const { space } = Astro.props;
+---
+<SpacePage space={space} />

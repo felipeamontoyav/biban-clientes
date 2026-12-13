@@ -1,0 +1,56 @@
+---
+// Landing de plan (Ads): el titular repite la promesa del anuncio y hay una sola salida.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Gallery from '../../components/Gallery.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { PLANS, type Plan } from '../../data/plans';
+export function getStaticPaths() { return PLANS.map((p) => ({ params: { slug: p.slug }, props: { plan: p } })); }
+const { plan: p } = Astro.props as { plan: Plan };
+---
+<Base title={`${p.name}: ${p.title} | Hotel Roseliere`} description={p.lead} pageType={`plan_${p.slug}`} overlay>
+  <PageHero image={p.hero} alt={p.name} kicker={`Planes · ${p.segment}`} title={p.title} lead={p.lead} cta={p.cta} cta2={{ text: 'Ver habitaciones', href: '/reservar', book: true }} size="tall" />
+  <section class="sec">
+    <div class="wrap pl-grid">
+      <div class="reveal">
+        <p class="eyebrow text-amatista-2">Qué incluye</p>
+        <h2 class="sec-title">{p.name}</h2>
+        <ul class="pl-inc">{p.includes.map((i) => <li><span></span>{i}</li>)}</ul>
+        {p.extras && (
+          <>
+            <h3 class="pl-h">Para hacerla inolvidable</h3>
+            <ul class="pl-extra">{p.extras.map((e) => <li><span>{e.name}</span><b>{e.price}</b></li>)}</ul>
+          </>
+        )}
+      </div>
+      <aside class="pl-price reveal">
+        <p class="eyebrow text-crema">Precio</p>
+        <p class="pl-amount">{p.price}</p>
+        <p class="pl-note">{p.priceNote}</p>
+        <a href={p.cta.href} class="btn btn-light w-full mt-6" target="_blank" rel="noopener" data-track={`plan-${p.slug}`}>{p.cta.text}</a>
+        <p class="pl-small">Te confirmamos disponibilidad y detalles antes de pagar.</p>
+      </aside>
+    </div>
+  </section>
+  <section class="pb-20 md:pb-28"><Gallery names={p.gallery} alt={p.name} /></section>
+  <section class="sec pt-0"><Faq items={p.faqs} /></section>
+  <CtaBand wa={p.wa} />
+</Base>
+
+<style>
+  .pl-grid { display: grid; gap: 40px; }
+  @media (min-width: 1024px) { .pl-grid { grid-template-columns: 1fr 380px; gap: 80px; align-items: start; } }
+  .pl-inc { margin-top: 24px; display: grid; gap: 14px; font-size: 17px; }
+  .pl-inc li { display: flex; gap: 12px; align-items: center; }
+  .pl-inc span { width: 8px; height: 8px; background: var(--color-amatista); flex: none; }
+  .pl-h { margin-top: 40px; font-size: 24px; color: var(--color-amatista); }
+  .pl-extra { margin-top: 12px; border-top: 1px solid #e3d6bb; }
+  .pl-extra li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #e3d6bb; font-size: 15px; }
+  .pl-extra b { font-weight: 600; color: var(--color-amatista); white-space: nowrap; }
+  .pl-price { background: var(--color-amatista); color: #fff; padding: 32px; }
+  @media (min-width: 1024px) { .pl-price { position: sticky; top: 112px; } }
+  .pl-amount { margin-top: 8px; font-family: var(--font-display); font-size: 48px; line-height: 1; }
+  .pl-note { margin-top: 8px; font-size: 13.5px; color: rgba(255,255,255,.8); }
+  .pl-small { margin-top: 12px; font-size: 12px; color: rgba(255,255,255,.7); }
+</style>

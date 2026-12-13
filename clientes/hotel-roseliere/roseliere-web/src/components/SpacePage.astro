@@ -1,0 +1,85 @@
+---
+// Plantilla de espacio: hero con piso, frase + 3 datos, galería, lo que se vive, puente a la reserva, FAQ.
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Gallery from './Gallery.astro';
+import Faq from './Faq.astro';
+import SearchForm from './SearchForm.astro';
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import { SPACES, type Space } from '../data/spaces';
+interface Props { space: Space }
+const { space: s } = Astro.props;
+const others = SPACES.filter((x) => x.slug !== s.slug).slice(0, 3);
+const isBook = s.cta.href === '/reservar';
+---
+<Base title={`${s.name}${s.floor ? ` · piso ${s.floor}` : ''} | Hotel Roseliere`} description={s.lead} pageType={s.pageType} overlay>
+  <PageHero image={s.hero} alt={`${s.name} de Hotel Roseliere`} videoName={s.heroVideo} kicker={s.kicker} title={s.title} lead={s.lead} floor={s.floor} cta={{ ...s.cta, book: isBook }} cta2={s.cta2} />
+
+  <section class="sp-facts">
+    <div class="wrap sp-facts-in">
+      {s.facts.map((f) => <div class="sp-fact"><span>{f.label}</span><b>{f.value}</b></div>)}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sp-blocks">
+      {s.blocks.map((b, i) => (
+        <article class="sp-block reveal"><span class="sp-num">0{i + 1}</span><h2>{b.title}</h2><p>{b.text}</p></article>
+      ))}
+    </div>
+  </section>
+
+  <section class="pb-20 md:pb-28"><Gallery names={s.gallery} alt={s.name} /></section>
+
+  <section class="sp-bridge">
+    <div class="wrap sp-bridge-in">
+      <div>
+        <p class="eyebrow text-crema">Quédate en Roseliere</p>
+        <h2 class="sp-bridge-t">{s.bridge}</h2>
+        <p class="sp-bridge-p">Desayuno, 2 h de coworking, piscina y los dos rooftops incluidos en cada reserva.</p>
+      </div>
+      <SearchForm variant="band" />
+    </div>
+  </section>
+
+  <section class="sec"><Faq items={s.faqs} /></section>
+
+  <section class="sec sec-crema">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow text-amatista-2">Sigue explorando</p><h2 class="sec-title">Otros espacios del hotel</h2></div><a href="/espacios" class="link-arrow">Todos los espacios <Icon name="arrow" size={16} /></a></div>
+      <div class="sp-more">
+        {others.map((o) => (
+          <a href={o.href} class="sp-more-c"><span class="sp-more-img"><Img name={o.hero} alt={o.name} sizes="(min-width: 900px) 33vw, 100vw" class="h-full w-full object-cover" /></span><span class="sp-more-k">{o.floor ? `Piso ${o.floor}` : o.kicker.split(' · ')[0]}</span><span class="sp-more-t">{o.name}</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sp-facts { background: var(--color-papel); border-bottom: 1px solid #ece1cb; }
+  .sp-facts-in { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .sp-facts-in { grid-template-columns: repeat(3, 1fr); } }
+  .sp-fact { padding: 22px 0; border-bottom: 1px solid #ece1cb; }
+  @media (min-width: 800px) { .sp-fact { border-bottom: 0; border-right: 1px solid #ece1cb; padding: 28px 24px; } .sp-fact:first-child { padding-left: 0; } .sp-fact:last-child { border-right: 0; } }
+  .sp-fact span { display: block; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--color-azul); }
+  .sp-fact b { display: block; margin-top: 6px; font-family: var(--font-display); font-weight: 500; font-size: 21px; color: var(--color-amatista); }
+  .sp-blocks { display: grid; gap: 36px; }
+  @media (min-width: 900px) { .sp-blocks { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+  .sp-num { font-family: var(--font-display); font-size: 44px; color: var(--color-crema); -webkit-text-stroke: 1px var(--color-amatista); color: transparent; }
+  .sp-block h2 { margin-top: 8px; font-size: 28px; color: var(--color-amatista); line-height: 1.15; }
+  .sp-block p { margin-top: 10px; line-height: 1.7; color: rgba(30,21,41,.8); }
+  .sp-bridge { background: var(--color-amatista); color: #fff; padding: 72px 0; }
+  .sp-bridge-in { display: grid; gap: 30px; }
+  @media (min-width: 1024px) { .sp-bridge-in { grid-template-columns: .8fr 1.2fr; align-items: center; gap: 56px; } }
+  .sp-bridge-t { margin-top: 10px; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; font-weight: 400; }
+  .sp-bridge-p { margin-top: 12px; color: rgba(255,255,255,.82); font-size: 14.5px; line-height: 1.6; }
+  .sp-more { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .sp-more { grid-template-columns: repeat(3, 1fr); } }
+  .sp-more-img { display: block; aspect-ratio: 4/3; overflow: hidden; }
+  .sp-more-img :global(img) { max-width: none; transition: transform 1.2s; }
+  .sp-more-c:hover .sp-more-img :global(img) { transform: scale(1.05); }
+  .sp-more-k { display: block; margin-top: 14px; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--color-amatista-2); }
+  .sp-more-t { display: block; margin-top: 4px; font-family: var(--font-display); font-size: 24px; color: var(--color-amatista); }
+</style>

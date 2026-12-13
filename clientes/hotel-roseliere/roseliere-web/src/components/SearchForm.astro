@@ -1,0 +1,66 @@
+---
+// Buscador de fechas. La lógica vive en src/lib/ui.ts (una sola para todos los buscadores).
+// Al enviar: guarda la estadía, dispara `search` y va a /reservar (o directo al motor si trae habitación).
+interface Props { variant?: 'hero' | 'sheet' | 'compact' | 'band'; id?: string }
+const { variant = 'hero', id } = Astro.props;
+const dark = variant === 'compact';
+---
+<form id={id} class:list={['sf', `sf-${variant}`]} data-search novalidate>
+  <input type="hidden" name="room" value="" />
+  <label class="sf-field">
+    <span class="sf-label">Llegada</span>
+    <input class="sf-input" type="date" name="in" required />
+  </label>
+  <label class="sf-field">
+    <span class="sf-label">Salida</span>
+    <input class="sf-input" type="date" name="out" required />
+  </label>
+  <label class="sf-field">
+    <span class="sf-label">Adultos</span>
+    <select class="sf-input" name="ad">{[1, 2, 3].map((n) => <option value={n} selected={n === 2}>{n}</option>)}</select>
+  </label>
+  <label class="sf-field">
+    <span class="sf-label">Niños</span>
+    <select class="sf-input" name="ch">{[0, 1].map((n) => <option value={n}>{n}</option>)}</select>
+  </label>
+  <button type="submit" class:list={['btn sf-btn', dark ? 'btn-light' : 'btn-primary']}>
+    <span data-sf-label>Ver precios</span>
+  </button>
+  {variant !== 'compact' && (
+    <details class="sf-promo">
+      <summary>¿Tienes un código promocional?</summary>
+      <input class="sf-input mt-1 max-w-[14rem] uppercase" type="text" name="promo" maxlength="30" autocomplete="off" placeholder="CÓDIGO" />
+    </details>
+  )}
+  {variant === 'compact' && <input type="hidden" name="promo" value="" />}
+  <p class="sf-msg" data-sf-msg aria-live="polite"></p>
+</form>
+
+<style>
+  .sf { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; align-items: end; }
+  .sf-field { display: block; min-width: 0; }
+  .sf-label { display: block; font-family: var(--font-cta); font-size: .64rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--color-azul); }
+  .sf-input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid #cdbfa3; padding: .55rem 0; color: var(--color-tinta); font-size: 15px; min-height: 42px; }
+  .sf-input:focus { outline: none; border-bottom-color: var(--color-amatista); }
+  .sf-btn { grid-column: 1 / -1; width: 100%; }
+  .sf-promo { grid-column: 1 / -1; font-size: 12px; color: var(--color-azul); }
+  .sf-promo summary { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; width: max-content; }
+  .sf-msg { grid-column: 1 / -1; font-size: 12px; color: var(--color-amatista-2); min-height: 0; }
+  .sf-msg:empty { display: none; }
+
+  .sf-hero { background: var(--color-papel); padding: 20px; box-shadow: 0 30px 80px -30px rgba(13,10,18,.6); }
+  @media (min-width: 900px) {
+    .sf-hero, .sf-band { grid-template-columns: 1.15fr 1.15fr .7fr .7fr auto; padding: 22px 26px; gap: 10px 26px; }
+    .sf-hero .sf-btn, .sf-band .sf-btn { grid-column: auto; width: auto; padding-inline: 2rem; min-height: 52px; }
+    .sf-hero .sf-promo, .sf-band .sf-promo { grid-column: 1 / -1; }
+  }
+  .sf-band { background: var(--color-papel); padding: 20px; }
+  .sf-sheet { grid-template-columns: 1fr 1fr; gap: 18px; }
+
+  .sf-compact { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 0 22px; }
+  .sf-compact .sf-label { color: rgba(239,225,195,.7); }
+  .sf-compact .sf-input { color: #fff; border-bottom-color: rgba(239,225,195,.35); padding: .25rem 0; min-height: 34px; font-size: 14px; color-scheme: dark; }
+  .sf-compact .sf-input option { color: var(--color-tinta); }
+  .sf-compact .sf-btn { grid-column: auto; width: auto; padding: .7rem 1.4rem; }
+  .sf-compact .sf-msg { display: none; }
+</style>

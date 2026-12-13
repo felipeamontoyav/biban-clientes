@@ -1,0 +1,29 @@
+---
+// Preguntas frecuentes con schema FAQPage (SEO y buscadores con IA).
+interface Props { items: { q: string; a: string }[]; title?: string }
+const { items, title = 'Preguntas frecuentes' } = Astro.props;
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) };
+---
+<section class="fq">
+  <h2 class="fq-title">{title}</h2>
+  <div class="fq-list">
+    {items.map((i) => (
+      <details class="fq-item">
+        <summary>{i.q}<span aria-hidden="true">+</span></summary>
+        <p>{i.a}</p>
+      </details>
+    ))}
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>
+
+<style>
+  .fq { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  .fq-title { font-size: clamp(28px, 3.2vw, 40px); color: var(--color-amatista); margin-bottom: 18px; }
+  .fq-item { border-bottom: 1px solid #e3d6bb; }
+  .fq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 18px; padding: 20px 0; font-size: 17px; font-weight: 500; }
+  .fq-item summary::-webkit-details-marker { display: none; }
+  .fq-item summary span { font-family: var(--font-display); font-size: 26px; line-height: .8; color: var(--color-amatista); transition: transform .3s; }
+  .fq-item[open] summary span { transform: rotate(45deg); }
+  .fq-item p { padding: 0 0 22px; color: rgba(30,21,41,.8); line-height: 1.7; max-width: 46rem; }
+</style>

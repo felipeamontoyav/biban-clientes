@@ -1,56 +1,150 @@
 ---
+// Header: dos puertas (Habitaciones, Espacios) + Reservar siempre visible.
+// overlay = transparente sobre el hero; se vuelve amatista al bajar. En escritorio muestra el buscador compacto al pasar el hero.
 import Icon from './Icon.astro';
-const nav = [
-  { href: '/#habitaciones', label: 'Habitaciones' },
-  { href: '/#planes', label: 'Planes' },
-  { href: '/#spa', label: 'Spa' },
-  { href: '/#vertigo', label: 'Vértigo' },
-  { href: '/#eventos', label: 'Eventos' },
-  { href: '/#guia', label: 'Guía local' },
-];
+import Img from './Img.astro';
+import SearchForm from './SearchForm.astro';
+import { ROOMS, formatCOP } from '../data/rooms';
+import { SPACES } from '../data/spaces';
+import { SITE, waLink } from '../data/site';
+interface Props { overlay?: boolean; stickySearch?: boolean }
+const { overlay = false, stickySearch = true } = Astro.props;
+const path = Astro.url.pathname;
+const active = (p: string) => path === p || path.startsWith(p + '/');
 ---
-<header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300 text-white" data-solid="false">
-  <div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 md:h-20 md:px-8">
-    <a href="/" class="flex items-center gap-3" aria-label="Hotel Roseliere, inicio">
-      <span class="font-display text-2xl leading-none tracking-wide md:text-[1.7rem]">Roseliere</span>
-      <span class="hidden h-6 w-px bg-current opacity-40 sm:block"></span>
-      <span class="eyebrow hidden opacity-80 sm:block">Hotel boutique</span>
+<header data-header class:list={['hd', overlay ? 'hd-overlay' : 'hd-solid']} data-sticky-search={stickySearch ? '1' : undefined}>
+  <div class="hd-bar">
+    <a href="/" class="hd-logo" aria-label="Hotel Roseliere, inicio">
+      <span class="hd-logo-sm">Hotel</span>
+      <span class="hd-logo-lg">Roseliere</span>
     </a>
-    <nav aria-label="Principal" class="hidden lg:block">
-      <ul class="flex items-center gap-8 text-[0.82rem] font-medium tracking-wide">
-        {nav.map((n) => <li><a href={n.href} class="opacity-90 hover:opacity-100 hover:underline underline-offset-8 decoration-1">{n.label}</a></li>)}
-      </ul>
+
+    <nav class="hd-nav" aria-label="Principal">
+      <div class="hd-item" data-mega>
+        <a href="/habitaciones" class:list={['hd-link', active('/habitaciones') && 'is-active']} aria-haspopup="true">Habitaciones</a>
+        <div class="hd-mega">
+          <div class="hd-mega-in">
+            <div class="hd-mega-grid hd-mega-rooms">
+              {ROOMS.map((r) => (
+                <a href={`/habitaciones/${r.slug}`} class="mg-card">
+                  <span class="mg-img"><Img name={r.cover} alt="" sizes="240px" class="h-full w-full object-cover" /></span>
+                  <span class="mg-name">{r.name.replace('Habitación ', '')}</span>
+                  <span class="mg-sub">{r.m2} m² · desde {formatCOP(r.refPrice)}</span>
+                </a>
+              ))}
+            </div>
+            <a href="/reservar" class="mg-all">Comparar todas con mis fechas <Icon name="arrow" size={16} /></a>
+          </div>
+        </div>
+      </div>
+      <div class="hd-item" data-mega>
+        <a href="/espacios" class:list={['hd-link', (active('/espacios') || active('/vertigo') || active('/spa') || active('/salones')) && 'is-active']} aria-haspopup="true">Espacios</a>
+        <div class="hd-mega">
+          <div class="hd-mega-in">
+            <div class="hd-mega-grid hd-mega-spaces">
+              {SPACES.map((s) => (
+                <a href={s.href} class="mg-card">
+                  <span class="mg-img"><Img name={s.hero} alt="" sizes="200px" class="h-full w-full object-cover" />{s.floor && <span class="mg-floor">{s.floor}</span>}</span>
+                  <span class="mg-name">{s.name}</span>
+                  <span class="mg-sub">{s.card}</span>
+                </a>
+              ))}
+            </div>
+            <a href="/espacios" class="mg-all">Ver todos los espacios <Icon name="arrow" size={16} /></a>
+          </div>
+        </div>
+      </div>
+      <a href="/planes" class:list={['hd-link', active('/planes') && 'is-active']}>Planes</a>
+      <a href="/eventos" class:list={['hd-link', active('/eventos') && 'is-active']}>Eventos</a>
+      <a href="/guia-local" class:list={['hd-link', active('/guia-local') && 'is-active']}>Guía local</a>
     </nav>
-    <div class="flex items-center gap-3">
-      <a href="#reservar" class="btn btn-light hidden py-3 sm:inline-flex" data-header-cta>Reservar</a>
-      <button type="button" class="p-2 lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
-        <Icon name="menu" size={26} />
-      </button>
+
+    <div class="hd-actions">
+      <a href={waLink('Hola, quiero consultar disponibilidad en Hotel Roseliere.')} class="hd-wa" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-track="header"><Icon name="whatsapp" size={22} /></a>
+      <a href="/reservar" class="btn hd-book" data-open-search>Reservar</a>
+      <button type="button" class="hd-burger" aria-label="Abrir menú" aria-expanded="false" data-menu-open><Icon name="menu" size={26} /></button>
     </div>
   </div>
-  <div id="mobile-nav" class="hidden border-t border-white/15 bg-amatista lg:hidden">
-    <ul class="mx-auto max-w-7xl px-5 py-4">
-      {nav.map((n) => <li><a href={n.href} class="block py-3 font-display text-xl text-crema">{n.label}</a></li>)}
-    </ul>
+
+  {stickySearch && (
+    <div class="hd-search" aria-hidden="true" data-hd-search>
+      <div class="mx-auto max-w-[1100px] px-10 pb-3"><SearchForm variant="compact" /></div>
+    </div>
+  )}
+
+  <div class="mm" data-menu hidden>
+    <div class="mm-top">
+      <a href="/" class="hd-logo" aria-label="Hotel Roseliere, inicio"><span class="hd-logo-sm">Hotel</span><span class="hd-logo-lg">Roseliere</span></a>
+      <button type="button" class="hd-burger" aria-label="Cerrar menú" data-menu-close><Icon name="close" size={26} /></button>
+    </div>
+    <nav class="mm-nav" aria-label="Menú móvil">
+      <a href="/habitaciones" class="mm-door"><span>Habitaciones</span><small>5 tipos · precio real con tus fechas</small></a>
+      <a href="/espacios" class="mm-door"><span>Espacios</span><small>Sky Bar 21 · Vértigo 22 · Spa · Piscina · Salones · Coworking</small></a>
+      <div class="mm-links">
+        <a href="/planes">Planes</a><a href="/eventos">Eventos y bodas</a><a href="/corporativo">Empresas</a>
+        <a href="/estancias-salud">Estancias de salud</a><a href="/guia-local">Guía local</a><a href="/ubicacion">Ubicación</a><a href="/contacto">Contacto</a>
+      </div>
+    </nav>
+    <div class="mm-foot">
+      <a href="/reservar" class="btn btn-light w-full" data-open-search>Ver disponibilidad</a>
+      <a href={waLink('Hola, quiero consultar disponibilidad en Hotel Roseliere.')} class="btn btn-outline w-full text-crema" target="_blank" rel="noopener" data-track="menu"><Icon name="whatsapp" size={18} /> {SITE.phones.reservas.display}</a>
+    </div>
   </div>
 </header>
 
 <style>
-  #site-header[data-solid='true'] { background: var(--color-amatista); box-shadow: 0 1px 0 rgba(255,255,255,.08); }
-  .h-18 { height: 4.5rem; }
-</style>
+  .hd { position: fixed; inset: 0 0 auto 0; z-index: 50; color: #fff; transition: background-color .35s, box-shadow .35s; }
+  .hd-solid, .hd.is-solid { background: var(--color-amatista); box-shadow: 0 10px 30px -18px rgba(13,10,18,.7); }
+  .hd-overlay:not(.is-solid) { background: transparent; }
+  .hd-bar { max-width: 1440px; margin: 0 auto; height: 64px; padding: 0 20px; display: flex; align-items: center; gap: 28px; }
+  @media (min-width: 1024px) { .hd-bar { height: 80px; padding: 0 40px; } }
+  .hd-logo { display: flex; flex-direction: column; line-height: 1; color: #fff; }
+  .hd-logo-sm { font-family: var(--font-cta); font-size: 9px; letter-spacing: .5em; text-transform: uppercase; color: var(--color-crema); margin-left: 2px; }
+  .hd-logo-lg { font-family: var(--font-display); font-size: 26px; letter-spacing: .02em; margin-top: 3px; }
+  .hd-nav { display: none; align-items: center; gap: 30px; margin-left: auto; height: 100%; }
+  @media (min-width: 1100px) { .hd-nav { display: flex; } }
+  .hd-item { height: 100%; display: flex; align-items: center; }
+  .hd-link { font-family: var(--font-cta); font-size: 13px; font-weight: 500; letter-spacing: .06em; position: relative; padding: 6px 0; color: rgba(255,255,255,.92); }
+  .hd-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--color-crema); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+  .hd-link:hover::after, .hd-link.is-active::after, .hd-item:hover .hd-link::after, .hd-item:focus-within .hd-link::after { transform: scaleX(1); }
+  .hd-actions { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+  @media (min-width: 1100px) { .hd-actions { margin-left: 8px; } }
+  .hd-wa { display: none; color: #fff; padding: 6px; }
+  @media (min-width: 1100px) { .hd-wa { display: inline-flex; } }
+  .hd-book { background: var(--color-crema); color: var(--color-amatista); border: 1px solid var(--color-crema); padding: .7rem 1.2rem; font-size: .82rem; }
+  .hd-book:hover { background: #fff; }
+  @media (min-width: 1024px) { .hd-book { padding: .85rem 1.6rem; } }
+  .hd-burger { display: inline-flex; color: #fff; padding: 4px; background: none; border: 0; cursor: pointer; }
+  @media (min-width: 1100px) { .hd-burger { display: none; } }
 
-<script>
-  const header = document.getElementById('site-header')!;
-  const onScroll = () => header.dataset.solid = String(window.scrollY > 40 || document.body.dataset.pageType !== 'home');
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-  const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
-  const panel = document.getElementById('mobile-nav')!;
-  toggle.addEventListener('click', () => {
-    const open = panel.classList.toggle('hidden') === false;
-    toggle.setAttribute('aria-expanded', String(open));
-    header.dataset.solid = open ? 'true' : String(window.scrollY > 40);
-  });
-  panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { panel.classList.add('hidden'); toggle.setAttribute('aria-expanded', 'false'); }));
-</script>
+  .hd-mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--color-papel); color: var(--color-tinta); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .25s, transform .25s, visibility 0s .25s; box-shadow: 0 30px 60px -30px rgba(13,10,18,.5); }
+  .hd-item:hover .hd-mega, .hd-item:focus-within .hd-mega { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .hd-mega-in { max-width: 1280px; margin: 0 auto; padding: 28px 40px 24px; }
+  .hd-mega-grid { display: grid; gap: 20px; }
+  .hd-mega-rooms { grid-template-columns: repeat(5, 1fr); }
+  .hd-mega-spaces { grid-template-columns: repeat(6, 1fr); }
+  .mg-card { display: block; }
+  .mg-img { display: block; position: relative; aspect-ratio: 4/3; overflow: hidden; background: var(--color-crema); }
+  .mg-img :global(img) { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .mg-card:hover .mg-img :global(img) { transform: scale(1.05); }
+  .mg-floor { position: absolute; left: 10px; bottom: 6px; font-family: var(--font-display); font-size: 30px; color: #fff; line-height: 1; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+  .mg-name { display: block; margin-top: 10px; font-family: var(--font-display); font-size: 17px; color: var(--color-amatista); }
+  .mg-sub { display: block; margin-top: 2px; font-size: 12px; color: rgba(30,21,41,.65); line-height: 1.4; }
+  .mg-all { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-family: var(--font-cta); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-amatista); }
+
+  .hd-search { display: none; }
+  @media (min-width: 1024px) {
+    .hd-search { display: block; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .35s, opacity .35s; }
+    .hd.show-search .hd-search { max-height: 90px; opacity: 1; }
+  }
+
+  .mm { position: fixed; inset: 0; z-index: 70; background: var(--color-amatista); color: #fff; display: flex; flex-direction: column; padding: 0 20px 24px; overflow-y: auto; }
+  .mm[hidden] { display: none; }
+  .mm-top { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .mm-nav { margin-top: 18px; }
+  .mm-door { display: block; padding: 18px 0; border-bottom: 1px solid rgba(239,225,195,.22); }
+  .mm-door span { display: block; font-family: var(--font-display); font-size: 40px; line-height: 1.05; }
+  .mm-door small { display: block; margin-top: 6px; font-size: 12px; color: rgba(239,225,195,.8); }
+  .mm-links { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; padding: 24px 0; font-family: var(--font-cta); font-size: 14px; }
+  .mm-foot { margin-top: auto; display: grid; gap: 10px; }
+</style>

@@ -1,53 +1,70 @@
-import { img } from './media';
-
-// Contenido local de habitaciones. roomTypeUuid se completa con la API de SiteMinder (tarea T-04).
-// ⚠️ Fotos limpias elegidas del WordPress (las de 2024 traían texto y marcos encima). Confirmar con el hotel que cada foto corresponde a su tipo de habitación.
-// Los precios de referencia son los "desde" publicados (dic 2026); el precio real llega de /api/quote.php.
+// Habitaciones. Fuente de verdad de precios y disponibilidad: SiteMinder (/api/quote.php).
+// roomType / ratePlanId: IDs del motor para el deep link (abren solo esa habitación y tarifa). Pendiente T-04.
+// refPrice: muestra del motor (15-ene-2027, promo -12 %); se reemplaza en vivo cuando hay fechas.
+// ⚠️ Confirmar con el hotel: tipo de cama, vista y dotación de cada habitación, y que cada foto corresponda a su tipo.
 export interface Room {
   slug: string;
   name: string;
+  smName: string; // nombre en SiteMinder, para cruzar precios mientras no hay UUID
   roomTypeUuid: string;
-  smName: string; // nombre esperado en SiteMinder, para cruzar si aún no hay UUID
+  roomType: string;
+  ratePlanId: string;
   m2: number;
   guests: string;
-  highlights: string[];
   refPrice: number;
-  image: string;
-  imageAlt: string;
+  cover: string;
+  gallery: string[];
+  lead: string;
+  tags: string[];
+  features: string[];
 }
+
+const BASE_FEATURES = ['Wifi', 'Vista a la ciudad', 'Domótica de energía y agua', 'Desayuno incluido'];
 
 export const ROOMS: Room[] = [
   {
-    slug: 'suite-presidencial', name: 'Suite Presidencial', roomTypeUuid: '', smName: 'presidencial',
-    m2: 43, guests: '2 adultos + 1 niño', highlights: ['Jacuzzi', 'Vista 360°', '43 m²'],
-    refPrice: 391500, image: img('2023/03/presidencial-1-scaled.jpg'),
-    imageAlt: 'Suite Presidencial de Hotel Roseliere con vista a la ciudad',
+    slug: 'suite-presidencial', name: 'Suite Presidencial', smName: 'presidencial', roomTypeUuid: '', roomType: '', ratePlanId: '',
+    m2: 43, guests: '2 adultos + 1 niño', refPrice: 484000,
+    cover: 'suite-01', gallery: ['suite-01', 'suite-03', 'suite-02', 'hab-detalle-03'],
+    lead: 'La más amplia del hotel: jacuzzi, sala y la ciudad entera al otro lado del vidrio. Para celebrar sin prisa.',
+    tags: ['43 m²', 'Jacuzzi', 'Sala'],
+    features: ['Jacuzzi', 'Sala de estar', ...BASE_FEATURES],
   },
   {
-    slug: 'habitacion-ejecutiva', name: 'Habitación Ejecutiva', roomTypeUuid: '', smName: 'ejecutiva',
-    m2: 26, guests: '2 adultos + 1 niño', highlights: ['Escritorio', 'Ideal negocios', 'Vista a la ciudad'],
-    refPrice: 319500, image: img('2019/09/se3.jpg'),
-    imageAlt: 'Habitación Ejecutiva con escritorio en Hotel Roseliere',
+    slug: 'ejecutiva', name: 'Habitación Ejecutiva', smName: 'ejecutiva', roomTypeUuid: '', roomType: '', ratePlanId: '',
+    m2: 26, guests: '2 adultos + 1 niño', refPrice: 347600,
+    cover: 'hab-03', gallery: ['hab-03', 'hab-02', 'hab-detalle-02'],
+    lead: 'Escritorio junto a la ventana y luz natural todo el día. Trabaja, descansa y sube al Sky Bar al terminar.',
+    tags: ['26 m²', 'Escritorio', 'Vista'],
+    features: ['Escritorio de trabajo', ...BASE_FEATURES],
   },
   {
-    slug: 'habitacion-deluxe', name: 'Habitación Deluxe', roomTypeUuid: '', smName: 'delux',
-    m2: 26, guests: '2 adultos + 1 niño', highlights: ['Cama doble', 'Ambiente cálido', 'Vista a la ciudad'],
-    refPrice: 289800, image: img('2019/09/se5.jpg'),
-    imageAlt: 'Habitación Deluxe de Hotel Roseliere',
+    slug: 'deluxe', name: 'Habitación Deluxe', smName: 'delux', roomTypeUuid: '', roomType: '', ratePlanId: '',
+    m2: 26, guests: '2 adultos + 1 niño', refPrice: 330000,
+    cover: 'hab-01', gallery: ['hab-01', 'hab-04', 'hab-detalle-01'],
+    lead: 'Cama amplia, grandes ventanales y la calma de un piso alto. La puerta de entrada a Roseliere.',
+    tags: ['26 m²', 'Cama amplia', 'Vista'],
+    features: BASE_FEATURES,
   },
   {
-    slug: 'habitacion-twin-doble', name: 'Habitación Twin Doble', roomTypeUuid: '', smName: 'twin doble',
-    m2: 26, guests: '2 adultos + 1 niño', highlights: ['Dos camas dobles', 'Familias y amigos', 'Vista a la ciudad'],
-    refPrice: 319500, image: img('2019/09/hdp1.jpg'),
-    imageAlt: 'Habitación Twin Doble con dos camas en Hotel Roseliere',
+    slug: 'twin-doble', name: 'Habitación Twin Doble', smName: 'twin doble', roomTypeUuid: '', roomType: '', ratePlanId: '',
+    m2: 26, guests: '2 adultos + 1 niño', refPrice: 347600,
+    cover: 'hab-06', gallery: ['hab-06', 'hab-05'],
+    lead: 'Dos camas para compartir el viaje sin renunciar al espacio propio. Ideal para familia o amigos.',
+    tags: ['26 m²', 'Dos camas', 'Vista'],
+    features: ['Dos camas', ...BASE_FEATURES],
   },
   {
-    slug: 'habitacion-twin-sencilla', name: 'Habitación Twin Sencilla', roomTypeUuid: '', smName: 'twin sencilla',
-    m2: 26, guests: '2 adultos + 1 niño', highlights: ['Dos camas sencillas', 'Viaje de trabajo', 'Vista a la ciudad'],
-    refPrice: 299700, image: img('2023/03/doble-plus-1-scaled.jpg'),
-    imageAlt: 'Habitación Twin Sencilla con dos camas en Hotel Roseliere',
+    slug: 'twin-sencilla', name: 'Habitación Twin Sencilla', smName: 'twin sencilla', roomTypeUuid: '', roomType: '', ratePlanId: '',
+    m2: 26, guests: '2 adultos + 1 niño', refPrice: 330000,
+    cover: 'hab-twin-01', gallery: ['hab-twin-01', 'hab-05'],
+    lead: 'Dos camas sencillas y todo lo necesario para un viaje de trabajo o de amigos.',
+    tags: ['26 m²', 'Dos camas', 'Vista'],
+    features: ['Dos camas sencillas', ...BASE_FEATURES],
   },
 ];
+
+export const roomBySlug = (s: string) => ROOMS.find((r) => r.slug === s);
 
 export const formatCOP = (n: number) =>
   new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);

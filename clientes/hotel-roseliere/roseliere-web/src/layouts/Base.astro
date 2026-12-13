@@ -12,6 +12,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import SearchSheet from '../components/SearchSheet.astro';
 import { SITE } from '../data/site';
 import { MEDIA } from '../data/media';
 
@@ -21,8 +22,11 @@ interface Props {
   pageType?: string;
   image?: string;
   schema?: Record<string, unknown>[];
+  overlay?: boolean;
+  stickySearch?: boolean;
+  preload?: string;
 }
-const { title, description = SITE.description, pageType = 'other', image = MEDIA.hero, schema = [] } = Astro.props;
+const { title, description = SITE.description, pageType = 'other', image = MEDIA.hero, schema = [], overlay = false, stickySearch = true, preload } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const SITE_ENV = import.meta.env.SITE_ENV || process.env.SITE_ENV || 'staging';
 const isProd = SITE_ENV === 'production';
@@ -34,7 +38,7 @@ const hotelSchema = {
   name: SITE.name,
   description: SITE.description,
   url: Astro.site?.toString(),
-  image: [MEDIA.hero, MEDIA.piscina, MEDIA.vertigo],
+  image: [new URL(MEDIA.hero, Astro.site).toString(), new URL(MEDIA.piscina, Astro.site).toString(), new URL(MEDIA.vertigo, Astro.site).toString()],
   telephone: '+' + SITE.phones.reservas.e164,
   priceRange: '$$',
   address: {
@@ -66,11 +70,10 @@ const hotelSchema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={new URL(image, Astro.site).toString()} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://hotelroseliere.com" />
-    <link rel="preload" as="image" href={MEDIA.hero} fetchpriority="high" />
+    {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
     <script type="application/ld+json" set:html={JSON.stringify([hotelSchema, ...schema])} />
 
     <!-- Consent Mode v2 por defecto + dataLayer (antes de GTM) -->
@@ -100,28 +103,17 @@ const hotelSchema = {
   <body data-page-type={pageType} class="min-h-dvh">
     {isProd && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>}
     <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-amatista focus:text-white focus:px-4 focus:py-2">Saltar al contenido</a>
-    <Header />
+    <Header overlay={overlay} stickySearch={stickySearch} />
     <main id="contenido">
       <slot />
     </main>
     <Footer />
     <MobileBar />
+    <SearchSheet />
     <ConsentBanner />
     <script>
-      import { captureAttribution, track } from '../lib/booking';
-      captureAttribution();
-      // Clics en WhatsApp y teléfono → evento contact
-      document.addEventListener('click', (e) => {
-        const a = (e.target as HTMLElement).closest('a');
-        if (!a) return;
-        if (a.href.includes('wa.me/')) track('contact', { method: 'whatsapp', link_text: a.dataset.track || '' });
-        else if (a.href.startsWith('tel:')) track('contact', { method: 'phone' });
-      });
-      // Animación de entrada al hacer scroll
-      const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
-      }), { rootMargin: '0px 0px -10% 0px' });
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      import { initUI } from '../lib/ui';
+      initUI();
     </script>
   </body>
 </html>

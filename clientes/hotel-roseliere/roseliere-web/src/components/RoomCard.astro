@@ -1,29 +1,74 @@
 ---
-import type { Room } from '../data/rooms';
-import { formatCOP } from '../data/rooms';
-interface Props { room: Room; index: number }
-const { room, index } = Astro.props;
+// Tarjeta de habitación estilo resultado (Booking): foto, datos, lo incluido, precio real o "desde" y botón directo al motor.
+// Los precios en vivo los pone src/lib/ui.ts (data-room-card). Sin fechas, el botón abre el buscador con la habitación elegida.
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import { formatCOP, type Room } from '../data/rooms';
+interface Props { room: Room; layout?: 'row' | 'tile'; eager?: boolean }
+const { room, layout = 'tile', eager = false } = Astro.props;
 ---
-<article class="room-card reveal group flex flex-col bg-white" data-room={room.slug} data-uuid={room.roomTypeUuid} data-smname={room.smName} data-ref={room.refPrice} data-name={room.name} style={`animation-delay:${index * 80}ms`}>
-  <div class="relative aspect-[4/3] overflow-hidden bg-crema">
-    <img src={room.image} alt={room.imageAlt} loading="lazy" decoding="async" width="800" height="600" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-    <span class="room-badge absolute left-0 top-4 hidden bg-amatista px-3 py-1.5 text-[0.7rem] font-semibold tracking-wider text-white" data-badge></span>
-  </div>
-  <div class="flex flex-1 flex-col p-6">
-    <h3 class="text-[1.55rem] leading-tight text-amatista">{room.name}</h3>
-    <p class="mt-2 text-sm text-azul">{room.m2} m² · Hasta {room.guests}</p>
-    <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[0.8rem] text-tinta/80">
-      {room.highlights.map((h) => <li class="before:mr-1.5 before:content-['—'] before:text-amatista/50">{h}</li>)}
-    </ul>
-    <div class="mt-auto pt-6">
-      <div class="flex items-end justify-between gap-3 border-t border-crema pt-4">
-        <div data-price>
-          <p class="text-[0.7rem] uppercase tracking-[0.16em] text-azul" data-price-label>Desde</p>
-          <p class="font-display text-2xl text-tinta" data-price-value>{formatCOP(room.refPrice)}</p>
-          <p class="text-xs text-tinta/60" data-price-note>por noche · desayuno incluido</p>
-        </div>
-        <a href="https://direct-book.com/properties/hotelroseliere?locale=es&currency=COP" class="btn btn-primary px-4 py-3 text-[0.82rem]" data-book data-track={room.slug}>Reservar</a>
-      </div>
+<article
+  class:list={['rc', `rc-${layout}`]}
+  data-room-card
+  data-slug={room.slug}
+  data-name={room.name}
+  data-smname={room.smName}
+  data-uuid={room.roomTypeUuid}
+  data-roomtype={room.roomType}
+  data-rateplan={room.ratePlanId}
+  data-ref={room.refPrice}
+>
+  <a href={`/habitaciones/${room.slug}`} class="rc-media" aria-label={`Ver ${room.name}`}>
+    <Img name={room.cover} alt={room.name} sizes={layout === 'row' ? '(min-width: 900px) 460px, 100vw' : '(min-width: 1100px) 380px, (min-width: 700px) 50vw, 100vw'} class="rc-img" eager={eager} />
+    <span class="rc-badge" data-rc-badge hidden></span>
+  </a>
+  <div class="rc-body">
+    <div class="rc-main">
+      <h3 class="rc-name"><a href={`/habitaciones/${room.slug}`}>{room.name}</a></h3>
+      <p class="rc-meta">{room.m2} m² · {room.guests}</p>
+      {layout === 'row' && <p class="rc-lead">{room.lead}</p>}
+      <ul class="rc-inc">
+        <li><Icon name="breakfast" size={16} /> Desayuno</li>
+        <li><Icon name="cowork" size={16} /> 2 h coworking</li>
+        <li><Icon name="pool" size={16} /> Piscina</li>
+        <li><Icon name="rooftop" size={16} /> 2 rooftops</li>
+      </ul>
+    </div>
+    <div class="rc-buy">
+      <p class="rc-price-label" data-rc-label>Desde</p>
+      <p class="rc-price"><span data-rc-price>{formatCOP(room.refPrice)}</span><small data-rc-unit> / noche</small></p>
+      <p class="rc-note" data-rc-note>Elige fechas para ver el total exacto</p>
+      <a href="/reservar" class="btn btn-primary rc-btn" data-book>Reservar esta habitación</a>
     </div>
   </div>
 </article>
+
+<style>
+  .rc { background: #fff; border: 1px solid #ece1cb; display: flex; flex-direction: column; transition: box-shadow .3s; }
+  .rc:hover { box-shadow: 0 24px 50px -30px rgba(30,21,41,.45); }
+  .rc.is-soldout { opacity: .55; }
+  .rc-media { position: relative; display: block; aspect-ratio: 4/3; overflow: hidden; background: var(--color-crema); }
+  .rc-media :global(.rc-img) { width: 100%; height: 100%; object-fit: cover; max-width: none; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .rc:hover .rc-media :global(.rc-img) { transform: scale(1.04); }
+  .rc-badge { position: absolute; left: 12px; top: 12px; background: var(--color-amatista); color: #fff; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .06em; padding: 6px 10px; }
+  .rc-body { padding: 20px; display: flex; flex-direction: column; gap: 18px; flex: 1; }
+  .rc-name { font-size: 24px; line-height: 1.15; color: var(--color-amatista); }
+  .rc-meta { margin-top: 4px; font-size: 13px; color: rgba(30,21,41,.65); }
+  .rc-lead { margin-top: 10px; font-size: 14px; line-height: 1.6; color: rgba(30,21,41,.8); }
+  .rc-inc { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--color-azul); }
+  .rc-inc li { display: inline-flex; align-items: center; gap: 5px; }
+  .rc-buy { margin-top: auto; border-top: 1px solid #f0e7d6; padding-top: 16px; }
+  .rc-price-label { font-family: var(--font-cta); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--color-azul); }
+  .rc-price { font-family: var(--font-display); font-size: 28px; color: var(--color-tinta); line-height: 1.1; margin-top: 2px; }
+  .rc-price small { font-family: var(--font-sans); font-size: 13px; color: rgba(30,21,41,.6); }
+  .rc-note { font-size: 12px; color: rgba(30,21,41,.6); margin-top: 4px; }
+  .rc-btn { margin-top: 14px; width: 100%; }
+  @media (min-width: 900px) {
+    .rc-row { flex-direction: row; }
+    .rc-row .rc-media { width: 36%; aspect-ratio: auto; min-height: 300px; flex: none; }
+    .rc-row .rc-body { flex-direction: row; gap: 28px; padding: 26px 28px; }
+    .rc-row .rc-main { flex: 1; }
+    .rc-row .rc-buy { margin-top: 0; border-top: 0; border-left: 1px solid #f0e7d6; padding: 0 0 0 24px; width: 220px; flex: none; display: flex; flex-direction: column; justify-content: flex-end; }
+    .rc-row .rc-name { font-size: 30px; }
+  }
+</style>

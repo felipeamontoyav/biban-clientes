@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { waLink } from '../data/site';
+const items = [
+  { i: 'health', t: 'Cerca del clúster de salud', d: 'A minutos de FOSCAL y de las clínicas del área metropolitana.' },
+  { i: 'shield', t: 'La zona más tranquila', d: 'Cañaveral tiene los menores índices de hurto y violencia interpersonal del área (BMCV 2024).' },
+  { i: 'user', t: 'Para pacientes y acompañantes', d: 'Habitaciones para dos adultos y un niño, con desayuno incluido.' },
+  { i: 'calendar', t: 'Estancias largas', d: 'Escríbenos si necesitas quedarte varias semanas.' },
+];
+const faqs = [
+  { q: '¿Qué tan cerca está el hotel de FOSCAL?', a: 'Hotel Roseliere está en Cañaveral, Floridablanca, cerca del clúster de salud FOSCAL. Escríbenos y te indicamos la mejor ruta.' },
+  { q: '¿Tienen tarifas para estancias largas?', a: 'Consulta por WhatsApp las condiciones para estancias de varias semanas.' },
+];
+---
+<Base title="Hotel cerca de FOSCAL en Floridablanca · Hotel Roseliere" description="Hospedaje para pacientes y acompañantes cerca del clúster de salud FOSCAL, en la zona más tranquila del área metropolitana de Bucaramanga." pageType="health" overlay>
+  <PageHero image="hab-04" alt="Habitación luminosa de Hotel Roseliere" kicker="Estancias de salud" title="Cerca de lo que importa, lejos del estrés" lead="Un lugar tranquilo para descansar entre citas, a minutos del clúster de salud FOSCAL." cta={{ text: 'Ver disponibilidad', href: '/reservar', book: true }} cta2={{ text: 'Consultar estancia larga', href: waLink('Hola, necesito hospedaje cerca de FOSCAL para una estancia larga.'), external: true }} size="tall" />
+  <section class="sec">
+    <div class="wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((p) => <div class="reveal"><Icon name={p.i} size={30} class="text-amatista" /><h2 class="mt-4 text-2xl text-amatista">{p.t}</h2><p class="mt-2 text-sm leading-relaxed text-tinta/75">{p.d}</p></div>)}
+    </div>
+  </section>
+  <section class="sec pt-0"><Faq items={faqs} /></section>
+  <CtaBand image="lobby-01" title="Descansa cerca, vuelve con calma" />
+</Base>

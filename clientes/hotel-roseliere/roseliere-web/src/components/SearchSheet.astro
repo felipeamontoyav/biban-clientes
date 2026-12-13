@@ -1,0 +1,37 @@
+---
+// Hoja de búsqueda (diálogo): se abre desde Reservar, la barra móvil y los botones de habitación sin fechas.
+import SearchForm from './SearchForm.astro';
+import Icon from './Icon.astro';
+---
+<dialog class="sh" data-sheet aria-labelledby="sh-title">
+  <div class="sh-in">
+    <div class="sh-head">
+      <div>
+        <p class="eyebrow text-amatista-2" data-sheet-kicker>Reserva directa</p>
+        <h2 id="sh-title" class="sh-title" data-sheet-title>¿Cuándo nos visitas?</h2>
+      </div>
+      <button type="button" class="sh-x" aria-label="Cerrar" data-sheet-close><Icon name="close" size={24} /></button>
+    </div>
+    <SearchForm variant="sheet" />
+    <ul class="sh-perks">
+      <li>Desayuno, 2 h de coworking, piscina y dos rooftops incluidos</li>
+      <li>Mejor precio garantizado al reservar directo</li>
+    </ul>
+  </div>
+</dialog>
+
+<style>
+  .sh { margin: auto auto 0; width: 100%; max-width: 100%; border: 0; padding: 0; background: var(--color-papel); color: var(--color-tinta); }
+  @media (min-width: 768px) { .sh { margin: auto; max-width: 560px; } }
+  .sh::backdrop { background: rgba(13,10,18,.6); }
+  .sh[open] { animation: sh-up .35s cubic-bezier(.2,.7,.2,1); }
+  @keyframes sh-up { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .sh-in { padding: 22px 20px calc(22px + env(safe-area-inset-bottom)); }
+  @media (min-width: 768px) { .sh-in { padding: 34px; } }
+  .sh-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+  .sh-title { font-size: 30px; color: var(--color-amatista); margin-top: 6px; line-height: 1.1; }
+  .sh-x { background: none; border: 0; color: var(--color-tinta); padding: 4px; cursor: pointer; }
+  .sh-perks { margin-top: 18px; display: grid; gap: 6px; font-size: 12.5px; color: rgba(30,21,41,.75); }
+  .sh-perks li { padding-left: 16px; position: relative; }
+  .sh-perks li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; background: var(--color-amatista); }
+</style>

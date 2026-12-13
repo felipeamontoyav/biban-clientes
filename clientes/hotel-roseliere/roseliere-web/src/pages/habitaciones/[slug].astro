@@ -1,0 +1,110 @@
+---
+// Plantilla de habitación: galería, ficha y caja de reserva fija (precio real con fechas) → motor con esa habitación.
+import Base from '../../layouts/Base.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import RoomCard from '../../components/RoomCard.astro';
+import Faq from '../../components/Faq.astro';
+import { ROOMS, formatCOP, type Room } from '../../data/rooms';
+import { INCLUDED, waLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return ROOMS.map((r) => ({ params: { slug: r.slug }, props: { room: r } }));
+}
+const { room } = Astro.props as { room: Room };
+const others = ROOMS.filter((r) => r.slug !== room.slug);
+const faqs = [
+  { q: `¿Cuántas personas caben en la ${room.name}?`, a: `Recibe ${room.guests}.` },
+  { q: '¿Qué incluye la tarifa?', a: 'Desayuno, 2 horas de coworking, piscina y acceso al Sky Bar del piso 21 y al Restaurante Vértigo del piso 22.' },
+  { q: '¿Cuál es la política de cancelación?', a: 'La verás antes de pagar, junto a cada tarifa en el motor de reservas. También puedes consultarla en la página de cancelación y reservas.' },
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: room.name, description: room.lead, floorSize: { '@type': 'QuantitativeValue', value: room.m2, unitCode: 'MTK' }, occupancy: { '@type': 'QuantitativeValue', maxValue: 3 } }];
+---
+<Base title={`${room.name} · ${room.m2} m² | Hotel Roseliere`} description={room.lead} pageType="room" schema={schema}>
+  <section class="rm-gal">
+    <div class="rm-gal-grid">
+      {room.gallery.slice(0, 4).map((g, i) => (
+        <div class:list={['rm-g', i === 0 && 'rm-g0']}><Img name={g} alt={`${room.name} · foto ${i + 1}`} eager={i === 0} sizes={i === 0 ? '(min-width: 900px) 62vw, 100vw' : '(min-width: 900px) 31vw, 50vw'} class="h-full w-full object-cover" /></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="rm-main">
+    <div class="wrap rm-grid">
+      <div>
+        <nav class="rm-crumb" aria-label="Ruta"><a href="/habitaciones">Habitaciones</a> / <span>{room.name}</span></nav>
+        <h1 class="rm-title">{room.name}</h1>
+        <div class="flex flex-wrap gap-2 mt-4">{room.tags.map((t) => <span class="chip">{t}</span>)}</div>
+        <p class="rm-lead">{room.lead}</p>
+
+        <h2 class="rm-h">En la habitación</h2>
+        <ul class="rm-feat">{room.features.map((f) => <li><span></span>{f}</li>)}</ul>
+
+        <h2 class="rm-h">Incluido en tu estadía</h2>
+        <ul class="rm-inc">
+          {INCLUDED.map((i) => <li><Icon name={i.icon} size={26} class="text-amatista" /><span><b>{i.title}</b><small>{i.text}</small></span></li>)}
+        </ul>
+      </div>
+
+      <aside class="rm-buy" data-room-card data-slug={room.slug} data-name={room.name} data-smname={room.smName} data-uuid={room.roomTypeUuid} data-roomtype={room.roomType} data-rateplan={room.ratePlanId} data-ref={room.refPrice}>
+        <span class="rc-badge rm-badge" data-rc-badge hidden></span>
+        <p class="rm-buy-l" data-rc-label>Desde</p>
+        <p class="rm-buy-p"><span data-rc-price>{formatCOP(room.refPrice)}</span><small data-rc-unit> / noche</small></p>
+        <p class="rm-buy-n" data-rc-note>Elige fechas para ver el total exacto</p>
+        <button type="button" class="btn btn-outline text-amatista w-full mt-5" data-open-search>Cambiar fechas</button>
+        <a href="/reservar" class="btn btn-primary w-full mt-2" data-book>Reservar esta habitación</a>
+        <ul class="rm-buy-perks">
+          <li><Icon name="star" size={16} /> Mejor precio garantizado</li>
+          <li><Icon name="shield" size={16} /> Pago seguro en el motor oficial</li>
+        </ul>
+        <a href={waLink(`Hola, me interesa la ${room.name}.`)} target="_blank" rel="noopener" class="rm-wa" data-track={`habitacion-${room.slug}`}><Icon name="whatsapp" size={16} /> Preguntar por WhatsApp</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec pt-0"><Faq items={faqs} /></section>
+
+  <section class="sec sec-crema">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow text-amatista-2">También te puede gustar</p><h2 class="sec-title">Otras habitaciones</h2></div><a href="/reservar" class="link-arrow">Comparar todas <Icon name="arrow" size={16} /></a></div>
+      <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{others.map((r) => <RoomCard room={r} />)}</div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rm-gal { padding-top: 64px; background: var(--color-tinta); }
+  @media (min-width: 1024px) { .rm-gal { padding-top: 80px; } }
+  .rm-gal-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 26vw; gap: 4px; }
+  .rm-g0 { grid-column: span 2; grid-row: span 2; }
+  @media (min-width: 900px) { .rm-gal-grid { grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: 31vh; } .rm-g0 { grid-column: 1; grid-row: span 2; } .rm-g:nth-child(4) { grid-column: span 2; } }
+  .rm-g { overflow: hidden; background: var(--color-tinta); }
+  .rm-g :global(img) { max-width: none; }
+  .rm-main { padding: 44px 0 70px; }
+  .rm-grid { display: grid; gap: 36px; }
+  @media (min-width: 1024px) { .rm-grid { grid-template-columns: 1fr 360px; gap: 64px; align-items: start; } }
+  .rm-crumb { font-size: 12.5px; color: rgba(30,21,41,.6); }
+  .rm-crumb a { color: var(--color-amatista); }
+  .rm-title { margin-top: 10px; font-size: clamp(38px, 5vw, 64px); line-height: 1.02; color: var(--color-amatista); font-weight: 400; }
+  .rm-lead { margin-top: 20px; font-size: 17px; line-height: 1.7; color: rgba(30,21,41,.84); max-width: 40rem; }
+  .rm-h { margin-top: 40px; font-size: 26px; color: var(--color-amatista); }
+  .rm-feat { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; font-size: 15px; }
+  .rm-feat li { display: flex; align-items: center; gap: 10px; }
+  .rm-feat span { width: 6px; height: 6px; background: var(--color-amatista); flex: none; }
+  .rm-inc { margin-top: 16px; display: grid; gap: 18px; }
+  @media (min-width: 700px) { .rm-inc { grid-template-columns: 1fr 1fr; } }
+  .rm-inc li { display: flex; gap: 12px; }
+  .rm-inc b { display: block; font-weight: 600; font-size: 15px; }
+  .rm-inc small { display: block; font-size: 13px; color: rgba(30,21,41,.7); margin-top: 2px; }
+  .rm-buy { position: relative; background: #fff; border: 1px solid #ece1cb; padding: 26px; box-shadow: 0 30px 60px -40px rgba(30,21,41,.5); }
+  @media (min-width: 1024px) { .rm-buy { position: sticky; top: 112px; } }
+  .rm-badge { position: static; display: inline-block; margin-bottom: 12px; }
+  .rm-buy-l { font-family: var(--font-cta); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--color-azul); }
+  .rm-buy-p { margin-top: 4px; font-family: var(--font-display); font-size: 38px; line-height: 1.05; }
+  .rm-buy-p small { font-family: var(--font-sans); font-size: 14px; color: rgba(30,21,41,.6); }
+  .rm-buy-n { margin-top: 6px; font-size: 12.5px; color: rgba(30,21,41,.65); }
+  .rm-buy-perks { margin-top: 18px; display: grid; gap: 8px; font-size: 13px; color: var(--color-azul); }
+  .rm-buy-perks li { display: flex; gap: 8px; align-items: center; }
+  .rm-wa { margin-top: 16px; display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--color-amatista); text-decoration: underline; text-underline-offset: 4px; }
+  .rc-badge { background: var(--color-amatista); color: #fff; font-family: var(--font-cta); font-size: 11px; font-weight: 600; padding: 6px 10px; }
+</style>

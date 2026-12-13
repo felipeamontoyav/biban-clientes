@@ -1,32 +1,71 @@
-import { img } from './media';
+// Planes (landings de Ads). Precios del sitio actual (dic 2026): confirmar con el hotel antes de pautar.
+// Solo se publican planes que existen en el motor o que el hotel aprobó.
+import { waLink } from './site';
 
-// Planes vigentes en el sitio actual (dic 2026). Precios en COP; confirmar con el hotel antes de publicar cambios.
-export const PLANS = [
+export interface Plan {
+  slug: string;
+  name: string;
+  segment: string;
+  title: string;
+  lead: string;
+  hero: string;
+  price: string;
+  priceNote: string;
+  includes: string[];
+  extras?: { name: string; price: string }[];
+  gallery: string[];
+  cta: { text: string; href: string; external?: boolean; book?: boolean };
+  wa: string;
+  faqs: { q: string; a: string }[];
+}
+
+export const PLANS: Plan[] = [
   {
-    slug: 'romantico', name: 'Plan Romántico Deluxe', price: 600000, unit: 'por noche',
-    text: 'Spa, jacuzzi y la ciudad iluminada solo para ustedes.', image: img('2024/02/jacuzzi@2x.png'),
-    wa: 'Hola, quiero información del Plan Romántico Deluxe.',
+    slug: 'romantico', name: 'Plan Romántico', segment: 'Parejas',
+    title: 'Una noche para celebrarse',
+    lead: 'Spa, jacuzzi y la ciudad iluminada solo para ustedes. Termina la noche con un cóctel en el Sky Bar del piso 21.',
+    hero: 'suite-03', price: '$600.000', priceNote: 'Plan Romántico Deluxe · por noche',
+    includes: ['Noche en habitación Deluxe', 'Spa y jacuzzi', 'Desayuno para dos', 'Acceso al Sky Bar y a Vértigo'],
+    extras: [
+      { name: 'Noche Romántica en la Suite Presidencial', price: '$800.000' },
+      { name: 'Ambientación Platino', price: '$50.000' },
+      { name: 'Ambientación Gold', price: '$100.000' },
+      { name: 'Ambientación Diamante', price: '$150.000' },
+      { name: 'Noche de bodas', price: '$150.000' },
+    ],
+    gallery: ['suite-03', 'suite-01', 'romance-01', 'skybar21-noche'],
+    cta: { text: 'Reservar el plan por WhatsApp', href: waLink('Hola, quiero reservar el Plan Romántico.'), external: true },
+    wa: 'Hola, quiero reservar el Plan Romántico.',
+    faqs: [
+      { q: '¿Qué incluye el Plan Romántico Deluxe?', a: 'Una noche en habitación Deluxe con spa y jacuzzi, además del desayuno y el acceso a los rooftops que incluye toda estadía. Confirma los detalles por WhatsApp.' },
+      { q: '¿Puedo decorar la habitación?', a: 'Sí. Hay ambientaciones Platino ($50.000), Gold ($100.000) y Diamante ($150.000).' },
+    ],
   },
   {
-    slug: 'noche-romantica-presidencial', name: 'Noche Romántica Presidencial', price: 800000, unit: 'por noche',
-    text: 'La suite más amplia del hotel, decorada para celebrar.', image: img('2023/03/presidencial-1-scaled.jpg'),
-    wa: 'Hola, quiero información de la Noche Romántica en la Suite Presidencial.',
+    slug: 'spa-y-noche', name: 'Spa + noche', segment: 'Bienestar',
+    title: 'Un ritual y tu noche en lo alto',
+    lead: 'Empieza con el ritual Pareja Primavera Relax en el Express Spa y sube a dormir con la ciudad a tus pies.',
+    hero: 'spa-04', price: 'Desde $350.000', priceNote: 'Ritual para dos · la noche se cotiza según tus fechas',
+    includes: ['2 h de protocolo para dos', '2 h de piscina con circuito hídrico', 'Noche en la habitación que elijas', 'Desayuno, coworking y rooftops'],
+    gallery: ['spa-04', 'spa-03', 'piscina-03', 'hab-01'],
+    cta: { text: 'Armar mi plan por WhatsApp', href: waLink('Hola, quiero el plan Spa + noche.'), external: true },
+    wa: 'Hola, quiero el plan Spa + noche.',
+    faqs: [
+      { q: '¿Cómo reservo el ritual y la noche?', a: 'Elige tus fechas y escríbenos por WhatsApp: te confirmamos el horario del ritual y la tarifa de la habitación.' },
+    ],
   },
   {
-    slug: 'pasadia', name: 'Pasadía', price: 180000, unit: 'para dos · lun a mié',
-    text: 'Piscina y terraza de 10 a. m. a 6 p. m. Un día de sol sin salir de la ciudad.', image: img('2024/05/Piscina_HR.webp'),
+    slug: 'pasadia', name: 'Pasadía', segment: 'Entre semana',
+    title: 'Un día de sol sin salir de la ciudad',
+    lead: 'Piscina y terraza del piso 6 para dos, de lunes a miércoles de 10 a. m. a 6 p. m.',
+    hero: 'piscina-01', price: '$180.000', priceNote: 'Para dos personas · lunes a miércoles',
+    includes: ['Piscina y terraza del piso 6', 'De 10 a. m. a 6 p. m.', 'Para dos personas'],
+    gallery: ['piscina-01', 'piscina-03', 'piscina-04', 'piscina-dron-01'],
+    cta: { text: 'Reservar pasadía por WhatsApp', href: waLink('Hola, quiero reservar un Pasadía para dos.'), external: true },
     wa: 'Hola, quiero reservar un Pasadía para dos.',
+    faqs: [
+      { q: '¿Qué días aplica el pasadía?', a: 'De lunes a miércoles, de 10 a. m. a 6 p. m.' },
+      { q: '¿Puedo quedarme la noche?', a: 'Sí. Si reservas una habitación, la piscina ya está incluida en tu estadía.' },
+    ],
   },
-  {
-    slug: 'spa-pareja', name: 'Ritual Pareja Primavera Relax', price: 350000, unit: 'para dos',
-    text: '2 horas de protocolo y 2 de piscina, con circuito hídrico de tres zonas.', image: img('2024/05/SPA_HR.webp'),
-    wa: 'Hola, quiero reservar el ritual Pareja Primavera Relax.',
-  },
-];
-
-export const NEARBY = [
-  { name: 'Cerro del Santísimo', text: 'Mirador con teleférico y el mejor atardecer del área.', image: img('2024/04/tour-cerro-del-santisimo-y-city-tour-en-bucaramanga.webp') },
-  { name: 'Parapente en Floridablanca', text: 'Vuelos sobre la meseta con vista a toda la ciudad.', image: img('2024/04/Parapente.webp') },
-  { name: 'Jardín Botánico Eloy Valenzuela', text: 'Senderos, especies nativas y calma a pocos minutos.', image: img('2024/04/jardin_botanico_eloy_valenzulea.webp') },
-  { name: 'Barichara', text: 'El pueblo más bonito de Colombia, en un día de paseo.', image: img('2024/04/Pueblo-Barichara-Santander.webp') },
 ];

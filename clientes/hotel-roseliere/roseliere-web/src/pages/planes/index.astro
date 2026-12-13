@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { PLANS } from '../../data/plans';
+---
+<Base title="Planes y ofertas · Hotel Roseliere" description="Plan Romántico, Spa + noche y Pasadía entre semana en Hotel Roseliere, Floridablanca." pageType="plans" overlay>
+  <PageHero image="romance-01" alt="Mesa preparada para una noche romántica" kicker="Planes" title="Una razón para venir" lead="Planes para celebrar, descansar o simplemente tomar el sol entre semana." size="mid" />
+  <section class="sec">
+    <div class="wrap grid gap-5 md:grid-cols-3">
+      {PLANS.map((p) => (
+        <a href={`/planes/${p.slug}`} class="pi reveal">
+          <span class="pi-img"><Img name={p.hero} alt={p.name} sizes="(min-width: 768px) 33vw, 100vw" class="h-full w-full object-cover" /></span>
+          <span class="pi-k">{p.segment}</span>
+          <span class="pi-t">{p.title}</span>
+          <span class="pi-p">{p.name} · {p.price}</span>
+          <span class="pi-go">Ver plan <Icon name="arrow" size={16} /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .pi { display: block; background: #fff; border: 1px solid #ece1cb; }
+  .pi-img { display: block; aspect-ratio: 4/5; overflow: hidden; }
+  .pi-img :global(img) { max-width: none; transition: transform 1.2s; }
+  .pi:hover .pi-img :global(img) { transform: scale(1.05); }
+  .pi-k { display: block; padding: 20px 22px 0; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--color-amatista-2); }
+  .pi-t { display: block; padding: 6px 22px 0; font-family: var(--font-display); font-size: 28px; line-height: 1.12; color: var(--color-amatista); }
+  .pi-p { display: block; padding: 10px 22px 0; font-size: 13.5px; color: rgba(30,21,41,.7); }
+  .pi-go { display: inline-flex; gap: 6px; align-items: center; padding: 16px 22px 22px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-amatista); }
+</style>

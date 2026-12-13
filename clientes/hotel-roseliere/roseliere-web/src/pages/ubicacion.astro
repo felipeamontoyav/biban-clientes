@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../data/site';
+const facts = [
+  { i: 'shield', t: 'Seguridad', d: 'Cañaveral tiene los menores índices de hurto y violencia interpersonal del área metropolitana (BMCV 2024).' },
+  { i: 'bag', t: 'Compras a pie', d: 'Tres centros comerciales conectados por puente peatonal.' },
+  { i: 'health', t: 'Salud', d: 'Cerca del clúster de salud FOSCAL.' },
+  { i: 'plane', t: 'Aeropuerto', d: 'Ruta desde el aeropuerto Palonegro sin peaje al llegar.' },
+];
+const faqs = [
+  { q: '¿Cuál es la dirección del hotel?', a: SITE.address.full + '.' },
+  { q: '¿Qué hay cerca del hotel?', a: 'Tres centros comerciales a pie, restaurantes de Cañaveral y el clúster de salud FOSCAL.' },
+];
+---
+<Base title="Ubicación · Hotel en Cañaveral, Floridablanca | Hotel Roseliere" description="Hotel Roseliere está en Cañaveral, Floridablanca: la zona más tranquila del área metropolitana de Bucaramanga, con centros comerciales a pie." pageType="location" overlay>
+  <PageHero image="torre-01" alt="La torre de Hotel Roseliere en Cañaveral vista desde el dron" videoName="dron-torre-atardecer" kicker="Ubicación" title="Cañaveral, el lado tranquilo de la ciudad" lead={SITE.address.full} cta={{ text: 'Cómo llegar', href: SITE.mapsUrl, external: true }} size="tall" />
+  <section class="sec">
+    <div class="wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {facts.map((p) => <div class="reveal"><Icon name={p.i} size={30} class="text-amatista" /><h2 class="mt-4 text-2xl text-amatista">{p.t}</h2><p class="mt-2 text-sm leading-relaxed text-tinta/75">{p.d}</p></div>)}
+    </div>
+  </section>
+  <section class="sec pt-0">
+    <div class="wrap">
+      <div class="border border-[#e3d6bb] bg-crema p-8 md:p-12">
+        <p class="eyebrow text-amatista-2">Dirección</p>
+        <p class="mt-3 font-display text-3xl text-amatista md:text-4xl">{SITE.address.full}</p>
+        <div class="mt-6 flex flex-wrap gap-3"><a href={SITE.mapsUrl} target="_blank" rel="noopener" class="btn btn-primary"><Icon name="pin" size={18} /> Abrir en Google Maps</a><a href="/guia-local/viajero" class="btn btn-outline text-amatista">Del aeropuerto al hotel</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec pt-0"><Faq items={faqs} /></section>
+  <CtaBand />
+</Base>

@@ -1,0 +1,264 @@
+// Lógica de interfaz compartida: header, menú móvil, buscadores, hoja de búsqueda, precios en vivo y botón Reservar.
+// Flujo de reserva: el huésped elige fechas y habitación UNA vez; el motor abre con room_type + ratePlanId.
+import {
+  captureAttribution, defaultStay, getStay, saveStay, track, stayPayload, buildBookingUrl, iso,
+  nightsOf, fetchQuotes, matchLive, type Stay, type LiveRoom,
+} from './booking';
+
+const COP = (n: number) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
+const fmtDay = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('es-CO', { day: 'numeric', month: 'short' }).replace('.', '');
+
+/* ---------- Estadía desde la URL (?in=&out=&ad=&ch=&promo=) ---------- */
+function stayFromUrl(): Stay | null {
+  const p = new URLSearchParams(location.search);
+  const a = p.get('in'), b = p.get('out');
+  if (!a || !b || b <= a || a < iso(new Date())) return null;
+  return { in: a, out: b, ad: +(p.get('ad') || 2), ch: +(p.get('ch') || 0), promo: p.get('promo') || undefined };
+}
+export function currentStay(): Stay | null {
+  const u = stayFromUrl();
+  if (u) { saveStay(u); return u; }
+  return getStay();
+}
+const stayQuery = (s: Stay) => {
+  const q = new URLSearchParams({ in: s.in, out: s.out, ad: String(s.ad), ch: String(s.ch) });
+  if (s.promo) q.set('promo', s.promo);
+  return q.toString();
+};
+
+/* ---------- Header ---------- */
+function initHeader() {
+  const hd = document.querySelector<HTMLElement>('[data-header]');
+  if (!hd) return;
+  const overlay = hd.classList.contains('hd-overlay');
+  const sticky = hd.dataset.stickySearch === '1';
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const onScroll = () => {
+    const y = scrollY;
+    const limit = hero ? hero.offsetHeight - 90 : 40;
+    if (overlay) hd.classList.toggle('is-solid', y > 40);
+    if (sticky) hd.classList.toggle('show-search', y > limit);
+    document.body.classList.toggle('past-hero', !hero || y > limit - 200);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  const menu = hd.querySelector<HTMLElement>('[data-menu]');
+  hd.querySelector('[data-menu-open]')?.addEventListener('click', () => { menu!.hidden = false; document.body.style.overflow = 'hidden'; });
+  hd.querySelector('[data-menu-close]')?.addEventListener('click', () => { menu!.hidden = true; document.body.style.overflow = ''; });
+}
+
+/* ---------- Buscadores ---------- */
+function goToEngine(stay: Stay, card?: HTMLElement | null, live?: LiveRoom) {
+  const d = card?.dataset || {};
+  const roomType = d.roomtype || '';
+  const ratePlanId = d.rateplan || live?.roomRateUuid || '';
+  const value = live?.total || (Number(d.ref || 0) * nightsOf(stay));
+  const item = { item_id: d.slug || 'motor', item_name: d.name || 'Motor de reservas', price: value, quantity: 1 };
+  if (card) track('select_item', { ecommerce: { items: [item] } });
+  track('begin_checkout', { stay: stayPayload(stay), ecommerce: { currency: 'COP', value, items: [item] } });
+  location.href = buildBookingUrl(stay, { roomType, ratePlanId });
+}
+
+function fillForm(form: HTMLFormElement, s: Stay) {
+  const $ = (n: string) => form.elements.namedItem(n) as HTMLInputElement | null;
+  const today = iso(new Date());
+  if ($('in')) { $('in')!.min = today; $('in')!.value = s.in; }
+  if ($('out')) { $('out')!.min = s.in; $('out')!.value = s.out; }
+  if ($('ad')) $('ad')!.value = String(s.ad);
+  if ($('ch')) $('ch')!.value = String(s.ch);
+  if ($('promo') && s.promo) $('promo')!.value = s.promo;
+}
+
+function initSearch() {
+  const forms = Array.from(document.querySelectorAll<HTMLFormElement>('[data-search]'));
+  const s = currentStay() || defaultStay();
+  forms.forEach((form) => {
+    const $ = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const msg = form.querySelector<HTMLElement>('[data-sf-msg]');
+    fillForm(form, s);
+    $('in').addEventListener('change', () => {
+      const a = new Date($('in').value + 'T12:00:00');
+      const next = new Date(a); next.setDate(a.getDate() + 1);
+      $('out').min = iso(next);
+      if (!$('out').value || $('out').value <= $('in').value) $('out').value = iso(next);
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!$('in').value || !$('out').value || $('out').value <= $('in').value) {
+        if (msg) msg.textContent = 'Elige una fecha de salida posterior a la llegada.';
+        return;
+      }
+      const stay: Stay = { in: $('in').value, out: $('out').value, ad: +$('ad').value, ch: +$('ch').value, promo: ($('promo')?.value || '').trim().toUpperCase() || undefined };
+      saveStay(stay);
+      track('search', { stay: stayPayload(stay) });
+      const room = $('room')?.value;
+      if (room) {
+        const card = document.querySelector<HTMLElement>(`[data-room-card][data-slug="${room}"]`);
+        if (msg) msg.textContent = 'Te llevamos al pago seguro con tu habitación elegida…';
+        goToEngine(stay, card);
+        return;
+      }
+      if (document.body.dataset.pageType === 'room') {
+        closeSheet();
+        document.dispatchEvent(new CustomEvent('rh:stay', { detail: stay }));
+      } else if (location.pathname.replace(/\/$/, '') === '/reservar') {
+        history.replaceState(null, '', '/reservar?' + stayQuery(stay));
+        closeSheet();
+        document.dispatchEvent(new CustomEvent('rh:stay', { detail: stay }));
+        document.getElementById('resultados')?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        location.href = '/reservar?' + stayQuery(stay);
+      }
+    });
+  });
+  updateMobileBar(currentStay());
+}
+
+/* ---------- Hoja de búsqueda ---------- */
+const sheet = () => document.querySelector<HTMLDialogElement>('[data-sheet]');
+function closeSheet() { const d = sheet(); if (d?.open) d.close(); }
+function openSheet(room?: string, roomName?: string) {
+  const d = sheet();
+  if (!d) return;
+  const form = d.querySelector<HTMLFormElement>('[data-search]')!;
+  (form.elements.namedItem('room') as HTMLInputElement).value = room || '';
+  d.querySelector('[data-sheet-title]')!.textContent = roomName ? roomName : '¿Cuándo nos visitas?';
+  d.querySelector('[data-sheet-kicker]')!.textContent = roomName ? 'Elige tus fechas para reservar' : 'Reserva directa';
+  form.querySelector('[data-sf-label]')!.textContent = room ? 'Continuar al pago seguro' : 'Ver precios';
+  d.showModal();
+}
+function initSheet() {
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-open-search]');
+    if (!t) return;
+    // En /reservar con fechas, "Reservar" solo baja a resultados
+    e.preventDefault();
+    openSheet(t.dataset.room, t.dataset.roomName);
+  });
+  const d = sheet();
+  d?.querySelector('[data-sheet-close]')?.addEventListener('click', closeSheet);
+  d?.addEventListener('click', (e) => { if (e.target === d) closeSheet(); });
+}
+
+function updateMobileBar(s: Stay | null) {
+  const el = document.querySelector('[data-mb-dates]');
+  const go = document.querySelector<HTMLAnchorElement>('[data-mb-go]');
+  if (!el) return;
+  if (s) {
+    el.textContent = `${fmtDay(s.in)} – ${fmtDay(s.out)} · ${s.ad + s.ch} huésp.`;
+    if (go) go.href = '/reservar?' + stayQuery(s);
+  }
+}
+
+/* ---------- Precios en vivo + botón Reservar ---------- */
+let LIVE: LiveRoom[] | null = null;
+async function priceCards(stay: Stay | null) {
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-room-card]'));
+  if (!cards.length) return;
+  if (!stay) return;
+  const n = nightsOf(stay);
+  cards.forEach((c) => { c.querySelector('[data-rc-note]')!.textContent = 'Buscando la mejor tarifa para ti…'; });
+  LIVE = await fetchQuotes(stay);
+  const shown: Record<string, unknown>[] = [];
+  cards.forEach((c, i) => {
+    const d = c.dataset;
+    const live = LIVE ? matchLive(LIVE, d.uuid || '', d.smname || '') : undefined;
+    const label = c.querySelector('[data-rc-label]')!, price = c.querySelector('[data-rc-price]')!;
+    const unit = c.querySelector('[data-rc-unit]')!, note = c.querySelector('[data-rc-note]')!;
+    const badge = c.querySelector<HTMLElement>('[data-rc-badge]')!;
+    const btn = c.querySelector<HTMLElement>('[data-book]')!;
+    c.classList.remove('is-soldout'); badge.hidden = true;
+    if (live && live.available > 0) {
+      label.textContent = `${n} ${n === 1 ? 'noche' : 'noches'} · ${fmtDay(stay.in)} – ${fmtDay(stay.out)}`;
+      price.textContent = COP(live.total); unit.textContent = ' total';
+      note.textContent = `${COP(live.perNight)} por noche · impuestos según el motor`;
+      if (live.available <= 3) { badge.textContent = `Quedan ${live.available} para tus fechas`; badge.hidden = false; }
+      btn.textContent = 'Reservar esta habitación';
+      shown.push({ item_id: d.slug, item_name: d.name, price: live.total, index: i });
+    } else if (live && live.available === 0) {
+      c.classList.add('is-soldout');
+      label.textContent = 'Sin disponibilidad'; price.textContent = '—'; unit.textContent = '';
+      note.textContent = 'No hay cupo para estas fechas · prueba otras';
+      btn.textContent = 'Cambiar fechas';
+      c.parentElement?.appendChild(c); // agotadas al final
+    } else {
+      const ref = Number(d.ref || 0);
+      label.textContent = `Desde · ${n} ${n === 1 ? 'noche' : 'noches'}`;
+      price.textContent = COP(ref); unit.textContent = ' / noche';
+      note.textContent = 'Precio de referencia. Al continuar verás la tarifa exacta.';
+      shown.push({ item_id: d.slug, item_name: d.name, price: ref * n, index: i });
+    }
+  });
+  track('view_item_list', { stay: stayPayload(stay), ecommerce: { currency: 'COP', items: shown } });
+  document.dispatchEvent(new CustomEvent('rh:prices', { detail: { live: !!LIVE } }));
+}
+
+function initBook() {
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-book]');
+    if (!btn) return;
+    e.preventDefault();
+    const card = btn.closest<HTMLElement>('[data-room-card]') || document.querySelector<HTMLElement>(`[data-room-card][data-slug="${btn.dataset.slug}"]`);
+    const stay = currentStay();
+    if (card?.classList.contains('is-soldout') || !stay) {
+      openSheet(card?.dataset.slug, card?.dataset.name);
+      return;
+    }
+    const live = LIVE && card ? matchLive(LIVE, card.dataset.uuid || '', card.dataset.smname || '') : undefined;
+    goToEngine(stay, card, live);
+  });
+}
+
+/* ---------- Video de fondo: solo cuando se ve, y nunca con ahorro de datos ---------- */
+function initVideos() {
+  const conn = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const ok = !matchMedia('(prefers-reduced-motion: reduce)').matches && !(conn && (conn.saveData || /2g/.test(conn.effectiveType || '')));
+  const vids = Array.from(document.querySelectorAll<HTMLVideoElement>('video[data-bg]'));
+  if (!ok) return;
+  const small = matchMedia('(max-width: 768px)').matches;
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    const v = en.target as HTMLVideoElement;
+    if (en.isIntersecting) {
+      if (!v.src) { v.src = small ? v.dataset.sm! : v.dataset.lg!; v.addEventListener('playing', () => v.classList.add('is-ready'), { once: true }); }
+      v.play().catch(() => {});
+    } else v.pause();
+  }), { threshold: 0.15 });
+  vids.forEach((v) => io.observe(v));
+}
+
+/* ---------- Animaciones de entrada ---------- */
+function initReveal() {
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+}
+
+/* ---------- Medición de clics ---------- */
+function initTracking() {
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('a');
+    if (!a) return;
+    if (a.href.includes('wa.me/')) track('contact', { method: 'whatsapp', link_text: a.dataset.track || '' });
+    else if (a.href.startsWith('tel:')) track('contact', { method: 'phone' });
+  });
+  const pt = document.body.dataset.pageType || '';
+  if (pt.startsWith('space_')) track('view_space', { space: pt.replace('space_', '') });
+  if (pt === 'room') {
+    const c = document.querySelector<HTMLElement>('[data-room-card]');
+    if (c) track('view_item', { ecommerce: { currency: 'COP', items: [{ item_id: c.dataset.slug, item_name: c.dataset.name, price: Number(c.dataset.ref) }] } });
+  }
+}
+
+export function initUI() {
+  captureAttribution();
+  initHeader();
+  initSheet();
+  initSearch();
+  initBook();
+  initVideos();
+  initReveal();
+  initTracking();
+  priceCards(currentStay());
+  document.addEventListener('rh:stay', (ev) => { const s = (ev as CustomEvent).detail as Stay; updateMobileBar(s); priceCards(s); });
+}

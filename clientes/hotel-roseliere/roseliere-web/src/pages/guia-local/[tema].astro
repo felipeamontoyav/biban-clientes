@@ -1,0 +1,37 @@
+---
+// Página pilar de la Guía local. Los artículos llegan según el plan editorial (2 por semana).
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { TOPICS, type Topic } from '../../data/guide';
+export function getStaticPaths() { return TOPICS.map((t) => ({ params: { tema: t.slug }, props: { topic: t } })); }
+const { topic: t } = Astro.props as { topic: Topic };
+---
+<Base title={`${t.title} · Guía local | Hotel Roseliere`} description={t.lead} pageType="guide_pillar">
+  <section class="relative overflow-hidden bg-tinta pb-14 pt-32 text-white lg:pt-44">
+    <img src={t.img} alt="" class="absolute inset-0 h-full w-full max-w-none object-cover opacity-45" />
+    <div class="wrap relative">
+      <nav class="text-xs text-white/70"><a href="/guia-local" class="text-crema">Guía local</a> / {t.name}</nav>
+      <h1 class="mt-4 max-w-4xl text-[clamp(38px,5.6vw,76px)] font-normal leading-[1.02]">{t.title}</h1>
+      <p class="mt-5 max-w-xl text-white/85">{t.lead}</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap grid gap-12 lg:grid-cols-[1fr_340px]">
+      <div>
+        <p class="eyebrow text-amatista-2">En esta guía</p>
+        <h2 class="sec-title">Próximos artículos</h2>
+        <ul class="mt-8 border-t border-[#e3d6bb]">
+          {t.upcoming.map((a) => <li class="flex items-center justify-between gap-6 border-b border-[#e3d6bb] py-5"><span class="font-display text-xl text-tinta md:text-2xl">{a}</span><span class="chip shrink-0">Muy pronto</span></li>)}
+        </ul>
+      </div>
+      <aside class="self-start bg-crema p-7 lg:sticky lg:top-28">
+        <p class="eyebrow text-amatista-2">Quédate en Roseliere</p>
+        <p class="mt-3 font-display text-2xl text-amatista">Tu base en Floridablanca, con desayuno, piscina y dos rooftops incluidos.</p>
+        <a href={t.money.href} class="link-arrow">{t.money.text} <Icon name="arrow" size={16} /></a>
+        <a href="/reservar" class="btn btn-primary mt-6 w-full" data-open-search>Ver disponibilidad</a>
+      </aside>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

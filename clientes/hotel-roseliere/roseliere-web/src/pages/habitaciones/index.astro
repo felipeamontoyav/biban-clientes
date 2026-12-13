@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import RoomCard from '../../components/RoomCard.astro';
+import Included from '../../components/Included.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { ROOMS } from '../../data/rooms';
+const faqs = [
+  { q: '¿Cuántas personas caben en cada habitación?', a: 'Todas las habitaciones reciben 2 adultos y 1 niño. Si viajas con más personas, escríbenos por WhatsApp y te ayudamos a combinar habitaciones.' },
+  { q: '¿El desayuno está incluido?', a: 'Sí. Todas las reservas incluyen desayuno, 2 horas de coworking, piscina y acceso a los dos rooftops.' },
+  { q: '¿Cuál es la habitación más amplia?', a: 'La Suite Presidencial, con 43 m², jacuzzi y sala.' },
+];
+---
+<Base title="Habitaciones con vista · Hotel Roseliere, Floridablanca" description="Cinco tipos de habitación con vista a la ciudad, desayuno, coworking, piscina y dos rooftops incluidos. Compara precios reales y reserva directo." pageType="rooms" overlay>
+  <PageHero image="hab-01" alt="Habitación Deluxe de Hotel Roseliere con ventanales y vista a la ciudad" kicker="Habitaciones" title="La ciudad a tus pies, desde tu cama" lead="Cinco formas de quedarte. Elige fechas y compara el precio real de cada una." cta={{ text: 'Ver precios con mis fechas', href: '/reservar', book: true }} size="mid" />
+  <Included tone="crema" />
+  <section class="sec">
+    <div class="wrap grid gap-[18px]">
+      {ROOMS.map((r) => <RoomCard room={r} layout="row" />)}
+    </div>
+  </section>
+  <section class="sec pt-0"><Faq items={faqs} /></section>
+  <CtaBand image="suite-01" />
+</Base>

@@ -1,42 +1,61 @@
 ---
+import Icon from './Icon.astro';
 import { SITE, waLink } from '../data/site';
 const year = new Date().getFullYear();
 ---
-<footer class="bg-tinta pb-28 pt-16 text-crema/85 md:pb-12">
-  <div class="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-8">
-    <div>
-      <p class="font-display text-3xl text-crema">Roseliere</p>
-      <p class="mt-1 eyebrow text-crema/60">Hotel boutique · Floridablanca</p>
-      <p class="mt-5 max-w-xs text-sm leading-relaxed">{SITE.address.full}</p>
-      <a href={SITE.mapsUrl} target="_blank" rel="noopener" class="mt-3 inline-block text-sm text-celeste underline underline-offset-4">Cómo llegar</a>
+<footer class="ft">
+  <div class="ft-in">
+    <div class="ft-brand">
+      <a href="/" class="ft-logo"><span>Hotel</span>Roseliere</a>
+      <p class="ft-tag">Eleva tu manera de descansar.</p>
+      <address class="ft-addr">{SITE.address.full}</address>
+      <a href={SITE.mapsUrl} target="_blank" rel="noopener" class="ft-link-cta"><Icon name="pin" size={16} /> Cómo llegar</a>
     </div>
-    <div>
-      <p class="eyebrow text-crema/60">Reservas</p>
-      <ul class="mt-4 space-y-2 text-sm">
-        <li><a href={waLink('Hola, quiero consultar disponibilidad en Hotel Roseliere.')} data-track="footer-reservas" class="hover:text-white">WhatsApp {SITE.phones.reservas.display}</a></li>
-        <li><a href={`tel:+${SITE.phones.reservas.e164}`} class="hover:text-white">Llamar</a></li>
-        <li><a href="#reservar" class="hover:text-white">Reservar en línea</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="eyebrow text-crema/60">Eventos</p>
-      <ul class="mt-4 space-y-2 text-sm">
-        <li><a href={waLink('Hola, quiero cotizar un evento en Hotel Roseliere.', 'eventos')} data-track="footer-eventos" class="hover:text-white">WhatsApp {SITE.phones.eventos.display}</a></li>
-        <li><a href={SITE.social.vertigo} target="_blank" rel="noopener" class="hover:text-white">Vértigo Rooftop</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="eyebrow text-crema/60">Información</p>
-      <ul class="mt-4 space-y-2 text-sm">
-        <li><a href="/#ubicacion" class="hover:text-white">Ubicación</a></li>
-        <li><a href="/politicas/datos-personales" class="hover:text-white">Protección de datos</a></li>
-        <li><a href="/politicas/cookies" class="hover:text-white">Política de cookies</a></li>
-        <li><a href="/politicas/contrato-alojamiento" class="hover:text-white">Contrato de alojamiento</a></li>
-      </ul>
+    <nav class="ft-col" aria-label="El hotel">
+      <p class="ft-h">El hotel</p>
+      <a href="/habitaciones">Habitaciones</a><a href="/espacios">Espacios</a><a href="/planes">Planes</a>
+      <a href="/eventos">Eventos y bodas</a><a href="/corporativo">Empresas</a><a href="/estancias-salud">Estancias de salud</a>
+    </nav>
+    <nav class="ft-col" aria-label="Descubre">
+      <p class="ft-h">Descubre</p>
+      <a href="/guia-local">Guía local</a><a href="/ubicacion">Ubicación</a><a href="/sobre-nosotros">Sobre Roseliere</a>
+      <a href="/contacto">Contacto</a><a href={SITE.social.vertigo} target="_blank" rel="noopener">vertigorooftop.co</a>
+    </nav>
+    <div class="ft-col">
+      <p class="ft-h">Hablemos</p>
+      <a href={waLink('Hola, quiero consultar disponibilidad en Hotel Roseliere.')} target="_blank" rel="noopener" data-track="footer-reservas">WhatsApp Reservas<br /><b>{SITE.phones.reservas.display}</b></a>
+      <a href={waLink('Hola, quiero cotizar un evento.', 'eventos')} target="_blank" rel="noopener" data-track="footer-eventos">WhatsApp Eventos<br /><b>{SITE.phones.eventos.display}</b></a>
+      <a href={SITE.social.instagram} target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
-  <div class="mx-auto mt-14 flex max-w-7xl flex-col gap-4 border-t border-crema/15 px-5 pt-6 text-xs text-crema/55 md:flex-row md:items-center md:justify-between md:px-8">
-    <p>© {year} Hotel Roseliere{SITE.rnt && ` · RNT ${SITE.rnt}`}</p>
-    <p class="flex items-center gap-3">Sitio por <a href="https://biban.co" target="_blank" rel="noopener" class="text-crema/80 hover:text-white">Biban</a></p>
+  <div class="ft-legal">
+    <p>© {year} Hotel Roseliere{SITE.rnt ? ` · RNT ${SITE.rnt}` : ''}</p>
+    <nav aria-label="Legal">
+      <a href="/legal/terminos-y-condiciones">Términos</a><a href="/legal/politica-de-privacidad">Privacidad</a>
+      <a href="/legal/cookies">Cookies</a><a href="/legal/cancelacion-y-reservas">Cancelación</a><a href="/legal/escnna">ESCNNA</a>
+    </nav>
+    <p class="ft-biban">Sitio por <a href="https://biban.co" target="_blank" rel="noopener">Biban</a></p>
   </div>
 </footer>
+
+<style>
+  .ft { background: var(--color-tinta); color: rgba(255,255,255,.82); padding: 64px 20px calc(96px + env(safe-area-inset-bottom)); }
+  @media (min-width: 1024px) { .ft { padding: 88px 40px 32px; } }
+  .ft-in { max-width: 1280px; margin: 0 auto; display: grid; gap: 40px; grid-template-columns: 1fr 1fr; }
+  @media (min-width: 900px) { .ft-in { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; } }
+  .ft-brand { grid-column: 1 / -1; }
+  @media (min-width: 900px) { .ft-brand { grid-column: auto; } }
+  .ft-logo { font-family: var(--font-display); font-size: 34px; color: #fff; display: inline-flex; flex-direction: column; line-height: 1; }
+  .ft-logo span { font-family: var(--font-cta); font-size: 10px; letter-spacing: .5em; text-transform: uppercase; color: var(--color-crema); margin-bottom: 4px; }
+  .ft-tag { margin-top: 14px; font-family: var(--font-display); font-style: italic; font-size: 18px; color: var(--color-crema); }
+  .ft-addr { margin-top: 16px; font-style: normal; font-size: 14px; line-height: 1.6; max-width: 18rem; }
+  .ft-link-cta { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-cta); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-crema); }
+  .ft-col { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+  .ft-col a:hover { color: #fff; }
+  .ft-col b { color: #fff; font-weight: 500; }
+  .ft-h { font-family: var(--font-cta); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--color-crema); margin-bottom: 4px; }
+  .ft-legal { max-width: 1280px; margin: 56px auto 0; padding-top: 22px; border-top: 1px solid rgba(239,225,195,.18); display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,.6); }
+  .ft-legal nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .ft-legal a:hover { color: #fff; }
+  .ft-biban a { color: var(--color-crema); }
+</style>

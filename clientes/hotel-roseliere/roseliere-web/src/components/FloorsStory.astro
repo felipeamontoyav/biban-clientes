@@ -1,24 +1,22 @@
 ---
-// "Altitud": recorrido vertical por el hotel con transiciones de foto tipo inmersión (Altitude de MotionSites, adaptado).
-// Cada capítulo es un piso; el altímetro cuenta el piso mientras se hace scroll. Contenido indexable (texto en el HTML).
-import { MEDIA } from '../data/media';
-import { formatCOP } from '../data/rooms';
-import { waLink } from '../data/site';
+// "La torre, piso por piso": recorrido vertical con fundidos de cine. Contenido indexable (texto en el HTML).
+// Fotos y loops reales (dron). ⛔ Nada del restaurante viejo del piso 6.
+import { foto, srcset, video } from '../data/media';
 
 const floors = [
-  { floor: 1, kicker: 'PLANTA BAJA', title: 'Un lobby de piedra y agua', sub: 'El agua corre por la piedra como un manantial. Aquí empieza la calma.', image: MEDIA.lobby, note: 'Recepción 24 horas', cta: { href: '#reservar', text: 'Ver disponibilidad' } },
-  { floor: 6, kicker: 'PISO 06', title: 'Piscina y Express Spa', sub: 'Agua tibia, circuito hídrico de tres zonas y la ciudad de fondo.', image: MEDIA.piscina, note: `Pasadía para dos · ${formatCOP(180000)}`, cta: { href: waLink('Hola, quiero reservar un Pasadía para dos.'), text: 'Reservar pasadía' } },
-  { floor: 12, kicker: 'PISOS 07 – 20', title: 'Habitaciones con vista 360°', sub: 'Desayuno y 2 horas de coworking incluidos en cada estadía.', image: MEDIA.room, note: `Desde ${formatCOP(289800)} por noche · desayuno incluido`, cta: { href: '#habitaciones', text: 'Elegir habitación' } },
-  { floor: 21, kicker: 'PISO 21', title: 'Sky Bar al aire libre', sub: 'Coctelería de autor y el atardecer más alto de Floridablanca.', image: MEDIA.skybar21, video: MEDIA.skybarVideo, note: 'Incluido para huéspedes', cta: { href: '#vertigo', text: 'Conocer el rooftop' } },
-  { floor: 22, kicker: 'PISO 22', title: 'Restaurante Vértigo', sub: 'La ciudad iluminada alrededor de tu mesa.', image: MEDIA.vertigoRestaurante, video: MEDIA.vertigoVideo, note: 'Cocina de autor · reserva tu mesa', cta: { href: 'https://vertigorooftop.co', text: 'Ir a Vértigo' } },
+  { floor: 1, kicker: 'LOBBY', title: 'Un lobby de piedra y agua', sub: 'El agua corre por la piedra como un manantial. Aquí empieza la calma.', image: 'lobby-01', note: 'Recepción 24 horas', cta: { href: '/sobre-nosotros', text: 'Conocer el hotel' } },
+  { floor: 6, kicker: 'PISO 06', title: 'Piscina y Express Spa', sub: 'Agua, palmas y un circuito hídrico de tres zonas con la ciudad de fondo.', image: 'piscina-03', video: 'dron-piscina-atardecer', note: 'Incluida en tu estadía', cta: { href: '/espacios/piscina', text: 'Ver la piscina' } },
+  { floor: 21, kicker: 'PISO 21', title: 'Sky Bar al aire libre', sub: 'Coctelería y el atardecer más alto de Floridablanca, en una terraza abierta.', image: 'skybar21-05', video: 'dron-skybar-atardecer', note: 'Incluido para huéspedes', cta: { href: '/espacios/sky-bar', text: 'Subir al Sky Bar' } },
+  { floor: 22, kicker: 'PISO 22', title: 'Restaurante Vértigo', sub: 'Vidrio, cocina de autor y la ciudad iluminada alrededor de tu mesa.', image: 'rooftop-cristal-noche', note: 'Reserva tu mesa', cta: { href: '/vertigo', text: 'Conocer Vértigo' } },
 ];
+const FLOORS = floors.map((f) => f.floor);
 ---
-<section id="altitud" class="floors relative bg-tinta text-crema" style={`--n:${floors.length}`} aria-label="Recorrido por el hotel, del lobby al piso 22">
+<section id="altitud" class="floors relative bg-tinta text-crema" style={`--n:${floors.length}`} data-floors={JSON.stringify(FLOORS)} aria-label="Recorrido por el hotel, del lobby al piso 22">
   <div class="floors-sticky">
     {floors.map((f, i) => (
       <div class:list={['fl-photo', i === 0 && 'is-on']} data-fl-photo={i} aria-hidden="true">
-        <img src={f.image} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
-        {f.video && <video data-src={f.video} muted loop playsinline preload="none" poster={f.image}></video>}
+        <img src={foto(f.image)} srcset={srcset(f.image)} sizes="100vw" alt="" loading="lazy" decoding="async" />
+        {f.video && <video data-src={video(f.video, 1080)} data-src-sm={video(f.video, 540)} muted loop playsinline preload="none" poster={foto(f.image)}></video>}
       </div>
     ))}
     <div class="fl-shade" aria-hidden="true"></div>
@@ -39,7 +37,7 @@ const floors = [
           <h2 class="fl-title">{f.title}</h2>
           <p class="fl-sub">{f.sub}</p>
           <p class="fl-note">{f.note}</p>
-          <a href={f.cta.href} class="fl-cta" {...(f.cta.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})} data-track={`altitud-${f.floor}`}>{f.cta.text} →</a>
+          <a href={f.cta.href} class="fl-cta" data-track={`altitud-${f.floor}`}>{f.cta.text} →</a>
         </article>
       ))}
     </div>
@@ -110,10 +108,10 @@ const floors = [
     const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-fl-step]'));
     const num = root.querySelector<HTMLElement>('[data-fl-num]')!;
     const rail = root.querySelector<HTMLElement>('[data-fl-rail]')!;
-    const FLOORS = [1, 6, 12, 21, 22];
+    const FLOORS: number[] = JSON.parse(root.dataset.floors || '[]');
     let current = -1, shown = 1, raf = 0;
     const mobile = matchMedia('(max-width: 640px)');
-    const conn = (navigator as any).connection;
+        const conn = (navigator as any).connection;
     const allowVideo = !matchMedia('(prefers-reduced-motion: reduce)').matches && !(conn && (conn.saveData || /2g/.test(conn.effectiveType || '')));
     new IntersectionObserver(([en]) => root.classList.toggle('in-view', en.isIntersecting), { threshold: 0.02 }).observe(root.querySelector('.floors-sticky')!);
 
@@ -135,7 +133,7 @@ const floors = [
         const v = p.querySelector('video');
         if (!v) return;
         if (k === i && allowVideo) {
-          if (!v.src) { v.src = v.dataset.src!; v.addEventListener('playing', () => v.classList.add('is-ready'), { once: true }); }
+          if (!v.src) { v.src = (mobile.matches ? v.dataset.srcSm : v.dataset.src)!; v.addEventListener('playing', () => v.classList.add('is-ready'), { once: true }); }
           v.play().catch(() => {});
         } else { v.pause(); }
       });
