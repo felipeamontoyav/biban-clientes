@@ -79,7 +79,16 @@
 - D1-79 · Piscina - personas - vertical - medio- · 16162 KB · `1o_QlWHtCXJcA23GoDYUWZTWYMfhpV9Eo`
 
 ## Sky Bar piso 21 (aire libre)
+Terraza abierta con sofás capitoné turquesa, palmas, sillas aqua y barra con muro verde. Fuente principal: tomas de dron 4K (D1, carpeta dron, 26-nov-2025).
+- **Fotos del sitio** (fotogramas 2560 px extraídos del video, en `public/assets/media/fotos/`):
+  - `skybar21-01` dron mañana, cenital lateral (portada piso 21)
+  - `skybar21-02`, `skybar21-03`, `skybar21-04` dron mañana, otros ángulos
+  - `skybar21-05`, `skybar21-06` dron atardecer
+  - `skybar21-noche` versión nocturna recreada con Higgsfield desde `skybar21-01` (luces colgantes, velas, palmas iluminadas), escalada a 4K. Fiel al mobiliario real
+- **Loops de video** (`public/assets/media/video/`, 1080 y 540, sin audio): `dron-skybar-atardecer`, `dron-skybar-manana`
+- Torre y piscina desde el dron: `torre-01`, `torre-02`, `piscina-dron-01`; loops `dron-torre-atardecer`, `dron-cima-torre`, `dron-piscina-atardecer`
 - D1-189 · vista_vertigo.jpg · 610 KB · `1Q_DpdC5e_Wc4_k03Xzjr58q6z7PxUVaX`
+- ⚠️ `rooftop-cristal-noche` / `rooftop-cristal-atardecer` (rooftop de cristal con tensores) **no** es el piso 21. Pendiente confirmar con Felipe si es Vértigo piso 22
 
 ## Restaurante Vértigo piso 22
 - D1-86 · Social-Sunset-Parque-Caracolí-Florida · 531 KB · `1NesuVMYSTvC2n3UzYtNiF2ZbFBN18o3Q`
