@@ -84,7 +84,7 @@ export function stayPayload(s: Stay) {
 }
 
 /* ---------- Precios en vivo (proxy PHP → SiteMinder Direct Booking API) ---------- */
-export interface LiveRoom { roomTypeUuid: string; name: string; total: number; perNight: number; available: number; currency: string; roomRateUuid?: string }
+export interface LiveRoom { roomTypeUuid: string; name: string; total: number; net?: number; perNight: number; available: number; currency: string; roomRateUuid?: string }
 
 export async function fetchQuotes(s: Stay): Promise<LiveRoom[] | null> {
   const q = new URLSearchParams({ in: s.in, out: s.out, ad: String(s.ad), ch: String(s.ch) });

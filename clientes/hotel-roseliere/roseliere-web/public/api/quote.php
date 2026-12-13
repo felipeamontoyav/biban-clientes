@@ -99,9 +99,10 @@ foreach ($quotes as $qt) {
     $rooms[$t] = [
       'roomTypeUuid' => $t,
       'roomRateUuid' => $qt['roomRateUuid'] ?? '',
-      'name' => $roomNames[$t] ?? '',
-      'total' => round($gross),
-      'perNight' => round($gross / max(1, (int)($qt['lengthOfStay'] ?? $nights))),
+      'name' => trim((string)($roomNames[$t] ?? '')),
+      'total' => round($gross),                         // con impuestos y cargos (lo que paga el huésped)
+      'net' => round((float)($qt['price']['net'] ?? $gross)), // sin impuestos (lo que muestra el motor por noche)
+      'perNight' => round(((float)($qt['price']['net'] ?? $gross)) / max(1, (int)($qt['lengthOfStay'] ?? $nights))),
       'available' => $avail,
       'currency' => $qt['price']['currency'] ?? 'COP',
     ];

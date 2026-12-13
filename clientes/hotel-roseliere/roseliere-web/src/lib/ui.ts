@@ -169,9 +169,9 @@ async function priceCards(stay: Stay | null) {
     const btn = c.querySelector<HTMLElement>('[data-book]')!;
     c.classList.remove('is-soldout'); badge.hidden = true;
     if (live && live.available > 0) {
-      label.textContent = `${n} ${n === 1 ? 'noche' : 'noches'} · ${fmtDay(stay.in)} – ${fmtDay(stay.out)}`;
-      price.textContent = COP(live.total); unit.textContent = ' total';
-      note.textContent = `${COP(live.perNight)} por noche · impuestos según el motor`;
+      label.textContent = `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · precio por noche`;
+      price.textContent = COP(live.perNight); unit.textContent = ' / noche';
+      note.textContent = `Total ${n} ${n === 1 ? 'noche' : 'noches'} con impuestos: ${COP(live.total)}`;
       if (live.available <= 3) { badge.textContent = `Quedan ${live.available} para tus fechas`; badge.hidden = false; }
       btn.textContent = 'Reservar esta habitación';
       shown.push({ item_id: d.slug, item_name: d.name, price: live.total, index: i });
