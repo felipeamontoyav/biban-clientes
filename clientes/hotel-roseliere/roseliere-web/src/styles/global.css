@@ -172,3 +172,16 @@ ul.card-tiles { display: flex !important; flex-direction: row; flex-wrap: nowrap
 .dp.gp.dp-sheet { overflow: hidden; }
 .gp-crib { margin: -2px 0 6px; padding: 8px 10px; background: var(--color-papel); font-size: 12px; color: rgba(30,21,41,.75); }
 .gp-crib a { color: var(--color-amatista); text-decoration: underline; }
+
+/* Precarga del precio: mientras llega la tarifa en vivo no se muestra el precio de referencia (evita el «salto» de valores).
+   Solo con JavaScript activo (clase .js en <html>); sin JS se ve el precio de referencia. */
+.rc-skel { display: none; }
+.js [data-room-card].is-loading .rc-skel { display: grid; gap: 9px; margin: 6px 0 4px; }
+.js [data-room-card].is-loading :is([data-rc-label], .rc-deal, .rc-price, .rm-buy-p, [data-rc-save], [data-rc-note], .rc-extra, .rm-extra) { display: none !important; }
+.rc-skel i { display: block; height: 12px; background: linear-gradient(90deg, #efe6d4 0%, #faf6ee 50%, #efe6d4 100%); background-size: 200% 100%; animation: rc-shimmer 1.2s linear infinite; }
+.rc-skel i:nth-child(1) { width: 70%; height: 10px; }
+.rc-skel i:nth-child(2) { width: 55%; height: 26px; }
+.rc-skel i:nth-child(3) { width: 80%; }
+.rc-skel i:nth-child(4) { width: 60%; }
+@keyframes rc-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .rc-skel i { animation: none; } }

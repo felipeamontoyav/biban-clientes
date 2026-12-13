@@ -8,7 +8,7 @@ interface Props { room: Room; layout?: 'row' | 'tile'; eager?: boolean }
 const { room, layout = 'tile', eager = false } = Astro.props;
 ---
 <article
-  class:list={['rc', `rc-${layout}`]}
+  class:list={['rc', `rc-${layout}`, 'is-loading']}
   data-room-card
   data-slug={room.slug}
   data-name={room.name}
@@ -40,6 +40,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
     </div>
     <div class="rc-buy">
       <p class="rc-bf"><Icon name="breakfast" size={15} /> Desayuno incluido</p>
+      <div class="rc-skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <p class="rc-price-label" data-rc-label>Desde</p>
       <p class="rc-deal"><s class="rc-was" data-rc-was hidden></s><span class="rc-off" data-rc-off hidden></span></p>
       <p class="rc-price"><span data-rc-price>{formatCOP(room.refPrice)}</span><small data-rc-unit> / noche + impuestos</small></p>

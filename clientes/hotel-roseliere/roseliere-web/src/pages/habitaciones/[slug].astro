@@ -48,10 +48,11 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
         </ul>
       </div>
 
-      <aside class="rm-buy" data-room-card data-slug={room.slug} data-name={room.name} data-smname={room.smName} data-uuid={room.roomTypeUuid} data-roomtype={room.roomType} data-rateplan={room.ratePlanId} data-ref={room.refPrice} data-beds={room.beds || undefined} data-beds-en={room.bedsEn || undefined}>
+      <aside class="rm-buy is-loading" data-room-card data-slug={room.slug} data-name={room.name} data-smname={room.smName} data-uuid={room.roomTypeUuid} data-roomtype={room.roomType} data-rateplan={room.ratePlanId} data-ref={room.refPrice} data-beds={room.beds || undefined} data-beds-en={room.bedsEn || undefined}>
         <span class="rc-badge rm-badge" data-rc-badge hidden></span>
         <p class="rm-beds" data-rc-beds>{room.beds}</p>
         <p class="rc-bf"><Icon name="breakfast" size={15} /> Desayuno incluido</p>
+        <div class="rc-skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <p class="rm-buy-l" data-rc-label>Desde</p>
         <p class="rc-deal"><s class="rc-was" data-rc-was hidden></s><span class="rc-off" data-rc-off hidden></span></p>
         <p class="rm-buy-p"><span data-rc-price>{formatCOP(room.refPrice)}</span><small data-rc-unit> / noche + impuestos</small></p>

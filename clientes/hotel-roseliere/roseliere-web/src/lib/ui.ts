@@ -189,7 +189,8 @@ async function priceCards(chosen: Stay | null) {
   const n = nightsOf(stay);
   const T = totalsOf(stay), multi = T.rooms > 1;
   const occTxt = multi ? `${T.rooms} ${roomsWord(T.rooms)}` : '';
-  if (!implicit) cards.forEach((c) => { c.querySelector('[data-rc-note]')!.textContent = 'Buscando la mejor tarifa para ti…'; });
+  // Precarga: el bloque de precio queda en espera hasta tener la tarifa en vivo (o la de referencia si la API falla)
+  cards.forEach((c) => { c.classList.add('is-loading'); c.setAttribute('aria-busy', 'true'); });
   LIVE = await fetchQuotes(stay);
   const shown: Record<string, unknown>[] = [];
   let fromMin = Infinity;
@@ -277,6 +278,7 @@ async function priceCards(chosen: Stay | null) {
       shown.push({ item_id: d.slug, item_name: d.name, price: ref * n, index: i });
     }
   });
+  cards.forEach((c) => { c.classList.remove('is-loading'); c.removeAttribute('aria-busy'); });
   // De menor a mayor precio en vivo (las agotadas o no disponibles van al final)
   const list = document.querySelector<HTMLElement>('[data-rs-list]');
   if (list) {
