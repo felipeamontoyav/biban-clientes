@@ -17,7 +17,13 @@ export const MEDIA = {
   piscina: img('2024/05/Piscina_HR.webp'),
   room: img('2019/09/sp1.jpg'),
   heroVideo: 'https://media.motionsitescdn.com/68704f5f-1a71-4539-ae86-9b5997bae56b/88511da8-ea64-4d19-aa3b-01bb88a46e5e.mp4', // MotionSites (de la fachada real); importar a /assets antes del lanzamiento
-  skybarVideo: 'https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_153743_748e6788-6198-4353-8150-609c22a6d849.mp4', // Higgsfield (rooftop real piso 21, 4K + movimiento de cámara)
+  // Sky Bar piso 21 = terraza al aire libre (sofás turquesa y palmas) de las tomas reales de dron
+  skybar21: '/assets/media/fotos/skybar21-01-2560.webp',
+  skybar21Noche: '/assets/media/fotos/skybar21-noche-2560.webp',
+  skybarVideo: '/assets/media/video/dron-skybar-atardecer-1080.mp4', // loop real del dron, sin audio
+  skybarVideoMovil: '/assets/media/video/dron-skybar-atardecer-540.mp4',
+  // Rooftop de cristal (Higgsfield, pendiente confirmar si es Vértigo piso 22): no usar como piso 21
+  rooftopCristalVideo: 'https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_153743_748e6788-6198-4353-8150-609c22a6d849.mp4',
   vertigoVideo: '', // MotionSites (rooftop real piso 22)
   piscina2: img('2024/08/Piscina.png'),
   spa: img('2024/05/SPA_HR.webp'),
