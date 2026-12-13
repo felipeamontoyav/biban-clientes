@@ -16,3 +16,7 @@
 1208706 public/assets/media/hero/piscina6-m.mp4
 2358717 public/assets/media/hero/piscina6-d.mp4
 1241465 public/assets/media/hero/piscina6-m.mp4
+748829 public/assets/media/hero/coworking-d.mp4
+314674 public/assets/media/hero/coworking-m.mp4
+1924363 public/assets/media/hero/coworking2-d.mp4
+518096 public/assets/media/hero/coworking2-m.mp4
