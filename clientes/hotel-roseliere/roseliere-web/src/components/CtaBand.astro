@@ -4,6 +4,7 @@ import Img from './Img.astro';
 import SearchForm from './SearchForm.astro';
 import Icon from './Icon.astro';
 import { waLink } from '../data/site';
+import { noWidow } from '../lib/text';
 interface Props { image?: string; title?: string; text?: string; wa?: string }
 const { image = 'skybar21-noche', title = 'Tu noche en lo más alto empieza aquí', text = 'Desayuno, coworking, piscina y dos rooftops incluidos. Mejor precio garantizado al reservar directo.', wa = 'Hola, quiero consultar disponibilidad en Hotel Roseliere.' } = Astro.props;
 ---
@@ -11,7 +12,7 @@ const { image = 'skybar21-noche', title = 'Tu noche en lo más alto empieza aqu�
   <Img name={image} alt="" class="cb-img" />
   <div class="cb-shade" aria-hidden="true"></div>
   <div class="cb-in">
-    <h2 class="cb-title reveal">{title}</h2>
+    <h2 class="cb-title reveal">{noWidow(title)}</h2>
     <p class="cb-text reveal">{text}</p>
     <div class="cb-form reveal"><SearchForm variant="band" /></div>
     <a href={waLink(wa)} class="cb-wa" target="_blank" rel="noopener" data-track="cierre"><Icon name="whatsapp" size={18} /> ¿Prefieres hablar con nosotros? Escríbenos por WhatsApp</a>

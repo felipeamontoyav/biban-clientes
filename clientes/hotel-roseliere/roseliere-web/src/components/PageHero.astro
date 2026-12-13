@@ -2,6 +2,7 @@
 // Hero de subpágina: foto o loop real a pantalla casi completa, número de piso grande y una sola acción principal.
 import Img from './Img.astro';
 import { foto, video, poster } from '../data/media';
+import { noWidow } from '../lib/text';
 interface Cta { text: string; href: string; external?: boolean; book?: boolean }
 interface Props { image: string; alt: string; videoName?: string; kicker: string; title: string; lead?: string; floor?: string; cta?: Cta; cta2?: Cta; size?: 'full' | 'tall' | 'mid' }
 const { image, alt, videoName, kicker, title, lead, floor, cta, cta2, size = 'tall' } = Astro.props;
@@ -16,7 +17,7 @@ const ext = (c?: Cta) => (c?.external ? { target: '_blank', rel: 'noopener' } : 
   {floor && <span class="ph-floor" aria-hidden="true">{floor}</span>}
   <div class="ph-copy">
     <p class="ph-kicker"><span></span>{kicker}</p>
-    <h1 class="ph-title">{title}</h1>
+    <h1 class="ph-title">{noWidow(title)}</h1>
     {lead && <p class="ph-lead">{lead}</p>}
     {(cta || cta2) && (
       <div class="ph-ctas">

@@ -5,6 +5,7 @@
 import SearchForm from './SearchForm.astro';
 import Icon from './Icon.astro';
 import { SITE } from '../data/site';
+import { noWidow } from '../lib/text';
 
 export const SLIDES = [
   { n: 'skybar21', floor: '21', place: 'Vértigo Sky Bar', title: 'El atardecer más alto de Floridablanca', sub: 'Una terraza al aire libre en el piso 21, incluida en tu estadía.', href: '/espacios/sky-bar', cta: 'Conocer el Sky Bar' },
@@ -36,7 +37,7 @@ const H = (n: string, k: 'd' | 'm', ext: 'mp4' | 'webp') => `/assets/media/hero/
       {SLIDES.map((s, i) => (
         <div class:list={['hr-text', i === 0 && 'is-on']} data-reel-text={i} aria-hidden={i === 0 ? 'false' : 'true'}>
           <p class="hr-place">{s.floor && <b>{s.floor}</b>}{s.place}</p>
-          <p class="hr-title">{s.title}</p>
+          <p class="hr-title">{noWidow(s.title)}</p>
           <p class="hr-sub">{s.sub} <a href={s.href} class="hr-link" tabindex={i === 0 ? 0 : -1}>{s.cta} <Icon name="arrow" size={14} /></a></p>
         </div>
       ))}
@@ -77,7 +78,7 @@ const H = (n: string, k: 'd' | 'm', ext: 'mp4' | 'webp') => `/assets/media/hero/
   .hr-text.is-on > :nth-child(3) { transition-delay: .24s; }
   .hr-place { display: flex; align-items: baseline; gap: 12px; font-family: var(--font-cta); font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--color-crema); }
   .hr-place b { font-family: var(--font-display); font-weight: 400; font-size: 44px; letter-spacing: 0; line-height: .8; color: transparent; -webkit-text-stroke: 1px var(--color-crema); }
-  .hr-title { margin-top: 12px; font-family: var(--font-display); font-size: clamp(30px, min(5.4vw, 9svh), 88px); line-height: 1.02; font-weight: 400; max-width: 22ch; text-shadow: 0 6px 50px rgba(8,5,12,.45); }
+  .hr-title { text-wrap: balance; margin-top: 12px; font-family: var(--font-display); font-size: clamp(30px, min(5.4vw, 9svh), 88px); line-height: 1.02; font-weight: 400; max-width: 22ch; text-shadow: 0 6px 50px rgba(8,5,12,.45); }
   .hr-sub { margin-top: 14px; max-width: 36rem; font-size: clamp(14.5px, 1.25vw, 17px); line-height: 1.6; color: rgba(255,255,255,.9); }
   .hr-link { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; color: var(--color-crema); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
   .hr-form { margin-top: 26px; max-width: 1240px; }
