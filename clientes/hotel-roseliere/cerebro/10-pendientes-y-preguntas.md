@@ -97,3 +97,11 @@
 - Selector propio del motor (direct-book.com): con un bebé, a veces bloquea agregar adultos o niños, porque calcula el límite de 3 contando al bebé y no siempre lo recalcula. El motor sí reserva 2A+1N+1 bebé cuando llega desde nuestro enlace. Nuestro formulario no tiene ese problema.
 - 13 dic (verificado en el checkout): la Deluxe ya admite 3 huéspedes (2A+1N y 1A+2N) y todas las habitaciones admiten hasta 2 bebés. Se quitó el bloqueo fijo de la Deluxe en quote.php y el selector permite 2 bebés.
 - Niño adicional: Felipe lo cambió a 50.000 en las tarifas de «Oferta por tiempo limitado». En el momento de la verificación, el motor seguía cobrando 35.200 (40.000 − 12 %). Las tarifas de «Tarifa Estandar» siguen en 40.000 y conviene alinearlas. El sitio toma el valor del motor, sin cambios de código.
+
+### 13 dic 2026 — Decisiones del hotel y ajustes de conversión
+- Cancelación: la tarifa con 12 % se cancela sin costo hasta 72 h antes. Se muestra junto a cada botón de reserva y está en el centro de ayuda.
+- Oferta: no tiene fecha de cierre; el hotel la ajusta según ocupación. Se quitó «oferta por tiempo limitado». El ahorro se presenta «frente a la tarifa estándar», con la aclaración de que el descuento puede cambiar y que el precio confirmado se respeta.
+- «Mejor precio garantizado» se cambió por «El mejor precio que ofrece el hotel» en todo el sitio, a pedido de Felipe.
+- Precio principal con impuestos (Ley 1480, art. 26). La proporción impuestos/neto sale de la API para cada habitación. Extranjeros no residentes: el IVA se descuenta en el hotel tras validar el documento.
+- En móvil, en /reservar, el buscador se pliega cuando ya hay fechas. Las tarjetas son más cortas (sin la lista de dotación; enlace «Ver fotos y detalles»). La barra fija dice «Cambiar». El aviso de cookies es más compacto. Se quitó el párrafo de ocupación del buscador; esa información está en el selector.
+- /reservar muestra la calificación real de Google (4,6 · 574 reseñas) y el resumen «N habitaciones desde $X por noche, impuestos incluidos».
