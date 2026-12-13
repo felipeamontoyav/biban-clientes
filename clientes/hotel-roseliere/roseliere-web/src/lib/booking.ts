@@ -6,7 +6,25 @@ const ATTR_KEY = 'rh_attrib';
 const STAY_KEY = 'rh_stay';
 const ATTR_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
 
-export interface Stay { in: string; out: string; ad: number; ch: number; promo?: string }
+// Ocupación por habitación. Reglas de SiteMinder (13 dic 2026): 1–2 adultos, 0–2 niños, máx. 3 huéspedes
+// (adultos + niños); bebés 0–1 por habitación, no cuentan para el máximo ni tienen cargo. Hasta 4 habitaciones en línea.
+export interface RoomOcc { ad: number; ch: number; inf: number }
+export interface Stay { in: string; out: string; ad: number; ch: number; promo?: string; rooms?: RoomOcc[] }
+export const MAX_ROOMS = 4;
+export const clampRoom = (r: Partial<RoomOcc>): RoomOcc => {
+  const ad = Math.min(2, Math.max(1, Math.round(Number(r.ad) || 1)));
+  const ch = Math.min(3 - ad, 2, Math.max(0, Math.round(Number(r.ch) || 0)));
+  const inf = Math.min(1, Math.max(0, Math.round(Number(r.inf) || 0)));
+  return { ad, ch, inf };
+};
+export const roomsOf = (s: Stay): RoomOcc[] => (s.rooms && s.rooms.length ? s.rooms : [{ ad: s.ad, ch: s.ch, inf: 0 }]).map(clampRoom);
+export const totalsOf = (s: Stay) => roomsOf(s).reduce((t, r) => ({ ad: t.ad + r.ad, ch: t.ch + r.ch, inf: t.inf + r.inf, rooms: t.rooms + 1 }), { ad: 0, ch: 0, inf: 0, rooms: 0 });
+export const encodeRooms = (rs: RoomOcc[]) => rs.map((r) => `${r.ad}-${r.ch}-${r.inf}`).join(',');
+export function decodeRooms(v: string | null | undefined): RoomOcc[] | null {
+  if (!v) return null;
+  const rs = v.split(',').slice(0, MAX_ROOMS).map((x) => { const [ad, ch, inf] = x.split('-').map(Number); return clampRoom({ ad, ch, inf }); });
+  return rs.length ? rs : null;
+}
 
 declare global { interface Window { dataLayer: Record<string, unknown>[] } }
 
@@ -63,24 +81,28 @@ export const ENGINE_RATE: Record<string, { rateId: string; roomType: string }> =
   'ce05a2ef-2ee6-49d9-a842-507bd327ad8c': { rateId: '1071960', roomType: '442996' }, // Suite Presidencial
   'f105bd82-363e-4289-a0a5-fc8b0fc46381': { rateId: '1071964', roomType: '442993' }, // Twin Sencilla
 };
-export function buildBookingUrl(s: Stay | null, opts: { roomType?: string; ratePlanId?: string; rateUuid?: string } = {}) {
-  // La API (quote.php) ya devuelve solo tarifas que el motor acepta para la ocupación, así que el paso directo vale también con niños.
-  const direct = s && opts.rateUuid ? ENGINE_RATE[opts.rateUuid] : undefined;
+export function buildBookingUrl(s: Stay | null, opts: { roomType?: string; ratePlanId?: string; rateUuid?: string; rates?: string[] } = {}) {
+  // La API (quote.php) devuelve solo tarifas que el motor acepta para cada ocupación, así que el paso directo vale con niños,
+  // bebés y varias habitaciones (verificado 13 dic 2026: 2 habitaciones abren directo en «Sus datos» con el total correcto).
+  const rooms = s ? roomsOf(s) : [];
+  const rates = opts.rates && opts.rates.length ? opts.rates : (opts.rateUuid ? rooms.map(() => opts.rateUuid!) : []);
+  const mapped = rates.map((r) => ENGINE_RATE[r]);
+  const direct = s && rates.length === rooms.length && mapped.every((m) => m && m.roomType === mapped[0]!.roomType) ? mapped as { rateId: string; roomType: string }[] : undefined;
   const u = new URL(BOOKING_BASE + (direct ? '/book' : ''));
   u.searchParams.set('locale', typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'es');
-  if (s) {
-    u.searchParams.set('items[0][adults]', String(s.ad));
-    u.searchParams.set('items[0][children]', String(s.ch));
-    u.searchParams.set('items[0][infants]', '0');
-    if (direct) u.searchParams.set('items[0][rateId]', direct.rateId);
-  }
+  rooms.forEach((r, i) => {
+    u.searchParams.set(`items[${i}][adults]`, String(r.ad));
+    u.searchParams.set(`items[${i}][children]`, String(r.ch));
+    u.searchParams.set(`items[${i}][infants]`, String(r.inf));
+    if (direct) u.searchParams.set(`items[${i}][rateId]`, direct[i].rateId);
+  });
   u.searchParams.set('currency', 'COP');
   if (s) {
     u.searchParams.set('checkInDate', s.in);
     u.searchParams.set('checkOutDate', s.out);
   }
   u.searchParams.set('trackPage', 'yes');
-  if (direct) { u.searchParams.set('roomTypeId', direct.roomType); u.searchParams.set('selected', '0'); u.searchParams.set('step', 'step1'); }
+  if (direct) { u.searchParams.set('roomTypeId', direct[0].roomType); u.searchParams.set('selected', String(rooms.length - 1)); u.searchParams.set('step', 'step1'); }
   else if (opts.roomType) u.searchParams.set('room_type', opts.roomType);
   if (opts.ratePlanId && !direct) u.searchParams.set('ratePlanId', opts.ratePlanId);
   if (s?.promo) u.searchParams.set('promotion_code', s.promo);
@@ -99,14 +121,15 @@ export function track(event: string, data: Record<string, unknown> = {}) {
   return event_id;
 }
 export function stayPayload(s: Stay) {
-  return { check_in: s.in, check_out: s.out, nights: nightsOf(s), adults: s.ad, children: s.ch, lead_time_days: leadTime(s) };
+  const t = totalsOf(s);
+  return { check_in: s.in, check_out: s.out, nights: nightsOf(s), adults: t.ad, children: t.ch, infants: t.inf, rooms: t.rooms, lead_time_days: leadTime(s) };
 }
 
 /* ---------- Precios en vivo (proxy PHP → SiteMinder Direct Booking API) ---------- */
-export interface LiveRoom { roomTypeUuid: string; name: string; total: number; net?: number; netBefore?: number; pct?: number; discount?: number; promoDiscount?: number; promoCode?: string | null; discountType?: string | null; perNight: number; depositType?: string | null; beds?: string; extraGuest?: number; depositAmount?: number | null; available: number; currency: string; roomRateUuid?: string }
+export interface LiveRoom { roomTypeUuid: string; name: string; total: number; net?: number; netBefore?: number; pct?: number; discount?: number; promoDiscount?: number; promoCode?: string | null; discountType?: string | null; perNight: number; depositType?: string | null; beds?: string; extraGuest?: number; depositAmount?: number | null; available: number; currency: string; roomRateUuid?: string; rates?: string[]; roomsCount?: number; withChild?: number | null }
 
-export async function fetchQuotes(s: Stay): Promise<LiveRoom[] | null> {
-  const q = new URLSearchParams({ in: s.in, out: s.out, ad: String(s.ad), ch: String(s.ch) });
+async function fetchOne(s: Stay, ad: number, ch: number): Promise<LiveRoom[] | null> {
+  const q = new URLSearchParams({ in: s.in, out: s.out, ad: String(ad), ch: String(ch) });
   if (s.promo) q.set('promo', s.promo);
   try {
     const ctrl = new AbortController();
@@ -120,6 +143,38 @@ export async function fetchQuotes(s: Stay): Promise<LiveRoom[] | null> {
   } catch {
     return null;
   }
+}
+
+/** Precios en vivo para la estadía. Con varias habitaciones suma, por tipo de habitación, la tarifa de cada una según su
+ *  ocupación (los bebés no cambian el precio en el motor). Solo devuelve tipos que pueden alojar a todas las habitaciones. */
+export async function fetchQuotes(s: Stay): Promise<LiveRoom[] | null> {
+  const rooms = roomsOf(s);
+  const keys = [...new Set(rooms.map((r) => `${r.ad}-${r.ch}`))];
+  const res = await Promise.all(keys.map((k) => { const [a, c] = k.split('-').map(Number); return fetchOne(s, a, c); }));
+  if (res.some((x) => x === null)) return null;
+  const byKey = Object.fromEntries(keys.map((k, i) => [k, res[i]!]));
+  if (rooms.length === 1) return byKey[keys[0]].map((r) => ({ ...r, rates: r.roomRateUuid ? [r.roomRateUuid] : [], roomsCount: 1 }));
+  const types = byKey[keys[0]].map((r) => r.roomTypeUuid);
+  const out: LiveRoom[] = [];
+  for (const t of types) {
+    const rows = rooms.map((r) => byKey[`${r.ad}-${r.ch}`].find((x) => x.roomTypeUuid === t));
+    if (rows.some((x) => !x)) continue; // este tipo no admite alguna de las ocupaciones
+    const rs = rows as LiveRoom[];
+    const avail = Math.min(...rs.map((x) => x.available));
+    const sum = (f: (x: LiveRoom) => number) => Math.round(rs.reduce((a, x) => a + (f(x) || 0), 0) * 100) / 100;
+    const disc = sum((x) => x.discount || 0) + sum((x) => x.promoDiscount || 0);
+    const before = sum((x) => x.netBefore || x.net || 0);
+    out.push({
+      ...rs[0],
+      total: sum((x) => x.total), net: sum((x) => x.net || 0), perNight: sum((x) => x.perNight),
+      discount: sum((x) => x.discount || 0), promoDiscount: sum((x) => x.promoDiscount || 0), netBefore: before,
+      pct: disc > 0 && before > 0 ? Math.round((100 * disc) / before) : 0,
+      extraGuest: sum((x) => x.extraGuest || 0), withChild: null,
+      available: avail >= rooms.length ? avail : 0,
+      rates: rs.map((x) => x.roomRateUuid || ''), roomsCount: rooms.length,
+    });
+  }
+  return out;
 }
 
 const norm = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();

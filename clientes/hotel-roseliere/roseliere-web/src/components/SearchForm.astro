@@ -18,14 +18,13 @@ const dark = variant === 'compact';
     <input type="hidden" name="out" />
     <button type="button" class="sf-input sf-date" data-date-for="out" aria-label="Fecha de salida"><span data-date-text>Elige fecha</span><Icon name="calendar" size={18} /></button>
   </div>
-  <label class="sf-field">
-    <span class="sf-label">Adultos</span>
-    <select class="sf-input" name="ad">{[1, 2].map((n) => <option value={n} selected={n === 2}>{n}</option>)}</select>
-  </label>
-  <label class="sf-field">
-    <span class="sf-label">Niños</span>
-    <select class="sf-input" name="ch">{[0, 1, 2].map((n) => <option value={n}>{n}</option>)}</select>
-  </label>
+  <div class="sf-field sf-guests">
+    <span class="sf-label">Habitaciones y huéspedes</span>
+    <input type="hidden" name="rooms" value="2-0-0" />
+    <input type="hidden" name="ad" value="2" />
+    <input type="hidden" name="ch" value="0" />
+    <button type="button" class="sf-input sf-date" data-guests aria-haspopup="dialog"><span data-guests-text>1 hab. · 2 adultos</span><Icon name="user" size={16} /></button>
+  </div>
   <button type="submit" class:list={['btn sf-btn', dark ? 'btn-light' : 'btn-primary']}>
     <span data-sf-label>Ver precios</span>
   </button>
@@ -36,7 +35,7 @@ const dark = variant === 'compact';
     </details>
   )}
   {variant === 'compact' && <input type="hidden" name="promo" value="" />}
-  {variant !== 'compact' && <p class="sf-occ">Las tarifas incluyen 2 huéspedes; al elegir fechas verás el precio exacto con niño. Máximo 3 huéspedes por habitación (2 adultos y 1 niño, o 1 adulto y 2 niños). ¿Son más? <a href="https://wa.me/573004747694?text=Hola%2C%20somos%20m%C3%A1s%20de%203%20personas%20y%20queremos%20reservar." target="_blank" rel="noopener" data-track="ocupacion">Escríbenos</a> y armamos tu reserva.</p>}
+  {variant !== 'compact' && <p class="sf-occ">Las tarifas incluyen 2 huéspedes; al elegir fechas verás el precio exacto con niños. Máximo 3 huéspedes por habitación (2 adultos y 1 niño, o 1 adulto y 2 niños) más 1 bebé sin costo, y hasta 4 habitaciones por reserva. ¿Son más? <a href="https://wa.me/573004747694?text=Hola%2C%20somos%20m%C3%A1s%20de%203%20personas%20y%20queremos%20reservar." target="_blank" rel="noopener" data-track="ocupacion">Escríbenos</a> y armamos tu reserva.</p>}
   <p class="sf-msg" data-sf-msg aria-live="polite"></p>
 </form>
 
@@ -52,6 +51,10 @@ const dark = variant === 'compact';
   .sf-compact .sf-date :global(svg) { color: var(--color-crema); }
   .sf-compact .sf-date.is-open { border-bottom-color: var(--color-crema); }
   .sf-btn { grid-column: 1 / -1; width: 100%; }
+  .sf-guests { grid-column: 1 / -1; }
+  @media (min-width: 900px) { .sf-hero .sf-guests, .sf-band .sf-guests { grid-column: auto; } }
+  .sf-compact .sf-guests { grid-column: auto; }
+  .sf-guests .sf-date span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sf-promo { grid-column: 1 / -1; font-size: 12px; color: var(--color-azul); }
   .sf-promo summary { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; width: max-content; }
   .sf-occ { grid-column: 1 / -1; font-size: 11.5px; color: rgba(30,21,41,.62); }
@@ -61,14 +64,14 @@ const dark = variant === 'compact';
 
   .sf-hero { background: var(--color-papel); padding: 20px; box-shadow: 0 30px 80px -30px rgba(13,10,18,.6); }
   @media (min-width: 900px) {
-    .sf-hero, .sf-band { grid-template-columns: 1.15fr 1.15fr .7fr .7fr auto; padding: 22px 26px; gap: 10px 26px; }
+    .sf-hero, .sf-band { grid-template-columns: 1fr 1fr 1.35fr auto; padding: 22px 26px; gap: 10px 26px; }
     .sf-hero .sf-btn, .sf-band .sf-btn { grid-column: auto; width: auto; padding-inline: 2rem; min-height: 52px; }
     .sf-hero .sf-promo, .sf-band .sf-promo { grid-column: 1 / -1; }
   }
   .sf-band { background: var(--color-papel); padding: 20px; }
   .sf-sheet { grid-template-columns: 1fr 1fr; gap: 18px; }
 
-  .sf-compact { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 0 22px; }
+  .sf-compact { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.4fr) auto; gap: 0 22px; }
   .sf-compact .sf-label { color: rgba(239,225,195,.7); }
   .sf-compact .sf-input { color: #fff; border-bottom-color: rgba(239,225,195,.35); padding: .25rem 0; min-height: 34px; font-size: 14px; color-scheme: dark; }
   .sf-compact .sf-input option { color: var(--color-tinta); }

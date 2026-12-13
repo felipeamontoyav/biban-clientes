@@ -1,10 +1,11 @@
 // Lógica de interfaz compartida: header, menú móvil, buscadores, hoja de búsqueda, precios en vivo y botón Reservar.
 import { CARD_ALIAS, CARD_NAMES } from '../data/card-icons';
 import { initDatepickers, syncDates } from './datepicker';
+import { initGuests, setRooms } from './guests';
 // Flujo de reserva: el huésped elige fechas y habitación UNA vez; el motor abre con room_type + ratePlanId.
 import {
   captureAttribution, defaultStay, getStay, saveStay, track, stayPayload, buildBookingUrl, iso,
-  nightsOf, fetchQuotes, matchLive, type Stay, type LiveRoom,
+  nightsOf, fetchQuotes, matchLive, roomsOf, totalsOf, encodeRooms, decodeRooms, type Stay, type LiveRoom,
 } from './booking';
 
 // Idioma de la página (las páginas en inglés las genera scripts/i18n.mjs con <html lang="en">)
@@ -15,12 +16,13 @@ const P = (path: string) => (EN ? '/en' + path : path);
 const COP = (n: number) => { const r = Math.round(n * 100) / 100; return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: Number.isInteger(r) ? 0 : 2, maximumFractionDigits: 2 }).format(r); };
 const fmtDay = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(EN ? 'en-US' : 'es-CO', { day: 'numeric', month: 'short' }).replace('.', '');
 
-/* ---------- Estadía desde la URL (?in=&out=&ad=&ch=&promo=) ---------- */
+/* ---------- Estadía desde la URL (?in=&out=&ad=&ch=&r=2-0-0,1-2-0&promo=) ---------- */
 function stayFromUrl(): Stay | null {
   const p = new URLSearchParams(location.search);
   const a = p.get('in'), b = p.get('out');
   if (!a || !b || b <= a || a < iso(new Date())) return null;
-  return { in: a, out: b, ad: Math.min(2, Math.max(1, +(p.get('ad') || 2))), ch: Math.min(1, +(p.get('ch') || 0)), promo: p.get('promo') || undefined };
+  const rooms = decodeRooms(p.get('r')) || decodeRooms(`${p.get('ad') || 2}-${p.get('ch') || 0}-0`)!;
+  return { in: a, out: b, ad: rooms[0].ad, ch: rooms[0].ch, rooms, promo: p.get('promo') || undefined };
 }
 export function currentStay(): Stay | null {
   const u = stayFromUrl();
@@ -28,10 +30,14 @@ export function currentStay(): Stay | null {
   return getStay();
 }
 const stayQuery = (s: Stay) => {
-  const q = new URLSearchParams({ in: s.in, out: s.out, ad: String(s.ad), ch: String(s.ch) });
+  const rs = roomsOf(s);
+  const q = new URLSearchParams({ in: s.in, out: s.out, ad: String(rs[0].ad), ch: String(rs[0].ch) });
+  if (rs.length > 1 || rs.some((r) => r.inf)) q.set('r', encodeRooms(rs));
   if (s.promo) q.set('promo', s.promo);
   return q.toString();
 };
+const guestsWord = (g: number) => (EN ? (g === 1 ? 'guest' : 'guests') : (g === 1 ? 'huésped' : 'huéspedes'));
+const roomsWord = (n: number) => (EN ? (n === 1 ? 'room' : 'rooms') : (n === 1 ? 'habitación' : 'habitaciones'));
 
 /* ---------- Header ---------- */
 function initHeader() {
@@ -60,12 +66,14 @@ function goToEngine(stay: Stay, card?: HTMLElement | null, live?: LiveRoom) {
   const roomType = d.roomtype || '';
   const ratePlanId = d.rateplan || ''; // ID numérico del motor; el roomRateUuid de la API no sirve en el deep link
   const value = live?.total || (Number(d.ref || 0) * nightsOf(stay));
-  const item = { item_id: d.slug || 'motor', item_name: d.name || 'Motor de reservas', price: value, quantity: 1 };
+  const rooms = roomsOf(stay).length;
+  const item = { item_id: d.slug || 'motor', item_name: d.name || 'Motor de reservas', price: rooms > 1 ? value / rooms : value, quantity: rooms };
   if (card) track('select_item', { ecommerce: { items: [item] } });
   track('begin_checkout', { stay: stayPayload(stay), ecommerce: { currency: 'COP', value, items: [item] } });
   // Con la tarifa en vivo de esta habitación el huésped llega directo a «Sus datos» en el motor
+  // (una tarifa por habitación: cada una según su ocupación)
   const rateUuid = live?.roomRateUuid || d.rateuuid || '';
-  location.href = buildBookingUrl(stay, { roomType, ratePlanId, rateUuid });
+  location.href = buildBookingUrl(stay, { roomType, ratePlanId, rateUuid, rates: live?.rates });
 }
 
 function fillForm(form: HTMLFormElement, s: Stay) {
@@ -73,8 +81,7 @@ function fillForm(form: HTMLFormElement, s: Stay) {
   const today = iso(new Date());
   if ($('in')) { $('in')!.min = today; $('in')!.value = s.in; }
   if ($('out')) { $('out')!.min = s.in; $('out')!.value = s.out; }
-  if ($('ad')) $('ad')!.value = String(s.ad);
-  if ($('ch')) $('ch')!.value = String(s.ch);
+  setRooms(form, roomsOf(s));
   if ($('promo') && s.promo) $('promo')!.value = s.promo;
   syncDates(form);
 }
@@ -99,12 +106,9 @@ function initSearch() {
         if (msg) msg.textContent = L('Elige una fecha de salida posterior a la llegada.', 'Choose a check-out date after your check-in date.');
         return;
       }
-      if (+$('ad').value + +$('ch').value > 3) {
-        // Máximo 3 huéspedes por habitación en línea (configuración de SiteMinder); 4 o más se arman por WhatsApp
-        if (msg) msg.innerHTML = L('Cada habitación admite máximo 3 huéspedes. Para más personas <a href="https://wa.me/573004747694?text=' + encodeURIComponent('Hola, somos más de 3 personas y queremos reservar.') + '" target="_blank" rel="noopener" class="underline">escríbenos por WhatsApp</a> y armamos tu reserva.', 'Each room takes up to 3 guests. For more people <a href="https://wa.me/573004747694?text=' + encodeURIComponent("Hi, we are more than 3 people and would like to book.") + '" target="_blank" rel="noopener" class="underline">message us on WhatsApp</a> and we will set up your booking.');
-        return;
-      }
-      const stay: Stay = { in: $('in').value, out: $('out').value, ad: +$('ad').value, ch: +$('ch').value, promo: ($('promo')?.value || '').trim().toUpperCase() || undefined };
+      // Las reglas de ocupación (máx. 3 huéspedes por habitación, 4 habitaciones) las aplica el selector de huéspedes
+      const rooms = decodeRooms($('rooms')?.value) || decodeRooms(`${$('ad').value}-${$('ch').value}-0`)!;
+      const stay: Stay = { in: $('in').value, out: $('out').value, ad: rooms[0].ad, ch: rooms[0].ch, rooms, promo: ($('promo')?.value || '').trim().toUpperCase() || undefined };
       saveStay(stay);
       track('search', { stay: stayPayload(stay) });
       const room = $('room')?.value;
@@ -166,7 +170,8 @@ function updateMobileBar(s: Stay | null) {
   const go = document.querySelector<HTMLAnchorElement>('[data-mb-go]');
   if (!el) return;
   if (s) {
-    el.textContent = `${fmtDay(s.in)} – ${fmtDay(s.out)} · ${s.ad + s.ch} ${L('huésp.', 'guests')}`;
+    const t = totalsOf(s);
+    el.textContent = `${fmtDay(s.in)} – ${fmtDay(s.out)} · ${t.rooms > 1 ? `${t.rooms} ${L('hab.', 'rooms')} · ` : ''}${t.ad + t.ch + t.inf} ${L('huésp.', 'guests')}`;
     if (go) go.href = P('/reservar') + '?' + stayQuery(s);
   }
 }
@@ -180,6 +185,8 @@ async function priceCards(chosen: Stay | null) {
   const implicit = !chosen;
   const stay = chosen || defaultStay();
   const n = nightsOf(stay);
+  const T = totalsOf(stay), multi = T.rooms > 1;
+  const occTxt = multi ? `${T.rooms} ${roomsWord(T.rooms)}` : '';
   if (!implicit) cards.forEach((c) => { c.querySelector('[data-rc-note]')!.textContent = 'Buscando la mejor tarifa para ti…'; });
   LIVE = await fetchQuotes(stay);
   const shown: Record<string, unknown>[] = [];
@@ -197,16 +204,19 @@ async function priceCards(chosen: Stay | null) {
     const bedsEl = c.querySelector<HTMLElement>('[data-rc-beds]');
     if (bedsEl && (d.beds || live?.beds)) { bedsEl.textContent = d.beds ? (EN ? (d.bedsEn || d.beds) : d.beds.charAt(0).toUpperCase() + d.beds.slice(1)) : (EN ? bedsEn(live!.beds!) : bedsEs(live!.beds!)); bedsEl.hidden = false; }
     if (live && live.available > 0) {
-      const g = stay.ad + stay.ch;
-      label.textContent = implicit ? L(`Desde · precio para el ${fmtDay(stay.in)}`, `From · rate for ${fmtDay(stay.in)}`) : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${g} ${EN ? (g === 1 ? 'guest' : 'guests') : (g === 1 ? 'huésped' : 'huéspedes')} · ${L('por noche', 'per night')}`;
+      const g = stay.ad + stay.ch; // primera habitación (sin varias habitaciones, la única)
+      const gAll = T.ad + T.ch + T.inf;
+      label.textContent = implicit ? L(`Desde · precio para el ${fmtDay(stay.in)}`, `From · rate for ${fmtDay(stay.in)}`) : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${multi ? occTxt + ' · ' : ''}${gAll} ${guestsWord(gAll)} · ${L('por noche', 'per night')}`;
       const ex = c.querySelector<HTMLElement>('.rc-extra, .rm-extra');
       // Huésped adicional: valores en vivo de SiteMinder (nada fijo en el sitio)
       const xg = live.extraGuest || 0;
       const who = stay.ch > 0 ? L('niño adicional', 'additional child') : L('adulto adicional', 'additional adult');
       const kid = (live as LiveRoom & { withChild?: number | null }).withChild;
-      if (ex) ex.textContent = !implicit && g > 2
+      const babies = T.inf ? L(` · ${T.inf === 1 ? 'bebé' : 'bebés'} sin costo`, ` · ${T.inf === 1 ? 'infant' : 'infants'} free of charge`) : '';
+      if (ex && !implicit && multi) ex.textContent = L(`Precio por noche de las ${T.rooms} habitaciones juntas (${T.ad} ${T.ad === 1 ? 'adulto' : 'adultos'}${T.ch ? `, ${T.ch} ${T.ch === 1 ? 'niño' : 'niños'}` : ''})`, `Nightly rate for all ${T.rooms} rooms (${T.ad} ${T.ad === 1 ? 'adult' : 'adults'}${T.ch ? `, ${T.ch} ${T.ch === 1 ? 'child' : 'children'}` : ''})`) + (xg ? L(` · incluye huéspedes adicionales: +${COP(xg)} por noche`, ` · includes additional guests: +${COP(xg)} per night`) : '') + babies;
+      else if (ex) ex.textContent = (!implicit && g > 2
         ? (xg ? L(`Precio para 3 huéspedes · incluye ${who}: +${COP(xg)} por noche${live.pct ? ` (con ${live.pct} % de descuento)` : ''}`, `Rate for 3 guests · includes ${who}: +${COP(xg)} per night${live.pct ? ` (with ${live.pct}% off)` : ''}`) : L('Precio para 3 huéspedes', 'Rate for 3 guests'))
-        : (kid ? L(`Precio para 2 huéspedes · con 1 niño: ${COP(kid)} por noche`, `Rate for 2 guests · with 1 child: ${COP(kid)} per night`) : L('Precio para 2 huéspedes · admite máximo 2 huéspedes', 'Rate for 2 guests · takes up to 2 guests'));
+        : (kid ? L(`Precio para 2 huéspedes · con 1 niño: ${COP(kid)} por noche`, `Rate for 2 guests · with 1 child: ${COP(kid)} per night`) : L('Precio para 2 huéspedes · admite máximo 2 huéspedes', 'Rate for 2 guests · takes up to 2 guests'))) + (implicit ? '' : babies);
       price.textContent = COP(live.perNight); unit.textContent = L(' / noche', ' / night');
       note.textContent = implicit ? L(`${COP(live.total)} con impuestos · elige tus fechas para ver tu total`, `${COP(live.total)} with taxes · choose your dates to see your total`) : L(`Total ${n} ${n === 1 ? 'noche' : 'noches'} con impuestos: ${COP(live.total)}`, `Total for ${n} ${n === 1 ? 'night' : 'nights'} with taxes: ${COP(live.total)}`);
       // Descuento real del motor (deal del hotel o código promocional): precio normal tachado + % + ahorro
@@ -219,20 +229,23 @@ async function priceCards(chosen: Stay | null) {
           save.textContent = L(`Ahorras ${COP(saved)} ${why} · oferta por tiempo limitado`, `You save ${COP(saved)} ${why} · limited-time offer`); save.hidden = false;
         }
       }
-      if (!implicit && g > 2 && !(saved > 0) && save) {
+      if (!implicit && !multi && g > 2 && !(saved > 0) && save) {
         save.textContent = L('El descuento del motor aplica para 2 huéspedes; con 3 se cobra la tarifa estándar.', 'The engine discount applies to 2 guests; with 3 the standard rate is charged.');
         save.hidden = false;
       }
-      if (!implicit && live.available <= 3) { badge.textContent = L(`Quedan ${live.available} para tus fechas`, `Only ${live.available} left for your dates`); badge.hidden = false; }
-      btn.textContent = L('Reservar esta habitación', 'Book this room');
+      if (!implicit && live.available <= Math.max(3, T.rooms)) { badge.textContent = L(`Quedan ${live.available} para tus fechas`, `Only ${live.available} left for your dates`); badge.hidden = false; }
+      btn.textContent = multi ? L(`Reservar ${T.rooms} habitaciones`, `Book ${T.rooms} rooms`) : L('Reservar esta habitación', 'Book this room');
       shown.push({ item_id: d.slug, item_name: d.name, price: live.total, index: i });
-    } else if (LIVE && !live && !implicit && stay.ad + stay.ch > 2) {
-      // El motor no acepta esta ocupación en esta habitación (p. ej. Deluxe: máx. 2 huéspedes)
+    } else if (LIVE && !live && !implicit && (multi || stay.ad + stay.ch > 2)) {
+      // El motor no acepta esta ocupación en esta habitación (p. ej. Deluxe: máx. 2 huéspedes) o no hay cupo para todas
       if (c.matches('.rc')) { c.hidden = true; return; } // en listados solo se muestran las que sí la aceptan
       c.classList.add('is-occ');
-      label.textContent = L('No disponible para 3 huéspedes', 'Not available for 3 guests'); price.textContent = '—'; unit.textContent = '';
-      note.textContent = L('Esta habitación admite máximo 2 huéspedes. Para 3 elige la Twin Doble, Twin Sencilla, Ejecutiva o Suite Presidencial.', 'This room takes up to 2 guests. For 3 choose the Twin Double, Twin Single, Executive or Presidential Suite.');
-      btn.textContent = L('Ver habitaciones para 3', 'See rooms for 3');
+      const over2 = roomsOf(stay).some((r) => r.ad + r.ch > 2);
+      label.textContent = over2 ? L('No disponible para 3 huéspedes', 'Not available for 3 guests') : L('No disponible para esta búsqueda', 'Not available for this search'); price.textContent = '—'; unit.textContent = '';
+      note.textContent = over2
+        ? L('Esta habitación admite máximo 2 huéspedes. Para 3 elige la Twin Doble, Twin Sencilla, Ejecutiva o Suite Presidencial.', 'This room takes up to 2 guests. For 3 choose the Twin Double, Twin Single, Executive or Presidential Suite.')
+        : L(`No quedan ${T.rooms} habitaciones de este tipo para tus fechas. Mira las demás opciones.`, `There are not ${T.rooms} rooms of this type left for your dates. See the other options.`);
+      btn.textContent = over2 ? L('Ver habitaciones para 3', 'See rooms for 3') : L('Ver otras habitaciones', 'See other rooms');
       btn.setAttribute('href', P('/reservar') + '?' + stayQuery(stay)); btn.removeAttribute('data-book');
     } else if (live && live.available === 0 && !implicit) {
       c.classList.add('is-soldout');
@@ -360,6 +373,7 @@ export function initUI() {
   initSheet();
   initSearch();
   initDatepickers();
+  initGuests();
   initBook();
   initVideos();
   initReveal();

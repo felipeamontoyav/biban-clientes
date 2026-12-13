@@ -54,14 +54,20 @@ import { CARDS_DEFAULT, cardTiles } from '../data/card-icons';
 
 <script>
   import { currentStay } from '../lib/ui';
-  import { nightsOf } from '../lib/booking';
+  import { nightsOf, totalsOf } from '../lib/booking';
   const sub = document.querySelector('[data-rs-sub]');
   const s = currentStay();
-  const day = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short' });
+  const day = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'es-CO', { weekday: 'short', day: 'numeric', month: 'short' });
   const render = (st: typeof s) => {
     if (!st || !sub) return;
     const n = nightsOf(st);
-    sub.textContent = `${day(st.in)} → ${day(st.out)} · ${n} ${n === 1 ? 'noche' : 'noches'} · ${st.ad} ${st.ad === 1 ? 'adulto' : 'adultos'}${st.ch ? ` y ${st.ch} niño` : ''}`;
+    const t = totalsOf(st);
+    const en = document.documentElement.lang === 'en';
+    const w = (k: number, es1: string, esN: string, en1: string, enN: string) => `${k} ${en ? (k === 1 ? en1 : enN) : (k === 1 ? es1 : esN)}`;
+    const parts = [w(t.ad, 'adulto', 'adultos', 'adult', 'adults')];
+    if (t.ch) parts.push(w(t.ch, 'niño', 'niños', 'child', 'children'));
+    if (t.inf) parts.push(w(t.inf, 'bebé', 'bebés', 'infant', 'infants'));
+    sub.textContent = `${day(st.in)} → ${day(st.out)} · ${w(n, 'noche', 'noches', 'night', 'nights')} · ${w(t.rooms, 'habitación', 'habitaciones', 'room', 'rooms')} · ${parts.join(', ')}`;
   };
   render(s);
   document.addEventListener('rh:stay', (e) => render((e as CustomEvent).detail));
