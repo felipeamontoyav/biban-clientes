@@ -15,6 +15,8 @@ export const MEDIA = {
   recepcion: img('2024/05/Recepcion_HR.webp'),
   entrada: img('2024/05/Entrada_HR.webp'),
   piscina: img('2024/05/Piscina_HR.webp'),
+  room: img('2019/09/sp1.jpg'),
+  heroVideo: 'https://media.motionsitescdn.com/68704f5f-1a71-4539-ae86-9b5997bae56b/88511da8-ea64-4d19-aa3b-01bb88a46e5e.mp4', // MotionSites (de la fachada real); importar a /assets antes del lanzamiento
   piscina2: img('2024/08/Piscina.png'),
   spa: img('2024/05/SPA_HR.webp'),
   jacuzzi: img('2024/02/jacuzzi@2x.png'),

@@ -1,0 +1,131 @@
+---
+// "Altitud": recorrido vertical por el hotel con transiciones de foto tipo inmersión (Altitude de MotionSites, adaptado).
+// Cada capítulo es un piso; el altímetro cuenta el piso mientras se hace scroll. Contenido indexable (texto en el HTML).
+import { MEDIA } from '../data/media';
+import { formatCOP } from '../data/rooms';
+import { waLink } from '../data/site';
+
+const floors = [
+  { floor: 1, kicker: 'PLANTA BAJA', title: 'Un lobby de piedra y agua', sub: 'El agua corre por la piedra como un manantial. Aquí empieza la calma.', image: MEDIA.lobby, card: { label: 'Recepción 24 h', name: 'Bienvenida', note: 'Check-in personalizado', price: '' }, cta: { href: '#reservar', text: 'Ver disponibilidad' } },
+  { floor: 6, kicker: 'PISO 06', title: 'Piscina y Express Spa', sub: 'Agua tibia, circuito hídrico de tres zonas y la ciudad de fondo.', image: MEDIA.piscina, card: { label: 'Pasadía para dos', name: 'Piscina y terraza', note: 'Lunes a miércoles', price: formatCOP(180000) }, cta: { href: waLink('Hola, quiero reservar un Pasadía para dos.'), text: 'Reservar pasadía' } },
+  { floor: 12, kicker: 'PISOS 07 – 20', title: 'Habitaciones con vista 360°', sub: 'Desayuno y 2 horas de coworking incluidos en cada estadía.', image: MEDIA.room, card: { label: 'Habitaciones', name: 'Desde', note: 'por noche · desayuno incluido', price: formatCOP(289800) }, cta: { href: '#habitaciones', text: 'Elegir habitación' } },
+  { floor: 21, kicker: 'PISO 21', title: 'Sky Bar al aire libre', sub: 'Coctelería de autor y el atardecer más alto de Floridablanca.', image: MEDIA.vertigo2, card: { label: 'Sky Bar', name: 'Al aire libre', note: 'Incluido para huéspedes', price: '' }, cta: { href: '#vertigo', text: 'Conocer el rooftop' } },
+  { floor: 22, kicker: 'PISO 22', title: 'Restaurante Vértigo', sub: 'La ciudad iluminada alrededor de tu mesa.', image: MEDIA.vertigoRestaurante, card: { label: 'Vértigo', name: 'Restaurante', note: 'Reserva tu mesa', price: '' }, cta: { href: 'https://vertigorooftop.co', text: 'Ir a Vértigo' } },
+];
+---
+<section id="altitud" class="floors relative bg-tinta text-crema" style={`--n:${floors.length}`} aria-label="Recorrido por el hotel, del lobby al piso 22">
+  <div class="floors-sticky">
+    {floors.map((f, i) => (
+      <div class:list={['fl-photo', i === 0 && 'is-on']} data-fl-photo={i} aria-hidden="true">
+        <img src={f.image} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+      </div>
+    ))}
+    <div class="fl-shade" aria-hidden="true"></div>
+
+    <div class="fl-meter" aria-hidden="true">
+      <span class="eyebrow text-crema/70">Altitud</span>
+      <span class="fl-num" data-fl-num>01</span>
+      <span class="fl-rail"><span data-fl-rail></span></span>
+      <span class="eyebrow text-crema/60">de 22</span>
+    </div>
+
+    <div class="fl-copy">
+      {floors.map((f, i) => (
+        <article class:list={['fl-chapter', i === 0 && 'is-on']} data-fl-chapter={i}>
+          <p class="fl-kicker">{f.kicker} <span class="text-crema/50">/ 22</span></p>
+          <h2 class="fl-title">{f.title}</h2>
+          <p class="fl-sub">{f.sub}</p>
+          <div class="fl-card">
+            <div class="fl-card-l">
+              <span class="fl-lab">{f.card.label}</span>
+              <span class="fl-nm">{f.card.name}</span>
+              <span class="fl-dot">{f.card.note}</span>
+            </div>
+            {f.card.price && (
+              <div class="fl-card-r"><span class="fl-cur">COP</span><span class="fl-pr">{f.card.price}</span></div>
+            )}
+          </div>
+          <a href={f.cta.href} class="fl-cta" {...(f.cta.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})} data-track={`altitud-${f.floor}`}>{f.cta.text} →</a>
+        </article>
+      ))}
+    </div>
+  </div>
+  {floors.map((_, i) => <div class="fl-step" data-fl-step={i} style={`--i:${i}`} aria-hidden="true"></div>)}
+</section>
+
+<style>
+  .floors { --ease: cubic-bezier(.16,1,.3,1); }
+  .floors { height: calc(var(--n) * 100svh); }
+  .floors-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .fl-step { position: absolute; left: 0; width: 1px; height: 100svh; top: calc(var(--i) * 100svh); pointer-events: none; }
+  .fl-photo { position: absolute; inset: 0; overflow: hidden; opacity: 0; transform: scale(1.22); filter: blur(16px); transition: opacity .85s var(--ease), transform 1.1s var(--ease), filter .85s var(--ease); will-change: opacity, transform, filter; }
+  .fl-photo img { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; }
+  .fl-photo.is-on { opacity: 1; transform: scale(1); filter: blur(0); }
+  .fl-photo.is-past { opacity: 0; transform: scale(.94); filter: blur(10px); }
+  .fl-shade { position: absolute; inset: 0; background: rgba(30, 21, 41, .52); }
+  .fl-meter { position: absolute; left: clamp(16px, 4vw, 56px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 2; }
+  .fl-num { font-family: var(--font-display); font-size: clamp(40px, 6vw, 84px); line-height: 1; color: var(--color-crema); font-variant-numeric: tabular-nums; }
+  .fl-rail { width: 1px; height: clamp(90px, 22vh, 200px); background: rgba(239,225,195,.25); position: relative; }
+  .fl-rail span { position: absolute; left: -1px; bottom: 0; width: 3px; height: 0; background: var(--color-crema); transition: height .6s var(--ease); }
+  .fl-copy { position: absolute; inset: 0; display: grid; place-items: end center; padding: 0 20px clamp(90px, 14vh, 140px); z-index: 2; }
+  .fl-chapter { grid-area: 1 / 1; max-width: 46rem; text-align: center; opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); pointer-events: none; }
+  .fl-chapter.is-on { opacity: 1; transform: none; pointer-events: auto; transition-delay: .18s; }
+  .fl-kicker { font-family: var(--font-cta); font-size: 12px; letter-spacing: .28em; font-weight: 500; color: rgba(239,225,195,.88); }
+  .fl-title { font-size: clamp(38px, 6.4vw, 84px); line-height: 1.03; margin: 12px 0 12px; color: #fff; text-shadow: 0 2px 28px rgba(30,21,41,.55); }
+  .fl-sub { font-size: clamp(15px, 1.4vw, 18px); color: rgba(255,255,255,.88); max-width: 34rem; margin: 0 auto; }
+  .fl-card { display: inline-flex; margin-top: 26px; background: rgba(251,249,246,.94); color: var(--color-tinta); padding: 14px 18px 13px; text-align: left; box-shadow: 0 10px 30px rgba(30,21,41,.22); }
+  .fl-card-l { display: flex; flex-direction: column; padding-right: 18px; }
+  .fl-card-r { display: flex; flex-direction: column; justify-content: center; align-items: center; padding-left: 18px; border-left: 1px solid rgba(30,21,41,.12); }
+  .fl-lab, .fl-cur { font-family: var(--font-cta); font-size: 10.5px; letter-spacing: .14em; color: #7d7287; font-weight: 500; text-transform: uppercase; }
+  .fl-nm { font-family: var(--font-display); font-size: 22px; margin: 2px 0 4px; }
+  .fl-dot { font-size: 12.5px; font-weight: 600; color: #3e8a5a; display: inline-flex; align-items: center; gap: 7px; }
+  .fl-dot::before { content: ""; width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
+  .fl-pr { font-family: var(--font-display); font-size: 24px; color: var(--color-amatista); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .fl-cta { display: block; margin-top: 18px; font-family: var(--font-cta); font-size: 13px; font-weight: 600; letter-spacing: .06em; color: var(--color-crema); text-decoration: underline; text-underline-offset: 6px; }
+  @media (max-width: 640px) {
+    .fl-meter { top: auto; bottom: auto; top: 88px; transform: none; flex-direction: row; left: 20px; }
+    .fl-rail { width: 70px; height: 1px; } .fl-rail span { height: 3px !important; top: -1px; bottom: auto; width: 0; transition: width .6s var(--ease); }
+    .fl-num { font-size: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fl-photo { filter: none; transform: none; } }
+</style>
+
+<script>
+  const root = document.getElementById('altitud');
+  if (root) {
+    const photos = Array.from(root.querySelectorAll<HTMLElement>('[data-fl-photo]'));
+    const chapters = Array.from(root.querySelectorAll<HTMLElement>('[data-fl-chapter]'));
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-fl-step]'));
+    const num = root.querySelector<HTMLElement>('[data-fl-num]')!;
+    const rail = root.querySelector<HTMLElement>('[data-fl-rail]')!;
+    const FLOORS = [1, 6, 12, 21, 22];
+    let current = -1, shown = 1, raf = 0;
+    const mobile = matchMedia('(max-width: 640px)');
+
+    function countTo(target: number) {
+      cancelAnimationFrame(raf);
+      const from = shown, t0 = performance.now(), dur = 650;
+      const tick = (t: number) => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+        shown = Math.round(from + (target - from) * e);
+        num.textContent = String(shown).padStart(2, '0');
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+    function activate(i: number) {
+      if (i === current) return;
+      photos.forEach((p, k) => { p.classList.toggle('is-on', k === i); p.classList.toggle('is-past', k < i); });
+      chapters.forEach((c, k) => c.classList.toggle('is-on', k === i));
+      countTo(FLOORS[i]);
+      const pct = (FLOORS[i] / 22) * 100 + '%';
+      if (mobile.matches) { rail.style.width = pct; rail.style.height = ''; } else { rail.style.height = pct; rail.style.width = ''; }
+      current = i;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) activate(Number((en.target as HTMLElement).dataset.flStep)); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach((s) => io.observe(s));
+    activate(0);
+  }
+</script>

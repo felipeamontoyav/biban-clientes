@@ -1,0 +1,100 @@
+---
+// Inmersión en una habitación (Altitude: "dive into a seat" → aquí, a una habitación).
+// La foto entra desenfocada y escalada, y sube el pase de reserva con esa habitación preseleccionada.
+import Pass from './Pass.astro';
+---
+<div id="dive" class="dive" role="dialog" aria-modal="true" aria-label="Detalle de habitación" hidden>
+  <div class="dive-photo" data-dive-a><img alt="" /></div>
+  <div class="dive-photo" data-dive-b><img alt="" /></div>
+  <div class="dive-shade" aria-hidden="true"></div>
+  <button type="button" class="dive-back" data-dive-close>← Volver</button>
+  <div class="dive-title" data-dive-title>
+    <p class="eyebrow text-crema/80" data-dive-kicker></p>
+    <h2 class="dive-name" data-dive-name></h2>
+    <p class="dive-sub" data-dive-sub></p>
+  </div>
+  <div class="dive-pass" data-dive-pass>
+    <Pass variant="room" />
+  </div>
+</div>
+
+<style>
+  .dive { position: fixed; inset: 0; z-index: 80; background: var(--color-tinta); color: var(--color-crema); overflow: hidden; }
+  .dive[hidden] { display: none; }
+  .dive-photo { position: absolute; inset: 0; overflow: hidden; opacity: 0; will-change: opacity, transform, filter; }
+  .dive-photo img { position: absolute; left: -6%; top: -6%; width: 112%; height: 112%; object-fit: cover; will-change: transform; }
+  .dive-shade { position: absolute; inset: 0; background: rgba(30, 21, 41, .38); }
+  .dive-back { position: absolute; left: clamp(20px, 4vw, 58px); top: clamp(20px, 3vw, 34px); z-index: 3; font-family: var(--font-cta); font-weight: 500; font-size: 14px; letter-spacing: .02em; color: var(--color-crema); padding: 10px 0; text-shadow: 0 1px 14px rgba(30,21,41,.55); }
+  .dive-title { position: absolute; left: 0; right: 0; top: clamp(70px, 12vh, 130px); text-align: center; padding: 0 16px; z-index: 2; text-shadow: 0 2px 28px rgba(30,21,41,.55); opacity: 0; }
+  .dive-name { font-size: clamp(34px, 5.6vw, 72px); line-height: 1.04; color: #fff; margin: 10px 0 8px; }
+  .dive-sub { font-size: 15px; color: rgba(255,255,255,.9); }
+  .dive-pass { position: absolute; left: 50%; bottom: clamp(18px, 6vh, 64px); transform: translateX(-50%); width: min(640px, calc(100vw - 24px)); z-index: 3; opacity: 0; }
+  @media (max-height: 640px) { .dive-title { display: none; } }
+</style>
+
+<script>
+  import { ROOMS } from '../data/rooms';
+  import { track } from '../lib/booking';
+
+  const dive = document.getElementById('dive')!;
+  const layers = [dive.querySelector<HTMLElement>('[data-dive-a]')!, dive.querySelector<HTMLElement>('[data-dive-b]')!];
+  const passWrap = dive.querySelector<HTMLElement>('[data-dive-pass]')!;
+  const pass = passWrap.querySelector<HTMLElement>('[data-pass]')!;
+  const title = dive.querySelector<HTMLElement>('[data-dive-title]')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EASE = 'cubic-bezier(.16,1,.3,1)';
+  let front = 0, lastFocus: Element | null = null, current = '';
+
+  function anim(el: Element, kf: Keyframe[], ms: number, delay = 0) {
+    return el.animate(kf, { duration: reduce ? 0 : ms, delay: reduce ? 0 : delay, easing: EASE, fill: 'forwards' });
+  }
+
+  async function show(slug: string, first: boolean) {
+    const room = ROOMS.find((r) => r.slug === slug);
+    if (!room) return;
+    current = slug;
+    const next = layers[first ? front : 1 - front];
+    const prev = layers[first ? 1 - front : front];
+    const img = next.querySelector('img')!;
+    img.src = room.image;
+    try { await img.decode(); } catch { /* sigue igual */ }
+    anim(next, [{ opacity: 0, transform: 'scale(1.22)', filter: 'blur(16px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }], 850);
+    if (!first) anim(prev, [{ opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' }, { opacity: 0, transform: 'scale(1.06)', filter: 'blur(10px)' }], 900);
+    front = layers.indexOf(next);
+    dive.querySelector('[data-dive-kicker]')!.textContent = `${room.m2} m² · HASTA ${room.guests.toUpperCase()}`;
+    dive.querySelector('[data-dive-name]')!.textContent = room.name;
+    dive.querySelector('[data-dive-sub]')!.textContent = room.highlights.join(' · ');
+    anim(title, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 900, 250);
+    pass.dispatchEvent(new CustomEvent('rh:set-room', { detail: slug }));
+    track('view_item', { ecommerce: { currency: 'COP', items: [{ item_id: room.slug, item_name: room.name, item_category: 'habitacion', price: room.refPrice }] } });
+  }
+
+  async function open(slug: string) {
+    lastFocus = document.activeElement;
+    dive.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    layers.forEach((l) => { l.getAnimations().forEach((a) => a.cancel()); l.style.opacity = '0'; });
+    passWrap.style.opacity = '0';
+    await show(slug, true);
+    anim(passWrap, [{ opacity: 0, transform: 'translate(-50%, 34px)' }, { opacity: 1, transform: 'translate(-50%, 0)' }], 700, 420);
+    dive.querySelector<HTMLElement>('[data-dive-close]')!.focus();
+  }
+
+  function close() {
+    const a = anim(dive, [{ opacity: 1 }, { opacity: 0 }], 380);
+    a.onfinish = () => { dive.hidden = true; a.cancel(); document.documentElement.style.overflow = ''; (lastFocus as HTMLElement | null)?.focus?.(); };
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-open-room]');
+    if (t) { e.preventDefault(); open(t.dataset.openRoom!); }
+  });
+  dive.querySelector('[data-dive-close]')!.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dive.hidden) close(); });
+  dive.querySelector('[data-pass-upgrade]')?.addEventListener('click', () => { if (current !== 'suite-presidencial') show('suite-presidencial', false); });
+  // Si el usuario cambia la habitación en el selector del pase, cambia también la foto
+  pass.querySelector<HTMLSelectElement>('[data-room-select]')!.addEventListener('change', (e) => {
+    const v = (e.target as HTMLSelectElement).value;
+    if (v && v !== current) show(v, false);
+  });
+</script>
