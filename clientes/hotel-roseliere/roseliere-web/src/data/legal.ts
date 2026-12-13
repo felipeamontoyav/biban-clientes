@@ -46,6 +46,26 @@ export const LEGAL: LegalDoc[] = [
 <h2>Contacto</h2><p><a href="mailto:${MAIL}">${MAIL}</a></p>`,
   },
   {
+    // ⚠️ Validar con el hotel: lista de distribuidores/aliados autorizados (se puede publicar aquí si el hotel lo desea).
+    slug: 'proteccion-contra-el-fraude', title: 'Protección contra el fraude', updated: 'Actualizado en diciembre de 2026',
+    html: `<p>En Hotel Roseliere cuidamos que tu reserva llegue a buen puerto. Existen personas que se hacen pasar por hoteles para cobrar reservas, anticipos o depósitos que nunca llegan al hotel. Esta página te explica cómo reconocer nuestros canales oficiales y cómo confirmar cualquier solicitud antes de pagar.</p>
+<h2>Nuestros canales oficiales</h2><ul>
+<li><b>Sitio web:</b> hotelroseliere.com y nuestro motor de reservas oficial en direct-book.com/properties/hotelroseliere.</li>
+<li><b>WhatsApp Reservas:</b> ${'+57 300 474 7694'}.</li>
+<li><b>WhatsApp Eventos:</b> ${'+57 304 267 1223'}.</li>
+<li><b>WhatsApp Express Spa:</b> ${'+57 320 817 1932'}.</li>
+<li><b>Correo:</b> ${MAIL}.</li>
+<li><b>Redes sociales:</b> Instagram y TikTok @hotel.roseliere, Facebook /hotelroseliere.</li></ul>
+<h2>Distribuidores autorizados</h2><p>Hotel Roseliere tiene alianzas específicas con distribuidores y agencias autorizados. Si reservaste o te ofrecieron una reserva a través de un tercero y tienes dudas sobre si está autorizado, escríbenos antes de pagar y te lo confirmamos.</p>
+<h2>Confirma antes de pagar</h2><p>Ante cualquier abuso, duda o solicitud que no haya sido emitida por el hotel —reservas, anticipos, depósitos, cambios de cuenta para pagar u otros cobros— comunícate con nuestras líneas de atención oficiales y solicita la confirmación. Te respondemos si la solicitud es legítima.</p>
+<h2>Señales de alerta</h2><ul>
+<li>Te contactan desde un número, correo o perfil que no aparece en esta página.</li>
+<li>Te piden pagar a nombre de una persona natural o a una cuenta que no puedes verificar con el hotel.</li>
+<li>Te ofrecen precios muy por debajo de los publicados, con urgencia para pagar de inmediato.</li>
+<li>Te piden datos completos de tu tarjeta, códigos o claves por chat, llamada o correo.</li></ul>
+<h2>Recuerda</h2><p>Al reservar en nuestro motor oficial la tarjeta solo garantiza la reserva: <b>no hacemos cargos al reservar y pagas en el hotel</b>. Si ya hiciste un pago y crees que fue un fraude, contáctanos de inmediato y comunícate con tu banco.</p>`,
+  },
+  {
     slug: 'escnna', title: 'Prevención de la explotación sexual de niños, niñas y adolescentes (ESCNNA)', updated: 'Actualizado en diciembre de 2026',
     html: `<p>Hotel Roseliere (${EMPRESA}, RNT ${RNT}) rechaza toda forma de explotación sexual comercial de niños, niñas y adolescentes y cumple la Ley 679 de 2001 y la Ley 1336 de 2009.</p>
 <p><b>Advertencia:</b> la explotación y el abuso sexual de menores de edad en Colombia son sancionados penal y administrativamente. Ingresar a una habitación con una persona menor de 18 años con fines de turismo sexual se castiga con prisión de 5 a 10 años y multa de 50 a 100 salarios mínimos mensuales; la pena aumenta hasta en la mitad si la víctima es menor de 12 años.</p>

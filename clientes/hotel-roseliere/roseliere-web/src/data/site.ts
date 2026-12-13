@@ -23,7 +23,10 @@ export const SITE = {
   checkIn: '3:00 p. m.',
   checkOut: '1:00 p. m.',
   social: {
-    instagram: 'https://www.instagram.com/hotelroseliere/', // ⚠️ confirmar
+    // Perfiles oficiales verificados (13 dic 2026): IG y FB enlazados en hotelroseliere.com; TikTok con bio que enlaza al sitio
+    instagram: 'https://www.instagram.com/hotel.roseliere/',
+    facebook: 'https://www.facebook.com/hotelroseliere',
+    tiktok: 'https://www.tiktok.com/@hotel.roseliere',
     vertigo: 'https://vertigorooftop.co',
   },
   bookingBase: 'https://direct-book.com/properties/hotelroseliere',
