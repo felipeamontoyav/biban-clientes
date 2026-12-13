@@ -37,7 +37,7 @@ export const ROOMS: Room[] = [
   {
     slug: 'suite-presidencial', name: 'Suite Presidencial', smName: 'presidencial', roomTypeUuid: '', roomType: '442996', ratePlanId: '',
     beds: '1 cama King (200 × 200 cm)', bedsEn: '1 King bed (200 × 200 cm)',
-    m2: 43, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 484000,
+    m2: 43, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 484000,
     cover: 'hab-03', gallery: ['hab-03', 'suite-03', 'hab-02', 'suite-02', 'hab-detalle-02'],
     lead: 'La más amplia del hotel: 43 m², jacuzzi, zona de estar y la ciudad entera detrás de los ventanales. Para celebrar sin prisa.',
     tags: ['43 m²', 'Jacuzzi', 'Zona de estar'],
@@ -46,7 +46,7 @@ export const ROOMS: Room[] = [
   {
     slug: 'ejecutiva', name: 'Habitación Ejecutiva', smName: 'ejecutiva', roomTypeUuid: '', roomType: '442995', ratePlanId: '',
     beds: '1 cama doble (180 × 190 cm)', bedsEn: '1 double bed (180 × 190 cm)',
-    m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 347600,
+    m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 347600,
     cover: 'suite-01', gallery: ['suite-01', 'hab-detalle-03'],
     lead: 'Cabecero capitoné, escritorio y luz cálida. El refugio perfecto después de un día de trabajo, con el Vértigo Sky Bar a unos pisos.',
     tags: ['26 m²', 'Escritorio', 'Smart TV'],
@@ -55,7 +55,7 @@ export const ROOMS: Room[] = [
   {
     slug: 'deluxe', name: 'Habitación Deluxe', smName: 'delux', roomTypeUuid: '', roomType: '442999', ratePlanId: '',
     beds: '1 cama Queen (160 × 190 cm)', bedsEn: '1 Queen bed (160 × 190 cm)',
-    m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 330000,
+    m2: 26, guests: '2 huéspedes incluidos · máx. 2 huéspedes', refPrice: 330000,
     cover: 'hab-01', gallery: ['hab-01', 'hab-04', 'hab-detalle-01'],
     lead: 'Cama amplia, grandes ventanales y la calma de un piso alto. La puerta de entrada a Roseliere.',
     tags: ['26 m²', 'Escritorio', 'Smart TV'],
@@ -64,7 +64,7 @@ export const ROOMS: Room[] = [
   {
     slug: 'twin-doble', name: 'Habitación Twin Doble', smName: 'twin doble', roomTypeUuid: '', roomType: '442994', ratePlanId: '',
     beds: '2 camas semidobles (120 × 190 cm)', bedsEn: '2 full beds (120 × 190 cm)',
-    m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 347600,
+    m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 347600,
     cover: 'hab-06', gallery: ['hab-06', 'hab-05'],
     lead: 'Dos camas para compartir el viaje sin renunciar al espacio propio. Ideal para familia o amigos.',
     tags: ['26 m²', 'Dos camas', 'Smart TV'],
@@ -73,7 +73,7 @@ export const ROOMS: Room[] = [
   {
     slug: 'twin-sencilla', name: 'Habitación Twin Sencilla', smName: 'twin sencilla', roomTypeUuid: '', roomType: '442993', ratePlanId: '',
     beds: '2 camas sencillas (100 × 190 cm)', bedsEn: '2 single beds (100 × 190 cm)',
-    m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 330000,
+    m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 330000,
     cover: 'hab-twin-01', gallery: ['hab-twin-01', 'hab-05'],
     lead: 'Dos camas sencillas y todo lo necesario para un viaje de trabajo o de amigos.',
     tags: ['26 m²', 'Dos camas', 'Smart TV'],

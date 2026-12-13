@@ -116,22 +116,15 @@ if ($ad + $ch > 2) {
   }
 }
 
-// ---------- Ocupación que acepta el motor (verificado en direct-book.com, 13 dic 2026) ----------
-// La API cotiza cualquier ocupación, pero el motor bloquea algunas tarifas. Con 3 huéspedes (2 adultos + 1 niño):
-//  · Deluxe: capacidad 2 → no se ofrece.
-//  · Twin Sencilla, Ejecutiva y Suite: solo la «Tarifa Estandar» (la tarifa con descuento admite máx. 2 huéspedes).
-//  · Twin Doble: ambas tarifas.
-// Más de 2 adultos, más de 1 niño o más de 3 huéspedes: ninguna habitación en línea → el sitio deriva a WhatsApp.
+// ---------- Ocupación que acepta el motor (SiteMinder actualizado el 13 dic 2026 a pedido de Felipe) ----------
+// Tipos de habitación: máx. 2 adultos y 2 niños, ocupación máxima 3 (Deluxe: máx. 2 huéspedes).
+// «Oferta por tiempo limitado» y «Tarifa Estandar»: ocupación máxima 3 (Deluxe 2).
+// En línea: 2 adultos + 1 niño o 1 adulto + 2 niños con ambas tarifas; 4 huéspedes o 3 adultos → WhatsApp.
 // ⚠️ Si el hotel cambia la ocupación de habitaciones o tarifas en SiteMinder, actualizar estas listas.
 $occ = $ad + $ch;
 $RT_DELUXE = '67b950f2-2e46-49b4-8227-914ca9800800';
-$RATE_MAX2 = [ // tarifas con descuento que solo admiten 2 huéspedes
-  'cbb3b861-837b-49ef-9299-9533ab82a273', // Deluxe
-  '90764cff-70b6-4b18-9559-0b2ddcae54ae', // Ejecutiva
-  '864c84af-5223-49a1-b078-e2ae7a7f25bd', // Suite Presidencial
-  '34d00676-1f4c-4c72-877d-8135e915df30', // Twin Sencilla
-];
-$occupancyOnline = !($ad > 2 || $ch > 1 || $occ > 3);
+$RATE_MAX2 = []; // tarifas que solo admitan 2 huéspedes (hoy ninguna además de la Deluxe, que se excluye por tipo)
+$occupancyOnline = !($ad > 2 || $ch > 2 || $occ > 3);
 $allowedFor = function (array $qt, int $o) use ($RT_DELUXE, $RATE_MAX2): bool {
   if ($o <= 2) return true;
   if (($qt['roomTypeUuid'] ?? '') === $RT_DELUXE) return false;

@@ -99,6 +99,11 @@ function initSearch() {
         if (msg) msg.textContent = L('Elige una fecha de salida posterior a la llegada.', 'Choose a check-out date after your check-in date.');
         return;
       }
+      if (+$('ad').value + +$('ch').value > 3) {
+        // Máximo 3 huéspedes por habitación en línea (configuración de SiteMinder); 4 o más se arman por WhatsApp
+        if (msg) msg.innerHTML = L('Cada habitación admite máximo 3 huéspedes. Para más personas <a href="https://wa.me/573004747694?text=' + encodeURIComponent('Hola, somos más de 3 personas y queremos reservar.') + '" target="_blank" rel="noopener" class="underline">escríbenos por WhatsApp</a> y armamos tu reserva.', 'Each room takes up to 3 guests. For more people <a href="https://wa.me/573004747694?text=' + encodeURIComponent("Hi, we are more than 3 people and would like to book.") + '" target="_blank" rel="noopener" class="underline">message us on WhatsApp</a> and we will set up your booking.');
+        return;
+      }
       const stay: Stay = { in: $('in').value, out: $('out').value, ad: +$('ad').value, ch: +$('ch').value, promo: ($('promo')?.value || '').trim().toUpperCase() || undefined };
       saveStay(stay);
       track('search', { stay: stayPayload(stay) });
@@ -226,7 +231,7 @@ async function priceCards(chosen: Stay | null) {
       if (c.matches('.rc')) { c.hidden = true; return; } // en listados solo se muestran las que sí la aceptan
       c.classList.add('is-occ');
       label.textContent = L('No disponible para 3 huéspedes', 'Not available for 3 guests'); price.textContent = '—'; unit.textContent = '';
-      note.textContent = L('Esta habitación admite máximo 2 huéspedes. Para 2 adultos y 1 niño elige la Twin Doble, Twin Sencilla, Ejecutiva o Suite Presidencial.', 'This room takes up to 2 guests. For 2 adults and 1 child choose the Twin Double, Twin Single, Executive or Presidential Suite.');
+      note.textContent = L('Esta habitación admite máximo 2 huéspedes. Para 3 elige la Twin Doble, Twin Sencilla, Ejecutiva o Suite Presidencial.', 'This room takes up to 2 guests. For 3 choose the Twin Double, Twin Single, Executive or Presidential Suite.');
       btn.textContent = L('Ver habitaciones para 3', 'See rooms for 3');
       btn.setAttribute('href', P('/reservar') + '?' + stayQuery(stay)); btn.removeAttribute('data-book');
     } else if (live && live.available === 0 && !implicit) {

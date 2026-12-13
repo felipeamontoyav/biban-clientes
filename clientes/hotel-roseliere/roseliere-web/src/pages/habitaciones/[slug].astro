@@ -15,7 +15,7 @@ export function getStaticPaths() {
 const { room } = Astro.props as { room: Room };
 const others = ROOMS.filter((r) => r.slug !== room.slug);
 const faqs = [
-  { q: `¿Cuántas personas caben en la ${room.name}?`, a: 'La tarifa incluye 2 huéspedes. Puede recibir hasta 2 adultos y 1 niño; el huésped adicional tiene un costo que verás al elegir tus fechas.' },
+  { q: `¿Cuántas personas caben en la ${room.name}?`, a: room.slug === 'deluxe' ? 'La tarifa incluye 2 huéspedes y esta habitación admite máximo 2. Si viajan con un niño, elige la Twin Doble, Twin Sencilla, Ejecutiva o Suite Presidencial.' : 'La tarifa incluye 2 huéspedes. Admite hasta 3: 2 adultos y 1 niño, o 1 adulto y 2 niños. El niño adicional tiene un valor por noche que verás sumado al elegir tus fechas.' },
   { q: '¿Qué incluye la tarifa?', a: 'Desayuno, 2 horas de coworking, piscina y acceso al Vértigo Sky Bar del piso 21 y al Restaurante Vértigo del piso 22.' },
   { q: '¿Cuál es la política de cancelación?', a: 'La verás antes de pagar, junto a cada tarifa en el motor de reservas. También puedes consultarla en la página de cancelación y reservas.' },
 ];
