@@ -38,7 +38,7 @@ export function cardTiles(keys: string[]) {
 export const CARD_ALIAS: Record<string, string> = { visa: 'visa', mastercard: 'mastercard', 'master-card': 'mastercard', amex: 'amex', 'american-express': 'amex', americanexpress: 'amex', diners: 'diners', 'diners-club': 'diners', dinersclub: 'diners', discover: 'discover', jcb: 'jcb', unionpay: 'unionpay', 'union-pay': 'unionpay' };
 export const CARDS_DEFAULT = ['visa', 'mastercard', 'amex', 'diners', 'discover', 'jcb', 'unionpay'];
 // UnionPay no tiene glifo libre: se muestra como insignia tipográfica con sus colores oficiales.
-export function cardSvg(k: string, size = 30) {
+export function cardSvg(k: string, size = 22) {
   if (k === 'unionpay') return `<span class="card-up" role="img" aria-label="UnionPay"><b style="background:#E21836"></b><b style="background:#00447C"></b><b style="background:#007B84"></b><i>UnionPay</i></span>`;
   // Mastercard con sus dos círculos oficiales (rojo y amarillo con intersección naranja)
   if (k === 'mastercard') return `<svg viewBox="0 0 32 20" width="${size + 6}" height="${Math.round((size + 6) * 0.62)}" role="img" aria-label="Mastercard"><title>Mastercard</title><circle cx="11" cy="10" r="8" fill="#EB001B"/><circle cx="21" cy="10" r="8" fill="#F79E1B"/><path d="M16 3.76a8 8 0 0 1 0 12.48 8 8 0 0 1 0-12.48Z" fill="#FF5F00"/></svg>`;

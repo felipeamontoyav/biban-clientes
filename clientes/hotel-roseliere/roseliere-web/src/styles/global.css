@@ -99,11 +99,11 @@
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; } }
 
 /* Tarjetas aceptadas (logos oficiales, sin bordes redondeados) */
-.card-tiles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; list-style: none; padding: 0; }
-.card-tile { width: 56px; height: 36px; overflow: hidden; background: #fff; border: 1px solid #e3d6bb; display: inline-flex; align-items: center; justify-content: center; }
+.card-tiles { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; list-style: none; padding: 0; }
+.card-tile { width: 40px; height: 26px; overflow: hidden; background: #fff; border: 1px solid #e3d6bb; display: inline-flex; align-items: center; justify-content: center; }
 .card-tile svg { display: block; }
 .card-up { display: inline-flex; align-items: center; gap: 1px; }
-.card-up b { width: 4px; height: 16px; display: inline-block; }
-.card-up i { font-style: normal; font-family: var(--font-cta); font-weight: 800; font-size: 8.5px; letter-spacing: -.01em; color: #00447C; margin-left: 2px; }
-.card-tile--wide { width: 76px; }
+.card-up b { width: 3px; height: 11px; display: inline-block; }
+.card-up i { font-style: normal; font-family: var(--font-cta); font-weight: 800; font-size: 6.5px; letter-spacing: -.01em; color: #00447C; margin-left: 2px; }
+.card-tile--wide { width: 56px; }
 .card-sur { margin-top: 6px; font-size: 12px; color: var(--color-azul); }
