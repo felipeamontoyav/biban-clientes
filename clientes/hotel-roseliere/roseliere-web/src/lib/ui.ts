@@ -178,6 +178,35 @@ function updateMobileBar(s: Stay | null) {
   }
 }
 
+/* ---------- Orden de resultados en /reservar ---------- */
+// Destacadas (por defecto): primero las habitaciones con etiqueta comercial y luego las demás, cada grupo de menor a mayor precio.
+// Las agotadas o que no admiten la ocupación van siempre al final.
+function sortCards() {
+  const list = document.querySelector<HTMLElement>('[data-rs-list]');
+  if (!list) return;
+  const mode = document.querySelector<HTMLSelectElement>('[data-rs-sort]')?.value || 'feat';
+  const rc = Array.from(list.querySelectorAll<HTMLElement>(':scope > .rc[data-room-card]'));
+  const out = (c: HTMLElement) => c.classList.contains('is-soldout') || c.classList.contains('is-occ') || c.hidden;
+  const price = (c: HTMLElement) => Number(c.dataset.sortp || c.dataset.ref || 0);
+  const feat = (c: HTMLElement) => (c.querySelector('.rc-label') ? 0 : 1);
+  rc.sort((a, b) => {
+    if (out(a) !== out(b)) return out(a) ? 1 : -1;
+    if (mode === 'desc') return price(b) - price(a);
+    if (mode === 'feat' && feat(a) !== feat(b)) return feat(a) - feat(b);
+    return price(a) - price(b);
+  }).forEach((c) => list.appendChild(c));
+}
+function initSort() {
+  const sel = document.querySelector<HTMLSelectElement>('[data-rs-sort]');
+  if (!sel) return;
+  try { const v = sessionStorage.getItem('rh_sort'); if (v && [...sel.options].some((o) => o.value === v)) sel.value = v; } catch { /* sin almacenamiento */ }
+  sel.addEventListener('change', () => {
+    try { sessionStorage.setItem('rh_sort', sel.value); } catch { /* sin almacenamiento */ }
+    sortCards();
+    track('sort_results', { sort: sel.value });
+  });
+}
+
 /* ---------- Precios en vivo + botón Reservar ---------- */
 let LIVE: LiveRoom[] | null = null;
 async function priceCards(chosen: Stay | null) {
@@ -301,15 +330,13 @@ async function priceCards(chosen: Stay | null) {
   });
   cards.forEach((c) => { c.classList.remove('is-loading'); c.removeAttribute('aria-busy'); });
   // De menor a mayor precio en vivo (las agotadas o no disponibles van al final)
-  const list = document.querySelector<HTMLElement>('[data-rs-list]');
-  if (list) {
-    const rc = Array.from(list.querySelectorAll<HTMLElement>(':scope > .rc[data-room-card]'));
-    const key = (c: HTMLElement) => (c.classList.contains('is-soldout') || c.classList.contains('is-occ') || c.hidden ? Infinity : Number(c.dataset.sortp || c.dataset.ref || 0));
-    rc.sort((a, b) => key(a) - key(b)).forEach((c) => list.appendChild(c));
-    // Como en Booking, pero solo si es cierto para estas fechas: la más económica disponible
-    const first = rc.find((c) => Number.isFinite(key(c)) && c.dataset.sortp);
-    const cheap = first?.querySelector<HTMLElement>('[data-rc-cheap]');
-    if (cheap && !implicit) cheap.hidden = false;
+  sortCards();
+  // Como en Booking, pero solo si es cierto para estas fechas: la más económica disponible
+  if (!implicit) {
+    const avail = cards.filter((c) => c.dataset.sortp && !c.hidden && !c.classList.contains('is-soldout') && !c.classList.contains('is-occ'));
+    const min = avail.sort((a, b) => Number(a.dataset.sortp) - Number(b.dataset.sortp))[0];
+    const cheap = min?.querySelector<HTMLElement>('[data-rc-cheap]');
+    if (cheap) cheap.hidden = false;
   }
   renderPayment(LIVE);
   // Resumen arriba de los resultados: cuántas habitaciones sirven y desde cuánto (con impuestos)
@@ -433,6 +460,7 @@ export function initUI() {
   initSearch();
   initDatepickers();
   initGuests();
+  initSort();
   initBook();
   initVideos();
   initReveal();
