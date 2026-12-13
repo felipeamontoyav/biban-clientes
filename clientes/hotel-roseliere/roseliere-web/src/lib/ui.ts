@@ -194,13 +194,14 @@ async function priceCards(chosen: Stay | null) {
       const g = stay.ad + stay.ch;
       label.textContent = implicit ? L(`Desde · precio para el ${fmtDay(stay.in)}`, `From · rate for ${fmtDay(stay.in)}`) : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${g} ${EN ? (g === 1 ? 'guest' : 'guests') : (g === 1 ? 'huésped' : 'huéspedes')} · ${L('por noche', 'per night')}`;
       const ex = c.querySelector<HTMLElement>('.rc-extra, .rm-extra');
-      // No se muestra un valor de huésped adicional: SiteMinder solo tiene configurado un cargo de niño en la Twin Doble
-      // (diferencia 2 adultos vs 2 adultos + 1 niño) y no es la tarifa de huésped adicional del hotel. Decisión de Felipe, 13 dic 2026.
-      // Cuando el hotel configure los cargos reales en SiteMinder, volver a: const xg = live.extraGuest || 0;
-      const xg = 0;
+      // Huésped adicional según SiteMinder (huéspedes incluidos: 2 · niño adicional $40.000 · adulto adicional $80.000 por noche).
+      // Con 3 huéspedes se muestra el valor real que suma el motor (con el descuento de la tarifa si aplica).
+      const xg = live.extraGuest || 0;
+      const who = stay.ch > 0 ? L('niño adicional', 'additional child') : L('adulto adicional', 'additional adult');
+      const childFee = (live as LiveRoom & { extraChildFee?: number }).extraChildFee || 40000;
       if (ex) ex.textContent = !implicit && g > 2
-        ? (xg ? L(`Incluye huésped adicional (+${COP(xg)} por noche)`, `Includes additional guest (+${COP(xg)} per night)`) : L('Precio para 3 huéspedes', 'Rate for 3 guests'))
-        : (xg ? L(`Precio para 2 huéspedes · huésped adicional +${COP(xg)} por noche`, `Rate for 2 guests · additional guest +${COP(xg)} per night`) : L('Precio para 2 huéspedes · huésped adicional con costo', 'Rate for 2 guests · additional guests have a fee'));
+        ? (xg ? L(`Precio para 3 huéspedes · incluye ${who}: +${COP(xg)} por noche${live.pct ? ` (con ${live.pct} % de descuento)` : ''}`, `Rate for 3 guests · includes ${who}: +${COP(xg)} per night${live.pct ? ` (with ${live.pct}% off)` : ''}`) : L('Precio para 3 huéspedes', 'Rate for 3 guests'))
+        : L(`Precio para 2 huéspedes · niño adicional +${COP(childFee)} por noche`, `Rate for 2 guests · additional child +${COP(childFee)} per night`);
       price.textContent = COP(live.perNight); unit.textContent = L(' / noche', ' / night');
       note.textContent = implicit ? L(`${COP(live.total)} con impuestos · elige tus fechas para ver tu total`, `${COP(live.total)} with taxes · choose your dates to see your total`) : L(`Total ${n} ${n === 1 ? 'noche' : 'noches'} con impuestos: ${COP(live.total)}`, `Total for ${n} ${n === 1 ? 'night' : 'nights'} with taxes: ${COP(live.total)}`);
       // Descuento real del motor (deal del hotel o código promocional): precio normal tachado + % + ahorro

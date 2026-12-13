@@ -103,20 +103,18 @@ $q = http_build_query(array_filter([
 $quotes = cached("$cacheDir/q_" . md5($q) . '.json', 120, fn() => sm_get("$base/quotes?$q", $key));
 if ($quotes === null) out(502, ['fallback' => true]);
 
-// ---------- Valor del huésped adicional: 2 adultos + 1 niño vs 2 adultos (120 s) ----------
-$minNet = function (?array $qs): array {
-  $m = [];
-  foreach (($qs ?? []) as $x) {
-    if ((int)($x['availability'] ?? 0) < 1) continue;
-    $t = $x['roomTypeUuid'] ?? ''; $n = (float)($x['price']['net'] ?? 0);
-    if ($t !== '' && $n > 0 && (!isset($m[$t]) || $n < $m[$t])) $m[$t] = $n;
+// ---------- Huésped adicional (SiteMinder «Planes tarifarios», verificado 13 dic 2026) ----------
+// Huéspedes incluidos: 2 · adulto adicional $80.000 · niño adicional $40.000 por noche, en ambas tarifas directas.
+// En la tarifa con descuento el 12 % también se aplica al adicional (p. ej. niño: 40.000 × 0,88 = 35.200).
+// Se calcula el valor real: precio con esta ocupación − precio de la MISMA tarifa para 2 adultos (sin impuestos, por noche).
+$baseByRate = [];
+if ($ad + $ch > 2) {
+  $qBase = http_build_query(['checkIn' => $in, 'checkOut' => $outD, 'adults' => 2, 'children' => 0]);
+  foreach ((cached("$cacheDir/q_" . md5($qBase) . '.json', 120, fn() => sm_get("$base/quotes?$qBase", $key)) ?? []) as $x) {
+    $r = $x['roomRateUuid'] ?? ''; $n = (float)($x['price']['net'] ?? 0);
+    if ($r !== '' && $n > 0) $baseByRate[$r] = $n;
   }
-  return $m;
-};
-$qBase = http_build_query(['checkIn' => $in, 'checkOut' => $outD, 'adults' => 2, 'children' => 0]);
-$qPlus = http_build_query(['checkIn' => $in, 'checkOut' => $outD, 'adults' => 2, 'children' => 1]);
-$base2 = $minNet(cached("$cacheDir/q_" . md5($qBase) . '.json', 120, fn() => sm_get("$base/quotes?$qBase", $key)));
-$plus1 = $minNet(cached("$cacheDir/q_" . md5($qPlus) . '.json', 120, fn() => sm_get("$base/quotes?$qPlus", $key)));
+}
 
 // ---------- Ocupación que acepta el motor (verificado en direct-book.com, 13 dic 2026) ----------
 // La API cotiza cualquier ocupación, pero el motor bloquea algunas tarifas. Con 3 huéspedes (2 adultos + 1 niño):
@@ -172,7 +170,9 @@ foreach ($quotes as $qt) {
       // Precio antes del descuento = neto + descuentos (los montos del breakdown vienen sin impuestos)
       'netBefore' => round(((float)($qt['price']['net'] ?? $gross)) + $disc + $promoDisc),
       'beds' => $bedsMap[$t] ?? '',
-      'extraGuest' => (isset($base2[$t], $plus1[$t]) && $plus1[$t] > $base2[$t]) ? round(($plus1[$t] - $base2[$t]) / max(1, $nights)) : 0, // por noche, sin impuestos
+      // Valor real del huésped adicional por noche (sin impuestos), con el descuento de la tarifa si aplica
+      'extraGuest' => (isset($baseByRate[$qt['roomRateUuid'] ?? '']) && (float)($qt['price']['net'] ?? 0) > $baseByRate[$qt['roomRateUuid']]) ? round(((float)$qt['price']['net'] - $baseByRate[$qt['roomRateUuid']]) / max(1, $nights)) : 0,
+      'extraChildFee' => 40000, 'extraAdultFee' => 80000, // tarifa parametrizada en SiteMinder, por noche
       'depositType' => $qt['depositType'] ?? null,     // null = sin depósito (paga en el hotel)
       'depositAmount' => $qt['depositAmount'] ?? null,
       'pct' => ($disc + $promoDisc) > 0 ? (int)round(100 * ($disc + $promoDisc) / (((float)($qt['price']['net'] ?? $gross)) + $disc + $promoDisc)) : 0,
