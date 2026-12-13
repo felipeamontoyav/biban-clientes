@@ -83,6 +83,7 @@ $roomNames = cached("$cacheDir/room-types.json", 86400, function () use ($base, 
 // ---------- Cotización (120 s) ----------
 $q = http_build_query(array_filter([
   'checkIn' => $in, 'checkOut' => $outD, 'adults' => $ad, 'children' => $ch, 'promocode' => $promo ?: null,
+  'withBreakdown' => 'true',
 ], fn($v) => $v !== null));
 $quotes = cached("$cacheDir/q_" . md5($q) . '.json', 120, fn() => sm_get("$base/quotes?$q", $key));
 if ($quotes === null) out(502, ['fallback' => true]);
@@ -95,6 +96,12 @@ foreach ($quotes as $qt) {
   $t = $qt['roomTypeUuid'] ?? '';
   $gross = (float)($qt['price']['gross'] ?? 0);
   if ($t === '' || $gross <= 0) continue;
+  // Descuentos reales del motor (breakdown diario): deals del hotel y código promocional
+  $disc = 0.0; $promoDisc = 0.0; $dType = null; $dGrossBefore = 0.0;
+  foreach (($qt['breakdown'] ?? []) as $day) {
+    if (!empty($day['discount']['amount'])) { $disc += (float)$day['discount']['amount']; $dType = $day['discount']['type'] ?? $dType; }
+    if (!empty($day['promoDiscount']['amount'])) { $promoDisc += (float)$day['promoDiscount']['amount']; }
+  }
   if (!isset($rooms[$t]) || $gross < $rooms[$t]['total']) {
     $rooms[$t] = [
       'roomTypeUuid' => $t,
@@ -104,6 +111,11 @@ foreach ($quotes as $qt) {
       'net' => round((float)($qt['price']['net'] ?? $gross)), // sin impuestos (lo que muestra el motor por noche)
       'perNight' => round(((float)($qt['price']['net'] ?? $gross)) / max(1, (int)($qt['lengthOfStay'] ?? $nights))),
       'available' => $avail,
+      'discount' => round($disc),          // monto total del deal en la estadía (según breakdown)
+      'discountType' => $dType,            // package-deal | stay-pay-deal | long-stay-deal
+      'promoDiscount' => round($promoDisc),
+      'promoCode' => $promo ?: null,
+      'debugBreakdown' => isset($_GET['debug']) ? ($qt['breakdown'] ?? []) : null,
       'currency' => $qt['price']['currency'] ?? 'COP',
     ];
   }
