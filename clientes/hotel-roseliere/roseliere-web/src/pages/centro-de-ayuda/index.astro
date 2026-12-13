@@ -1,0 +1,127 @@
+---
+// Centro de ayuda: portada con buscador, categorías y preguntas más consultadas (SEO: FAQPage con las destacadas).
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { HELP, helpCount, slugQ } from '../../data/help';
+import { waLink } from '../../data/site';
+
+const TOP = [
+  ['reservas-y-pagos', 1], ['cancelacion-y-cambios', 0], ['llegada-y-estadia', 0], ['habitaciones-y-huespedes', 0],
+  ['que-incluye-tu-reserva', 1], ['spa-y-piscina', 0], ['ubicacion-y-como-llegar', 0], ['vertigo-rooftop', 2],
+] as const;
+const top = TOP.map(([s, i]) => { const c = HELP.find((h) => h.slug === s)!; return { cat: c, item: c.items[i] }; });
+const all = HELP.flatMap((c) => c.items.map((i) => ({ q: i.q, a: i.a, href: `/centro-de-ayuda/${c.slug}#${slugQ(i.q)}`, cat: c.name })));
+const ORIGIN = (Astro.site?.origin || 'https://hotelroseliere.com');
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: top.map(({ item }) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${ORIGIN}/` },
+    { '@type': 'ListItem', position: 2, name: 'Centro de ayuda', item: `${ORIGIN}/centro-de-ayuda` },
+  ] },
+];
+---
+<Base title="Centro de ayuda · Preguntas frecuentes de Hotel Roseliere" description={`Respuestas a ${helpCount} preguntas sobre reservas, pagos, cancelación, check-in, habitaciones, spa, piscina, Vértigo, eventos y cómo llegar a Hotel Roseliere en Floridablanca.`} schema={schema}>
+  <section class="bg-amatista pb-14 pt-32 text-white lg:pt-40">
+    <div class="wrap">
+      <p class="eyebrow text-crema">Centro de ayuda</p>
+      <h1 class="mt-3 max-w-4xl text-[clamp(40px,6vw,84px)] font-normal leading-none">¿En qué te ayudamos?</h1>
+      <p class="mt-5 max-w-xl text-white/85">{helpCount} respuestas sobre tu reserva, tu estadía y todo lo que hay en la torre Roseliere.</p>
+      <div class="ha-search">
+        <label for="ha-q" class="sr-only">Busca tu pregunta</label>
+        <input id="ha-q" type="search" placeholder="Busca: check-in, cancelación, piscina, parqueadero…" autocomplete="off" />
+        <ul id="ha-res" class="ha-res" hidden></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="ha-h2">Temas</h2>
+      <div class="ha-cats">
+        {HELP.map((c) => (
+          <a href={`/centro-de-ayuda/${c.slug}`} class="ha-cat">
+            <Icon name={c.icon} size={26} />
+            <span class="ha-cat-n">{c.name}</span>
+            <span class="ha-cat-i">{c.intro}</span>
+            <span class="ha-cat-c">{c.items.length} preguntas <Icon name="arrow" size={14} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec pt-0">
+    <div class="wrap ha-top">
+      <h2 class="ha-h2">Lo más consultado</h2>
+      <div>
+        {top.map(({ cat, item }) => (
+          <details class="ha-q">
+            <summary>{item.q}<span aria-hidden="true">+</span></summary>
+            <p>{item.a}</p>
+            <a class="ha-more" href={`/centro-de-ayuda/${cat.slug}#${slugQ(item.q)}`}>Más sobre {cat.name.toLowerCase()} <Icon name="arrow" size={14} /></a>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-papel">
+    <div class="wrap ha-help">
+      <div>
+        <h2 class="ha-h2">¿No encuentras tu respuesta?</h2>
+        <p>Escríbenos y te responde una persona del equipo.</p>
+      </div>
+      <div class="ha-btns">
+        <a class="btn btn-primary" href={waLink('Hola, tengo una pregunta sobre Hotel Roseliere.')} target="_blank" rel="noopener" data-track="ayuda-whatsapp"><Icon name="whatsapp" size={18} /> WhatsApp reservas</a>
+        <a class="btn btn-outline" href="/contacto">Otros canales</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ all }}>
+  const inp = document.getElementById('ha-q'), res = document.getElementById('ha-res');
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  inp.addEventListener('input', () => {
+    const q = norm(inp.value.trim());
+    if (q.length < 3) { res.hidden = true; return; }
+    const words = q.split(/\s+/);
+    const hits = all.filter((i) => { const t = norm(i.q + ' ' + i.a); return words.every((w) => t.includes(w)); }).slice(0, 6);
+    res.innerHTML = hits.length
+      ? hits.map((h) => `<li><a href="${h.href}"><b>${h.q}</b><small>${h.cat}</small></a></li>`).join('')
+      : '<li class="ha-none">No encontramos esa pregunta. Escríbenos por WhatsApp y te ayudamos.</li>';
+    res.hidden = false;
+  });
+</script>
+
+<style>
+  .ha-search { position: relative; margin-top: 28px; max-width: 640px; }
+  .ha-search input { width: 100%; height: 56px; padding: 0 18px; border: 0; background: #fff; color: var(--color-tinta); font-size: 16px; }
+  .ha-res { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; background: #fff; color: var(--color-tinta); box-shadow: 0 18px 40px rgba(8,5,12,.25); }
+  .ha-res :global(a) { display: block; padding: 14px 18px; border-top: 1px solid #efe6d4; }
+  .ha-res :global(a:hover) { background: var(--color-papel); }
+  .ha-res :global(b) { display: block; font-weight: 500; }
+  .ha-res :global(small) { font-size: 12px; color: var(--color-azul); }
+  .ha-res :global(.ha-none) { padding: 14px 18px; font-size: 14px; }
+  .ha-h2 { font-size: clamp(28px, 3.2vw, 40px); color: var(--color-amatista); margin-bottom: 22px; }
+  .ha-cats { display: grid; gap: 1px; background: #e3d6bb; border: 1px solid #e3d6bb; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .ha-cats { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .ha-cats { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1440px) { .ha-cats { grid-template-columns: repeat(5, 1fr); } }
+  .ha-cat { background: #fff; padding: 26px 22px; display: flex; flex-direction: column; gap: 8px; color: var(--color-amatista); transition: background .2s; }
+  .ha-cat:hover { background: var(--color-papel); }
+  .ha-cat-n { font-family: var(--font-display); font-size: 22px; line-height: 1.2; color: var(--color-tinta); }
+  .ha-cat-i { font-size: 14px; line-height: 1.55; color: rgba(30,21,41,.72); flex: 1; }
+  .ha-cat-c { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .ha-top { max-width: 920px; }
+  .ha-q { border-bottom: 1px solid #e3d6bb; }
+  .ha-q summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 18px; padding: 20px 0; font-size: 17px; font-weight: 500; }
+  .ha-q summary::-webkit-details-marker { display: none; }
+  .ha-q summary span { font-family: var(--font-display); font-size: 26px; line-height: .8; color: var(--color-amatista); transition: transform .3s; }
+  .ha-q[open] summary span { transform: rotate(45deg); }
+  .ha-q p { color: rgba(30,21,41,.8); line-height: 1.7; max-width: 46rem; }
+  .ha-more { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 22px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-amatista); }
+  .ha-help { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+  .ha-help .ha-h2 { margin-bottom: 6px; }
+  .ha-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>

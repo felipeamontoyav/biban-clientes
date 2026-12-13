@@ -50,11 +50,16 @@
     white-space: nowrap;
   }
   .btn-primary { background: var(--color-amatista); color: #fff; border: 1px solid var(--color-amatista); }
-  .btn-primary:hover { background: var(--color-amatista-2); border-color: var(--color-amatista-2); }
+  /* Hover: el color del texto lleva !important porque las utilidades de Tailwind (text-amatista, text-white…)
+     ganan sobre los componentes y dejaban el texto del mismo color que el fondo. */
+  .btn-primary:hover, .btn-primary:focus-visible { background: var(--color-amatista-2); border-color: var(--color-amatista-2); color: #fff !important; }
   .btn-light { background: var(--color-crema); color: var(--color-amatista); border: 1px solid var(--color-crema); }
-  .btn-light:hover { background: #fff; border-color: #fff; }
+  .btn-light:hover, .btn-light:focus-visible { background: #fff; border-color: #fff; color: var(--color-amatista) !important; }
   .btn-outline { background: transparent; color: currentColor; border: 1px solid currentColor; }
-  .btn-outline:hover { background: var(--color-amatista); color: #fff; border-color: var(--color-amatista); }
+  .btn-outline:hover, .btn-outline:focus-visible { background: var(--color-amatista); color: #fff !important; border-color: var(--color-amatista); }
+  /* Botón de contorno sobre fondos oscuros (texto claro): al pasar el cursor se rellena de crema */
+  .btn-outline.text-white:hover, .btn-outline.text-crema:hover, .btn-outline.text-white:focus-visible, .btn-outline.text-crema:focus-visible,
+  .bg-amatista .btn-outline:hover, .bg-tinta .btn-outline:hover { background: var(--color-crema); color: var(--color-amatista) !important; border-color: var(--color-crema); }
 
   /* Recurso del manual de marca: marco lineal desplazado */
   .frame-offset { position: relative; }
@@ -99,8 +104,8 @@
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; } }
 
 /* Tarjetas aceptadas (logos oficiales, sin bordes redondeados) */
-.card-tiles { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; list-style: none; padding: 0; }
-.card-tile { width: 40px; height: 26px; overflow: hidden; background: #fff; border: 1px solid #e3d6bb; display: inline-flex; align-items: center; justify-content: center; }
+ul.card-tiles { display: flex !important; flex-direction: row; flex-wrap: nowrap; gap: 4px; margin-top: 8px; list-style: none; padding: 0; }
+.card-tile { flex: 0 0 auto; width: 40px; height: 26px; overflow: hidden; background: #fff; border: 1px solid #e3d6bb; display: inline-flex; align-items: center; justify-content: center; }
 .card-tile svg { display: block; }
 .card-up { display: inline-flex; align-items: center; gap: 1px; }
 .card-up b { width: 3px; height: 11px; display: inline-block; }

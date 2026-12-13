@@ -81,9 +81,9 @@ import { CARDS_DEFAULT, cardTiles } from '../data/card-icons';
   @media (min-width: 1100px) { .rs-aside { position: sticky; top: 104px; } }
   .rs-box { background: var(--color-crema); padding: 24px; }
   .rs-box-h { font-family: var(--font-display); font-size: 22px; color: var(--color-amatista); margin-bottom: 12px; }
-  .rs-box ul { display: grid; gap: 10px; font-size: 14px; }
-  .rs-box li { display: flex; gap: 10px; align-items: center; }
-  .rs-box li :global(svg) { color: var(--color-amatista); }
+  .rs-box ul:not(.card-tiles) { display: grid; gap: 10px; font-size: 14px; }
+  .rs-box ul:not(.card-tiles) li { display: flex; gap: 10px; align-items: center; }
+  .rs-box ul:not(.card-tiles) li :global(svg) { color: var(--color-amatista); }
   .rs-box-note { margin-top: 16px; font-size: 12.5px; color: rgba(30,21,41,.72); line-height: 1.5; }
   .rs-pay { margin-top: 18px; padding-top: 16px; border-top: 1px solid #d8c6a0; font-size: 13px; line-height: 1.55; }
   .rs-box-h2 { font-family: var(--font-display); font-size: 18px; color: var(--color-amatista); margin-bottom: 6px; }

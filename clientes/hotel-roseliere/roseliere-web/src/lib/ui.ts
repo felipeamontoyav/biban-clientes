@@ -1,5 +1,5 @@
 // Lógica de interfaz compartida: header, menú móvil, buscadores, hoja de búsqueda, precios en vivo y botón Reservar.
-import { CARD_ALIAS, CARD_NAMES, cardTiles } from '../data/card-icons';
+import { CARD_ALIAS, CARD_NAMES } from '../data/card-icons';
 // Flujo de reserva: el huésped elige fechas y habitación UNA vez; el motor abre con room_type + ratePlanId.
 import {
   captureAttribution, defaultStay, getStay, saveStay, track, stayPayload, buildBookingUrl, iso,
@@ -241,8 +241,8 @@ function renderPayment(live: LiveRoom[] | null) {
       : 'Esta tarifa pide un depósito al reservar; el motor te muestra el monto antes de confirmar.';
     if (list && cards.length) {
       const keys = cards.map((c) => CARD_ALIAS[c.type.toLowerCase().replace(/[\s_]/g, '-')] || '').filter((k, i, a) => k && a.indexOf(k) === i);
-      if (keys.length) list.innerHTML = cardTiles(keys);
-      const sur = cards.filter((c) => c.surcharge);
+      void keys; // los logos visibles son los que publica el motor (CARDS_DEFAULT), no la lista técnica de la API
+      const sur = cards.filter((c) => c.surcharge && ['visa', 'mastercard', 'amex'].includes(CARD_ALIAS[c.type.toLowerCase()] || ''));
       if (sur.length) list.insertAdjacentHTML('afterend', `<p class="card-sur">Recargo: ${sur.map((c) => `${CARD_NAMES[CARD_ALIAS[c.type.toLowerCase()] || ''] || c.type} +${c.surcharge} %`).join(' · ')}</p>`);
       list.hidden = false;
     }

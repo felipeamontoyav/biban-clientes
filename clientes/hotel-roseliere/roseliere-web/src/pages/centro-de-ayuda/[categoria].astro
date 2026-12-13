@@ -1,0 +1,79 @@
+---
+// Página de cada tema del centro de ayuda: respuestas abiertas (indexables), ancla por pregunta,
+// schema FAQPage + BreadcrumbList y enlaces a los demás temas (enlazado interno para SEO).
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { HELP, slugQ, type HelpCat } from '../../data/help';
+import { waLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return HELP.map((c) => ({ params: { categoria: c.slug }, props: { cat: c } }));
+}
+const { cat } = Astro.props as { cat: HelpCat };
+const ORIGIN = Astro.site?.origin || 'https://hotelroseliere.com';
+const others = HELP.filter((c) => c.slug !== cat.slug);
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: cat.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${ORIGIN}/` },
+    { '@type': 'ListItem', position: 2, name: 'Centro de ayuda', item: `${ORIGIN}/centro-de-ayuda` },
+    { '@type': 'ListItem', position: 3, name: cat.name, item: `${ORIGIN}/centro-de-ayuda/${cat.slug}` },
+  ] },
+];
+---
+<Base title={cat.seoTitle} description={cat.seoDesc} schema={schema}>
+  <section class="bg-amatista pb-12 pt-32 text-white lg:pt-40">
+    <div class="wrap">
+      <nav class="hc-bc" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/centro-de-ayuda">Centro de ayuda</a> / <span>{cat.name}</span></nav>
+      <h1 class="mt-4 max-w-4xl text-[clamp(36px,5.4vw,72px)] font-normal leading-none">{cat.name}</h1>
+      <p class="mt-5 max-w-xl text-white/85">{cat.intro}</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap hc-grid">
+      <div class="hc-list">
+        {cat.items.map((i) => (
+          <article class="hc-item" id={slugQ(i.q)}>
+            <h2 class="hc-q">{i.q}</h2>
+            <p class="hc-a">{i.a}</p>
+            {i.link && <a class="hc-link" href={i.link.href}>{i.link.text} <Icon name="arrow" size={14} /></a>}
+          </article>
+        ))}
+      </div>
+      <aside class="hc-side">
+        <div class="hc-box">
+          <p class="hc-box-h">¿Necesitas algo más?</p>
+          <p>Te responde una persona del equipo por WhatsApp.</p>
+          <a class="btn btn-primary mt-4 w-full justify-center" href={waLink(`Hola, tengo una pregunta sobre ${cat.name.toLowerCase()}.`)} target="_blank" rel="noopener" data-track="ayuda-whatsapp"><Icon name="whatsapp" size={18} /> Escribir por WhatsApp</a>
+          <a class="btn btn-outline mt-2 w-full justify-center" href="/reservar">Ver precios y reservar</a>
+        </div>
+        <p class="hc-box-h mt-10">Otros temas</p>
+        <ul class="hc-others">
+          {others.map((c) => <li><a href={`/centro-de-ayuda/${c.slug}`}>{c.name}</a></li>)}
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hc-bc { font-size: 13px; color: rgba(255,255,255,.7); }
+  .hc-bc a:hover { color: #fff; }
+  .hc-bc span { color: var(--color-crema); }
+  .hc-grid { display: grid; gap: 56px; }
+  @media (min-width: 1024px) { .hc-grid { grid-template-columns: minmax(0, 1fr) 340px; gap: 80px; } }
+  .hc-item { padding: 26px 0; border-bottom: 1px solid #e3d6bb; scroll-margin-top: 110px; }
+  .hc-item:first-child { padding-top: 0; }
+  .hc-item:target { background: var(--color-papel); box-shadow: 0 0 0 16px var(--color-papel); }
+  .hc-q { font-size: clamp(21px, 2vw, 26px); line-height: 1.25; color: var(--color-tinta); }
+  .hc-a { margin-top: 10px; line-height: 1.75; color: rgba(30,21,41,.82); max-width: 48rem; }
+  .hc-link { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-amatista); }
+  .hc-side { align-self: start; }
+  @media (min-width: 1024px) { .hc-side { position: sticky; top: 110px; } }
+  .hc-box { background: var(--color-papel); border: 1px solid #e3d6bb; padding: 24px; }
+  .hc-box-h { font-family: var(--font-display); font-size: 22px; color: var(--color-amatista); margin-bottom: 6px; }
+  .hc-box p { font-size: 15px; }
+  .hc-others li a { display: block; padding: 10px 0; border-bottom: 1px solid #efe6d4; font-size: 15px; }
+  .hc-others li a:hover { color: var(--color-amatista); }
+</style>

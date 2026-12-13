@@ -14,6 +14,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
       </details>
     ))}
   </div>
+  <a class="fq-all" href="/centro-de-ayuda">Ver todas las respuestas en el centro de ayuda →</a>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </section>
 
@@ -25,5 +26,6 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   .fq-item summary::-webkit-details-marker { display: none; }
   .fq-item summary span { font-family: var(--font-display); font-size: 26px; line-height: .8; color: var(--color-amatista); transition: transform .3s; }
   .fq-item[open] summary span { transform: rotate(45deg); }
+  .fq-all { display: inline-block; margin-top: 22px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-amatista); }
   .fq-item p { padding: 0 0 22px; color: rgba(30,21,41,.8); line-height: 1.7; max-width: 46rem; }
 </style>

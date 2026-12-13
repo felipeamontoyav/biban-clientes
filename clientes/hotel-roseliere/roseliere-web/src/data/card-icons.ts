@@ -36,7 +36,9 @@ export function cardTiles(keys: string[]) {
   return keys.map((k) => `<li class="card-tile${k === 'unionpay' ? ' card-tile--wide' : ''}" title="${CARD_NAMES[k] || k}">${cardSvg(k)}</li>`).join('');
 }
 export const CARD_ALIAS: Record<string, string> = { visa: 'visa', mastercard: 'mastercard', 'master-card': 'mastercard', amex: 'amex', 'american-express': 'amex', americanexpress: 'amex', diners: 'diners', 'diners-club': 'diners', dinersclub: 'diners', discover: 'discover', jcb: 'jcb', unionpay: 'unionpay', 'union-pay': 'unionpay' };
-export const CARDS_DEFAULT = ['visa', 'mastercard', 'amex', 'diners', 'discover', 'jcb', 'unionpay'];
+// Tarjetas que acepta el motor de SiteMinder según sus «Métodos de pago aceptados» (política del motor, 13 dic 2026).
+// El listado técnico de la API trae más franquicias, pero el motor solo publica estas tres: se muestran solo estas.
+export const CARDS_DEFAULT = ['visa', 'mastercard', 'amex'];
 // UnionPay no tiene glifo libre: se muestra como insignia tipográfica con sus colores oficiales.
 export function cardSvg(k: string, size = 22) {
   if (k === 'unionpay') return `<span class="card-up" role="img" aria-label="UnionPay"><b style="background:#E21836"></b><b style="background:#00447C"></b><b style="background:#007B84"></b><i>UnionPay</i></span>`;
