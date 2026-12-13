@@ -48,7 +48,8 @@ export const HELP: HelpCat[] = [
     seoTitle: 'Check-in, check-out y normas · Centro de ayuda Hotel Roseliere',
     seoDesc: 'Horario de check-in (3:00 p. m.) y check-out (1:00 p. m.) en Hotel Roseliere, documentos, edad mínima, visitantes y espacio libre de humo.',
     items: [
-      { q: '¿A qué hora es el check-in y el check-out?', a: 'El check-in es desde las 3:00 p. m. y el check-out hasta la 1:00 p. m. La llegada anticipada y la salida tardía dependen de la disponibilidad y tienen costo adicional.' },
+      { q: '¿El hotel tiene parqueadero?', a: 'Sí. El parqueadero está incluido en tu reserva directa, sujeto a disponibilidad. Si llegas en carro, avísanos al reservar en el campo «petición especial» o por WhatsApp para verificar el cupo.' },
+  { q: '¿A qué hora es el check-in y el check-out?', a: 'El check-in es desde las 3:00 p. m. y el check-out hasta la 1:00 p. m. La llegada anticipada y la salida tardía dependen de la disponibilidad y tienen costo adicional.' },
       { q: '¿Puedo llegar tarde en la noche?', a: `Sí, el ingreso es entre las 3:00 p. m. y la medianoche. Si llegas después, escríbenos al ${R} para dejar tu llegada coordinada.` },
       { q: '¿Qué documentos necesito para el check-in?', a: 'Un documento de identidad válido: cédula para colombianos y pasaporte para extranjeros. Los menores también presentan su documento.' },
       { q: '¿Cuál es la edad mínima para registrarse?', a: 'Quien hace el check-in debe tener al menos 18 años.' },
