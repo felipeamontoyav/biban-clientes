@@ -173,7 +173,7 @@ async function priceCards(chosen: Stay | null) {
     const btn = c.querySelector<HTMLElement>('[data-book]')!;
     c.classList.remove('is-soldout'); badge.hidden = true;
     const bedsEl = c.querySelector<HTMLElement>('[data-rc-beds]');
-    if (bedsEl && live?.beds) { bedsEl.textContent = bedsEs(live.beds); bedsEl.hidden = false; }
+    if (bedsEl && live?.beds) { bedsEl.textContent = bedsEs(live.beds); bedsEl.title = 'Medida estándar'; bedsEl.hidden = false; }
     if (live && live.available > 0) {
       const g = stay.ad + stay.ch;
       label.textContent = implicit ? `Desde · precio para el ${fmtDay(stay.in)}` : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${g} ${g === 1 ? 'huésped' : 'huéspedes'} · por noche`;
@@ -215,11 +215,12 @@ async function priceCards(chosen: Stay | null) {
 
 /* ---------- Camas (texto del motor en inglés → español) ---------- */
 function bedsEs(txt: string) {
-  const T: Record<string, [string, string]> = { 'king bed': ['cama King', 'camas King'], 'queen bed': ['cama Queen', 'camas Queen'], 'double bed': ['cama doble', 'camas dobles'], 'single bed': ['cama sencilla', 'camas sencillas'], 'twin bed': ['cama sencilla', 'camas sencillas'], 'sofa bed': ['sofá cama', 'sofás cama'] };
+  // Medidas estándar en Colombia (ancho × largo, cm). ⚠️ Reemplazar por las medidas reales del hotel cuando las confirme.
+  const T: Record<string, [string, string, string]> = { 'king bed': ['cama King', 'camas King', '200 × 200 cm'], 'queen bed': ['cama Queen', 'camas Queen', '160 × 190 cm'], 'double bed': ['cama doble', 'camas dobles', '140 × 190 cm'], 'single bed': ['cama sencilla', 'camas sencillas', '100 × 190 cm'], 'twin bed': ['cama sencilla', 'camas sencillas', '100 × 190 cm'], 'sofa bed': ['sofá cama', 'sofás cama', ''] };
   return txt.split(' + ').map((p) => {
     const m = p.match(/^(\d+)\s+(.*)$/); if (!m) return p;
     const n = +m[1], k = m[2].toLowerCase(), t = T[k];
-    return t ? `${n} ${n === 1 ? t[0] : t[1]}` : p;
+    return t ? `${n} ${n === 1 ? t[0] : t[1]}${t[2] ? ` (${t[2]})` : ''}` : p;
   }).join(' + ');
 }
 
