@@ -59,6 +59,7 @@
 10. ¿Exportan las reservas desde SiteMinder (email/teléfono) para subirlas como audiencias y conversiones offline? (con la autorización de datos vigente)
 
 ## Decisiones tomadas (registro)
+- 13 dic 2026: Se muestra el **precio normal tachado, el % y el ahorro** solo con el descuento real que devuelve el motor (`breakdown` de la API: deal del hotel o código promocional). Hoy: deal de 12 % en todas las habitaciones desde 1 noche. Sigue prohibido tachar precios de OTAs.
 - 13 dic 2026: Las tarjetas muestran el **precio por noche sin impuestos** (`price.net`, igual al motor) y el **total de la estadía con impuestos** (`price.gross`).
 - 13 dic 2026: Se usa **Direct Booking API** (solo lectura) + **deep link** al motor de SiteMinder. El motor embebido se evalúa en la fase 6.
 - 13 dic 2026: Stack definitivo: **Astro estático + Tailwind + proxy PHP en Hostinger Cloud**. Código en GitHub (`roseliere-web`) con deploy por GitHub Actions + SSH.
