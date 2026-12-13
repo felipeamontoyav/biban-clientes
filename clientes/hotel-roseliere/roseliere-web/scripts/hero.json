@@ -26,8 +26,7 @@
   "ini": 23.3,
   "dur": 2.1,
   "orient": "v",
-  "lento": 1.7,
-  "rehacer": true
+  "lento": 1.7
  },
  {
   "n": "spa6",
@@ -41,6 +40,20 @@
   "id": "1o8BV2TWh4TltPSO2_8oQ0lZBazrzC1Lf",
   "ini": 34.6,
   "dur": 3.3,
+  "orient": "v"
+ },
+ {
+  "n": "coworking",
+  "id": "1lkpUlYF_rhPiAiszjumYbqpAuXdajZyM",
+  "ini": 0.3,
+  "dur": 3.4,
+  "orient": "v"
+ },
+ {
+  "n": "coworking2",
+  "id": "1mmAC4OeEhvzP9IQkybMdIZXWQiTIJiyv",
+  "ini": 0.3,
+  "dur": 3.4,
   "orient": "v"
  }
 ]
