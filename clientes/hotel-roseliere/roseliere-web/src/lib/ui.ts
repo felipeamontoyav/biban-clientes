@@ -51,7 +51,7 @@ function initHeader() {
 function goToEngine(stay: Stay, card?: HTMLElement | null, live?: LiveRoom) {
   const d = card?.dataset || {};
   const roomType = d.roomtype || '';
-  const ratePlanId = d.rateplan || live?.roomRateUuid || '';
+  const ratePlanId = d.rateplan || ''; // ID numérico del motor; el roomRateUuid de la API no sirve en el deep link
   const value = live?.total || (Number(d.ref || 0) * nightsOf(stay));
   const item = { item_id: d.slug || 'motor', item_name: d.name || 'Motor de reservas', price: value, quantity: 1 };
   if (card) track('select_item', { ecommerce: { items: [item] } });
