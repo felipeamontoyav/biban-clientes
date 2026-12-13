@@ -1,0 +1,46 @@
+# Clips del hero: cada toma sale en versión horizontal (escritorio 1920) y vertical (móvil 720x1280), sin audio, en loop.
+name: Roseliere · clips del hero
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop]
+    paths:
+      - 'clientes/hotel-roseliere/roseliere-web/scripts/hero.json'
+      - '.github/workflows/roseliere-hero.yml'
+permissions:
+  contents: write
+defaults:
+  run:
+    working-directory: clientes/hotel-roseliere/roseliere-web
+jobs:
+  hero:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick webp jq && pip install -q gdown
+      - name: Cortar clips
+        run: |
+          OUT=public/assets/media/hero; mkdir -p $OUT /tmp/h ../media-src/hero
+          for v in $(jq -c '.[]' scripts/hero.json); do
+            n=$(echo $v | jq -r .n); ini=$(echo $v | jq -r .ini); dur=$(echo $v | jq -r .dur); o=$(echo $v | jq -r .orient)
+            src=/tmp/h/$n.src
+            if [ -f "$OUT/$n-d.mp4" ] && [ "$(echo $v | jq -r '.rehacer // false')" != "true" ]; then echo "ya existe $n"; continue; fi
+            id=$(echo $v | jq -r '.id // empty'); url=$(echo $v | jq -r '.url // empty')
+            if [ -n "$id" ]; then (cd /tmp/h && gdown -q "$id" -O "$n.src"); else curl -sSL "$url" -o "$src"; fi
+            if [ "$o" = "v" ]; then D="crop=iw:iw*9/16,scale=1920:-2"; M="scale=720:-2"; else D="scale=1920:-2"; M="crop=ih*9/16:ih,scale=720:-2"; fi
+            ffmpeg -loglevel error -y -ss "$ini" -t "$dur" -i "$src" -an -vf "$D,format=yuv420p" -c:v libx264 -preset slow -crf 24 -movflags +faststart "$OUT/$n-d.mp4"
+            ffmpeg -loglevel error -y -ss "$ini" -t "$dur" -i "$src" -an -vf "$M,format=yuv420p" -c:v libx264 -preset slow -crf 25 -movflags +faststart "$OUT/$n-m.mp4"
+            ffmpeg -loglevel error -y -i "$OUT/$n-d.mp4" -frames:v 1 /tmp/h/$n-d.png && cwebp -quiet -q 78 /tmp/h/$n-d.png -o "$OUT/$n-d.webp"
+            ffmpeg -loglevel error -y -i "$OUT/$n-m.mp4" -frames:v 1 /tmp/h/$n-m.png && cwebp -quiet -q 78 /tmp/h/$n-m.png -o "$OUT/$n-m.webp"
+            # control: 6 fotogramas del clip horizontal
+            ffmpeg -loglevel error -y -i "$OUT/$n-d.mp4" -vf "fps=6/$dur,scale=480:-2" /tmp/h/${n}_%02d.jpg
+            montage /tmp/h/${n}_*.jpg -tile 6x -geometry +3+3 -background '#1e1529' "../media-src/hero/$n.jpg"
+            ls -la "$OUT/$n-d.mp4" "$OUT/$n-m.mp4" | awk '{print $5, $9}' >> ../media-src/hero/info.txt
+            rm -f "$src"
+          done
+      - name: Commit
+        run: |
+          git config user.name "biban-bot"; git config user.email "bot@biban.co"
+          git add public/assets/media/hero ../media-src/hero
+          git commit -m "roseliere-web: clips del hero" || exit 0
+          git pull --rebase origin develop && git push origin HEAD:develop
