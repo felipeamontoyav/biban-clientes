@@ -185,7 +185,7 @@ async function priceCards(chosen: Stay | null) {
         if (off) { off.textContent = `-${live.pct} %`; off.hidden = false; }
         if (save) {
           const why = live.promoDiscount && live.promoCode ? `con el código ${live.promoCode}` : 'reservando directo';
-          save.textContent = `Ahorras ${COP(saved)} ${why}`; save.hidden = false;
+          save.textContent = `Ahorras ${COP(saved)} ${why} · oferta por tiempo limitado`; save.hidden = false;
         }
       }
       if (!implicit && live.available <= 3) { badge.textContent = `Quedan ${live.available} para tus fechas`; badge.hidden = false; }
