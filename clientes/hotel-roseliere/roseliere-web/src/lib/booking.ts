@@ -164,9 +164,13 @@ export async function fetchQuotes(s: Stay): Promise<LiveRoom[] | null> {
     const sum = (f: (x: LiveRoom) => number) => Math.round(rs.reduce((a, x) => a + (f(x) || 0), 0) * 100) / 100;
     const disc = sum((x) => x.discount || 0) + sum((x) => x.promoDiscount || 0);
     const before = sum((x) => x.netBefore || x.net || 0);
+    // El motor aplica el impuesto sobre la suma de las habitaciones (no por habitación): 768.053,44 × 1,19 = 913.983,59
+    const netAll = sum((x) => x.net || 0), totAll = sum((x) => x.total);
+    const taxRate = netAll > 0 ? Math.round((totAll / netAll) * 10000) / 10000 : 0;
+    const total = taxRate ? Math.round(netAll * taxRate * 100) / 100 : totAll;
     out.push({
       ...rs[0],
-      total: sum((x) => x.total), net: sum((x) => x.net || 0), perNight: sum((x) => x.perNight),
+      total, net: netAll, perNight: sum((x) => x.perNight),
       discount: sum((x) => x.discount || 0), promoDiscount: sum((x) => x.promoDiscount || 0), netBefore: before,
       pct: disc > 0 && before > 0 ? Math.round((100 * disc) / before) : 0,
       extraGuest: sum((x) => x.extraGuest || 0), withChild: null,
