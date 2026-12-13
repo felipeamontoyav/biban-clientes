@@ -2,6 +2,11 @@
 name: Roseliere · escanear videos
 on:
   workflow_dispatch:
+  push:
+    branches: [develop]
+    paths:
+      - 'clientes/hotel-roseliere/roseliere-web/scripts/scan.json'
+      - '.github/workflows/roseliere-scan.yml'
 permissions:
   contents: write
 defaults:
