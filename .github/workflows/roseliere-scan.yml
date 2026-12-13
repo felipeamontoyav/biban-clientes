@@ -1,0 +1,39 @@
+# Hojas de fotogramas de videos candidatos (para elegir tomas del hero). Manual.
+name: Roseliere · escanear videos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+defaults:
+  run:
+    working-directory: clientes/hotel-roseliere/roseliere-web
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick jq && pip install -q gdown
+      - name: Fotogramas
+        run: |
+          mkdir -p /tmp/v ../media-src/scan
+          for v in $(jq -c '.[]' scripts/scan.json); do
+            n=$(echo $v | jq -r .n); id=$(echo $v | jq -r .id)
+            (cd /tmp/v && gdown -q "$id" -O "$n.src") || { echo "falló $n"; continue; }
+            f=/tmp/v/$n.src
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)
+            wh=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$f")
+            echo "$n $wh ${dur}s" | tee -a ../media-src/scan/info.txt
+            mkdir -p /tmp/v/$n
+            for k in $(seq 0 15); do
+              t=$(( (dur>2 ? dur-1 : 1) * k / 16 ))
+              ffmpeg -v error -ss $t -i "$f" -frames:v 1 -vf "scale=480:-2" "/tmp/v/$n/$(printf %02d $k)_${t}s.jpg" -y
+            done
+            montage /tmp/v/$n/*.jpg -tile 4x -geometry +4+4 -label '%t' -pointsize 14 -background '#1e1529' -fill white "../media-src/scan/$n.jpg" || true
+            rm -f "$f"
+          done
+      - name: Commit
+        run: |
+          git config user.name "biban-bot"; git config user.email "bot@biban.co"
+          git add ../media-src/scan
+          git commit -m "roseliere: hojas de fotogramas de videos candidatos" || exit 0
+          git pull --rebase origin develop && git push origin HEAD:develop
