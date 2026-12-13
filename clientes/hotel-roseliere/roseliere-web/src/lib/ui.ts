@@ -204,6 +204,8 @@ async function priceCards(chosen: Stay | null) {
     [was, off, save].forEach((el) => { if (el) el.hidden = true; });
     const btn = c.querySelector<HTMLElement>('[data-book]')!;
     c.classList.remove('is-soldout', 'is-occ'); badge.hidden = true; delete c.dataset.sortp;
+    const bd0 = c.querySelector<HTMLDetailsElement>('[data-rc-bd]'); if (bd0) { bd0.hidden = true; bd0.open = false; }
+    const ch0 = c.querySelector<HTMLElement>('[data-rc-cheap]'); if (ch0) ch0.hidden = true;
     if (c.matches('.rc')) c.hidden = false;
     const bedsEl = c.querySelector<HTMLElement>('[data-rc-beds]');
     if (bedsEl && (d.beds || live?.beds)) { bedsEl.textContent = d.beds ? (EN ? (d.bedsEn || d.beds) : d.beds.charAt(0).toUpperCase() + d.beds.slice(1)) : (EN ? bedsEn(live!.beds!) : bedsEs(live!.beds!)); bedsEl.hidden = false; }
@@ -250,6 +252,25 @@ async function priceCards(chosen: Stay | null) {
       }
       if (!implicit && live.available <= Math.max(3, T.rooms)) { badge.textContent = L(`Quedan ${live.available} para tus fechas`, `Only ${live.available} left for your dates`); badge.hidden = false; }
       btn.textContent = multi ? L(`Reservar ${T.rooms} habitaciones`, `Book ${T.rooms} rooms`) : L('Reservar esta habitación', 'Book this room');
+      // Desglose del precio: tarifa, descuento, IVA, total, cancelación y pago (datos en vivo)
+      const bd = c.querySelector<HTMLDetailsElement>('[data-rc-bd]'), bdb = c.querySelector<HTMLElement>('[data-rc-bd-body]');
+      if (bd && bdb && !implicit) {
+        const iva = live.total - netAll, ivaPct = Math.round((tax - 1) * 100);
+        const row = (k: string, v: string, cls = '') => `<dt class="${cls}">${k}</dt><dd class="${cls}">${v}</dd>`;
+        let rows = '';
+        if (saved > 0 && live.netBefore) {
+          rows += row(L(`Tarifa estándar · ${n} ${n === 1 ? 'noche' : 'noches'}`, `Standard rate · ${n} ${n === 1 ? 'night' : 'nights'}`), COP(live.netBefore));
+          rows += row(live.promoDiscount && live.promoCode ? L(`Código ${live.promoCode}`, `Code ${live.promoCode}`) : L('Descuento reserva directa', 'Direct-booking discount'), '−' + COP(saved), 'bd-off');
+        }
+        rows += row(L('Subtotal sin impuestos', 'Subtotal before taxes'), COP(netAll));
+        if (iva > 0.5) rows += row(L(`IVA (${ivaPct} %)`, `VAT (${ivaPct}%)`), COP(iva));
+        rows += row(L('Total con impuestos', 'Total with taxes'), COP(live.total), 'bd-total');
+        bdb.innerHTML = `<dl>${rows}</dl>`
+          + (iva > 0.5 ? `<p>${L('Extranjeros no residentes: no pagan IVA. Lo descontamos en el hotel al validar tu documento.', "Non-resident foreigners don't pay VAT. We deduct it at the hotel after checking your ID.")}</p>` : '')
+          + `<p><b>${L('¿Cuánto cuesta cancelar?', 'How much does it cost to cancel?')}</b> ${L('Nada si cancelas hasta 72 horas antes de tu llegada.', 'Nothing if you cancel up to 72 hours before arrival.')}</p>`
+          + `<p><b>${L('¿Cuándo pagas?', 'When do you pay?')}</b> ${live.depositType ? L('Esta tarifa pide un depósito; verás el monto antes de confirmar.', 'This rate requires a deposit; you will see the amount before confirming.') : L('Durante tu estadía en el hotel. No cobramos nada al reservar.', 'During your stay at the hotel. Nothing is charged when you book.')}</p>`;
+        bd.hidden = false;
+      }
       if (!implicit) fromMin = Math.min(fromMin, netAll / n);
       c.dataset.sortp = String(netAll / n);
       shown.push({ item_id: d.slug, item_name: d.name, price: live.total, index: i });
@@ -285,6 +306,10 @@ async function priceCards(chosen: Stay | null) {
     const rc = Array.from(list.querySelectorAll<HTMLElement>(':scope > .rc[data-room-card]'));
     const key = (c: HTMLElement) => (c.classList.contains('is-soldout') || c.classList.contains('is-occ') || c.hidden ? Infinity : Number(c.dataset.sortp || c.dataset.ref || 0));
     rc.sort((a, b) => key(a) - key(b)).forEach((c) => list.appendChild(c));
+    // Como en Booking, pero solo si es cierto para estas fechas: la más económica disponible
+    const first = rc.find((c) => Number.isFinite(key(c)) && c.dataset.sortp);
+    const cheap = first?.querySelector<HTMLElement>('[data-rc-cheap]');
+    if (cheap && !implicit) cheap.hidden = false;
   }
   renderPayment(LIVE);
   // Resumen arriba de los resultados: cuántas habitaciones sirven y desde cuánto (con impuestos)

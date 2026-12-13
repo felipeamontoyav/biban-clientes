@@ -34,6 +34,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
       <ul class="rc-am">{[...(room.slug === 'suite-presidencial' ? ['Jacuzzi'] : []), 'Baño privado', 'Smart TV', 'Aire acondicionado', 'Escritorio', 'Caja de seguridad'].map((f) => <li><Icon name={FEATURE_ICON[f]} size={15} /> {f}</li>)}</ul>
       <ul class="rc-inc">
         <li><Icon name="cowork" size={16} /> 2 h coworking</li>
+        <li><Icon name="pin" size={16} /> Parqueadero</li>
         <li><Icon name="pool" size={16} /> Piscina</li>
         <li><Icon name="rooftop" size={16} /> 2 rooftops</li>
       </ul>
@@ -41,12 +42,14 @@ const { room, layout = 'tile', eager = false } = Astro.props;
     <div class="rc-buy">
       <p class="rc-bf"><Icon name="breakfast" size={15} /> Desayuno incluido</p>
       <div class="rc-skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="rc-cheap" data-rc-cheap hidden>La opción más económica para tus fechas</p>
       <p class="rc-price-label" data-rc-label>Desde</p>
       <p class="rc-deal"><s class="rc-was" data-rc-was hidden></s><span class="rc-off" data-rc-off hidden></span></p>
       <p class="rc-price"><span data-rc-price>{formatCOP(room.refPrice)}</span><small data-rc-unit> / noche + impuestos</small></p>
       <p class="rc-save" data-rc-save hidden></p>
       <p class="rc-note" data-rc-note>Elige fechas para ver el total exacto</p>
       <p class="rc-extra" hidden></p>
+      <details class="rc-bd" data-rc-bd hidden><summary>Ver desglose del precio</summary><div class="rc-bd-b" data-rc-bd-body></div></details>
       <p class="rc-pay" data-pay-short>Cancelación gratis hasta 72 h antes de tu llegada</p>
       <a href="/reservar" class="btn btn-primary rc-btn" data-book>Reservar esta habitación</a>
       <p class="rc-next">En el siguiente paso solo confirmas tus datos</p>

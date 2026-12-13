@@ -185,3 +185,16 @@ ul.card-tiles { display: flex !important; flex-direction: row; flex-wrap: nowrap
 .rc-skel i:nth-child(4) { width: 60%; }
 @keyframes rc-shimmer { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .rc-skel i { animation: none; } }
+
+/* Desglose del precio (estilo Booking, dentro de la tarjeta) */
+.rc-bd { margin-top: 6px; font-size: 12px; color: rgba(30,21,41,.75); }
+.rc-bd summary { cursor: pointer; color: var(--color-amatista); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; width: max-content; }
+.rc-bd-b { margin-top: 8px; padding: 10px 12px; background: var(--color-papel); border: 1px solid #efe6d4; }
+.rc-bd-b dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.rc-bd-b dt { color: rgba(30,21,41,.7); }
+.rc-bd-b dd { text-align: right; white-space: nowrap; }
+.rc-bd-b .bd-total { font-weight: 700; color: var(--color-tinta); border-top: 1px solid #e3d6bb; padding-top: 5px; }
+.rc-bd-b .bd-off { color: var(--color-amatista-2); }
+.rc-bd-b p { margin-top: 8px; line-height: 1.45; }
+.rc-cheap { display: inline-block; margin-bottom: 6px; font-size: 11.5px; font-weight: 600; color: var(--color-azul); }
+.js [data-room-card].is-loading :is(.rc-bd, .rc-cheap) { display: none !important; }
