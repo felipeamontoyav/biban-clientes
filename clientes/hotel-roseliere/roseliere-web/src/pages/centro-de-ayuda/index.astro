@@ -89,7 +89,7 @@ const schema = [
     const hits = all.filter((i) => { const t = norm(i.q + ' ' + i.a); return words.every((w) => t.includes(w)); }).slice(0, 6);
     res.innerHTML = hits.length
       ? hits.map((h) => `<li><a href="${h.href}"><b>${h.q}</b><small>${h.cat}</small></a></li>`).join('')
-      : '<li class="ha-none">No encontramos esa pregunta. Escríbenos por WhatsApp y te ayudamos.</li>';
+      : (document.documentElement.lang === 'en' ? '<li class="ha-none">We couldn\'t find that question. Message us on WhatsApp and we\'ll help.</li>' : '<li class="ha-none">No encontramos esa pregunta. Escríbenos por WhatsApp y te ayudamos.</li>');
     res.hidden = false;
   });
 </script>

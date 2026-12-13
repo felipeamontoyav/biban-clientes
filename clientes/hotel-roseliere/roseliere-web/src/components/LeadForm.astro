@@ -23,16 +23,17 @@ const phone = SITE.phones[line].e164;
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       const msg = f.querySelector<HTMLElement>('[data-lf-msg]')!;
+      const EN = document.documentElement.lang === 'en';
       const d = Object.fromEntries(new FormData(f).entries()) as Record<string, string>;
-      if (!d.nombre || !d.acepto) { msg.textContent = 'Escribe tu nombre y acepta la política de datos.'; return; }
+      if (!d.nombre || !d.acepto) { msg.textContent = EN ? 'Enter your name and accept the data policy.' : 'Escribe tu nombre y acepta la política de datos.'; return; }
       const kind = f.dataset.lead!;
-      const lines = [`Hola, soy ${d.nombre}.`];
-      if (kind === 'evento') lines.push(`Quiero cotizar un evento${d.personas ? ` para ${d.personas} personas` : ''}${d.fecha ? ` el ${d.fecha}` : ''}.`);
-      if (kind === 'corporativo') lines.push(`Escribo de ${d.empresa || 'mi empresa'} y quiero conocer la tarifa empresarial${d.fecha ? ` (viaje aprox. ${d.fecha})` : ''}.`);
+      const lines = [EN ? `Hi, I'm ${d.nombre}.` : `Hola, soy ${d.nombre}.`];
+      if (kind === 'evento') lines.push(EN ? `I'd like a quote for an event${d.personas ? ` for ${d.personas} people` : ''}${d.fecha ? ` on ${d.fecha}` : ''}.` : `Quiero cotizar un evento${d.personas ? ` para ${d.personas} personas` : ''}${d.fecha ? ` el ${d.fecha}` : ''}.`);
+      if (kind === 'corporativo') lines.push(EN ? `I'm writing from ${d.empresa || 'my company'} and would like to know your corporate rate${d.fecha ? ` (trip around ${d.fecha})` : ''}.` : `Escribo de ${d.empresa || 'mi empresa'} y quiero conocer la tarifa empresarial${d.fecha ? ` (viaje aprox. ${d.fecha})` : ''}.`);
       if (kind === 'contacto') lines.push(d.mensaje || '');
       track('generate_lead', { lead_type: kind });
       window.open(`https://wa.me/${f.dataset.phone}?text=${encodeURIComponent(lines.join(' '))}`, '_blank', 'noopener');
-      msg.textContent = 'Abrimos WhatsApp con tu mensaje listo para enviar.';
+      msg.textContent = EN ? 'We opened WhatsApp with your message ready to send.' : 'Abrimos WhatsApp con tu mensaje listo para enviar.';
     });
   });
 </script>

@@ -19,6 +19,7 @@ export interface Room {
   lead: string;
   tags: string[];
   features: string[];
+  bedsEn?: string;
   beds?: string; // dato del hotel; tiene prioridad sobre el de SiteMinder
 }
 
@@ -40,7 +41,7 @@ export const ROOMS: Room[] = [
     features: ['Jacuzzi', 'Zona de estar', ...BASE_FEATURES],
   },
   {
-    beds: '1 cama de 180 × 190 cm',
+    beds: '1 cama de 180 × 190 cm', bedsEn: '1 bed, 180 × 190 cm',
     slug: 'ejecutiva', name: 'Habitación Ejecutiva', smName: 'ejecutiva', roomTypeUuid: '', roomType: '442995', ratePlanId: '',
     m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 347600,
     cover: 'suite-01', gallery: ['suite-01', 'hab-detalle-03'],
@@ -57,7 +58,7 @@ export const ROOMS: Room[] = [
     features: BASE_FEATURES,
   },
   {
-    beds: '2 camas semidobles de 120 cm de ancho',
+    beds: '2 camas semidobles de 120 cm de ancho', bedsEn: '2 double beds, 120 cm wide',
     slug: 'twin-doble', name: 'Habitación Twin Doble', smName: 'twin doble', roomTypeUuid: '', roomType: '442994', ratePlanId: '',
     m2: 26, guests: '2 huéspedes incluidos · máx. 2 adultos + 1 niño', refPrice: 347600,
     cover: 'hab-06', gallery: ['hab-06', 'hab-05'],

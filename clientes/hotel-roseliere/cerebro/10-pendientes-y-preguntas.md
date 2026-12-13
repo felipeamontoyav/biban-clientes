@@ -59,6 +59,10 @@
 10. ¿Exportan las reservas desde SiteMinder (email/teléfono) para subirlas como audiencias y conversiones offline? (con la autorización de datos vigente)
 
 ## Decisiones tomadas (registro)
+- 13 dic 2026 · **Versión en inglés**: se genera en `/en` después del build (`scripts/i18n.mjs` + diccionario `src/i18n/en.json`, español → inglés). Selector ES | EN en el header y el menú móvil, hreflang, sitemap y motor con `locale=en`. Las URL en inglés conservan los slugs en español (fase 2: slugs en inglés). Todo texto nuevo debe agregarse al diccionario: el build avisa cuántos textos quedan sin traducir.
+- 13 dic 2026 · **No se muestra el valor del huésped adicional**: el dato de la API (35.200 en la Twin Doble) es un cargo de niño configurado solo en esa habitación, no la tarifa de huésped adicional del hotel. Se comunica "huésped adicional con costo" hasta que el hotel configure los cargos reales en SiteMinder.
+- 13 dic 2026 · **Tarjetas**: solo Visa, Mastercard y American Express (las que publica el motor).
+- 13 dic 2026 · **Centro de ayuda** `/centro-de-ayuda`: 10 temas, 64 respuestas con FAQPage. Pendiente validar con el hotel: parqueadero, traslado al aeropuerto, mascotas y horario de piscina.
 - 13 dic 2026: Todas las tarifas incluyen **2 huéspedes**; el adicional tiene costo (máx. 2 adultos + 1 niño). El sitio lo comunica en tarjetas, buscador y FAQ y muestra el precio que calcula el motor. ⚠️ En SiteMinder el cargo adicional solo está configurado para niño en Twin Doble (+$35.200 neto/noche); con 3 adultos ninguna habitación cobra extra. **Configurar cargo por huésped adicional y ocupación máxima en todas las habitaciones.**
 - 13 dic 2026: Hero en video por espacios (Sky Bar 21, Vértigo 22, Habitaciones, Piscina 6, Spa 6, Salones), cada toma con su texto; se elimina el recorrido "piso por piso" con scroll fijo. Clips en `public/assets/media/hero/` (workflow roseliere-hero).
 - 13 dic 2026: Pago en el hotel; tarjeta solo como garantía (API: depositType null). Tarjetas aceptadas leídas de la API: Mastercard, Visa, American Express, Diners Club, Discover, JCB, UnionPay.

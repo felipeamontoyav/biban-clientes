@@ -12,6 +12,9 @@ interface Props { overlay?: boolean; stickySearch?: boolean }
 const { overlay = false, stickySearch = true } = Astro.props;
 const path = Astro.url.pathname;
 const active = (p: string) => path === p || path.startsWith(p + '/');
+// Selector de idioma: las páginas en inglés se generan en /en (scripts/i18n.mjs), que marca EN como activo.
+const esPath = path.replace(/\/$/, '') || '/';
+const enPath = '/en' + (esPath === '/' ? '' : esPath);
 ---
 <header data-header class:list={['hd', overlay ? 'hd-overlay' : 'hd-solid']} data-sticky-search={stickySearch ? '1' : undefined}>
   <div class="hd-bar">
@@ -60,6 +63,7 @@ const active = (p: string) => path === p || path.startsWith(p + '/');
     </nav>
 
     <div class="hd-actions">
+      <div class="lang lang-hd" data-lang-switch data-noi18n aria-label="Idioma / Language"><a href={esPath} data-lang="es" hreflang="es" lang="es" aria-current="true" class="is-on">ES</a><span aria-hidden="true">|</span><a href={enPath} data-lang="en" hreflang="en" lang="en">EN</a></div>
       <a href="/reservar" class="btn hd-book" data-open-search>Reservar</a>
       <button type="button" class="hd-burger" aria-label="Abrir menú" aria-expanded="false" data-menu-open><Icon name="menu" size={26} /></button>
     </div>
@@ -85,6 +89,7 @@ const active = (p: string) => path === p || path.startsWith(p + '/');
       </div>
     </nav>
     <div class="mm-foot">
+      <div class="lang lang-mm" data-lang-switch data-noi18n aria-label="Idioma / Language"><a href={esPath} data-lang="es" hreflang="es" lang="es" aria-current="true" class="is-on">ES</a><span aria-hidden="true">|</span><a href={enPath} data-lang="en" hreflang="en" lang="en">EN</a></div>
       <a href="/reservar" class="btn btn-light w-full" data-open-search>Ver disponibilidad</a>
       <a href={waLink('Hola, quiero consultar disponibilidad en Hotel Roseliere.')} class="btn btn-outline w-full text-crema" target="_blank" rel="noopener" data-track="menu"><Icon name="whatsapp" size={18} /> {SITE.phones.reservas.display}</a>
     </div>
@@ -113,6 +118,14 @@ const active = (p: string) => path === p || path.startsWith(p + '/');
   .hd-book { background: var(--color-crema); color: var(--color-amatista); border: 1px solid var(--color-crema); padding: .7rem 1.2rem; font-size: .82rem; }
   .hd-book:hover { background: #fff; }
   @media (min-width: 1024px) { .hd-book { padding: .85rem 1.6rem; } }
+  .lang { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-cta); font-size: 12px; font-weight: 600; letter-spacing: .1em; }
+  .lang a { padding: 6px 4px; color: rgba(255,255,255,.62); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+  .lang a:hover { color: #fff; }
+  .lang a.is-on { color: #fff; border-bottom-color: var(--color-crema); }
+  .lang span { color: rgba(255,255,255,.35); }
+  .lang-hd { display: none; }
+  @media (min-width: 700px) { .lang-hd { display: inline-flex; } }
+  .lang-mm { justify-content: center; width: 100%; margin-bottom: 14px; font-size: 14px; }
   .hd-burger { display: inline-flex; color: #fff; padding: 4px; background: none; border: 0; cursor: pointer; }
   @media (min-width: 1100px) { .hd-burger { display: none; } }
 

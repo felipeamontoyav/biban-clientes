@@ -50,7 +50,7 @@ export const leadTime = (s: Stay) => Math.max(0, Math.round((Date.parse(s.in) - 
 /* ---------- Deep link (formato verificado 13 dic 2026, cerebro 04 §5) ---------- */
 export function buildBookingUrl(s: Stay | null, opts: { roomType?: string; ratePlanId?: string } = {}) {
   const u = new URL(BOOKING_BASE);
-  u.searchParams.set('locale', 'es');
+  u.searchParams.set('locale', typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'es');
   if (s) {
     u.searchParams.set('items[0][adults]', String(s.ad));
     u.searchParams.set('items[0][children]', String(s.ch));
