@@ -5,7 +5,7 @@ import Img from '../../components/Img.astro';
 import Icon from '../../components/Icon.astro';
 import RoomCard from '../../components/RoomCard.astro';
 import Faq from '../../components/Faq.astro';
-import { ROOMS, formatCOP, type Room } from '../../data/rooms';
+import { ROOMS, formatCOP, FEATURE_ICON, type Room } from '../../data/rooms';
 import { INCLUDED, waLink } from '../../data/site';
 import { CARDS_DEFAULT, cardTiles } from '../../data/card-icons';
 
@@ -39,7 +39,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
         <p class="rm-lead">{room.lead}</p>
 
         <h2 class="rm-h">En la habitación</h2>
-        <ul class="rm-feat">{room.features.map((f) => <li><span></span>{f}</li>)}</ul>
+        <ul class="rm-feat">{room.features.map((f) => <li><Icon name={FEATURE_ICON[f] || 'star'} size={20} />{f}</li>)}</ul>
 
         <h2 class="rm-h">Incluido en tu estadía</h2>
         <ul class="rm-inc">
@@ -98,7 +98,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
   .rm-h { margin-top: 40px; font-size: 26px; color: var(--color-amatista); }
   .rm-feat { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; font-size: 15px; }
   .rm-feat li { display: flex; align-items: center; gap: 10px; }
-  .rm-feat span { width: 6px; height: 6px; background: var(--color-amatista); flex: none; }
+  .rm-feat li :global(svg) { color: var(--color-amatista); flex: none; }
   .rm-inc { margin-top: 16px; display: grid; gap: 18px; }
   @media (min-width: 700px) { .rm-inc { grid-template-columns: 1fr 1fr; } }
   .rm-inc li { display: flex; gap: 12px; }

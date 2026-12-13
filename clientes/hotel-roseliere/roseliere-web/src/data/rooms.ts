@@ -23,6 +23,11 @@ export interface Room {
 }
 
 // Dotación confirmada por Felipe (13 dic 2026) para todas las habitaciones
+// Icono de cada característica (components/Icon.astro)
+export const FEATURE_ICON: Record<string, string> = {
+  'Jacuzzi': 'jacuzzi', 'Zona de estar': 'sofa', 'Baño privado': 'bath', 'Escritorio': 'desk', 'Aire acondicionado': 'ac', 'Smart TV': 'tv',
+  'Wifi': 'wifi', 'Cortinas de piso a techo': 'curtain', 'Clóset': 'closet', 'Caja de seguridad': 'safe', 'Acceso con tarjeta inteligente': 'card', 'Desayuno incluido': 'breakfast',
+};
 const BASE_FEATURES = ['Baño privado', 'Escritorio', 'Aire acondicionado', 'Smart TV', 'Wifi', 'Cortinas de piso a techo', 'Clóset', 'Caja de seguridad', 'Acceso con tarjeta inteligente', 'Desayuno incluido'];
 
 export const ROOMS: Room[] = [
