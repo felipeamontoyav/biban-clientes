@@ -11,7 +11,8 @@ import {
 const EN = typeof document !== 'undefined' && document.documentElement.lang === 'en';
 const L = (es: string, en: string) => (EN ? en : es);
 const P = (path: string) => (EN ? '/en' + path : path);
-const COP = (n: number) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
+// Igual que el motor: sin decimales cuando el valor es entero y con centavos cuando los tiene (p. ej. $ 348.826,72)
+const COP = (n: number) => { const r = Math.round(n * 100) / 100; return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: Number.isInteger(r) ? 0 : 2, maximumFractionDigits: 2 }).format(r); };
 const fmtDay = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(EN ? 'en-US' : 'es-CO', { day: 'numeric', month: 'short' }).replace('.', '');
 
 /* ---------- Estadía desde la URL (?in=&out=&ad=&ch=&promo=) ---------- */
@@ -207,7 +208,7 @@ async function priceCards(chosen: Stay | null) {
       // Descuento real del motor (deal del hotel o código promocional): precio normal tachado + % + ahorro
       const saved = (live.discount || 0) + (live.promoDiscount || 0);
       if (saved > 0 && live.netBefore && live.pct) {
-        if (was) { was.textContent = COP(Math.round(live.netBefore / n)); was.hidden = false; }
+        if (was) { was.textContent = COP(live.netBefore / n); was.hidden = false; }
         if (off) { off.textContent = `-${live.pct} %`; off.hidden = false; }
         if (save) {
           const why = live.promoDiscount && live.promoCode ? L(`con el código ${live.promoCode}`, `with code ${live.promoCode}`) : L('reservando directo', 'by booking direct');

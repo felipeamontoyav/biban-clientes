@@ -159,19 +159,19 @@ foreach ($quotes as $qt) {
       'roomTypeUuid' => $t,
       'roomRateUuid' => $qt['roomRateUuid'] ?? '',
       'name' => trim((string)($roomNames[$t] ?? '')),
-      'total' => round($gross),                         // con impuestos y cargos (lo que paga el huésped)
-      'net' => round((float)($qt['price']['net'] ?? $gross)), // sin impuestos (lo que muestra el motor por noche)
-      'perNight' => round(((float)($qt['price']['net'] ?? $gross)) / max(1, (int)($qt['lengthOfStay'] ?? $nights))),
+      'total' => round($gross, 2),                         // con impuestos y cargos (lo que paga el huésped)
+      'net' => round((float)($qt['price']['net'] ?? $gross), 2), // sin impuestos (lo que muestra el motor por noche)
+      'perNight' => round(((float)($qt['price']['net'] ?? $gross)) / max(1, (int)($qt['lengthOfStay'] ?? $nights)), 2),
       'available' => $avail,
-      'discount' => round($disc),          // monto total del deal en la estadía (según breakdown)
+      'discount' => round($disc, 2),          // monto total del deal en la estadía (según breakdown)
       'discountType' => $dType,            // package-deal | stay-pay-deal | long-stay-deal
-      'promoDiscount' => round($promoDisc),
+      'promoDiscount' => round($promoDisc, 2),
       'promoCode' => $promo ?: null,
       // Precio antes del descuento = neto + descuentos (los montos del breakdown vienen sin impuestos)
-      'netBefore' => round(((float)($qt['price']['net'] ?? $gross)) + $disc + $promoDisc),
+      'netBefore' => round(((float)($qt['price']['net'] ?? $gross)) + $disc + $promoDisc, 2),
       'beds' => $bedsMap[$t] ?? '',
       // Valor real del huésped adicional por noche (sin impuestos), con el descuento de la tarifa si aplica
-      'extraGuest' => (isset($baseByRate[$qt['roomRateUuid'] ?? '']) && (float)($qt['price']['net'] ?? 0) > $baseByRate[$qt['roomRateUuid']]) ? round(((float)$qt['price']['net'] - $baseByRate[$qt['roomRateUuid']]) / max(1, $nights)) : 0,
+      'extraGuest' => (isset($baseByRate[$qt['roomRateUuid'] ?? '']) && (float)($qt['price']['net'] ?? 0) > $baseByRate[$qt['roomRateUuid']]) ? round(((float)$qt['price']['net'] - $baseByRate[$qt['roomRateUuid']]) / max(1, $nights), 2) : 0,
       'extraChildFee' => 40000, 'extraAdultFee' => 80000, // tarifa parametrizada en SiteMinder, por noche
       'depositType' => $qt['depositType'] ?? null,     // null = sin depósito (paga en el hotel)
       'depositAmount' => $qt['depositAmount'] ?? null,
