@@ -195,14 +195,13 @@ async function priceCards(chosen: Stay | null) {
       const g = stay.ad + stay.ch;
       label.textContent = implicit ? L(`Desde · precio para el ${fmtDay(stay.in)}`, `From · rate for ${fmtDay(stay.in)}`) : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${g} ${EN ? (g === 1 ? 'guest' : 'guests') : (g === 1 ? 'huésped' : 'huéspedes')} · ${L('por noche', 'per night')}`;
       const ex = c.querySelector<HTMLElement>('.rc-extra, .rm-extra');
-      // Huésped adicional según SiteMinder (huéspedes incluidos: 2 · niño adicional $40.000 · adulto adicional $80.000 por noche).
-      // Con 3 huéspedes se muestra el valor real que suma el motor (con el descuento de la tarifa si aplica).
+      // Huésped adicional: valores en vivo de SiteMinder (nada fijo en el sitio)
       const xg = live.extraGuest || 0;
       const who = stay.ch > 0 ? L('niño adicional', 'additional child') : L('adulto adicional', 'additional adult');
-      const childFee = (live as LiveRoom & { extraChildFee?: number }).extraChildFee || 40000;
+      const kid = (live as LiveRoom & { withChild?: number | null }).withChild;
       if (ex) ex.textContent = !implicit && g > 2
         ? (xg ? L(`Precio para 3 huéspedes · incluye ${who}: +${COP(xg)} por noche${live.pct ? ` (con ${live.pct} % de descuento)` : ''}`, `Rate for 3 guests · includes ${who}: +${COP(xg)} per night${live.pct ? ` (with ${live.pct}% off)` : ''}`) : L('Precio para 3 huéspedes', 'Rate for 3 guests'))
-        : L(`Precio para 2 huéspedes · niño adicional +${COP(childFee)} por noche`, `Rate for 2 guests · additional child +${COP(childFee)} per night`);
+        : (kid ? L(`Precio para 2 huéspedes · con 1 niño: ${COP(kid)} por noche`, `Rate for 2 guests · with 1 child: ${COP(kid)} per night`) : L('Precio para 2 huéspedes · admite máximo 2 huéspedes', 'Rate for 2 guests · takes up to 2 guests'));
       price.textContent = COP(live.perNight); unit.textContent = L(' / noche', ' / night');
       note.textContent = implicit ? L(`${COP(live.total)} con impuestos · elige tus fechas para ver tu total`, `${COP(live.total)} with taxes · choose your dates to see your total`) : L(`Total ${n} ${n === 1 ? 'noche' : 'noches'} con impuestos: ${COP(live.total)}`, `Total for ${n} ${n === 1 ? 'night' : 'nights'} with taxes: ${COP(live.total)}`);
       // Descuento real del motor (deal del hotel o código promocional): precio normal tachado + % + ahorro

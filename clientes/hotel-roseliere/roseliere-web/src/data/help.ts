@@ -64,7 +64,7 @@ export const HELP: HelpCat[] = [
     seoTitle: 'Habitaciones, camas y ocupación · Centro de ayuda Hotel Roseliere',
     seoDesc: 'Cuántas personas caben por habitación en Hotel Roseliere, tipos y medidas de camas, niños, huésped adicional y dotación de las habitaciones.',
     items: [
-      { q: '¿Cuántas personas caben en una habitación?', a: 'Todas las tarifas incluyen 2 huéspedes. Con 2 adultos y 1 niño el niño adicional suma $40.000 por noche (con el descuento de la tarifa si aplica). La Deluxe admite máximo 2 huéspedes; Twin Doble, Twin Sencilla, Ejecutiva y Suite Presidencial admiten 2 adultos y 1 niño.', link: { text: 'Comparar habitaciones', href: '/habitaciones' } },
+      { q: '¿Cuántas personas caben en una habitación?', a: 'Todas las tarifas incluyen 2 huéspedes. El niño adicional tiene un valor por noche según la tarifa vigente: al elegir tus fechas lo verás sumado en el precio de cada habitación. La Deluxe admite máximo 2 huéspedes; Twin Doble, Twin Sencilla, Ejecutiva y Suite Presidencial admiten 2 adultos y 1 niño.', link: { text: 'Comparar habitaciones', href: '/habitaciones' } },
       { q: '¿Desde qué edad un niño cuenta como adulto?', a: 'Desde los 11 años los niños se consideran adultos para la tarifa y la ocupación. Incluye siempre la edad de los niños al reservar.' },
       { q: '¿Tienen cunas o camas adicionales?', a: 'No. El hotel no ofrece cunas ni camas supletorias, así que te recomendamos elegir la habitación según el número de personas.' },
       { q: '¿Qué tipos de habitación tiene el hotel?', a: 'Cinco: Suite Presidencial (43 m², jacuzzi y zona de estar), Ejecutiva, Deluxe, Twin Doble y Twin Sencilla (26 m²).' },
