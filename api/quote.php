@@ -1,7 +1,7 @@
 <?php
 /**
  * Proxy de cotizaciones: SiteMinder Direct Booking API → JSON limpio para el sitio.
- * La API key NO vive aquí: se lee de /home/u165461641/config/roseliere.php (fuera de la web y del repo).
+ * La API key NO vive aquí: se lee de /home/u165461641/domains/hotelroseliere.com/config/roseliere.php (fuera de la web y del repo).
  * Doc: cerebro/04-siteminder-integracion.md
  */
 declare(strict_types=1);
@@ -11,7 +11,7 @@ header('Cache-Control: no-store');
 
 function out(int $code, array $data): void { http_response_code($code); echo json_encode($data, JSON_UNESCAPED_UNICODE); exit; }
 
-$cfgFile = getenv('ROSELIERE_CONFIG') ?: '/home/u165461641/config/roseliere.php';
+$cfgFile = getenv('ROSELIERE_CONFIG') ?: '/home/u165461641/domains/hotelroseliere.com/config/roseliere.php';
 if (!is_file($cfgFile)) out(503, ['fallback' => true, 'reason' => 'config']);
 $cfg = require $cfgFile;
 $key = $cfg['sm_api_key'] ?? '';

@@ -6,7 +6,7 @@
 declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');
-$cfgFile = getenv('ROSELIERE_CONFIG') ?: '/home/u165461641/config/roseliere.php';
+$cfgFile = getenv('ROSELIERE_CONFIG') ?: '/home/u165461641/domains/hotelroseliere.com/config/roseliere.php';
 if (!is_file($cfgFile)) { http_response_code(503); exit('{"error":"config"}'); }
 $cfg = require $cfgFile;
 $token = (string)($cfg['catalog_token'] ?? '');

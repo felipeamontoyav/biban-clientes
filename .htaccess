@@ -1,17 +1,13 @@
-# Staging nuevo.hotelroseliere.com: noindex + contraseña.
+# Staging nuevo.hotelroseliere.com: no indexar (Google) + sin listado de carpetas.
 # RewriteEngine On anula las reglas de WordPress heredadas de public_html.
+# Contraseña opcional: crear /home/u165461641/domains/hotelroseliere.com/config/.htpasswd-nuevo y descomentar el bloque.
 RewriteEngine On
 Options -Indexes
 Header set X-Robots-Tag "noindex, nofollow"
 
-AuthType Basic
-AuthName "Roseliere staging"
-AuthUserFile /home/u165461641/config/.htpasswd-nuevo
-Require valid-user
-
-# La API responde sin contraseña (no expone datos sensibles)
-<FilesMatch "^(quote|catalogo)\.php$">
-  Require all granted
-</FilesMatch>
+# AuthType Basic
+# AuthName "Roseliere staging"
+# AuthUserFile /home/u165461641/domains/hotelroseliere.com/config/.htpasswd-nuevo
+# Require valid-user
 
 ErrorDocument 404 /404.html
