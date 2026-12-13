@@ -60,7 +60,8 @@ export const ENGINE_RATE: Record<string, { rateId: string; roomType: string }> =
   '34d00676-1f4c-4c72-877d-8135e915df30': { rateId: '883817', roomType: '442993' }, // Twin Sencilla
 };
 export function buildBookingUrl(s: Stay | null, opts: { roomType?: string; ratePlanId?: string; rateUuid?: string } = {}) {
-  const direct = s && opts.rateUuid ? ENGINE_RATE[opts.rateUuid] : undefined;
+  // Con niños el motor no ofrece la tarifa con descuento (solo la estándar), así que ahí se usa la página de selección.
+  const direct = s && s.ch === 0 && opts.rateUuid ? ENGINE_RATE[opts.rateUuid] : undefined;
   const u = new URL(BOOKING_BASE + (direct ? '/book' : ''));
   u.searchParams.set('locale', typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'es');
   if (s) {
