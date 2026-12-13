@@ -7,6 +7,7 @@ import RoomCard from '../../components/RoomCard.astro';
 import Faq from '../../components/Faq.astro';
 import { ROOMS, formatCOP, type Room } from '../../data/rooms';
 import { INCLUDED, waLink } from '../../data/site';
+import { CARDS_DEFAULT, cardTiles } from '../../data/card-icons';
 
 export function getStaticPaths() {
   return ROOMS.map((r) => ({ params: { slug: r.slug }, props: { room: r } }));
@@ -63,7 +64,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
           <li><Icon name="star" size={16} /> Mejor precio garantizado</li>
           <li><Icon name="shield" size={16} /> Pago seguro en el motor oficial</li>
         </ul>
-        <div class="pay-box" data-pay hidden><p data-pay-text></p><ul class="pay-cards" data-pay-cards hidden></ul></div>
+        <div class="pay-box" data-pay hidden><p data-pay-text></p><p class="pay-h">Tarjetas aceptadas para garantizar</p><ul class="card-tiles" data-pay-cards set:html={cardTiles(CARDS_DEFAULT)}></ul></div>
         <a href={waLink(`Hola, me interesa la ${room.name}.`)} target="_blank" rel="noopener" class="rm-wa" data-track={`habitacion-${room.slug}`}><Icon name="whatsapp" size={16} /> Preguntar por WhatsApp</a>
       </aside>
     </div>
@@ -123,7 +124,6 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
   .rm-extra { margin-top: 4px; font-size: 12px; color: rgba(30,21,41,.6); }
   .rc-pay { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--color-azul); }
   .pay-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid #f0e7d6; font-size: 12.5px; line-height: 1.55; color: rgba(30,21,41,.78); }
-  .pay-cards { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .pay-cards :global(li) { border: 1px solid #e3d6bb; padding: 3px 8px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; color: var(--color-tinta); }
+  .pay-h { margin-top: 10px; font-family: var(--font-cta); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-azul); }
   .rc-badge { background: var(--color-amatista); color: #fff; font-family: var(--font-cta); font-size: 11px; font-weight: 600; padding: 6px 10px; }
 </style>

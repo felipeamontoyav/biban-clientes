@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { SITE, waLink } from '../data/site';
 import { SOCIAL_ICONS } from '../data/social-icons';
+import { CARDS_DEFAULT, cardTiles } from '../data/card-icons';
 const REDES = [
   { k: 'instagram', label: 'Instagram', href: SITE.social.instagram },
   { k: 'facebook', label: 'Facebook', href: SITE.social.facebook },
@@ -41,6 +42,11 @@ const year = new Date().getFullYear();
       </div>
     </div>
   </div>
+  <div class="ft-pay">
+    <p class="ft-h">Reserva segura · tarjetas aceptadas</p>
+    <ul class="card-tiles" set:html={cardTiles(CARDS_DEFAULT)}></ul>
+    <p class="ft-pay-note">Tu tarjeta solo garantiza la reserva: pagas en el hotel.</p>
+  </div>
   <div class="ft-legal">
     <p>© {year} Hotel Roseliere · {SITE.legalName} · NIT {SITE.nit} · RNT {SITE.rnt}</p>
     <nav aria-label="Legal">
@@ -70,6 +76,9 @@ const year = new Date().getFullYear();
   .ft-social a:hover { background: var(--color-crema); color: var(--color-tinta); border-color: var(--color-crema); }
   .ft-col b { color: #fff; font-weight: 500; }
   .ft-h { font-family: var(--font-cta); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--color-crema); margin-bottom: 4px; }
+  .ft-pay { max-width: var(--maxw); margin: 48px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .ft-pay .ft-h { margin: 0; }
+  .ft-pay-note { font-size: 12px; color: rgba(255,255,255,.6); }
   .ft-legal { max-width: var(--maxw); margin: 56px auto 0; padding-top: 22px; border-top: 1px solid rgba(239,225,195,.18); display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,.6); }
   .ft-legal nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .ft-legal a:hover { color: #fff; }

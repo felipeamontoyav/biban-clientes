@@ -1,4 +1,5 @@
 // Lógica de interfaz compartida: header, menú móvil, buscadores, hoja de búsqueda, precios en vivo y botón Reservar.
+import { CARD_ALIAS, CARD_NAMES, cardTiles } from '../data/card-icons';
 // Flujo de reserva: el huésped elige fechas y habitación UNA vez; el motor abre con room_type + ratePlanId.
 import {
   captureAttribution, defaultStay, getStay, saveStay, track, stayPayload, buildBookingUrl, iso,
@@ -228,7 +229,6 @@ function bedsEs(txt: string) {
 }
 
 /* ---------- Condiciones de pago y tarjetas (datos del motor) ---------- */
-const CARD_NAMES: Record<string, string> = { visa: 'Visa', mastercard: 'Mastercard', 'master-card': 'Mastercard', amex: 'American Express', 'american-express': 'American Express', diners: 'Diners Club', 'diners-club': 'Diners Club', discover: 'Discover', jcb: 'JCB', unionpay: 'UnionPay' };
 function renderPayment(live: LiveRoom[] | null) {
   const boxes = document.querySelectorAll<HTMLElement>('[data-pay]');
   if (!boxes.length || !live || !live.length) return;
@@ -240,7 +240,10 @@ function renderPayment(live: LiveRoom[] | null) {
       ? 'Pagas en el hotel. Te pedimos una tarjeta de crédito solo para garantizar la reserva: no hacemos ningún cargo al reservar.'
       : 'Esta tarifa pide un depósito al reservar; el motor te muestra el monto antes de confirmar.';
     if (list && cards.length) {
-      list.innerHTML = cards.map((c) => `<li>${CARD_NAMES[c.type.toLowerCase()] || c.type}${c.surcharge ? ` <small>(+${c.surcharge} %)</small>` : ''}</li>`).join('');
+      const keys = cards.map((c) => CARD_ALIAS[c.type.toLowerCase().replace(/[\s_]/g, '-')] || '').filter((k, i, a) => k && a.indexOf(k) === i);
+      if (keys.length) list.innerHTML = cardTiles(keys);
+      const sur = cards.filter((c) => c.surcharge);
+      if (sur.length) list.insertAdjacentHTML('afterend', `<p class="card-sur">Recargo: ${sur.map((c) => `${CARD_NAMES[CARD_ALIAS[c.type.toLowerCase()] || ''] || c.type} +${c.surcharge} %`).join(' · ')}</p>`);
       list.hidden = false;
     }
     b.hidden = false;

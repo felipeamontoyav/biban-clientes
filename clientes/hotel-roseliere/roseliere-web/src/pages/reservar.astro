@@ -7,6 +7,7 @@ import RoomCard from '../components/RoomCard.astro';
 import Icon from '../components/Icon.astro';
 import { ROOMS } from '../data/rooms';
 import { SITE, waLink } from '../data/site';
+import { CARDS_DEFAULT, cardTiles } from '../data/card-icons';
 ---
 <Base title="Reservar · Hotel Roseliere" description="Compara las habitaciones de Hotel Roseliere con precio real para tus fechas y reserva directo con el mejor precio garantizado." pageType="results" stickySearch={false}>
   <section class="rs-top">
@@ -38,7 +39,7 @@ import { SITE, waLink } from '../data/site';
             <p class="rs-box-h2">Pago y garantía</p>
             <p data-pay-text></p>
             <p class="rs-box-h3">Tarjetas aceptadas para garantizar</p>
-            <ul class="rs-cards" data-pay-cards hidden></ul>
+            <ul class="card-tiles" data-pay-cards set:html={cardTiles(CARDS_DEFAULT)}></ul>
           </div>
         </div>
         <div class="rs-box rs-help">
@@ -87,7 +88,5 @@ import { SITE, waLink } from '../data/site';
   .rs-pay { margin-top: 18px; padding-top: 16px; border-top: 1px solid #d8c6a0; font-size: 13px; line-height: 1.55; }
   .rs-box-h2 { font-family: var(--font-display); font-size: 18px; color: var(--color-amatista); margin-bottom: 6px; }
   .rs-box-h3 { margin-top: 12px; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-azul); }
-  .rs-cards { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .rs-cards :global(li) { background: #fff; border: 1px solid #e3d6bb; padding: 4px 9px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; }
   .rs-help { background: #fff; border: 1px solid #ece1cb; font-size: 14px; }
 </style>
