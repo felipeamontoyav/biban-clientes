@@ -102,6 +102,6 @@
 - Cancelación: la tarifa con 12 % se cancela sin costo hasta 72 h antes. Se muestra junto a cada botón de reserva y está en el centro de ayuda.
 - Oferta: no tiene fecha de cierre; el hotel la ajusta según ocupación. Se quitó «oferta por tiempo limitado». El ahorro se presenta «frente a la tarifa estándar», con la aclaración de que el descuento puede cambiar y que el precio confirmado se respeta.
 - «Mejor precio garantizado» se cambió por «El mejor precio que ofrece el hotel» en todo el sitio, a pedido de Felipe.
-- Precio principal con impuestos (Ley 1480, art. 26). La proporción impuestos/neto sale de la API para cada habitación. Extranjeros no residentes: el IVA se descuenta en el hotel tras validar el documento.
+- Precio: Felipe decidió (13 dic) mostrar en grande la tarifa sin impuestos y debajo el valor con impuestos y el total. Se le advirtió del riesgo frente a la Ley 1480, art. 26. La proporción impuestos/neto sale de la API para cada habitación. Extranjeros no residentes: el IVA se descuenta en el hotel tras validar el documento.
 - En móvil, en /reservar, el buscador se pliega cuando ya hay fechas. Las tarjetas son más cortas (sin la lista de dotación; enlace «Ver fotos y detalles»). La barra fija dice «Cambiar». El aviso de cookies es más compacto. Se quitó el párrafo de ocupación del buscador; esa información está en el selector.
 - /reservar muestra la calificación real de Google (4,6 · 574 reseñas) y el resumen «N habitaciones desde $X por noche, impuestos incluidos».

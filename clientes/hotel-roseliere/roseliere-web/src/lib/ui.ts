@@ -207,17 +207,18 @@ async function priceCards(chosen: Stay | null) {
     const bedsEl = c.querySelector<HTMLElement>('[data-rc-beds]');
     if (bedsEl && (d.beds || live?.beds)) { bedsEl.textContent = d.beds ? (EN ? (d.bedsEn || d.beds) : d.beds.charAt(0).toUpperCase() + d.beds.slice(1)) : (EN ? bedsEn(live!.beds!) : bedsEs(live!.beds!)); bedsEl.hidden = false; }
     if (live && live.available > 0) {
-      // Precio principal CON impuestos (Ley 1480, art. 26). La proporción impuestos/neto sale de la API para cada habitación.
+      // Decisión de Felipe (13 dic 2026): tarifa SIN impuestos en grande y, justo debajo, el valor con impuestos y el total.
+      // La proporción impuestos/neto sale de la API para cada habitación.
       const g = stay.ad + stay.ch; // primera habitación (sin varias habitaciones, la única)
       const gAll = T.ad + T.ch + T.inf;
       const tax = live.net && live.net > 0 ? live.total / live.net : 1;
       const withKids = T.ch > 0 || g > 2;
       label.textContent = implicit
-        ? L(`Desde · precio para el ${fmtDay(stay.in)} · impuestos incluidos`, `From · rate for ${fmtDay(stay.in)} · taxes included`)
-        : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${multi ? occTxt + ' · ' : ''}${gAll} ${guestsWord(gAll)} · ${L('por noche, impuestos incluidos', 'per night, taxes included')}`;
+        ? L(`Desde · precio para el ${fmtDay(stay.in)}`, `From · rate for ${fmtDay(stay.in)}`)
+        : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${multi ? occTxt + ' · ' : ''}${gAll} ${guestsWord(gAll)} · ${L('por noche', 'per night')}`;
       const ex = c.querySelector<HTMLElement>('.rc-extra, .rm-extra');
       // Huésped adicional: valores en vivo de SiteMinder (nada fijo en el sitio); solo se muestra cuando aplica
-      const xg = (live.extraGuest || 0) * tax;
+      const xg = live.extraGuest || 0; // sin impuestos, como el precio grande
       const babies = T.inf ? L(` · ${T.inf === 1 ? 'bebé' : 'bebés'} sin costo`, ` · ${T.inf === 1 ? 'infant' : 'infants'} free of charge`) : '';
       if (ex) {
         let t = '';
@@ -227,12 +228,15 @@ async function priceCards(chosen: Stay | null) {
         else if (!implicit && T.inf) t = babies.replace(/^ · /, '').replace(/^./, (m) => m.toUpperCase());
         ex.textContent = t; ex.hidden = !t;
       }
-      price.textContent = COP(live.total / n); unit.textContent = L(' / noche', ' / night');
-      note.textContent = implicit ? L('Elige tus fechas para ver tu total', 'Choose your dates to see your total') : L(`Total ${n} ${n === 1 ? 'noche' : 'noches'}: ${COP(live.total)}`, `Total for ${n} ${n === 1 ? 'night' : 'nights'}: ${COP(live.total)}`);
+      const netAll = live.net && live.net > 0 ? live.net : live.total / tax;
+      price.textContent = COP(netAll / n); unit.textContent = L(' / noche + impuestos', ' / night + taxes');
+      note.textContent = implicit
+        ? L(`Con impuestos: ${COP(live.total)} por noche · elige tus fechas para ver tu total`, `With taxes: ${COP(live.total)} per night · choose your dates to see your total`)
+        : L(`Con impuestos: ${COP(live.total / n)} por noche · Total ${n} ${n === 1 ? 'noche' : 'noches'}: ${COP(live.total)}`, `With taxes: ${COP(live.total / n)} per night · Total for ${n} ${n === 1 ? 'night' : 'nights'}: ${COP(live.total)}`);
       // Descuento real del motor frente a la tarifa estándar (o código promocional): precio normal tachado + % + ahorro
-      const saved = ((live.discount || 0) + (live.promoDiscount || 0)) * tax;
+      const saved = (live.discount || 0) + (live.promoDiscount || 0);
       if (saved > 0 && live.netBefore && live.pct) {
-        if (was) { was.textContent = COP((live.netBefore * tax) / n); was.hidden = false; }
+        if (was) { was.textContent = COP(live.netBefore / n); was.hidden = false; }
         if (off) { off.textContent = `-${live.pct} %`; off.hidden = false; }
         if (save) {
           const why = live.promoDiscount && live.promoCode ? L(`con el código ${live.promoCode}`, `with code ${live.promoCode}`) : L('frente a la tarifa estándar', 'vs. the standard rate');
@@ -245,7 +249,7 @@ async function priceCards(chosen: Stay | null) {
       }
       if (!implicit && live.available <= Math.max(3, T.rooms)) { badge.textContent = L(`Quedan ${live.available} para tus fechas`, `Only ${live.available} left for your dates`); badge.hidden = false; }
       btn.textContent = multi ? L(`Reservar ${T.rooms} habitaciones`, `Book ${T.rooms} rooms`) : L('Reservar esta habitación', 'Book this room');
-      if (!implicit) fromMin = Math.min(fromMin, live.total / n);
+      if (!implicit) fromMin = Math.min(fromMin, netAll / n);
       shown.push({ item_id: d.slug, item_name: d.name, price: live.total, index: i });
     } else if (LIVE && !live && !implicit && (multi || stay.ad + stay.ch > 2)) {
       // El motor no acepta esta ocupación en esta habitación (según la configuración de SiteMinder) o no hay cupo para todas
@@ -278,7 +282,7 @@ async function priceCards(chosen: Stay | null) {
   if (fromEl) {
     const ok = cards.filter((c) => !c.hidden && !c.classList.contains('is-soldout') && !c.classList.contains('is-occ')).length;
     fromEl.textContent = !implicit && Number.isFinite(fromMin) && ok
-      ? L(`${ok} ${ok === 1 ? 'habitación disponible' : 'habitaciones disponibles'} desde ${COP(fromMin)} por noche, impuestos incluidos`, `${ok} ${ok === 1 ? 'room' : 'rooms'} available from ${COP(fromMin)} per night, taxes included`)
+      ? L(`${ok} ${ok === 1 ? 'habitación disponible' : 'habitaciones disponibles'} desde ${COP(fromMin)} por noche + impuestos`, `${ok} ${ok === 1 ? 'room' : 'rooms'} available from ${COP(fromMin)} per night + taxes`)
       : '';
     fromEl.hidden = !fromEl.textContent;
   }
