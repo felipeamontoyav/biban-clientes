@@ -61,7 +61,9 @@ function goToEngine(stay: Stay, card?: HTMLElement | null, live?: LiveRoom) {
   const item = { item_id: d.slug || 'motor', item_name: d.name || 'Motor de reservas', price: value, quantity: 1 };
   if (card) track('select_item', { ecommerce: { items: [item] } });
   track('begin_checkout', { stay: stayPayload(stay), ecommerce: { currency: 'COP', value, items: [item] } });
-  location.href = buildBookingUrl(stay, { roomType, ratePlanId });
+  // Con la tarifa en vivo de esta habitación el huésped llega directo a «Sus datos» en el motor
+  const rateUuid = live?.roomRateUuid || d.rateuuid || '';
+  location.href = buildBookingUrl(stay, { roomType, ratePlanId, rateUuid });
 }
 
 function fillForm(form: HTMLFormElement, s: Stay) {
@@ -100,7 +102,12 @@ function initSearch() {
       if (room) {
         const card = document.querySelector<HTMLElement>(`[data-room-card][data-slug="${room}"]`);
         if (msg) msg.textContent = L('Te llevamos al pago seguro con tu habitación elegida…', 'Taking you to secure checkout with your selected room…');
-        goToEngine(stay, card);
+        // Consulta la tarifa en vivo para abrir el motor directo en «Sus datos»; si tarda o falla, va a la selección
+        const timeout = new Promise<null>((r) => setTimeout(() => r(null), 3500));
+        Promise.race([fetchQuotes(stay), timeout]).catch(() => null).then((live) => {
+          const lr = live && card ? matchLive(live, card.dataset.uuid || '', card.dataset.smname || '') : undefined;
+          goToEngine(stay, card, lr);
+        });
         return;
       }
       if (document.body.dataset.pageType === 'room') {
