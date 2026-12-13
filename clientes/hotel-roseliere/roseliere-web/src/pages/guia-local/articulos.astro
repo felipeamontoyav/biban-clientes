@@ -6,19 +6,19 @@ import CtaBand from '../../components/CtaBand.astro';
 import GuideHero from '../../components/guide/GuideHero.astro';
 import GuideNav from '../../components/guide/GuideNav.astro';
 import PostCard from '../../components/guide/PostCard.astro';
+import { GUIDE_IMG } from '../../data/guide';
 import { publishedPosts, topicsWithPosts, nArticulos, postHref } from '../../lib/guide';
 
 const posts = await publishedPosts();
 const topics = topicsWithPosts(posts);
-const hero = posts[0];
 const schema = [{
   '@context': 'https://schema.org', '@type': 'Blog', name: 'Roseliere Recomienda · Guía local de Bucaramanga y Floridablanca',
-  url: new URL('/blog', Astro.site).toString(), inLanguage: 'es-CO',
-  blogPost: posts.slice(0, 20).map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: new URL(postHref(p), Astro.site).toString(), datePublished: p.data.publicado.toISOString() })),
+  url: new URL('/guia-local/articulos', Astro.site).toString(), inLanguage: 'es-CO',
+  blogPost: posts.slice(0, 20).map((p) => ({ '@type': 'BlogPosting', url: new URL(postHref(p), Astro.site).toString(), datePublished: p.data.publicado.toISOString() })),
 }];
 ---
-<Base title="Roseliere Recomienda: todos los artículos de la Guía local" description="Todos los artículos de Roseliere Recomienda: qué hacer, escapadas, gastronomía, negocios, salud y planes en pareja o en familia en Bucaramanga y Floridablanca." pageType="blog_index" schema={schema}>
-  <GuideHero title="Todos los artículos" lead="Planes, rutas y datos prácticos del área metropolitana de Bucaramanga, del más reciente al más antiguo." img={hero?.data.imagen || '/assets/blog/tema-guia.webp'} imgAlt={hero?.data.imagenAlt || ''} crumbs={[{ label: 'Guía local', href: '/guia-local' }, { label: 'Todos los artículos' }]} meta={`${nArticulos(posts.length)} · ${topics.length} temas`} />
+<Base title="Todos los artículos · Roseliere Recomienda, guía local de Bucaramanga" description="Todos los artículos de Roseliere Recomienda: qué hacer, escapadas, gastronomía, negocios, salud y planes en pareja o en familia en Bucaramanga y Floridablanca." pageType="blog_index" schema={schema}>
+  <GuideHero title="Todos los artículos" lead="Planes, rutas y datos prácticos del área metropolitana de Bucaramanga, del más reciente al más antiguo." img={GUIDE_IMG} imgAlt="Ilustración de un mapa de la ciudad con teleférico, brújula, café y una amatista" crumbs={[{ label: 'Roseliere Recomienda', href: '/guia-local' }, { label: 'Todos los artículos' }]} meta={`${nArticulos(posts.length)} · ${topics.length} temas`} />
   <GuideNav topics={topics} current="todos" total={posts.length} />
   <section class="sec">
     <div class="wrap bl-grid">

@@ -1,8 +1,8 @@
 ---
 // Encabezado común de Roseliere Recomienda · Guía local (portada, temas y listado). Mismo lenguaje que el de cada artículo:
 // fondo papel, título amatista y la ilustración de la marca a la derecha.
-interface Props { title: string; lead: string; img: string; imgAlt: string; crumbs?: { label: string; href?: string }[]; meta?: string }
-const { title, lead, img, imgAlt, crumbs = [], meta } = Astro.props;
+interface Props { title: string; lead: string; img: string; imgAlt: string; crumbs?: { label: string; href?: string }[]; meta?: string; brand?: string }
+const { title, lead, img, imgAlt, crumbs = [], meta, brand = 'Roseliere Recomienda · Guía local' } = Astro.props;
 ---
 <header class="gh">
   <div class="wrap gh-in">
@@ -10,7 +10,7 @@ const { title, lead, img, imgAlt, crumbs = [], meta } = Astro.props;
       {crumbs.length > 0 && (
         <nav class="gh-crumbs" aria-label="Ruta">{crumbs.map((c, i) => <>{i > 0 && ' / '}{c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</>)}</nav>
       )}
-      <p class="gh-brand"><span class="gh-b1">Roseliere Recomienda</span> · <span>Guía local</span></p>
+      <p class="gh-brand"><span class="gh-b1">{brand}</span></p>
       <h1 class="gh-title">{title}</h1>
       <p class="gh-lead">{lead}</p>
       {meta && <p class="gh-meta" data-noi18n>{meta}</p>}

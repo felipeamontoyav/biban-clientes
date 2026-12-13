@@ -1,5 +1,9 @@
 # Producción hotelroseliere.com (en staging se reemplaza por deploy/staging.htaccess)
 RewriteEngine On
+
+# Roseliere Recomienda: el listado de artículos vive en /guia-local/articulos (antes /blog)
+RewriteRule ^blog/?$ /guia-local/articulos/ [L,R=301]
+RewriteRule ^en/blog/?$ /en/guia-local/articulos/ [L,R=301]
 Options -Indexes
 
 # HTTPS y dominio sin www

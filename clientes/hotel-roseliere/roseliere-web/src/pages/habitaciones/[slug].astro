@@ -16,8 +16,8 @@ const { room } = Astro.props as { room: Room };
 const others = ROOMS.filter((r) => r.slug !== room.slug);
 const faqs = [
   { q: `¿Cuántas personas caben en la ${room.name}?`, a: 'La tarifa incluye 2 huéspedes. Admite hasta 3: 2 adultos y 1 niño, o 1 adulto y 2 niños. El niño adicional tiene un valor por noche que verás sumado al elegir tus fechas. Además admite hasta 2 bebés menores de 2 años sin costo.' },
-  { q: '¿Qué incluye la tarifa?', a: 'Desayuno, 2 horas de coworking, piscina y acceso al Vértigo Sky Bar del piso 21 y al Restaurante Vértigo del piso 22.' },
-  { q: '¿Cuál es la política de cancelación?', a: 'La verás antes de pagar, junto a cada tarifa en la página de reservas. También puedes consultarla en la página de cancelación y reservas.' },
+  { q: '¿Qué incluye la tarifa?', a: 'Desayuno, 2 horas de coworking, piscina, wifi y parqueadero sujeto a disponibilidad. El Vértigo Sky Bar (piso 21) y el Restaurante Vértigo (piso 22) están en el mismo edificio, abiertos al público, con consumo aparte.' },
+  { q: '¿Cuál es la política de cancelación?', a: 'Puedes cancelar gratis hasta 72 horas antes de tu llegada, también con la tarifa con descuento. Pagas en el hotel; la tarjeta solo garantiza la reserva.' },
 ];
 const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: room.name, description: room.lead, floorSize: { '@type': 'QuantitativeValue', value: room.m2, unitCode: 'MTK' }, occupancy: { '@type': 'QuantitativeValue', maxValue: 3 } }];
 ---
@@ -25,10 +25,22 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
   <section class="rm-gal">
     <div class="rm-gal-grid">
       {room.gallery.slice(0, 4).map((g, i) => (
-        <div class:list={['rm-g', i === 0 && 'rm-g0']}><Img name={g} alt={`${room.name} · foto ${i + 1}`} eager={i === 0} sizes={i === 0 ? '(min-width: 900px) 62vw, 100vw' : '(min-width: 900px) 31vw, 50vw'} class="h-full w-full object-cover" /></div>
+        <button type="button" class:list={['rm-g', i === 0 && 'rm-g0']} data-lb-open={i} aria-label={`Ver foto ${i + 1} de ${room.gallery.length} de la ${room.name}`}><Img name={g} alt={`${room.name} · foto ${i + 1}`} eager={i === 0} sizes={i === 0 ? '(min-width: 900px) 62vw, 100vw' : '(min-width: 900px) 31vw, 50vw'} class="h-full w-full object-cover" /></button>
       ))}
     </div>
+    {room.gallery.length > 1 && <button type="button" class="rm-all" data-lb-open="0"><Icon name="view" size={16} /> <span>Ver las</span> <span data-noi18n>{room.gallery.length}</span> <span>fotos</span></button>}
   </section>
+
+  <div class="lb" data-lb hidden role="dialog" aria-modal="true" aria-label={`Fotos de la ${room.name}`}>
+    <div class="lb-top"><span class="lb-n" data-lb-n data-noi18n></span><button type="button" class="lb-x" data-lb-close aria-label="Cerrar fotos">✕</button></div>
+    <div class="lb-track" data-lb-track>
+      {room.gallery.map((g, i) => (
+        <figure class="lb-slide"><Img name={g} alt={`${room.name} · foto ${i + 1}`} sizes="100vw" class="lb-img" /></figure>
+      ))}
+    </div>
+    <button type="button" class="lb-nav lb-prev" data-lb-prev aria-label="Foto anterior">‹</button>
+    <button type="button" class="lb-nav lb-next" data-lb-next aria-label="Foto siguiente">›</button>
+  </div>
 
   <section class="rm-main">
     <div class="wrap rm-grid">
@@ -83,7 +95,45 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
   </section>
 </Base>
 
+<script>
+  // Visor de fotos: abre en la foto tocada, flechas, teclado (← → Esc) y deslizamiento nativo en celular (scroll-snap).
+  const lb = document.querySelector<HTMLElement>('[data-lb]');
+  const track = lb?.querySelector<HTMLElement>('[data-lb-track]');
+  const n = lb?.querySelector<HTMLElement>('[data-lb-n]');
+  if (lb && track && n) {
+    const total = track.children.length;
+    const cur = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number, smooth = true) => track.scrollTo({ left: Math.max(0, Math.min(total - 1, i)) * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    const upd = () => { n.textContent = `${cur() + 1} / ${total}`; };
+    let last: HTMLElement | null = null;
+    const open = (i: number) => { last = document.activeElement as HTMLElement; lb.hidden = false; document.documentElement.style.overflow = 'hidden'; go(i, false); upd(); lb.querySelector<HTMLElement>('[data-lb-close]')?.focus(); (window as any).dataLayer?.push({ event: 'room_gallery_open', photo: i + 1 }); };
+    const close = () => { lb.hidden = true; document.documentElement.style.overflow = ''; last?.focus(); };
+    document.querySelectorAll<HTMLElement>('[data-lb-open]').forEach((b) => b.addEventListener('click', () => open(+(b.dataset.lbOpen || 0))));
+    lb.querySelector('[data-lb-close]')?.addEventListener('click', close);
+    lb.querySelector('[data-lb-prev]')?.addEventListener('click', () => go(cur() - 1));
+    lb.querySelector('[data-lb-next]')?.addEventListener('click', () => go(cur() + 1));
+    track.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+    document.addEventListener('keydown', (e) => { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(cur() + 1); if (e.key === 'ArrowLeft') go(cur() - 1); });
+  }
+</script>
+
 <style>
+  .rm-gal { position: relative; }
+  .rm-g { display: block; padding: 0; border: 0; cursor: zoom-in; }
+  .rm-all { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--color-amatista); font-family: var(--font-cta); font-size: 12.5px; font-weight: 600; padding: 10px 14px; border: 1px solid #fff; cursor: pointer; transition: background .2s, color .2s; }
+  .rm-all:hover { background: var(--color-amatista); color: #fff; border-color: var(--color-amatista); }
+  .lb { position: fixed; inset: 0; z-index: 200; background: rgba(20,13,28,.96); display: flex; flex-direction: column; }
+  .lb[hidden] { display: none; }
+  .lb-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; color: #fff; font-family: var(--font-cta); font-size: 13px; }
+  .lb-x { width: 44px; height: 44px; color: #fff; font-size: 20px; background: transparent; border: 1px solid rgba(255,255,255,.3); cursor: pointer; }
+  .lb-track { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .lb-track::-webkit-scrollbar { display: none; }
+  .lb-slide { flex: 0 0 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; padding: 0 0 24px; }
+  .lb-slide :global(.lb-img) { max-width: min(100%, 1400px); max-height: calc(100vh - 110px); width: auto; height: auto; object-fit: contain; }
+  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; background: rgba(255,255,255,.12); color: #fff; font-size: 30px; line-height: 1; border: 0; cursor: pointer; display: none; }
+  @media (min-width: 768px) { .lb-nav { display: block; } }
+  .lb-nav:hover { background: var(--color-amatista); }
+  .lb-prev { left: 16px; } .lb-next { right: 16px; }
   .rm-gal { padding-top: 64px; background: var(--color-tinta); }
   @media (min-width: 1024px) { .rm-gal { padding-top: 80px; } }
   .rm-gal-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 26vw; gap: 4px; }

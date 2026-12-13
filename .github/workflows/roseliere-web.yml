@@ -44,6 +44,10 @@ jobs:
       - name: Ilustraciones del blog
         run: node scripts/blog-images.mjs
 
+      # Fotos adicionales de habitaciones (Drive de Felipe, mejoradas en Higgsfield): src/content/fotos-habitaciones.json
+      - name: Fotos de habitaciones
+        run: node scripts/room-photos.mjs
+
       - run: npm run build
 
       - name: Reglas de staging (noindex + contraseña)

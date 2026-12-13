@@ -21,18 +21,18 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.title, description: t.lead, url: new URL(`/guia-local/${t.slug}`, Astro.site).toString(), inLanguage: 'es-CO',
     mainEntity: { '@type': 'ItemList', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(postHref(p), Astro.site).toString() })) } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Guía local', item: new URL('/guia-local', Astro.site).toString() },
+    { '@type': 'ListItem', position: 1, name: 'Roseliere Recomienda', item: new URL('/guia-local', Astro.site).toString() },
     { '@type': 'ListItem', position: 2, name: t.name, item: new URL(`/guia-local/${t.slug}`, Astro.site).toString() } ] },
 ];
 ---
 <Base title={`${t.title} · Roseliere Recomienda`} description={t.lead} pageType="guide_pillar" image={t.img} schema={schema}>
-  <GuideHero title={t.title} lead={t.lead} img={t.img} imgAlt={t.imgAlt} crumbs={[{ label: 'Guía local', href: '/guia-local' }, { label: t.name }]} meta={nArticulos(t.count)} />
+  <GuideHero title={t.title} lead={t.lead} img={t.img} imgAlt={t.imgAlt} crumbs={[{ label: 'Roseliere Recomienda', href: '/guia-local' }, { label: t.name }]} meta={nArticulos(t.count)} />
   <GuideNav topics={topics} current={t.slug} total={all.length} />
   <section class="sec">
     <div class="wrap grid gap-12 lg:grid-cols-[1fr_320px]">
       <div>
         <p class="text-sm text-tinta/60" data-en-only data-noi18n hidden>Articles are available in Spanish.</p>
-        <div class="tp-grid">{posts.map((p, i) => <PostCard post={p} showTema={false} eager={i < 2} />)}</div>
+        {posts.length === 1 ? <PostCard post={posts[0]} showTema={false} big eager /> : <div class="tp-grid">{posts.map((p, i) => <PostCard post={p} showTema={false} eager={i < 2} />)}</div>}
         {otros.length > 0 && (
           <div class="tp-more">
             <p class="eyebrow text-amatista-2">Sigue explorando</p>

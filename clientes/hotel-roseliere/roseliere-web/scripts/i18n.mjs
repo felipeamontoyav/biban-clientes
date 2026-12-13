@@ -109,7 +109,7 @@ function translatePage(file, rel) {
 }
 
 // El blog y sus artículos se publican solo en español (no se traducen ni se agregan al sitemap en inglés)
-const NO_EN = /^\/(blog|guia-local\/[^/]+\/[^/]+)\//;
+const NO_EN = /^\/(guia-local\/[^/]+\/[^/]+)\//;
 function walkDir(dir, base = '') {
   const out = [];
   for (const f of fs.readdirSync(dir)) {

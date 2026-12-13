@@ -15,7 +15,7 @@ const active = (p: string) => path === p || path.startsWith(p + '/');
 // Selector de idioma: las páginas en inglés se generan en /en (scripts/i18n.mjs), que marca EN como activo.
 const esPath = path.replace(/\/$/, '') || '/';
 // Blog y artículos solo existen en español: el botón EN lleva a la Guía local en inglés
-const noEn = /^\/(blog|guia-local\/[^/]+\/[^/]+)(\/|$)/.test(esPath);
+const noEn = /^\/(guia-local\/[^/]+\/[^/]+)(\/|$)/.test(esPath);
 const enPath = noEn ? '/en/guia-local' : '/en' + (esPath === '/' ? '' : esPath);
 ---
 <header data-header class:list={['hd', overlay ? 'hd-overlay' : 'hd-solid']} data-sticky-search={stickySearch ? '1' : undefined}>

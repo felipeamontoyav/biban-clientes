@@ -2,6 +2,10 @@
 # RewriteEngine On anula las reglas de WordPress heredadas de public_html.
 # Contraseña opcional: crear /home/u165461641/domains/hotelroseliere.com/config/.htpasswd-nuevo y descomentar el bloque.
 RewriteEngine On
+
+# Roseliere Recomienda: el listado de artículos vive en /guia-local/articulos (antes /blog)
+RewriteRule ^blog/?$ /guia-local/articulos/ [L,R=301]
+RewriteRule ^en/blog/?$ /en/guia-local/articulos/ [L,R=301]
 Options -Indexes
 Header set X-Robots-Tag "noindex, nofollow"
 

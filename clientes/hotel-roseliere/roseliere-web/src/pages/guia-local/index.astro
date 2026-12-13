@@ -15,8 +15,8 @@ const topics = topicsWithPosts(posts);
 const [first, ...rest] = posts;
 const recent = rest.slice(0, 3);
 ---
-<Base title="Guía local de Bucaramanga y Floridablanca · Roseliere Recomienda" description="Qué hacer, escapadas, dónde comer, negocios, salud y planes en pareja o en familia en Bucaramanga y Floridablanca, recomendados por Hotel Roseliere." pageType="guide">
-  <GuideHero title="Lo que sabemos de aquí" lead="Bucaramanga y Floridablanca contadas por quienes reciben viajeros todos los días: planes, rutas, tiempos reales y lo que les recomendamos a nuestros huéspedes." img={GUIDE_IMG} imgAlt="Ilustración de un mapa de la ciudad con teleférico, brújula, café y una amatista" meta={`${nArticulos(posts.length)} · ${topics.length} temas`}>
+<Base title="Roseliere Recomienda: guía local de Bucaramanga y Floridablanca" description="Qué hacer, escapadas, dónde comer, negocios, salud y planes en pareja o en familia en Bucaramanga y Floridablanca, recomendados por Hotel Roseliere." pageType="guide">
+  <GuideHero title="Roseliere Recomienda" lead="La guía local de Bucaramanga y Floridablanca, contada por quienes reciben viajeros todos los días: planes, rutas, tiempos reales y lo que les recomendamos a nuestros huéspedes." img={GUIDE_IMG} imgAlt="Ilustración de un mapa de la ciudad con teleférico, brújula, café y una amatista" brand="Guía local · Bucaramanga y Floridablanca" meta={`${nArticulos(posts.length)} · ${topics.length} temas`}>
     <a href="#temas" class="btn btn-primary mt-7">Explorar por tema</a>
   </GuideHero>
   <GuideNav topics={topics} current="inicio" total={posts.length} />
@@ -26,7 +26,7 @@ const recent = rest.slice(0, 3);
       <div class="wrap">
         <div class="gl-head">
           <div><p class="eyebrow text-amatista-2">Lo más reciente</p><h2 class="sec-title">Recién recomendado</h2></div>
-          <a href="/blog" class="link-arrow">Ver todos los artículos <Icon name="arrow" size={16} /></a>
+          <a href="/guia-local/articulos" class="link-arrow">Ver todos los artículos <Icon name="arrow" size={16} /></a>
         </div>
         <p class="mt-2 text-sm text-tinta/60" data-en-only data-noi18n hidden>Articles are available in Spanish.</p>
         <div class="mt-8"><PostCard post={first} big eager /></div>

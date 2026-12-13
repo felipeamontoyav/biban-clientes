@@ -18,7 +18,7 @@ const d = post.data;
 const { Content } = await render(post);
 const topic = TOPICS.find((t) => t.slug === d.tema);
 const temaName = topic?.name || d.tema;
-const temaHref = topic ? `/guia-local/${topic.slug}` : '/blog';
+const temaHref = topic ? `/guia-local/${topic.slug}` : '/guia-local';
 const slug = post.id.split('/').pop();
 const url = new URL(`/guia-local/${d.tema}/${slug}`, Astro.site).toString();
 const fecha = (x: Date) => x.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -37,7 +37,7 @@ const schema = [
   },
   {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Guía local', item: new URL('/guia-local', Astro.site).toString() },
+      { '@type': 'ListItem', position: 1, name: 'Roseliere Recomienda', item: new URL('/guia-local', Astro.site).toString() },
       { '@type': 'ListItem', position: 2, name: temaName, item: new URL(temaHref, Astro.site).toString() },
       { '@type': 'ListItem', position: 3, name: d.title, item: url },
     ],
@@ -50,8 +50,8 @@ const schema = [
     <header class="bp-hero">
       <div class="wrap bp-hero-in">
         <div>
-          <nav class="bp-crumbs" aria-label="Ruta"><a href="/guia-local">Guía local</a> / <a href={temaHref}>{temaName}</a></nav>
-          <p class="bp-brand"><span class="bp-b1">Roseliere Recomienda</span> · <span>{temaName}</span></p>
+          <nav class="bp-crumbs" aria-label="Ruta"><a href="/guia-local">Roseliere Recomienda</a> / <a href={temaHref}>{temaName}</a></nav>
+          <p class="bp-brand"><span class="bp-b1">Roseliere Recomienda</span> · <span>Guía local</span></p>
           <h1 class="bp-title">{d.title}</h1>
           <p class="bp-meta">{d.autor} · {fecha(d.publicado)}{d.actualizado && +d.actualizado !== +d.publicado ? ` · actualizado el ${fecha(d.actualizado)}` : ''} · {minutos} min de lectura</p>
         </div>

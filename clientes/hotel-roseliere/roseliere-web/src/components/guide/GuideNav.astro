@@ -8,7 +8,7 @@ const { topics, current, total } = Astro.props;
 <nav class="gn" aria-label="Temas de la guía">
   <div class="wrap gn-in">
     <a href="/guia-local" class:list={['gn-a', current === 'inicio' && 'is-on']} aria-current={current === 'inicio' ? 'page' : undefined}>Inicio</a>
-    <a href="/blog" class:list={['gn-a', current === 'todos' && 'is-on']} aria-current={current === 'todos' ? 'page' : undefined}><span>Todos</span> <span data-noi18n>{total}</span></a>
+    <a href="/guia-local/articulos" class:list={['gn-a', current === 'todos' && 'is-on']} aria-current={current === 'todos' ? 'page' : undefined}><span>Todos</span> <span data-noi18n>{total}</span></a>
     <span class="gn-sep" aria-hidden="true"></span>
     {topics.map((t) => (
       <a href={`/guia-local/${t.slug}`} class:list={['gn-a', current === t.slug && 'is-on']} aria-current={current === t.slug ? 'page' : undefined}><span class="gn-l">{t.name}</span> <span data-noi18n>{t.count}</span></a>
