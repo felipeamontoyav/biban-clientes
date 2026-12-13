@@ -117,17 +117,18 @@ if ($ad + $ch > 2) {
 }
 
 // ---------- Ocupación que acepta el motor (SiteMinder actualizado el 13 dic 2026 a pedido de Felipe) ----------
-// Tipos de habitación: máx. 2 adultos y 2 niños, ocupación máxima 3 (Deluxe: máx. 2 huéspedes).
-// «Oferta por tiempo limitado» y «Tarifa Estandar»: ocupación máxima 3 (Deluxe 2).
-// En línea: 2 adultos + 1 niño o 1 adulto + 2 niños con ambas tarifas; 4 huéspedes o 3 adultos → WhatsApp.
+// Tipos de habitación (verificado en SiteMinder y en el checkout el 13 dic 2026): las 5, incluida la Deluxe,
+// admiten máx. 2 adultos, 2 niños, 2 bebés y ocupación máxima 3 (los bebés no cuentan).
+// En línea: 2 adultos + 1 niño o 1 adulto + 2 niños; 2 adultos + 2 niños o 3 adultos → WhatsApp.
 // ⚠️ Si el hotel cambia la ocupación de habitaciones o tarifas en SiteMinder, actualizar estas listas.
 $occ = $ad + $ch;
 $RT_DELUXE = '67b950f2-2e46-49b4-8227-914ca9800800';
-$RATE_MAX2 = []; // tarifas que solo admitan 2 huéspedes (hoy ninguna además de la Deluxe, que se excluye por tipo)
+$RATE_MAX2 = []; // tarifas que solo admitan 2 huéspedes (hoy ninguna)
+$RT_MAX2 = [];   // tipos de habitación que solo admitan 2 huéspedes (hoy ninguno; la Deluxe pasó a 3 el 13 dic 2026)
 $occupancyOnline = !($ad > 2 || $ch > 2 || $occ > 3);
-$allowedFor = function (array $qt, int $o) use ($RT_DELUXE, $RATE_MAX2): bool {
+$allowedFor = function (array $qt, int $o) use ($RT_MAX2, $RATE_MAX2): bool {
   if ($o <= 2) return true;
-  if (($qt['roomTypeUuid'] ?? '') === $RT_DELUXE) return false;
+  if (in_array($qt['roomTypeUuid'] ?? '', $RT_MAX2, true)) return false;
   return !in_array($qt['roomRateUuid'] ?? '', $RATE_MAX2, true);
 };
 $allowed = fn(array $qt): bool => $occupancyOnline && $allowedFor($qt, $occ);

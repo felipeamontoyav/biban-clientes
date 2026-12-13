@@ -55,7 +55,7 @@ export const ROOMS: Room[] = [
   {
     slug: 'deluxe', name: 'Habitación Deluxe', smName: 'delux', roomTypeUuid: '', roomType: '442999', ratePlanId: '',
     beds: '1 cama Queen (160 × 190 cm)', bedsEn: '1 Queen bed (160 × 190 cm)',
-    m2: 26, guests: '2 huéspedes incluidos · máx. 2 huéspedes', refPrice: 330000,
+    m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 330000,
     cover: 'hab-01', gallery: ['hab-01', 'hab-04', 'hab-detalle-01'],
     lead: 'Cama amplia, grandes ventanales y la calma de un piso alto. La puerta de entrada a Roseliere.',
     tags: ['26 m²', 'Escritorio', 'Smart TV'],

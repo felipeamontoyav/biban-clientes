@@ -7,14 +7,14 @@ const STAY_KEY = 'rh_stay';
 const ATTR_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
 
 // Ocupación por habitación. Reglas de SiteMinder (13 dic 2026): 1–2 adultos, 0–2 niños, máx. 3 huéspedes
-// (adultos + niños); bebés 0–1 por habitación, no cuentan para el máximo ni tienen cargo. Hasta 4 habitaciones en línea.
+// (adultos + niños); bebés 0–2 por habitación, no cuentan para el máximo ni tienen cargo. Hasta 4 habitaciones en línea.
 export interface RoomOcc { ad: number; ch: number; inf: number }
 export interface Stay { in: string; out: string; ad: number; ch: number; promo?: string; rooms?: RoomOcc[] }
 export const MAX_ROOMS = 4;
 export const clampRoom = (r: Partial<RoomOcc>): RoomOcc => {
   const ad = Math.min(2, Math.max(1, Math.round(Number(r.ad) || 1)));
   const ch = Math.min(3 - ad, 2, Math.max(0, Math.round(Number(r.ch) || 0)));
-  const inf = Math.min(1, Math.max(0, Math.round(Number(r.inf) || 0)));
+  const inf = Math.min(2, Math.max(0, Math.round(Number(r.inf) || 0)));
   return { ad, ch, inf };
 };
 export const roomsOf = (s: Stay): RoomOcc[] => (s.rooms && s.rooms.length ? s.rooms : [{ ad: s.ad, ch: s.ch, inf: 0 }]).map(clampRoom);

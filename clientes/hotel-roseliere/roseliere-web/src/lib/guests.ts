@@ -1,6 +1,6 @@
 // Selector de habitaciones y huéspedes (adultos, niños, bebés por habitación) con la identidad de Roseliere.
 // Escribe en los campos ocultos del formulario: rooms ("2-0-0,1-2-0"), ad y ch (de la primera habitación, por compatibilidad).
-// Reglas de SiteMinder: 1–2 adultos, 0–2 niños, máx. 3 huéspedes por habitación; 0–1 bebé (no cuenta ni tiene cargo).
+// Reglas de SiteMinder: 1–2 adultos, 0–2 niños, máx. 3 huéspedes por habitación; 0–2 bebés (no cuentan ni tienen cargo).
 import { clampRoom, decodeRooms, encodeRooms, MAX_ROOMS, type RoomOcc } from './booking';
 
 const EN = () => document.documentElement.lang === 'en';
@@ -57,7 +57,7 @@ function render() {
         <div class="gp-head"><span>${T('Habitación', 'Room')} ${i + 1}</span>${rs.length > 1 ? `<button type="button" data-gp-del="${i}">${T('Quitar', 'Remove')}</button>` : ''}</div>
         ${stepper(i, 'ad', T('Adultos', 'Adults'), T('13 años o más', 'Age 13+'), r.ad, 1, Math.min(2, 3 - r.ch))}
         ${stepper(i, 'ch', T('Niños', 'Children'), T('Entre 2 y 12 años', 'Ages 2 to 12'), r.ch, 0, Math.min(2, 3 - r.ad))}
-        ${stepper(i, 'inf', T('Bebés', 'Infants'), T('Menos de 2 años · sin costo · tenemos cunas', 'Under 2 · free of charge · cribs available'), r.inf, 0, 1)}
+        ${stepper(i, 'inf', T('Bebés', 'Infants'), T('Menos de 2 años · sin costo · tenemos cunas', 'Under 2 · free of charge · cribs available'), r.inf, 0, 2)}
         ${r.inf ? `<p class="gp-crib">${T('¿Necesitas cuna?', 'Need a crib?')} <a href="${WA + encodeURIComponent(T(`Hola, voy a reservar con un bebé y quisiera pedir una cuna para la habitación ${i + 1}.`, `Hi, I am booking with an infant and would like to request a crib for room ${i + 1}.`))}" target="_blank" rel="noopener" data-track="cuna">${T('Pídela por WhatsApp', 'Request it on WhatsApp')}</a> ${T('o escríbelo en «petición especial» al reservar.', 'or add it under “special request” when booking.')}</p>` : ''}
       </div>`).join('')}
     </div>

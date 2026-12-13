@@ -237,13 +237,13 @@ async function priceCards(chosen: Stay | null) {
       btn.textContent = multi ? L(`Reservar ${T.rooms} habitaciones`, `Book ${T.rooms} rooms`) : L('Reservar esta habitación', 'Book this room');
       shown.push({ item_id: d.slug, item_name: d.name, price: live.total, index: i });
     } else if (LIVE && !live && !implicit && (multi || stay.ad + stay.ch > 2)) {
-      // El motor no acepta esta ocupación en esta habitación (p. ej. Deluxe: máx. 2 huéspedes) o no hay cupo para todas
+      // El motor no acepta esta ocupación en esta habitación (según la configuración de SiteMinder) o no hay cupo para todas
       if (c.matches('.rc')) { c.hidden = true; return; } // en listados solo se muestran las que sí la aceptan
       c.classList.add('is-occ');
       const over2 = roomsOf(stay).some((r) => r.ad + r.ch > 2);
       label.textContent = over2 ? L('No disponible para 3 huéspedes', 'Not available for 3 guests') : L('No disponible para esta búsqueda', 'Not available for this search'); price.textContent = '—'; unit.textContent = '';
       note.textContent = over2
-        ? L('Esta habitación admite máximo 2 huéspedes. Para 3 elige la Twin Doble, Twin Sencilla, Ejecutiva o Suite Presidencial.', 'This room takes up to 2 guests. For 3 choose the Twin Double, Twin Single, Executive or Presidential Suite.')
+        ? L('El motor no acepta esta ocupación en esta habitación para tus fechas. Mira las demás opciones o escríbenos.', 'The booking engine does not accept this occupancy in this room for your dates. See the other options or message us.')
         : L(`No quedan ${T.rooms} habitaciones de este tipo para tus fechas. Mira las demás opciones.`, `There are not ${T.rooms} rooms of this type left for your dates. See the other options.`);
       btn.textContent = over2 ? L('Ver habitaciones para 3', 'See rooms for 3') : L('Ver otras habitaciones', 'See other rooms');
       btn.setAttribute('href', P('/reservar') + '?' + stayQuery(stay)); btn.removeAttribute('data-book');
