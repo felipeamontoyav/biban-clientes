@@ -1,3 +1,5 @@
 {
- "El precio grande de cada habitación es la tarifa por noche antes de impuestos. Justo debajo ves el valor por noche con impuestos y el total de tu estadía, que es el mismo que te muestra el motor oficial antes de confirmar. Si eres extranjero no residente, no pagas IVA: en el hotel validamos tu documento de identidad y demás requisitos para aplicar el beneficio.": "/centro-de-ayuda/"
+ "La más reservada": "/habitaciones/deluxe/",
+ "Recomendada por el hotel": "/habitaciones/deluxe/",
+ "La más amplia del hotel": "/habitaciones/deluxe/"
 }

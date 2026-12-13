@@ -23,6 +23,8 @@ export interface Room {
   // Cama con formato único «N cama(s) tipo (ancho × largo)». Confirmado por el hotel: Ejecutiva 180 × 190 y Twin Doble 120 de ancho.
   // ⚠️ Medidas estándar pendientes de confirmar: Suite, Deluxe, Twin Sencilla y el largo de la Twin Doble.
   beds?: string; // tiene prioridad sobre el dato de SiteMinder
+  // Etiqueta comercial. Debe poder sostenerse con datos (Ley 1480, art. 29): ver cerebro/10-pendientes-y-preguntas.md
+  label?: string;
 }
 
 // Dotación confirmada por Felipe (13 dic 2026) para todas las habitaciones
@@ -33,11 +35,11 @@ export const FEATURE_ICON: Record<string, string> = {
 };
 const BASE_FEATURES = ['Baño privado', 'Escritorio', 'Aire acondicionado', 'Smart TV', 'Wifi', 'Cortinas de piso a techo', 'Clóset', 'Caja de seguridad', 'Acceso con tarjeta inteligente', 'Desayuno incluido'];
 
-export const ROOMS: Room[] = [
+const ROOMS_RAW: Room[] = [
   {
     slug: 'suite-presidencial', name: 'Suite Presidencial', smName: 'presidencial', roomTypeUuid: '', roomType: '442996', ratePlanId: '',
     beds: '1 cama King (200 × 200 cm)', bedsEn: '1 King bed (200 × 200 cm)',
-    m2: 43, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 484000,
+    m2: 43, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 484000, label: 'La más amplia del hotel',
     cover: 'hab-03', gallery: ['hab-03', 'suite-03', 'hab-02', 'suite-02', 'hab-detalle-02'],
     lead: 'La más amplia del hotel: 43 m², jacuzzi, zona de estar y la ciudad entera detrás de los ventanales. Para celebrar sin prisa.',
     tags: ['43 m²', 'Jacuzzi', 'Zona de estar'],
@@ -46,7 +48,7 @@ export const ROOMS: Room[] = [
   {
     slug: 'ejecutiva', name: 'Habitación Ejecutiva', smName: 'ejecutiva', roomTypeUuid: '', roomType: '442995', ratePlanId: '',
     beds: '1 cama doble (180 × 190 cm)', bedsEn: '1 double bed (180 × 190 cm)',
-    m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 347600,
+    m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 347600, label: 'Recomendada por el hotel',
     cover: 'suite-01', gallery: ['suite-01', 'hab-detalle-03'],
     lead: 'Cabecero capitoné, escritorio y luz cálida. El refugio perfecto después de un día de trabajo, con el Vértigo Sky Bar a unos pisos.',
     tags: ['26 m²', 'Escritorio', 'Smart TV'],
@@ -55,7 +57,7 @@ export const ROOMS: Room[] = [
   {
     slug: 'deluxe', name: 'Habitación Deluxe', smName: 'delux', roomTypeUuid: '', roomType: '442999', ratePlanId: '',
     beds: '1 cama Queen (160 × 190 cm)', bedsEn: '1 Queen bed (160 × 190 cm)',
-    m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 330000,
+    m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 330000, label: 'La más reservada',
     cover: 'hab-01', gallery: ['hab-01', 'hab-04', 'hab-detalle-01'],
     lead: 'Cama amplia, grandes ventanales y la calma de un piso alto. La puerta de entrada a Roseliere.',
     tags: ['26 m²', 'Escritorio', 'Smart TV'],
@@ -80,6 +82,10 @@ export const ROOMS: Room[] = [
     features: BASE_FEATURES,
   },
 ];
+
+// Orden de menor a mayor precio (decisión de Felipe, 13 dic 2026); en /reservar se reordena con el precio en vivo
+const PRICE_ORDER = ['deluxe', 'twin-sencilla', 'twin-doble', 'ejecutiva', 'suite-presidencial'];
+export const ROOMS: Room[] = [...ROOMS_RAW].sort((a, b) => PRICE_ORDER.indexOf(a.slug) - PRICE_ORDER.indexOf(b.slug));
 
 export const roomBySlug = (s: string) => ROOMS.find((r) => r.slug === s);
 

@@ -17,7 +17,7 @@ const others = ROOMS.filter((r) => r.slug !== room.slug);
 const faqs = [
   { q: `¿Cuántas personas caben en la ${room.name}?`, a: 'La tarifa incluye 2 huéspedes. Admite hasta 3: 2 adultos y 1 niño, o 1 adulto y 2 niños. El niño adicional tiene un valor por noche que verás sumado al elegir tus fechas. Además admite hasta 2 bebés menores de 2 años sin costo.' },
   { q: '¿Qué incluye la tarifa?', a: 'Desayuno, 2 horas de coworking, piscina y acceso al Vértigo Sky Bar del piso 21 y al Restaurante Vértigo del piso 22.' },
-  { q: '¿Cuál es la política de cancelación?', a: 'La verás antes de pagar, junto a cada tarifa en el motor de reservas. También puedes consultarla en la página de cancelación y reservas.' },
+  { q: '¿Cuál es la política de cancelación?', a: 'La verás antes de pagar, junto a cada tarifa en la página de reservas. También puedes consultarla en la página de cancelación y reservas.' },
 ];
 const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: room.name, description: room.lead, floorSize: { '@type': 'QuantitativeValue', value: room.m2, unitCode: 'MTK' }, occupancy: { '@type': 'QuantitativeValue', maxValue: 3 } }];
 ---
@@ -34,6 +34,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
     <div class="wrap rm-grid">
       <div>
         <nav class="rm-crumb" aria-label="Ruta"><a href="/habitaciones">Habitaciones</a> / <span>{room.name}</span></nav>
+        {room.label && <p class="rm-label">{room.label}</p>}
         <h1 class="rm-title">{room.name}</h1>
         <div class="flex flex-wrap gap-2 mt-4">{room.tags.map((t) => <span class="chip">{t}</span>)}</div>
         <p class="rm-lead">{room.lead}</p>
@@ -62,7 +63,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
         <button type="button" class="btn btn-outline text-amatista w-full mt-2" data-open-search>Cambiar fechas</button>
         <ul class="rm-buy-perks">
           <li><Icon name="star" size={16} /> El mejor precio que ofrece el hotel</li>
-          <li><Icon name="shield" size={16} /> Pago seguro en el motor oficial</li>
+          <li><Icon name="shield" size={16} /> Pago seguro en la página oficial del hotel</li>
         </ul>
         <div class="pay-box" data-pay hidden><p data-pay-text></p><p class="pay-h">Tarjetas aceptadas para garantizar</p><ul class="card-tiles" data-pay-cards set:html={cardTiles(CARDS_DEFAULT)}></ul></div>
         <a href={waLink(`Hola, me interesa la ${room.name}.`)} target="_blank" rel="noopener" class="rm-wa" data-track={`habitacion-${room.slug}`}><Icon name="whatsapp" size={16} /> Preguntar por WhatsApp</a>
@@ -126,4 +127,5 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
   .pay-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid #f0e7d6; font-size: 12.5px; line-height: 1.55; color: rgba(30,21,41,.78); }
   .pay-h { margin-top: 10px; font-family: var(--font-cta); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-azul); }
   .rc-badge { background: var(--color-amatista); color: #fff; font-family: var(--font-cta); font-size: 11px; font-weight: 600; padding: 6px 10px; }
+  .rm-label { display: inline-block; margin-bottom: 10px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--color-amatista-2); padding: 4px 9px; }
 </style>

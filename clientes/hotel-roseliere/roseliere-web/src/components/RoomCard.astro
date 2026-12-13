@@ -26,6 +26,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
   </a>
   <div class="rc-body">
     <div class="rc-main">
+      {room.label && <p class="rc-label">{room.label}</p>}
       <h3 class="rc-name"><a href={`/habitaciones/${room.slug}`}>{room.name}</a></h3>
       <p class="rc-meta">{room.m2} m² · 2 huéspedes incluidos</p>
       <p class="rc-beds" data-rc-beds>{room.beds}</p>
@@ -47,7 +48,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
       <p class="rc-extra" hidden></p>
       <p class="rc-pay" data-pay-short>Cancelación gratis hasta 72 h antes de tu llegada</p>
       <a href="/reservar" class="btn btn-primary rc-btn" data-book>Reservar esta habitación</a>
-      <p class="rc-next">Confirmas tus datos en el motor oficial del hotel</p>
+      <p class="rc-next">En el siguiente paso solo confirmas tus datos</p>
       <a href={`/habitaciones/${room.slug}`} class="rc-more">Ver fotos y detalles</a>
     </div>
   </div>
@@ -62,6 +63,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
   .rc:hover .rc-media :global(.rc-img) { transform: scale(1.04); }
   .rc-badge { position: absolute; left: 12px; top: 12px; background: var(--color-amatista); color: #fff; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .06em; padding: 6px 10px; }
   .rc-body { padding: 20px; display: flex; flex-direction: column; gap: 18px; flex: 1; }
+  .rc-label { display: inline-block; margin-bottom: 8px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--color-amatista-2); padding: 4px 9px; }
   .rc-name { font-size: 24px; line-height: 1.15; color: var(--color-amatista); }
   .rc-meta { margin-top: 4px; font-size: 13px; color: rgba(30,21,41,.65); }
   .rc-beds { margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--color-amatista); }

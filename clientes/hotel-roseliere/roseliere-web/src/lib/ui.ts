@@ -202,7 +202,7 @@ async function priceCards(chosen: Stay | null) {
     const was = c.querySelector<HTMLElement>('[data-rc-was]'), off = c.querySelector<HTMLElement>('[data-rc-off]'), save = c.querySelector<HTMLElement>('[data-rc-save]');
     [was, off, save].forEach((el) => { if (el) el.hidden = true; });
     const btn = c.querySelector<HTMLElement>('[data-book]')!;
-    c.classList.remove('is-soldout', 'is-occ'); badge.hidden = true;
+    c.classList.remove('is-soldout', 'is-occ'); badge.hidden = true; delete c.dataset.sortp;
     if (c.matches('.rc')) c.hidden = false;
     const bedsEl = c.querySelector<HTMLElement>('[data-rc-beds]');
     if (bedsEl && (d.beds || live?.beds)) { bedsEl.textContent = d.beds ? (EN ? (d.bedsEn || d.beds) : d.beds.charAt(0).toUpperCase() + d.beds.slice(1)) : (EN ? bedsEn(live!.beds!) : bedsEs(live!.beds!)); bedsEl.hidden = false; }
@@ -244,21 +244,22 @@ async function priceCards(chosen: Stay | null) {
         }
       }
       if (!implicit && !multi && g > 2 && !(saved > 0) && save) {
-        save.textContent = L('El descuento del motor aplica para 2 huéspedes; con 3 se cobra la tarifa estándar.', 'The engine discount applies to 2 guests; with 3 the standard rate is charged.');
+        save.textContent = L('El descuento aplica para 2 huéspedes; con 3 se cobra la tarifa estándar.', 'The discount applies to 2 guests; with 3 the standard rate is charged.');
         save.hidden = false;
       }
       if (!implicit && live.available <= Math.max(3, T.rooms)) { badge.textContent = L(`Quedan ${live.available} para tus fechas`, `Only ${live.available} left for your dates`); badge.hidden = false; }
       btn.textContent = multi ? L(`Reservar ${T.rooms} habitaciones`, `Book ${T.rooms} rooms`) : L('Reservar esta habitación', 'Book this room');
       if (!implicit) fromMin = Math.min(fromMin, netAll / n);
+      c.dataset.sortp = String(netAll / n);
       shown.push({ item_id: d.slug, item_name: d.name, price: live.total, index: i });
     } else if (LIVE && !live && !implicit && (multi || stay.ad + stay.ch > 2)) {
-      // El motor no acepta esta ocupación en esta habitación (según la configuración de SiteMinder) o no hay cupo para todas
+      // Esta habitación no admite esta ocupación (según la configuración de SiteMinder) o no hay cupo para todas
       if (c.matches('.rc')) { c.hidden = true; return; } // en listados solo se muestran las que sí la aceptan
       c.classList.add('is-occ');
       const over2 = roomsOf(stay).some((r) => r.ad + r.ch > 2);
       label.textContent = over2 ? L('No disponible para 3 huéspedes', 'Not available for 3 guests') : L('No disponible para esta búsqueda', 'Not available for this search'); price.textContent = '—'; unit.textContent = '';
       note.textContent = over2
-        ? L('El motor no acepta esta ocupación en esta habitación para tus fechas. Mira las demás opciones o escríbenos.', 'The booking engine does not accept this occupancy in this room for your dates. See the other options or message us.')
+        ? L('Esta habitación no admite esta ocupación para tus fechas. Mira las demás opciones o escríbenos.', 'This room does not take this occupancy for your dates. See the other options or message us.')
         : L(`No quedan ${T.rooms} habitaciones de este tipo para tus fechas. Mira las demás opciones.`, `There are not ${T.rooms} rooms of this type left for your dates. See the other options.`);
       btn.textContent = over2 ? L('Ver habitaciones para 3', 'See rooms for 3') : L('Ver otras habitaciones', 'See other rooms');
       btn.setAttribute('href', P('/reservar') + '?' + stayQuery(stay)); btn.removeAttribute('data-book');
@@ -276,6 +277,13 @@ async function priceCards(chosen: Stay | null) {
       shown.push({ item_id: d.slug, item_name: d.name, price: ref * n, index: i });
     }
   });
+  // De menor a mayor precio en vivo (las agotadas o no disponibles van al final)
+  const list = document.querySelector<HTMLElement>('[data-rs-list]');
+  if (list) {
+    const rc = Array.from(list.querySelectorAll<HTMLElement>(':scope > .rc[data-room-card]'));
+    const key = (c: HTMLElement) => (c.classList.contains('is-soldout') || c.classList.contains('is-occ') || c.hidden ? Infinity : Number(c.dataset.sortp || c.dataset.ref || 0));
+    rc.sort((a, b) => key(a) - key(b)).forEach((c) => list.appendChild(c));
+  }
   renderPayment(LIVE);
   // Resumen arriba de los resultados: cuántas habitaciones sirven y desde cuánto (con impuestos)
   const fromEl = document.querySelector<HTMLElement>('[data-rs-from]');
@@ -321,7 +329,7 @@ function renderPayment(live: LiveRoom[] | null) {
     const t = b.querySelector<HTMLElement>('[data-pay-text]'), list = b.querySelector<HTMLElement>('[data-pay-cards]');
     if (t) t.textContent = noDeposit
       ? L('Pagas en el hotel. Te pedimos una tarjeta de crédito solo para garantizar la reserva: no hacemos ningún cargo al reservar.', 'You pay at the hotel. We ask for a credit card only to guarantee your booking: we don\'t charge anything when you book.')
-      : L('Esta tarifa pide un depósito al reservar; el motor te muestra el monto antes de confirmar.', 'This rate requires a deposit when booking; the engine shows you the amount before you confirm.');
+      : L('Esta tarifa pide un depósito al reservar; la página de reservas te muestra el monto antes de confirmar.', 'This rate requires a deposit when booking; the booking page shows you the amount before you confirm.');
     if (list && cards.length) {
       const keys = cards.map((c) => CARD_ALIAS[c.type.toLowerCase().replace(/[\s_]/g, '-')] || '').filter((k, i, a) => k && a.indexOf(k) === i);
       void keys; // los logos visibles son los que publica el motor (CARDS_DEFAULT), no la lista técnica de la API

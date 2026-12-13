@@ -105,3 +105,10 @@
 - Precio: Felipe decidió (13 dic) mostrar en grande la tarifa sin impuestos y debajo el valor con impuestos y el total. Se le advirtió del riesgo frente a la Ley 1480, art. 26. La proporción impuestos/neto sale de la API para cada habitación. Extranjeros no residentes: el IVA se descuenta en el hotel tras validar el documento.
 - En móvil, en /reservar, el buscador se pliega cuando ya hay fechas. Las tarjetas son más cortas (sin la lista de dotación; enlace «Ver fotos y detalles»). La barra fija dice «Cambiar». El aviso de cookies es más compacto. Se quitó el párrafo de ocupación del buscador; esa información está en el selector.
 - /reservar muestra la calificación real de Google (4,6 · 574 reseñas) y el resumen «N habitaciones desde $X por noche, impuestos incluidos».
+- Etiquetas comerciales (13 dic). Base: SiteMinder › Insights › Rendimiento de las reservas, reservas creadas entre el 13 dic 2025 y el 13 dic 2026, sin canceladas.
+  - Deluxe 559 de 1.075 reservas (52 %) → «La más reservada».
+  - Suite 112, segunda en reservas. «Preferida por los viajeros» no se sostiene con estos datos, así que se usó «La más amplia del hotel» (43 m²).
+  - Ejecutiva, 93 reservas → «Recomendada por el hotel», que es una opinión atribuida y no una afirmación verificable.
+  - Revisar cada trimestre que la Deluxe siga siendo la más reservada.
+- Orden: de menor a mayor precio (Deluxe, Twin Sencilla, Twin Doble, Ejecutiva, Suite). En /reservar se reordena con el precio en vivo.
+- Lenguaje: en los textos visibles se reemplazó «motor (de reservas)» por «página oficial de reservas», a pedido de Felipe.

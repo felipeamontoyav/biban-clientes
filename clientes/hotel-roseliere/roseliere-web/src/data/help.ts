@@ -17,15 +17,15 @@ export const HELP: HelpCat[] = [
     seoTitle: 'Reservas y pagos · Centro de ayuda Hotel Roseliere',
     seoDesc: 'Cómo reservar en Hotel Roseliere, garantía con tarjeta, pago en el hotel, tarjetas aceptadas y factura electrónica.',
     items: [
-      { q: '¿Cómo reservo en Hotel Roseliere?', a: 'Elige tus fechas y huéspedes en este sitio, compara las habitaciones con su precio real y pulsa «Reservar esta habitación». Pasas al motor de reservas oficial con tu habitación ya elegida y solo confirmas tus datos.', link: { text: 'Ver habitaciones y precios', href: '/reservar' } },
-      { q: '¿Tengo que pagar al reservar?', a: 'No. Al reservar en el motor oficial te pedimos una tarjeta de crédito solo para garantizar la reserva: no hacemos ningún cargo al reservar y pagas en el hotel.' },
+      { q: '¿Cómo reservo en Hotel Roseliere?', a: 'Elige tus fechas y huéspedes en este sitio, compara las habitaciones con su precio real y pulsa «Reservar esta habitación». Pasas a la página oficial de reservas con tu habitación ya elegida y solo confirmas tus datos.', link: { text: 'Ver habitaciones y precios', href: '/reservar' } },
+      { q: '¿Tengo que pagar al reservar?', a: 'No. Al reservar en la página oficial de reservas te pedimos una tarjeta de crédito solo para garantizar la reserva: no hacemos ningún cargo al reservar y pagas en el hotel.' },
       { q: '¿Qué tarjetas aceptan?', a: 'Para garantizar tu reserva aceptamos Visa, Mastercard y American Express. En el hotel también puedes pagar en efectivo.' },
-      { q: '¿Por qué reservar en el sitio oficial y no en una agencia en línea?', a: 'Reservando directo tienes el mejor precio disponible del hotel, los descuentos vigentes del motor oficial y atención personal por WhatsApp antes y durante tu estadía.' },
+      { q: '¿Por qué reservar en el sitio oficial y no en una agencia en línea?', a: 'Reservando directo tienes el mejor precio disponible del hotel, los descuentos vigentes de la página oficial de reservas y atención personal por WhatsApp antes y durante tu estadía.' },
       { q: '¿Cómo sé si una tarifa tiene descuento?', a: 'Cuando el hotel tiene activo el descuento de reserva directa verás la tarifa estándar tachada, el precio final y el porcentaje de ahorro en cada habitación. El descuento depende de la ocupación y el hotel puede ajustarlo en cualquier momento; el precio que confirmes en tu reserva se respeta.' },
-      { q: '¿Los precios incluyen impuestos?', a: 'El precio grande de cada habitación es la tarifa por noche antes de impuestos. Justo debajo ves el valor por noche con impuestos y el total de tu estadía, que es el mismo que te muestra el motor oficial antes de confirmar. Si eres extranjero no residente, no pagas IVA: en el hotel validamos tu documento de identidad y demás requisitos para aplicar el beneficio.' },
+      { q: '¿Los precios incluyen impuestos?', a: 'El precio grande de cada habitación es la tarifa por noche antes de impuestos. Justo debajo ves el valor por noche con impuestos y el total de tu estadía, que es el mismo que te muestra la página oficial de reservas antes de confirmar. Si eres extranjero no residente, no pagas IVA: en el hotel validamos tu documento de identidad y demás requisitos para aplicar el beneficio.' },
       { q: '¿Puedo reservar por WhatsApp?', a: `Sí. Escríbenos al WhatsApp de reservas ${R} y te ayudamos con fechas, habitaciones y planes.` },
       { q: '¿Emiten factura electrónica?', a: 'Sí, emitimos factura electrónica. Si la necesitas a nombre de una empresa o con retenciones, avísanos antes del pago: una vez emitida, la factura no se puede anular ni modificar.' },
-      { q: '¿Puedo reservar varias habitaciones?', a: `Sí. En el motor de reservas puedes agregar más habitaciones a la misma reserva. Para grupos, escríbenos al ${R} y armamos la propuesta.` },
+      { q: '¿Puedo reservar varias habitaciones?', a: `Sí. En la página de reservas puedes agregar más habitaciones a la misma reserva. Para grupos, escríbenos al ${R} y armamos la propuesta.` },
     ],
   },
   {
@@ -35,7 +35,7 @@ export const HELP: HelpCat[] = [
     seoDesc: 'Política de cancelación de Hotel Roseliere: cancela sin costo hasta 72 horas antes, cambios de fecha, no show y saldos a favor.',
     items: [
       { q: '¿Puedo cancelar sin costo?', a: 'Sí, con más de 72 horas de anticipación a tu llegada cancelas sin penalidad. Con menos de 72 horas se cobra la primera noche y si no te presentas se cobra la estadía completa.', link: { text: 'Leer la política completa', href: '/legal/cancelacion-y-reservas' } },
-      { q: '¿La tarifa con descuento se puede cancelar?', a: 'Sí. La tarifa con descuento de reserva directa se cancela sin costo hasta 72 horas antes de tu llegada, igual que la tarifa estándar. Antes de confirmar verás en el motor oficial las condiciones de la tarifa que elegiste.' },
+      { q: '¿La tarifa con descuento se puede cancelar?', a: 'Sí. La tarifa con descuento de reserva directa se cancela sin costo hasta 72 horas antes de tu llegada, igual que la tarifa estándar. Antes de confirmar verás en la página oficial de reservas las condiciones de la tarifa que elegiste.' },
       { q: '¿Puedo cambiar las fechas de mi reserva?', a: `Sí, según disponibilidad y con la tarifa vigente al momento del cambio. Escríbenos al ${R} con tu número de reserva.` },
       { q: '¿Qué pasa si salgo antes de lo previsto?', a: 'Si te vas antes de la fecha reservada, el hotel cobra las noches restantes de la reserva confirmada.' },
       { q: '¿Devuelven el dinero si ya pagué un anticipo?', a: 'Los pagos anticipados no se reembolsan en efectivo: quedan como saldo a favor para una nueva reserva o para consumos en el hotel (excepto el spa), transferible con autorización del titular y vigente por 3 meses.' },
@@ -66,7 +66,7 @@ export const HELP: HelpCat[] = [
     items: [
       { q: '¿Cuántas personas caben en una habitación?', a: 'Todas las tarifas incluyen 2 huéspedes. Todas las habitaciones admiten hasta 3: 2 adultos y 1 niño, o 1 adulto y 2 niños. El tercer huésped, cuando es un niño (por ejemplo 2 adultos y 1 niño, o 1 adulto y 2 niños), tiene un valor por noche según la tarifa vigente y lo verás sumado al elegir tus fechas. Además, cada habitación admite hasta 2 bebés menores de 2 años sin costo.', link: { text: 'Comparar habitaciones', href: '/habitaciones' } },
       { q: '¿Desde qué edad un niño cuenta como adulto?', a: 'Desde los 13 años cuentan como adultos. Niños son los de 2 a 12 años: el niño que va como tercer huésped tiene un valor por noche, que verás sumado al elegir tus fechas. Bebés son los menores de 2 años: no tienen costo, no cuentan para el máximo de huéspedes y podemos dejarles una cuna si la pides. Al reservar, indica cada persona en la categoría que le corresponde.' },
-      { q: '¿Tienen cunas o camas adicionales?', a: 'Sí, tenemos cunas para bebés. Pídela al reservar en el campo «petición especial» del motor o escríbenos por WhatsApp y la dejamos lista en tu habitación. El hotel no ofrece camas supletorias, así que te recomendamos elegir la habitación según el número de personas.' },
+      { q: '¿Tienen cunas o camas adicionales?', a: 'Sí, tenemos cunas para bebés. Pídela al reservar en el campo «petición especial» de la página de reservas o escríbenos por WhatsApp y la dejamos lista en tu habitación. El hotel no ofrece camas supletorias, así que te recomendamos elegir la habitación según el número de personas.' },
       { q: '¿Qué tipos de habitación tiene el hotel?', a: 'Cinco: Suite Presidencial (43 m², jacuzzi y zona de estar), Ejecutiva, Deluxe, Twin Doble y Twin Sencilla (26 m²).' },
       { q: '¿Qué cama tiene cada habitación?', a: 'Suite Presidencial: 1 cama King (200 × 200 cm). Ejecutiva: 1 cama doble (180 × 190 cm). Deluxe: 1 cama Queen (160 × 190 cm). Twin Doble: 2 camas semidobles (120 × 190 cm). Twin Sencilla: 2 camas sencillas (100 × 190 cm).' },
       { q: '¿Qué tienen todas las habitaciones?', a: 'Baño privado, escritorio, aire acondicionado, Smart TV, wifi, cortinas de piso a techo, clóset, caja de seguridad y acceso con tarjeta inteligente. La Suite Presidencial suma jacuzzi y zona de estar.' },
@@ -149,10 +149,10 @@ export const HELP: HelpCat[] = [
     seoTitle: 'Protección contra el fraude · Centro de ayuda Hotel Roseliere',
     seoDesc: 'Canales oficiales de Hotel Roseliere, distribuidores autorizados y cómo confirmar reservas, anticipos o cobros antes de pagar.',
     items: [
-      { q: '¿Cuáles son los canales oficiales del hotel?', a: `El sitio hotelroseliere.com, el motor de reservas oficial, el WhatsApp de reservas ${R}, el de eventos ${E}, el del Express Spa ${S}, el correo ${SITE.dataEmail} y nuestras redes @hotel.roseliere.`, link: { text: 'Protección contra el fraude', href: '/legal/proteccion-contra-el-fraude' } },
+      { q: '¿Cuáles son los canales oficiales del hotel?', a: `El sitio hotelroseliere.com, la página oficial de reservas, el WhatsApp de reservas ${R}, el de eventos ${E}, el del Express Spa ${S}, el correo ${SITE.dataEmail} y nuestras redes @hotel.roseliere.`, link: { text: 'Protección contra el fraude', href: '/legal/proteccion-contra-el-fraude' } },
       { q: '¿Cómo confirmo que una solicitud de pago es del hotel?', a: 'Ante cualquier abuso, duda o solicitud que no haya emitido el hotel —reservas, anticipos, depósitos o cambios de cuenta— escríbenos por una línea oficial y te confirmamos si es legítima.' },
       { q: '¿Trabajan con agencias o distribuidores?', a: 'Sí, el hotel tiene alianzas con distribuidores autorizados. Si te ofrecen una reserva por un tercero y tienes dudas, escríbenos antes de pagar.' },
-      { q: '¿El hotel me pedirá los datos de mi tarjeta por chat?', a: 'No los compartas por chat, llamada o correo. Tu tarjeta se registra solo en el motor de reservas oficial, y al reservar no hacemos cargos: pagas en el hotel.' },
+      { q: '¿El hotel me pedirá los datos de mi tarjeta por chat?', a: 'No los compartas por chat, llamada o correo. Tu tarjeta se registra solo en la página oficial de reservas, y al reservar no hacemos cargos: pagas en el hotel.' },
     ],
   },
 ];

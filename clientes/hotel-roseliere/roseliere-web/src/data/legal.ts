@@ -19,11 +19,11 @@ export const LEGAL: LegalDoc[] = [
 <h2>7. Terminación</h2><p>El contrato termina al vencer el plazo acordado o por incumplimiento del HUÉSPED (por ejemplo, falta de pago). El HOTEL puede darlo por terminado cuando la conducta del HUÉSPED afecte a otros huéspedes o ponga en riesgo la salud o la seguridad. La terminación no extingue las sumas pendientes; en ese caso el HOTEL podrá inventariar y guardar los bienes del huésped y proceder según el artículo 1199 del Código de Comercio.</p>
 <h2>8. Naturaleza del contrato</h2><p>Contrato de hospedaje de carácter comercial y de adhesión (artículo 79 de la Ley 300 de 1996). La Tarjeta de Registro firmada prueba el contrato y la factura presta mérito ejecutivo.</p>
 <h2>9. Prevención de la explotación sexual de menores</h2><p>El HOTEL rechaza la explotación sexual de niños, niñas y adolescentes. Ver <a href="/legal/escnna">Prevención ESCNNA</a>.</p>
-<h2>10. Uso del sitio</h2><p>Los textos, fotografías, videos y la marca Hotel Roseliere son propiedad del HOTEL. Las reservas en línea se completan en el motor de reservas oficial del HOTEL. Este contrato se rige por la ley colombiana.</p>`,
+<h2>10. Uso del sitio</h2><p>Los textos, fotografías, videos y la marca Hotel Roseliere son propiedad del HOTEL. Las reservas en línea se completan en la página oficial de reservas del HOTEL. Este contrato se rige por la ley colombiana.</p>`,
   },
   {
     slug: 'cancelacion-y-reservas', title: 'Reservas, garantía y cancelación', updated: 'Actualizado en diciembre de 2026',
-    html: `<h2>Cómo se garantiza tu reserva</h2><p>Al reservar en el motor oficial te pedimos una tarjeta de crédito solo para garantizar la reserva. <b>No hacemos ningún cargo al reservar: pagas en el hotel.</b> Aceptamos Visa, Mastercard y American Express; en el hotel también puedes pagar en efectivo. Las condiciones de cada tarifa se muestran antes de confirmar.</p>
+    html: `<h2>Cómo se garantiza tu reserva</h2><p>Al reservar en la página oficial de reservas te pedimos una tarjeta de crédito solo para garantizar la reserva. <b>No hacemos ningún cargo al reservar: pagas en el hotel.</b> Aceptamos Visa, Mastercard y American Express; en el hotel también puedes pagar en efectivo. Las condiciones de cada tarifa se muestran antes de confirmar.</p>
 <h2>Cancelaciones y cambios</h2><ul><li><b>Con más de 72 horas</b> de anticipación a la llegada: sin penalidad.</li><li><b>Con menos de 72 horas</b>: se cobra la primera noche completa.</li><li><b>No presentarse (no show)</b>: se cobra el valor de la estadía.</li><li>Las tarifas promocionales o especiales que así lo indiquen no son reembolsables ni modificables.</li><li>Los cambios de fecha están sujetos a disponibilidad y a la tarifa vigente.</li><li>La salida anticipada implica el pago de las noches reservadas.</li></ul>
 <h2>Saldos a favor</h2><p>Cuando haya pagos anticipados (por ejemplo, en planes o eventos), los saldos a favor no se reembolsan en efectivo: quedan como crédito para futuras reservas o servicios del hotel (excepto el spa), transferible con autorización del titular y vigente por 3 meses desde la fecha de la reserva original.</p>
 <h2>Facturación</h2><p>Los cambios en el nombre de la factura deben solicitarse antes del pago. Las facturas emitidas no se pueden anular ni modificar.</p>
@@ -32,7 +32,7 @@ export const LEGAL: LegalDoc[] = [
   },
   {
     slug: 'politica-de-privacidad', title: 'Política de tratamiento de datos personales', updated: 'Vigente desde el 1 de octubre de 2023 · actualizada en diciembre de 2026',
-    html: `<p><b>${EMPRESA}</b>, NIT ${NIT}, con domicilio en ${DIR}, es responsable y encargado del tratamiento de los datos personales que recoge en el hotel, en este sitio, en su motor de reservas y en sus canales de WhatsApp, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013.</p>
+    html: `<p><b>${EMPRESA}</b>, NIT ${NIT}, con domicilio en ${DIR}, es responsable y encargado del tratamiento de los datos personales que recoge en el hotel, en este sitio, en su página de reservas y en sus canales de WhatsApp, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013.</p>
 <h2>Datos que tratamos</h2><p>Nombre, documento de identidad, nacionalidad, fecha de nacimiento, dirección, correo, teléfono, ocupación y preferencias de estadía, entre otros que nos entregues al reservar o registrarte.</p>
 <h2>Finalidades</h2><ul><li>Gestionar reservas, estadías, compras de servicios y eventos.</li><li>Enviar encuestas de satisfacción y evaluar la calidad del servicio.</li><li>Enviar ofertas, promociones e información del hotel, si lo autorizas.</li><li>Realizar estudios internos sobre hábitos de viaje.</li><li>Responder tus solicitudes por los canales de atención.</li><li>Compartir con proveedores turísticos los datos necesarios para tu reserva.</li><li>Usar cookies y datos de navegación para mejorar el sitio y medir campañas (ver <a href="/legal/cookies">Política de cookies</a>).</li></ul>
 <h2>Tus derechos</h2><ul><li>Conocer, actualizar y rectificar tus datos.</li><li>Solicitar prueba de la autorización.</li><li>Ser informado sobre el uso de tus datos.</li><li>Revocar la autorización o pedir la supresión de tus datos.</li><li>Acceder gratis a tus datos al menos una vez al mes.</li><li>Presentar quejas ante la Superintendencia de Industria y Comercio.</li></ul>
@@ -50,7 +50,7 @@ export const LEGAL: LegalDoc[] = [
     slug: 'proteccion-contra-el-fraude', title: 'Protección contra el fraude', updated: 'Actualizado en diciembre de 2026',
     html: `<p>En Hotel Roseliere cuidamos que tu reserva llegue a buen puerto. Existen personas que se hacen pasar por hoteles para cobrar reservas, anticipos o depósitos que nunca llegan al hotel. Esta página te explica cómo reconocer nuestros canales oficiales y cómo confirmar cualquier solicitud antes de pagar.</p>
 <h2>Nuestros canales oficiales</h2><ul>
-<li><b>Sitio web:</b> hotelroseliere.com y nuestro motor de reservas oficial en direct-book.com/properties/hotelroseliere.</li>
+<li><b>Sitio web:</b> hotelroseliere.com y nuestra página oficial de reservas en direct-book.com/properties/hotelroseliere.</li>
 <li><b>WhatsApp Reservas:</b> ${'+57 300 474 7694'}.</li>
 <li><b>WhatsApp Eventos:</b> ${'+57 304 267 1223'}.</li>
 <li><b>WhatsApp Express Spa:</b> ${'+57 320 817 1932'}.</li>
