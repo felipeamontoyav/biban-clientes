@@ -1,0 +1,83 @@
+name: Roseliere · importar medios (fotos 4K y loops de video)
+
+# Descarga las fotos (originales o escaladas a 4K con Higgsfield) y los videos de dron
+# listados en scripts/medios.json, los optimiza para la web y los guarda en el repo.
+# Se ejecuta a mano desde la pestaña Actions o cuando cambia el manifiesto.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop]
+    paths:
+      - clientes/hotel-roseliere/roseliere-web/scripts/medios.json
+
+permissions:
+  contents: write
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: clientes/hotel-roseliere/roseliere-web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+
+      - name: Herramientas
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick webp jq
+
+      - name: Fotos (webp 2560 / 1600 / 960 + jpg de respaldo)
+        run: |
+          set -e
+          mkdir -p public/assets/media/fotos /tmp/src
+          jq -c '.fotos[]' scripts/medios.json | while read -r f; do
+            n=$(echo "$f" | jq -r .nombre); u=$(echo "$f" | jq -r .url)
+            if [ -f "public/assets/media/fotos/$n-1600.webp" ] && [ "${FORZAR:-0}" != "1" ]; then echo "= $n ya existe"; continue; fi
+            echo "↓ $n"
+            curl -sSL --retry 3 -o "/tmp/src/$n" "$u"
+            magick "/tmp/src/$n" -auto-orient -strip -colorspace sRGB "/tmp/src/$n.png"
+            for w in 2560 1600 960; do
+              magick "/tmp/src/$n.png" -resize "${w}x${w}>" -unsharp 0x0.6+0.6+0.02 "/tmp/src/$n-$w.png"
+              cwebp -quiet -q 80 -m 6 "/tmp/src/$n-$w.png" -o "public/assets/media/fotos/$n-$w.webp"
+            done
+            magick "/tmp/src/$n-1600.png" -quality 80 -interlace Plane "public/assets/media/fotos/$n-1600.jpg"
+            rm -f /tmp/src/$n*
+          done
+
+      - name: Videos (loop 1080p sin audio + poster)
+        run: |
+          set -e
+          mkdir -p public/assets/media/video /tmp/vid
+          jq -c '.videos[]' scripts/medios.json | while read -r v; do
+            n=$(echo "$v" | jq -r .nombre); id=$(echo "$v" | jq -r .drive_id)
+            ini=$(echo "$v" | jq -r '.inicio // 2'); dur=$(echo "$v" | jq -r '.duracion // 10')
+            if [ -f "public/assets/media/video/$n-1080.mp4" ] && [ "${FORZAR:-0}" != "1" ]; then echo "= $n ya existe"; continue; fi
+            echo "↓ $n"
+            curl -sSL --retry 3 -o "/tmp/vid/$n.src" "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
+            ffmpeg -loglevel error -y -ss "$ini" -t "$dur" -i "/tmp/vid/$n.src" -an \
+              -vf "scale=1920:-2:flags=lanczos,fps=30,format=yuv420p" \
+              -c:v libx264 -preset slow -crf 24 -movflags +faststart "public/assets/media/video/$n-1080.mp4"
+            ffmpeg -loglevel error -y -ss "$ini" -t "$dur" -i "/tmp/vid/$n.src" -an \
+              -vf "scale=960:-2:flags=lanczos,fps=30,format=yuv420p" \
+              -c:v libx264 -preset slow -crf 26 -movflags +faststart "public/assets/media/video/$n-540.mp4"
+            ffmpeg -loglevel error -y -ss "$ini" -i "/tmp/vid/$n.src" -frames:v 1 -vf "scale=1920:-2" "/tmp/vid/$n.png"
+            cwebp -quiet -q 78 "/tmp/vid/$n.png" -o "public/assets/media/video/$n-poster.webp"
+            rm -f /tmp/vid/$n*
+          done
+
+      - name: Inventario
+        run: |
+          (cd public/assets/media && find . -type f -printf '%P\t%s\n' | sort) > scripts/medios-inventario.tsv
+          du -sh public/assets/media
+
+      - name: Commit
+        working-directory: .
+        run: |
+          git config user.name "biban-bot"
+          git config user.email "bot@biban.co"
+          git add clientes/hotel-roseliere/roseliere-web/public/assets/media clientes/hotel-roseliere/roseliere-web/scripts/medios-inventario.tsv
+          git diff --cached --quiet && echo "Sin cambios" && exit 0
+          git commit -m "roseliere-web: medios optimizados (fotos 4K y loops de video)"
+          git push origin HEAD:develop
