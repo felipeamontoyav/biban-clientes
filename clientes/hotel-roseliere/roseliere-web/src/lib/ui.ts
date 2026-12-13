@@ -152,12 +152,14 @@ function updateMobileBar(s: Stay | null) {
 
 /* ---------- Precios en vivo + botón Reservar ---------- */
 let LIVE: LiveRoom[] | null = null;
-async function priceCards(stay: Stay | null) {
+async function priceCards(chosen: Stay | null) {
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-room-card]'));
   if (!cards.length) return;
-  if (!stay) return;
+  // Sin fechas elegidas: precio real de la próxima noche (con su descuento), marcado como referencia
+  const implicit = !chosen;
+  const stay = chosen || defaultStay();
   const n = nightsOf(stay);
-  cards.forEach((c) => { c.querySelector('[data-rc-note]')!.textContent = 'Buscando la mejor tarifa para ti…'; });
+  if (!implicit) cards.forEach((c) => { c.querySelector('[data-rc-note]')!.textContent = 'Buscando la mejor tarifa para ti…'; });
   LIVE = await fetchQuotes(stay);
   const shown: Record<string, unknown>[] = [];
   cards.forEach((c, i) => {
@@ -171,9 +173,9 @@ async function priceCards(stay: Stay | null) {
     const btn = c.querySelector<HTMLElement>('[data-book]')!;
     c.classList.remove('is-soldout'); badge.hidden = true;
     if (live && live.available > 0) {
-      label.textContent = `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · precio por noche`;
+      label.textContent = implicit ? `Desde · precio para el ${fmtDay(stay.in)}` : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · precio por noche`;
       price.textContent = COP(live.perNight); unit.textContent = ' / noche';
-      note.textContent = `Total ${n} ${n === 1 ? 'noche' : 'noches'} con impuestos: ${COP(live.total)}`;
+      note.textContent = implicit ? `${COP(live.total)} con impuestos · elige tus fechas para ver tu total` : `Total ${n} ${n === 1 ? 'noche' : 'noches'} con impuestos: ${COP(live.total)}`;
       // Descuento real del motor (deal del hotel o código promocional): precio normal tachado + % + ahorro
       const saved = (live.discount || 0) + (live.promoDiscount || 0);
       if (saved > 0 && live.netBefore && live.pct) {
@@ -184,10 +186,10 @@ async function priceCards(stay: Stay | null) {
           save.textContent = `Ahorras ${COP(saved)} ${why}`; save.hidden = false;
         }
       }
-      if (live.available <= 3) { badge.textContent = `Quedan ${live.available} para tus fechas`; badge.hidden = false; }
+      if (!implicit && live.available <= 3) { badge.textContent = `Quedan ${live.available} para tus fechas`; badge.hidden = false; }
       btn.textContent = 'Reservar esta habitación';
       shown.push({ item_id: d.slug, item_name: d.name, price: live.total, index: i });
-    } else if (live && live.available === 0) {
+    } else if (live && live.available === 0 && !implicit) {
       c.classList.add('is-soldout');
       label.textContent = 'Sin disponibilidad'; price.textContent = '—'; unit.textContent = '';
       note.textContent = 'No hay cupo para estas fechas · prueba otras';
@@ -195,13 +197,13 @@ async function priceCards(stay: Stay | null) {
       c.parentElement?.appendChild(c); // agotadas al final
     } else {
       const ref = Number(d.ref || 0);
-      label.textContent = `Desde · ${n} ${n === 1 ? 'noche' : 'noches'}`;
+      label.textContent = implicit ? 'Desde' : `Desde · ${n} ${n === 1 ? 'noche' : 'noches'}`;
       price.textContent = COP(ref); unit.textContent = ' / noche';
-      note.textContent = 'Precio de referencia. Al continuar verás la tarifa exacta.';
+      note.textContent = implicit ? 'Elige fechas para ver el total exacto' : 'Precio de referencia. Al continuar verás la tarifa exacta.';
       shown.push({ item_id: d.slug, item_name: d.name, price: ref * n, index: i });
     }
   });
-  track('view_item_list', { stay: stayPayload(stay), ecommerce: { currency: 'COP', items: shown } });
+  if (!implicit) track('view_item_list', { stay: stayPayload(stay), ecommerce: { currency: 'COP', items: shown } });
   document.dispatchEvent(new CustomEvent('rh:prices', { detail: { live: !!LIVE } }));
 }
 
