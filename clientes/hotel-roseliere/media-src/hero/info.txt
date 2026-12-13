@@ -10,3 +10,5 @@
 489747 public/assets/media/hero/spa6-m.mp4
 1904526 public/assets/media/hero/salones-d.mp4
 846432 public/assets/media/hero/salones-m.mp4
+1147923 public/assets/media/hero/salones-d.mp4
+525895 public/assets/media/hero/salones-m.mp4
