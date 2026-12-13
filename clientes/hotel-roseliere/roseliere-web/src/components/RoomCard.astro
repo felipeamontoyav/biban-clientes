@@ -36,7 +36,9 @@ const { room, layout = 'tile', eager = false } = Astro.props;
     </div>
     <div class="rc-buy">
       <p class="rc-price-label" data-rc-label>Desde</p>
+      <p class="rc-deal"><s class="rc-was" data-rc-was hidden></s><span class="rc-off" data-rc-off hidden></span></p>
       <p class="rc-price"><span data-rc-price>{formatCOP(room.refPrice)}</span><small data-rc-unit> / noche</small></p>
+      <p class="rc-save" data-rc-save hidden></p>
       <p class="rc-note" data-rc-note>Elige fechas para ver el total exacto</p>
       <a href="/reservar" class="btn btn-primary rc-btn" data-book>Reservar esta habitación</a>
     </div>
@@ -61,6 +63,11 @@ const { room, layout = 'tile', eager = false } = Astro.props;
   .rc-price-label { font-family: var(--font-cta); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--color-azul); }
   .rc-price { font-family: var(--font-display); font-size: 28px; color: var(--color-tinta); line-height: 1.1; margin-top: 2px; }
   .rc-price small { font-family: var(--font-sans); font-size: 13px; color: rgba(30,21,41,.6); }
+  .rc-deal { display: flex; align-items: center; gap: 8px; margin-top: 4px; min-height: 0; }
+  .rc-deal:not(:has(:not([hidden]))) { display: none; }
+  .rc-was { font-size: 14px; color: rgba(30,21,41,.55); text-decoration: line-through; }
+  .rc-off { background: var(--color-amatista-2); color: #fff; font-family: var(--font-cta); font-size: 11px; font-weight: 600; padding: 3px 7px; letter-spacing: .04em; }
+  .rc-save { margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--color-amatista-2); }
   .rc-note { font-size: 12px; color: rgba(30,21,41,.6); margin-top: 4px; }
   .rc-btn { margin-top: 14px; width: 100%; }
   @media (min-width: 900px) {

@@ -115,7 +115,9 @@ foreach ($quotes as $qt) {
       'discountType' => $dType,            // package-deal | stay-pay-deal | long-stay-deal
       'promoDiscount' => round($promoDisc),
       'promoCode' => $promo ?: null,
-      'debugBreakdown' => isset($_GET['debug']) ? ($qt['breakdown'] ?? []) : null,
+      // Precio antes del descuento = neto + descuentos (los montos del breakdown vienen sin impuestos)
+      'netBefore' => round(((float)($qt['price']['net'] ?? $gross)) + $disc + $promoDisc),
+      'pct' => ($disc + $promoDisc) > 0 ? (int)round(100 * ($disc + $promoDisc) / (((float)($qt['price']['net'] ?? $gross)) + $disc + $promoDisc)) : 0,
       'currency' => $qt['price']['currency'] ?? 'COP',
     ];
   }

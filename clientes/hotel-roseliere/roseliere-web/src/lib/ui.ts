@@ -166,12 +166,24 @@ async function priceCards(stay: Stay | null) {
     const label = c.querySelector('[data-rc-label]')!, price = c.querySelector('[data-rc-price]')!;
     const unit = c.querySelector('[data-rc-unit]')!, note = c.querySelector('[data-rc-note]')!;
     const badge = c.querySelector<HTMLElement>('[data-rc-badge]')!;
+    const was = c.querySelector<HTMLElement>('[data-rc-was]'), off = c.querySelector<HTMLElement>('[data-rc-off]'), save = c.querySelector<HTMLElement>('[data-rc-save]');
+    [was, off, save].forEach((el) => { if (el) el.hidden = true; });
     const btn = c.querySelector<HTMLElement>('[data-book]')!;
     c.classList.remove('is-soldout'); badge.hidden = true;
     if (live && live.available > 0) {
       label.textContent = `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · precio por noche`;
       price.textContent = COP(live.perNight); unit.textContent = ' / noche';
       note.textContent = `Total ${n} ${n === 1 ? 'noche' : 'noches'} con impuestos: ${COP(live.total)}`;
+      // Descuento real del motor (deal del hotel o código promocional): precio normal tachado + % + ahorro
+      const saved = (live.discount || 0) + (live.promoDiscount || 0);
+      if (saved > 0 && live.netBefore && live.pct) {
+        if (was) { was.textContent = COP(Math.round(live.netBefore / n)); was.hidden = false; }
+        if (off) { off.textContent = `-${live.pct} %`; off.hidden = false; }
+        if (save) {
+          const why = live.promoDiscount && live.promoCode ? `con el código ${live.promoCode}` : 'reservando directo';
+          save.textContent = `Ahorras ${COP(saved)} ${why}`; save.hidden = false;
+        }
+      }
       if (live.available <= 3) { badge.textContent = `Quedan ${live.available} para tus fechas`; badge.hidden = false; }
       btn.textContent = 'Reservar esta habitación';
       shown.push({ item_id: d.slug, item_name: d.name, price: live.total, index: i });

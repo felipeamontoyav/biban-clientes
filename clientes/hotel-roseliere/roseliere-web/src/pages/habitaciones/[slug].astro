@@ -49,7 +49,9 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
       <aside class="rm-buy" data-room-card data-slug={room.slug} data-name={room.name} data-smname={room.smName} data-uuid={room.roomTypeUuid} data-roomtype={room.roomType} data-rateplan={room.ratePlanId} data-ref={room.refPrice}>
         <span class="rc-badge rm-badge" data-rc-badge hidden></span>
         <p class="rm-buy-l" data-rc-label>Desde</p>
+        <p class="rc-deal"><s class="rc-was" data-rc-was hidden></s><span class="rc-off" data-rc-off hidden></span></p>
         <p class="rm-buy-p"><span data-rc-price>{formatCOP(room.refPrice)}</span><small data-rc-unit> / noche</small></p>
+        <p class="rc-save" data-rc-save hidden></p>
         <p class="rm-buy-n" data-rc-note>Elige fechas para ver el total exacto</p>
         <button type="button" class="btn btn-outline text-amatista w-full mt-5" data-open-search>Cambiar fechas</button>
         <a href="/reservar" class="btn btn-primary w-full mt-2" data-book>Reservar esta habitación</a>
@@ -106,5 +108,10 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
   .rm-buy-perks { margin-top: 18px; display: grid; gap: 8px; font-size: 13px; color: var(--color-azul); }
   .rm-buy-perks li { display: flex; gap: 8px; align-items: center; }
   .rm-wa { margin-top: 16px; display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--color-amatista); text-decoration: underline; text-underline-offset: 4px; }
+  .rc-deal { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .rc-deal:not(:has(:not([hidden]))) { display: none; }
+  .rc-was { font-size: 15px; color: rgba(30,21,41,.55); text-decoration: line-through; }
+  .rc-off { background: var(--color-amatista-2); color: #fff; font-family: var(--font-cta); font-size: 11px; font-weight: 600; padding: 3px 7px; }
+  .rc-save { margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--color-amatista-2); }
   .rc-badge { background: var(--color-amatista); color: #fff; font-family: var(--font-cta); font-size: 11px; font-weight: 600; padding: 6px 10px; }
 </style>
