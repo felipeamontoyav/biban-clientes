@@ -39,7 +39,7 @@ const ROOMS_RAW: Room[] = [
   {
     slug: 'suite-presidencial', name: 'Suite Presidencial', smName: 'presidencial', roomTypeUuid: '', roomType: '442996', ratePlanId: '',
     beds: '1 cama King (200 × 200 cm)', bedsEn: '1 King bed (200 × 200 cm)',
-    m2: 43, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 484000, label: 'La más amplia del hotel',
+    m2: 43, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 484000, label: 'La única con jacuzzi',
     cover: 'hab-03', gallery: ['hab-03', 'suite-03', 'hab-02', 'suite-02', 'hab-detalle-02'],
     lead: 'La más amplia del hotel: 43 m², jacuzzi, zona de estar y la ciudad entera detrás de los ventanales. Para celebrar sin prisa.',
     tags: ['43 m²', 'Jacuzzi', 'Zona de estar'],
@@ -48,7 +48,7 @@ const ROOMS_RAW: Room[] = [
   {
     slug: 'ejecutiva', name: 'Habitación Ejecutiva', smName: 'ejecutiva', roomTypeUuid: '', roomType: '442995', ratePlanId: '',
     beds: '1 cama doble (180 × 190 cm)', bedsEn: '1 double bed (180 × 190 cm)',
-    m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 347600, label: 'Recomendada por el hotel',
+    m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 347600, label: 'Ideal para viajes de trabajo',
     cover: 'suite-01', gallery: ['suite-01', 'hab-detalle-03'],
     lead: 'Cabecero capitoné, escritorio y luz cálida. El refugio perfecto después de un día de trabajo, con el Vértigo Sky Bar a unos pisos.',
     tags: ['26 m²', 'Escritorio', 'Smart TV'],

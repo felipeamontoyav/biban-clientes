@@ -112,3 +112,4 @@
   - Revisar cada trimestre que la Deluxe siga siendo la más reservada.
 - Orden: de menor a mayor precio (Deluxe, Twin Sencilla, Twin Doble, Ejecutiva, Suite). En /reservar se reordena con el precio en vivo.
 - Lenguaje: en los textos visibles se reemplazó «motor (de reservas)» por «página oficial de reservas», a pedido de Felipe.
+- Etiquetas definitivas (13 dic, Felipe delegó la decisión): Deluxe «La más reservada» (52 % de las reservas en 12 meses), Suite «La única con jacuzzi» (dotación confirmada) y Ejecutiva «Ideal para viajes de trabajo» (escritorio y cama de 180 cm). Se descartaron «Suite la más reservada» y «Ejecutiva la más vendida» porque contradicen los datos de SiteMinder.
