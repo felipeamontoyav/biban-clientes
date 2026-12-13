@@ -1,0 +1,10 @@
+---
+// Logotipo oficial (manual de marca). Color por currentColor; tamaño por altura.
+import { LOGO_VIEWBOX, LOGO_PATH, SYMBOL_VIEWBOX, SYMBOL_PATH } from '../data/logo';
+interface Props { variant?: 'horizontal' | 'symbol'; class?: string; title?: string }
+const { variant = 'horizontal', class: cls = '', title = 'Hotel Roseliere' } = Astro.props;
+const sym = variant === 'symbol';
+---
+<svg class={cls} viewBox={sym ? SYMBOL_VIEWBOX : LOGO_VIEWBOX} role="img" aria-label={title} xmlns="http://www.w3.org/2000/svg">
+  <path fill="currentColor" fill-rule="evenodd" d={sym ? SYMBOL_PATH : LOGO_PATH} />
+</svg>

@@ -1,12 +1,13 @@
 ---
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import { SITE, waLink } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="ft">
   <div class="ft-in">
     <div class="ft-brand">
-      <a href="/" class="ft-logo"><span>Hotel</span>Roseliere</a>
+      <a href="/" class="ft-logo" aria-label="Hotel Roseliere, inicio"><Logo class="ft-logo-svg" /></a>
       <p class="ft-tag">Eleva tu manera de descansar.</p>
       <address class="ft-addr">{SITE.address.full}</address>
       <a href={SITE.mapsUrl} target="_blank" rel="noopener" class="ft-link-cta"><Icon name="pin" size={16} /> Cómo llegar</a>
@@ -45,8 +46,8 @@ const year = new Date().getFullYear();
   @media (min-width: 900px) { .ft-in { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; } }
   .ft-brand { grid-column: 1 / -1; }
   @media (min-width: 900px) { .ft-brand { grid-column: auto; } }
-  .ft-logo { font-family: var(--font-display); font-size: 34px; color: #fff; display: inline-flex; flex-direction: column; line-height: 1; }
-  .ft-logo span { font-family: var(--font-cta); font-size: 10px; letter-spacing: .5em; text-transform: uppercase; color: var(--color-crema); margin-bottom: 4px; }
+  .ft-logo { display: inline-block; color: #fff; }
+  .ft-logo :global(.ft-logo-svg) { height: 56px; width: auto; display: block; }
   .ft-tag { margin-top: 14px; font-family: var(--font-display); font-style: italic; font-size: 18px; color: var(--color-crema); }
   .ft-addr { margin-top: 16px; font-style: normal; font-size: 14px; line-height: 1.6; max-width: 18rem; }
   .ft-link-cta { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-cta); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-crema); }

@@ -40,6 +40,7 @@ const hotelSchema = {
   url: Astro.site?.toString(),
   image: [new URL(MEDIA.hero, Astro.site).toString(), new URL(MEDIA.piscina, Astro.site).toString(), new URL(MEDIA.vertigo, Astro.site).toString()],
   telephone: '+' + SITE.phones.reservas.e164,
+  logo: new URL('/assets/marca/logo-horizontal-amatista.svg', Astro.site).toString(),
   priceRange: '$$',
   address: {
     '@type': 'PostalAddress',

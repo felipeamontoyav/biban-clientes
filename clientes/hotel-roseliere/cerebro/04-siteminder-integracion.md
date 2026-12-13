@@ -163,3 +163,14 @@ export function buildBookingUrl({ checkIn, checkOut, adults = 2, children = 0, r
 - [ ] El deep link abre el motor con fechas, huéspedes y habitación correctos en iOS Safari, Android Chrome y escritorio
 - [ ] Si la API cae, el sitio sigue permitiendo reservar
 - [ ] La key no aparece en el bundle del navegador (buscar "x-sm-api-key" en el build)
+
+## IDs del motor (leídos en direct-book.com el 13 dic 2026)
+| Habitación | room_type | Tarifas (ratePlanId) |
+|---|---|---|
+| Twin Sencilla | 442993 | 883817 · 1071964 |
+| Deluxe | 442999 | 883812 · 1071958 |
+| Twin Doble | 442994 | 883816 · 1071961 |
+| Ejecutiva | 442995 | 883813 · 1071959 |
+| Suite Presidencial ("SUIT PRESIDENCIAL" en el motor: corregir) | 442996 | por leer |
+
+Probado: `&room_type=442996` abre el motor solo con la Suite. El sitio envía `room_type` sin `ratePlanId` para que el huésped vea todas las tarifas de esa habitación.

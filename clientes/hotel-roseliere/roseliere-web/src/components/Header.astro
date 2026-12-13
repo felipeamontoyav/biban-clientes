@@ -2,6 +2,7 @@
 // Header: dos puertas (Habitaciones, Espacios) + Reservar siempre visible.
 // overlay = transparente sobre el hero; se vuelve amatista al bajar. En escritorio muestra el buscador compacto al pasar el hero.
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import Img from './Img.astro';
 import SearchForm from './SearchForm.astro';
 import { ROOMS, formatCOP } from '../data/rooms';
@@ -15,8 +16,7 @@ const active = (p: string) => path === p || path.startsWith(p + '/');
 <header data-header class:list={['hd', overlay ? 'hd-overlay' : 'hd-solid']} data-sticky-search={stickySearch ? '1' : undefined}>
   <div class="hd-bar">
     <a href="/" class="hd-logo" aria-label="Hotel Roseliere, inicio">
-      <span class="hd-logo-sm">Hotel</span>
-      <span class="hd-logo-lg">Roseliere</span>
+      <Logo class="hd-logo-svg" />
     </a>
 
     <nav class="hd-nav" aria-label="Principal">
@@ -74,7 +74,7 @@ const active = (p: string) => path === p || path.startsWith(p + '/');
 
   <div class="mm" data-menu hidden>
     <div class="mm-top">
-      <a href="/" class="hd-logo" aria-label="Hotel Roseliere, inicio"><span class="hd-logo-sm">Hotel</span><span class="hd-logo-lg">Roseliere</span></a>
+      <a href="/" class="hd-logo" aria-label="Hotel Roseliere, inicio"><Logo class="hd-logo-svg" /></a>
       <button type="button" class="hd-burger" aria-label="Cerrar menú" data-menu-close><Icon name="close" size={26} /></button>
     </div>
     <nav class="mm-nav" aria-label="Menú móvil">
@@ -98,9 +98,9 @@ const active = (p: string) => path === p || path.startsWith(p + '/');
   .hd-overlay:not(.is-solid) { background: transparent; }
   .hd-bar { max-width: 1440px; margin: 0 auto; height: 64px; padding: 0 20px; display: flex; align-items: center; gap: 28px; }
   @media (min-width: 1024px) { .hd-bar { height: 80px; padding: 0 40px; } }
-  .hd-logo { display: flex; flex-direction: column; line-height: 1; color: #fff; }
-  .hd-logo-sm { font-family: var(--font-cta); font-size: 9px; letter-spacing: .5em; text-transform: uppercase; color: var(--color-crema); margin-left: 2px; }
-  .hd-logo-lg { font-family: var(--font-display); font-size: 26px; letter-spacing: .02em; margin-top: 3px; }
+  .hd-logo { display: flex; align-items: center; color: #fff; flex: none; }
+  .hd-logo :global(.hd-logo-svg) { height: 34px; width: auto; display: block; }
+  @media (min-width: 1024px) { .hd-logo :global(.hd-logo-svg) { height: 42px; } }
   .hd-nav { display: none; align-items: center; gap: 30px; margin-left: auto; height: 100%; }
   @media (min-width: 1100px) { .hd-nav { display: flex; } }
   .hd-item { height: 100%; display: flex; align-items: center; }

@@ -1,5 +1,6 @@
 // Habitaciones. Fuente de verdad de precios y disponibilidad: SiteMinder (/api/quote.php).
-// roomType / ratePlanId: IDs del motor para el deep link (abren solo esa habitación y tarifa). Pendiente T-04.
+// roomType: ID del motor (direct-book.com) leído el 13 dic 2026; abre solo esa habitación. ratePlanId vacío = muestra todas sus tarifas.
+// ⚠️ En el motor la suite figura como "SUIT PRESIDENCIAL": corregir el nombre en SiteMinder.
 // refPrice: muestra del motor (15-ene-2027, promo -12 %); se reemplaza en vivo cuando hay fechas.
 // ⚠️ Confirmar con el hotel: tipo de cama, vista y dotación de cada habitación, y que cada foto corresponda a su tipo.
 export interface Room {
@@ -23,7 +24,7 @@ const BASE_FEATURES = ['Wifi', 'Vista a la ciudad', 'Domótica de energía y agu
 
 export const ROOMS: Room[] = [
   {
-    slug: 'suite-presidencial', name: 'Suite Presidencial', smName: 'presidencial', roomTypeUuid: '', roomType: '', ratePlanId: '',
+    slug: 'suite-presidencial', name: 'Suite Presidencial', smName: 'presidencial', roomTypeUuid: '', roomType: '442996', ratePlanId: '',
     m2: 43, guests: '2 adultos + 1 niño', refPrice: 484000,
     cover: 'suite-01', gallery: ['suite-01', 'suite-03', 'suite-02', 'hab-detalle-03'],
     lead: 'La más amplia del hotel: jacuzzi, sala y la ciudad entera al otro lado del vidrio. Para celebrar sin prisa.',
@@ -31,7 +32,7 @@ export const ROOMS: Room[] = [
     features: ['Jacuzzi', 'Sala de estar', ...BASE_FEATURES],
   },
   {
-    slug: 'ejecutiva', name: 'Habitación Ejecutiva', smName: 'ejecutiva', roomTypeUuid: '', roomType: '', ratePlanId: '',
+    slug: 'ejecutiva', name: 'Habitación Ejecutiva', smName: 'ejecutiva', roomTypeUuid: '', roomType: '442995', ratePlanId: '',
     m2: 26, guests: '2 adultos + 1 niño', refPrice: 347600,
     cover: 'hab-03', gallery: ['hab-03', 'hab-02', 'hab-detalle-02'],
     lead: 'Escritorio junto a la ventana y luz natural todo el día. Trabaja, descansa y sube al Sky Bar al terminar.',
@@ -39,7 +40,7 @@ export const ROOMS: Room[] = [
     features: ['Escritorio de trabajo', ...BASE_FEATURES],
   },
   {
-    slug: 'deluxe', name: 'Habitación Deluxe', smName: 'delux', roomTypeUuid: '', roomType: '', ratePlanId: '',
+    slug: 'deluxe', name: 'Habitación Deluxe', smName: 'delux', roomTypeUuid: '', roomType: '442999', ratePlanId: '',
     m2: 26, guests: '2 adultos + 1 niño', refPrice: 330000,
     cover: 'hab-01', gallery: ['hab-01', 'hab-04', 'hab-detalle-01'],
     lead: 'Cama amplia, grandes ventanales y la calma de un piso alto. La puerta de entrada a Roseliere.',
@@ -47,7 +48,7 @@ export const ROOMS: Room[] = [
     features: BASE_FEATURES,
   },
   {
-    slug: 'twin-doble', name: 'Habitación Twin Doble', smName: 'twin doble', roomTypeUuid: '', roomType: '', ratePlanId: '',
+    slug: 'twin-doble', name: 'Habitación Twin Doble', smName: 'twin doble', roomTypeUuid: '', roomType: '442994', ratePlanId: '',
     m2: 26, guests: '2 adultos + 1 niño', refPrice: 347600,
     cover: 'hab-06', gallery: ['hab-06', 'hab-05'],
     lead: 'Dos camas para compartir el viaje sin renunciar al espacio propio. Ideal para familia o amigos.',
@@ -55,7 +56,7 @@ export const ROOMS: Room[] = [
     features: ['Dos camas', ...BASE_FEATURES],
   },
   {
-    slug: 'twin-sencilla', name: 'Habitación Twin Sencilla', smName: 'twin sencilla', roomTypeUuid: '', roomType: '', ratePlanId: '',
+    slug: 'twin-sencilla', name: 'Habitación Twin Sencilla', smName: 'twin sencilla', roomTypeUuid: '', roomType: '442993', ratePlanId: '',
     m2: 26, guests: '2 adultos + 1 niño', refPrice: 330000,
     cover: 'hab-twin-01', gallery: ['hab-twin-01', 'hab-05'],
     lead: 'Dos camas sencillas y todo lo necesario para un viaje de trabajo o de amigos.',
