@@ -77,14 +77,14 @@ const faqSchema = {
             </button>
           </li>
         ))}
-        <li class="reveal lg:col-span-2">
-          <div class="flex h-full flex-col justify-between border border-crema/20 p-7">
+        <li class="reveal sm:col-span-2 lg:col-span-6">
+          <div class="flex flex-col gap-6 border border-crema/20 p-7 md:flex-row md:items-center md:justify-between">
             <div>
               <p class="eyebrow text-crema/60">¿Grupo o empresa?</p>
-              <p class="mt-4 font-display text-3xl leading-tight text-white">Te armamos la estadía ideal</p>
-              <p class="mt-4 text-sm leading-relaxed text-crema/75">Tarifas corporativas, estancias largas cerca de FOSCAL y grupos.</p>
+              <p class="mt-3 font-display text-3xl leading-tight text-white">Te armamos la estadía ideal</p>
+              <p class="mt-2 text-sm leading-relaxed text-crema/75">Tarifas corporativas, estancias largas cerca de FOSCAL y grupos.</p>
             </div>
-            <a href={waLink('Hola, quiero una cotización para grupo o empresa en Hotel Roseliere.')} data-track="hab-grupos" class="btn btn-light mt-8 self-start">Escribir por WhatsApp</a>
+            <a href={waLink('Hola, quiero una cotización para grupo o empresa en Hotel Roseliere.')} data-track="hab-grupos" class="btn btn-light shrink-0 self-start md:self-auto">Escribir por WhatsApp</a>
           </div>
         </li>
       </ul>

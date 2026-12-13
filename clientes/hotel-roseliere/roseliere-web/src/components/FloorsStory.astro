@@ -59,7 +59,7 @@ const floors = [
   .floors-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .fl-step { position: absolute; left: 0; width: 1px; height: 100svh; top: calc(var(--i) * 100svh); pointer-events: none; }
   .fl-photo { position: absolute; inset: 0; overflow: hidden; opacity: 0; transform: scale(1.22); filter: blur(16px); transition: opacity .85s var(--ease), transform 1.1s var(--ease), filter .85s var(--ease); will-change: opacity, transform, filter; }
-  .fl-photo img { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; }
+  .fl-photo img { position: absolute; left: -4%; top: -4%; width: 108%; height: 108%; max-width: none; object-fit: cover; }
   .fl-photo.is-on { opacity: 1; transform: scale(1); filter: blur(0); }
   .fl-photo.is-past { opacity: 0; transform: scale(.94); filter: blur(10px); }
   .fl-shade { position: absolute; inset: 0; background: rgba(30, 21, 41, .52); }
