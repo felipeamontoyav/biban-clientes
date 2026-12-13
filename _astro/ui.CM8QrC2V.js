@@ -25,9 +25,9 @@ import{M as ve,c as ie,e as ye,d as B,b as Ne,f as $e,i as K,s as we,t as k,g as
     <div class="gp-rooms">${e.map((t,o)=>`
       <div class="gp-room">
         <div class="gp-head"><span>${h("Habitación","Room")} ${o+1}</span>${e.length>1?`<button type="button" data-gp-del="${o}">${h("Quitar","Remove")}</button>`:""}</div>
-        ${se(o,"ad",h("Adultos","Adults"),h("Desde 11 años","Age 11+"),t.ad,1,Math.min(2,3-t.ch))}
-        ${se(o,"ch",h("Niños","Children"),h("Menores de 11 años","Under 11"),t.ch,0,Math.min(2,3-t.ad))}
-        ${se(o,"inf",h("Bebés","Infants"),h("Sin costo · tenemos cunas","Free of charge · cribs available"),t.inf,0,1)}
+        ${se(o,"ad",h("Adultos","Adults"),h("13 años o más","Age 13+"),t.ad,1,Math.min(2,3-t.ch))}
+        ${se(o,"ch",h("Niños","Children"),h("Entre 2 y 12 años","Ages 2 to 12"),t.ch,0,Math.min(2,3-t.ad))}
+        ${se(o,"inf",h("Bebés","Infants"),h("Menos de 2 años · sin costo · tenemos cunas","Under 2 · free of charge · cribs available"),t.inf,0,1)}
         ${t.inf?`<p class="gp-crib">${h("¿Necesitas cuna?","Need a crib?")} <a href="${ge+encodeURIComponent(h(`Hola, voy a reservar con un bebé y quisiera pedir una cuna para la habitación ${o+1}.`,`Hi, I am booking with an infant and would like to request a crib for room ${o+1}.`))}" target="_blank" rel="noopener" data-track="cuna">${h("Pídela por WhatsApp","Request it on WhatsApp")}</a> ${h("o escríbelo en «petición especial» al reservar.","or add it under “special request” when booking.")}</p>`:""}
       </div>`).join("")}
     </div>
