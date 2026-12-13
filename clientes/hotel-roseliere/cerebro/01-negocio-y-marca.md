@@ -5,7 +5,7 @@
 - Hotel boutique en torre: **habitaciones con vista 360° de la ciudad**, piscina y terraza, **Express Spa (piso 6)**,
   salones de eventos **Marsella** y **Versalles**, y **Vértigo**, con dos espacios que llevan su nombre: **Vértigo Sky Bar** (piso 21, al aire libre) y **Restaurante Vértigo** (piso 22, rodeado de vidrio).
 - Diferenciales de la propuesta de valor (BMC del hotel):
-  - Lobby con ambiente natural: paredes de piedra por donde escurre agua como un manantial; espacio tipo galería o cava.
+  - **Piedra amatista a la entrada** (confirmado por Felipe, 13 dic 2026): el viajero descarga la energía del viaje y sale renovado; mensaje aspiracional. ⛔ No existe un lobby con agua escurriendo por piedra: no usar ese copy.
   - Vistas panorámicas y atardeceres desde las alturas.
   - Tecnología y sostenibilidad: domótica que optimiza energía y agua en las habitaciones.
   - Spa y bienestar, gastronomía y coctelería de autor.
@@ -63,7 +63,7 @@
 
 - Tipografía: **Playfair Display** (titulares, obligatoria) · **Montserrat** (cuerpo) · **Inter** (solo CTAs).
 - Forma: **border-radius 0** en todo. Marcos lineales finos (recurso del manual: recuadros crema/amatista desplazados).
-- Fotografía: luz natural, vistas, texturas (piedra, agua, telas), personas reales disfrutando; nada de stock genérico de "hotel cualquiera".
+- Fotografía: luz natural, vistas, texturas (la piedra amatista, telas, madera), personas reales disfrutando; nada de stock genérico de "hotel cualquiera".
 - Co-branding con Biban: mismo peso visual, separados por una línea vertical.
 
 ## Competencia de referencia
