@@ -57,7 +57,8 @@ function render() {
         <div class="gp-head"><span>${T('Habitación', 'Room')} ${i + 1}</span>${rs.length > 1 ? `<button type="button" data-gp-del="${i}">${T('Quitar', 'Remove')}</button>` : ''}</div>
         ${stepper(i, 'ad', T('Adultos', 'Adults'), T('Desde 11 años', 'Age 11+'), r.ad, 1, Math.min(2, 3 - r.ch))}
         ${stepper(i, 'ch', T('Niños', 'Children'), T('Menores de 11 años', 'Under 11'), r.ch, 0, Math.min(2, 3 - r.ad))}
-        ${stepper(i, 'inf', T('Bebés', 'Infants'), T('Sin costo · el hotel no ofrece cunas', 'Free of charge · the hotel has no cribs'), r.inf, 0, 1)}
+        ${stepper(i, 'inf', T('Bebés', 'Infants'), T('Sin costo · tenemos cunas', 'Free of charge · cribs available'), r.inf, 0, 1)}
+        ${r.inf ? `<p class="gp-crib">${T('¿Necesitas cuna?', 'Need a crib?')} <a href="${WA + encodeURIComponent(T(`Hola, voy a reservar con un bebé y quisiera pedir una cuna para la habitación ${i + 1}.`, `Hi, I am booking with an infant and would like to request a crib for room ${i + 1}.`))}" target="_blank" rel="noopener" data-track="cuna">${T('Pídela por WhatsApp', 'Request it on WhatsApp')}</a> ${T('o escríbelo en «petición especial» al reservar.', 'or add it under “special request” when booking.')}</p>` : ''}
       </div>`).join('')}
     </div>
     ${rs.length < MAX_ROOMS ? `<button type="button" class="gp-add" data-gp-add>+ ${T('Agregar habitación', 'Add room')}</button>` : `<p class="gp-note">${T('¿Más de 4 habitaciones?', 'More than 4 rooms?')} <a href="${WA + encodeURIComponent(T('Hola, queremos reservar más de 4 habitaciones.', 'Hi, we would like to book more than 4 rooms.'))}" target="_blank" rel="noopener">${T('Escríbenos', 'Message us')}</a></p>`}

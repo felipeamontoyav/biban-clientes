@@ -170,3 +170,5 @@ ul.card-tiles { display: flex !important; flex-direction: row; flex-wrap: nowrap
 .gp-note { margin-top: 12px; font-size: 12.5px; }
 .gp-note a { color: var(--color-amatista); text-decoration: underline; }
 .dp.gp.dp-sheet { overflow: hidden; }
+.gp-crib { margin: -2px 0 6px; padding: 8px 10px; background: var(--color-papel); font-size: 12px; color: rgba(30,21,41,.75); }
+.gp-crib a { color: var(--color-amatista); text-decoration: underline; }
