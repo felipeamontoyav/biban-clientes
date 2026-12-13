@@ -1,19 +1,65 @@
 ---
+// Sobre nosotros. Contenido validado con hotelroseliere.com/sobre-nosotros (13 dic 2026): desde 2018, propósito "segundo hogar",
+// misión con talento santandereano y tecnologías sostenibles, visión de hospitalidad y sostenibilidad, datos legales y RNT.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { SITE, waLink } from '../data/site';
+import { GOOGLE } from '../data/reviews';
 const pillars = [
   { t: 'Elevación', d: 'Una torre de 22 pisos en Cañaveral, con vistas abiertas sobre toda el área metropolitana.' },
   { t: 'Renovación', d: 'Al entrar te recibe una piedra amatista para dejar atrás la energía del viaje: llegas cansado y sales renovado.' },
   { t: 'Armonía', d: 'Domótica que optimiza la energía y el agua de cada habitación.' },
 ];
+const facts = [
+  { n: '2018', l: 'Abrimos en Cañaveral' },
+  { n: '22', l: 'Pisos de torre' },
+  { n: '5', l: 'Tipos de habitación' },
+  { n: GOOGLE.rating, l: `En Google · ${GOOGLE.count} opiniones` },
+];
+const explore = [
+  { icon: 'view', t: 'Habitaciones con vista', href: '/habitaciones' },
+  { icon: 'rooftop', t: 'Vértigo Sky Bar y Restaurante', href: '/vertigo' },
+  { icon: 'spa', t: 'Express Spa y piscina', href: '/spa' },
+  { icon: 'cowork', t: 'Coworking incluido', href: '/espacios/coworking' },
+  { icon: 'pin', t: 'Roseliere Recomienda', href: '/guia-local' },
+];
 ---
-<Base title="Sobre Hotel Roseliere · Hotel boutique en Floridablanca" description="Hotel Roseliere: una torre boutique en Cañaveral con una piedra amatista a la entrada para renovar la energía del viajero, habitaciones con vista, spa, piscina y dos rooftops." pageType="about" overlay>
+<Base title="Sobre Hotel Roseliere · Hotel boutique en Floridablanca desde 2018" description="Hotel Roseliere abrió en 2018 en Cañaveral, Floridablanca: una torre boutique con talento santandereano, concepto amatista, habitaciones con vista, spa, piscina y dos rooftops." pageType="about" overlay>
   <PageHero image="fachada-02" alt="Fachada de vidrio de Hotel Roseliere" kicker="El hotel" title="Un hotel que te eleva" lead="Roseliere nace de la amatista: elevación, renovación y armonía. Cada piso de la torre está pensado para que descanses mejor." size="tall" />
+
+  <section class="sec">
+    <div class="wrap grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+      <div>
+        <p class="eyebrow text-amatista-2">Nuestra historia</p>
+        <h2 class="sec-title">Tu segundo hogar en Santander</h2>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-tinta/80">Abrimos en 2018 en Cañaveral, Floridablanca, frente al Parque La Pera, con una idea sencilla: cambiar la experiencia de dormir fuera de casa. Queremos que cada viajero, ya venga por trabajo, por salud o a celebrar, sienta que llegó a su segundo hogar, con la calidez de la hospitalidad santandereana.</p>
+        <dl class="ab-facts">
+          {facts.map((f) => <div><dt data-noi18n>{f.n}</dt><dd>{f.l}</dd></div>)}
+        </dl>
+      </div>
+      <div class="aspect-[4/5] overflow-hidden"><Img name="lobby-01" alt="Recepción de Hotel Roseliere" sizes="(min-width: 1024px) 45vw, 100vw" class="h-full w-full max-w-none object-cover" /></div>
+    </div>
+  </section>
+
+  <section class="sec bg-amatista text-white">
+    <div class="wrap grid gap-10 md:grid-cols-2">
+      <div class="ab-mv">
+        <p class="eyebrow text-crema">Misión</p>
+        <p class="ab-mv-t">Un hotel hecho por talento santandereano, enfocado en tu comodidad, tu descanso y tu bienestar, con tecnologías sostenibles.</p>
+      </div>
+      <div class="ab-mv">
+        <p class="eyebrow text-crema">Visión</p>
+        <p class="ab-mv-t">Ser el hotel más destacado del área metropolitana de Bucaramanga y un referente de Santander en hospitalidad y sostenibilidad.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="sec">
     <div class="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
-      <div class="aspect-[4/5] overflow-hidden"><Img name="lobby-01" alt="Lobby de Hotel Roseliere" sizes="(min-width: 1024px) 50vw, 100vw" class="h-full w-full max-w-none object-cover" /></div>
+      <div class="aspect-[4/5] overflow-hidden"><Img name="torre-02" alt="Torre de Hotel Roseliere con los rooftops Vértigo" sizes="(min-width: 1024px) 50vw, 100vw" class="h-full w-full max-w-none object-cover" /></div>
       <div>
         <p class="eyebrow text-amatista-2">El concepto amatista</p>
         <h2 class="sec-title">Tres ideas en cada piso</h2>
@@ -23,5 +69,51 @@ const pillars = [
       </div>
     </div>
   </section>
+
+  <section class="sec bg-papel">
+    <div class="wrap">
+      <p class="eyebrow text-amatista-2">Conócenos por dentro</p>
+      <h2 class="sec-title">Todo en el mismo edificio</h2>
+      <div class="ab-explore">
+        {explore.map((e) => <a href={e.href}><Icon name={e.icon} size={26} class="text-amatista" /><span>{e.t}</span><Icon name="arrow" size={16} /></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap grid gap-10 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow text-amatista-2">Datos del hotel</p>
+        <h2 class="sec-title">Un hotel formal y registrado</h2>
+        <p class="mt-4 max-w-md leading-relaxed text-tinta/80">Reserva con tranquilidad: estos son nuestros datos oficiales. Si alguien te ofrece una reserva por otro canal, confírmala con nosotros.</p>
+      </div>
+      <dl class="ab-legal">
+        <div><dt>Razón social</dt><dd data-noi18n>{SITE.legalName}</dd></div>
+        <div><dt>NIT</dt><dd data-noi18n>{SITE.nit}</dd></div>
+        <div><dt>Registro Nacional de Turismo</dt><dd data-noi18n>RNT {SITE.rnt}</dd></div>
+        <div><dt>Dirección</dt><dd data-noi18n>{SITE.address.full}</dd></div>
+        <div><dt>Reservas</dt><dd><a href={waLink('Hola, quiero información para reservar.')} target="_blank" rel="noopener" data-noi18n>{SITE.phones.reservas.display}</a></dd></div>
+        <div><dt>Eventos</dt><dd><a href={waLink('Hola, quiero cotizar un evento.', 'eventos')} target="_blank" rel="noopener" data-noi18n>{SITE.phones.eventos.display}</a></dd></div>
+      </dl>
+    </div>
+  </section>
   <CtaBand />
 </Base>
+<style>
+  .ab-facts { margin-top: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 24px; max-width: 520px; }
+  @media (min-width: 640px) { .ab-facts { grid-template-columns: repeat(4, 1fr); } }
+  .ab-facts dt { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--color-amatista); }
+  .ab-facts dd { margin-top: 6px; font-size: 12.5px; line-height: 1.35; color: var(--color-azul); }
+  .ab-mv { border-top: 1px solid rgba(255,255,255,.25); padding-top: 22px; }
+  .ab-mv-t { margin-top: 10px; font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.25; }
+  .ab-explore { margin-top: 28px; display: grid; gap: 12px; }
+  @media (min-width: 768px) { .ab-explore { grid-template-columns: repeat(5, 1fr); } }
+  .ab-explore a { display: flex; flex-direction: column; gap: 14px; background: #fff; border: 1px solid #ece1cb; padding: 20px; font-family: var(--font-display); font-size: 19px; line-height: 1.2; color: var(--color-tinta); transition: border-color .2s; }
+  .ab-explore a:hover { border-color: var(--color-amatista); }
+  .ab-explore a :global(svg:last-child) { margin-top: auto; color: var(--color-amatista); }
+  .ab-legal { display: grid; gap: 0; border-top: 1px solid #e3d6bb; }
+  .ab-legal div { display: grid; grid-template-columns: 180px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid #e3d6bb; font-size: 15px; }
+  .ab-legal dt { font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-azul); padding-top: 3px; }
+  .ab-legal dd { color: var(--color-tinta); }
+  .ab-legal a { color: var(--color-amatista); text-decoration: underline; text-underline-offset: 3px; }
+</style>
