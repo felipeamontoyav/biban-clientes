@@ -103,6 +103,21 @@ $q = http_build_query(array_filter([
 $quotes = cached("$cacheDir/q_" . md5($q) . '.json', 120, fn() => sm_get("$base/quotes?$q", $key));
 if ($quotes === null) out(502, ['fallback' => true]);
 
+// ---------- Valor del huésped adicional: 2 adultos + 1 niño vs 2 adultos (120 s) ----------
+$minNet = function (?array $qs): array {
+  $m = [];
+  foreach (($qs ?? []) as $x) {
+    if ((int)($x['availability'] ?? 0) < 1) continue;
+    $t = $x['roomTypeUuid'] ?? ''; $n = (float)($x['price']['net'] ?? 0);
+    if ($t !== '' && $n > 0 && (!isset($m[$t]) || $n < $m[$t])) $m[$t] = $n;
+  }
+  return $m;
+};
+$qBase = http_build_query(['checkIn' => $in, 'checkOut' => $outD, 'adults' => 2, 'children' => 0]);
+$qPlus = http_build_query(['checkIn' => $in, 'checkOut' => $outD, 'adults' => 2, 'children' => 1]);
+$base2 = $minNet(cached("$cacheDir/q_" . md5($qBase) . '.json', 120, fn() => sm_get("$base/quotes?$qBase", $key)));
+$plus1 = $minNet(cached("$cacheDir/q_" . md5($qPlus) . '.json', 120, fn() => sm_get("$base/quotes?$qPlus", $key)));
+
 // Una fila por tipo de habitación con la tarifa más baja disponible
 $rooms = [];
 foreach ($quotes as $qt) {
@@ -133,6 +148,7 @@ foreach ($quotes as $qt) {
       // Precio antes del descuento = neto + descuentos (los montos del breakdown vienen sin impuestos)
       'netBefore' => round(((float)($qt['price']['net'] ?? $gross)) + $disc + $promoDisc),
       'beds' => $bedsMap[$t] ?? '',
+      'extraGuest' => (isset($base2[$t], $plus1[$t]) && $plus1[$t] > $base2[$t]) ? round(($plus1[$t] - $base2[$t]) / max(1, $nights)) : 0, // por noche, sin impuestos
       'depositType' => $qt['depositType'] ?? null,     // null = sin depósito (paga en el hotel)
       'depositAmount' => $qt['depositAmount'] ?? null,
       'pct' => ($disc + $promoDisc) > 0 ? (int)round(100 * ($disc + $promoDisc) / (((float)($qt['price']['net'] ?? $gross)) + $disc + $promoDisc)) : 0,
