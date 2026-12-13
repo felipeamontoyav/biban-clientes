@@ -9,6 +9,7 @@ import Included from '../components/Included.astro';
 import RoomCard from '../components/RoomCard.astro';
 import SpaceGrid from '../components/SpaceGrid.astro';
 import HeroReel from '../components/HeroReel.astro';
+import Reviews from '../components/Reviews.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import { ROOMS } from '../data/rooms';
@@ -74,23 +75,8 @@ const guide = [
     </div>
   </section>
 
-  <!-- 6 · Confianza -->
-  <section class="sec">
-    <div class="wrap trust">
-      <div class="trust-copy reveal">
-        <p class="eyebrow text-amatista-2">Reserva con confianza</p>
-        <h2 class="sec-title">Directo con el hotel,<br />sin intermediarios</h2>
-        <p class="trust-text">Reservas en el motor oficial de Hotel Roseliere, con pago seguro, y hablas con nuestro equipo cuando lo necesites.</p>
-        <a href={SITE.mapsUrl} target="_blank" rel="noopener" class="btn btn-outline text-amatista mt-8">Leer reseñas en Google</a>
-      </div>
-      <ul class="trust-list">
-        <li class="reveal"><Icon name="star" size={28} class="text-amatista" /><b>Mejor precio garantizado</b><span>Al reservar en este sitio oficial.</span></li>
-        <li class="reveal"><Icon name="shield" size={28} class="text-amatista" /><b>Pago seguro</b><span>En el motor de reservas oficial del hotel.</span></li>
-        <li class="reveal"><Icon name="whatsapp" size={28} class="text-amatista" /><b>Atención personal</b><span>WhatsApp {SITE.phones.reservas.display}, antes y durante tu estadía.</span></li>
-        <li class="reveal"><Icon name="breakfast" size={28} class="text-amatista" /><b>Todo incluido lo importante</b><span>Desayuno, coworking, piscina y dos rooftops.</span></li>
-      </ul>
-    </div>
-  </section>
+  <!-- 6 · Reseñas reales de Google -->
+  <Reviews />
 
   <!-- 7 · Planes -->
   <section class="sec sec-crema">
