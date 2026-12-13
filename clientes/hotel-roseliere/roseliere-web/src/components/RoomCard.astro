@@ -75,6 +75,7 @@ const { room, layout = 'tile', eager = false } = Astro.props;
   .rc-bf { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; background: var(--color-crema); color: var(--color-amatista); font-family: var(--font-cta); font-size: 11.5px; font-weight: 600; padding: 4px 9px; }
   .rc-price-label { font-family: var(--font-cta); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--color-azul); }
   .rc-price { font-family: var(--font-display); font-size: 28px; color: var(--color-tinta); line-height: 1.1; margin-top: 2px; }
+  .rc-price { white-space: nowrap; }
   .rc-price small { font-family: var(--font-sans); font-size: 13px; color: rgba(30,21,41,.6); }
   .rc-deal { display: flex; align-items: center; gap: 8px; margin-top: 4px; min-height: 0; }
   .rc-deal:not(:has(:not([hidden]))) { display: none; }
@@ -100,7 +101,8 @@ const { room, layout = 'tile', eager = false } = Astro.props;
     .rc-row .rc-media { width: 36%; aspect-ratio: auto; min-height: 300px; flex: none; }
     .rc-row .rc-body { flex-direction: row; gap: 28px; padding: 26px 28px; }
     .rc-row .rc-main { flex: 1; }
-    .rc-row .rc-buy { margin-top: 0; border-top: 0; border-left: 1px solid #f0e7d6; padding: 0 0 0 24px; width: 220px; flex: none; display: flex; flex-direction: column; justify-content: flex-end; }
+    .rc-row .rc-buy { margin-top: 0; border-top: 0; border-left: 1px solid #f0e7d6; padding: 0 0 0 24px; width: 250px; flex: none; display: flex; flex-direction: column; justify-content: flex-end; }
     .rc-row .rc-name { font-size: 30px; }
+    .rc-row .rc-price { font-size: 26px; }
   }
 </style>
