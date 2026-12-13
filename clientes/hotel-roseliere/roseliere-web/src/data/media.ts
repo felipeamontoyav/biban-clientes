@@ -1,0 +1,33 @@
+// Imágenes del hotel. En v1 se sirven desde las originales de WordPress (mismo dominio).
+// El workflow "Importar imágenes" las copia a /public/assets/img/ conservando la ruta;
+// después basta con cambiar MEDIA_MODE a 'local'. Lista completa en scripts/imagenes.txt.
+const MEDIA_MODE: 'remote' | 'local' = 'remote';
+const REMOTE = 'https://hotelroseliere.com/wp-content/uploads/';
+const LOCAL = '/assets/img/';
+
+export const img = (path: string) => (MEDIA_MODE === 'remote' ? REMOTE : LOCAL) + path;
+
+export const MEDIA = {
+  hero: img('2023/03/Fachada-recortada-scaled.jpg'),
+  heroAlt: 'Fachada de Hotel Roseliere en Cañaveral, Floridablanca',
+  atardecer: img('2024/04/atardecer.webp'),
+  lobby: img('2024/02/Lobby-Roseliere-@2x.jpg'),
+  recepcion: img('2024/05/Recepcion_HR.webp'),
+  entrada: img('2024/05/Entrada_HR.webp'),
+  piscina: img('2024/05/Piscina_HR.webp'),
+  piscina2: img('2024/08/Piscina.png'),
+  spa: img('2024/05/SPA_HR.webp'),
+  jacuzzi: img('2024/02/jacuzzi@2x.png'),
+  vertigo: img('2025/04/vertigo_rooftop-1.png'),
+  vertigo2: img('2025/04/rooftop.png'),
+  vertigoRestaurante: img('2025/04/restaurante_vertigo.png'),
+  versalles: img('2024/04/versalles.webp'),
+  marsella: img('2024/04/marsella.webp'),
+  boda: img('2024/03/Boda.png'),
+  parapente: img('2024/04/Parapente.webp'),
+  barichara: img('2024/04/Pueblo-Barichara-Santander.webp'),
+  botanico: img('2024/04/jardin_botanico_eloy_valenzulea.webp'),
+  santisimo: img('2024/04/tour-cerro-del-santisimo-y-city-tour-en-bucaramanga.webp'),
+  caracoli: img('2024/04/Parque-Caracoli-Floridablanca.webp'),
+  logoBlanco: img('2023/03/Hotel-logo-horizontal-blanco-2022-03.png'),
+};

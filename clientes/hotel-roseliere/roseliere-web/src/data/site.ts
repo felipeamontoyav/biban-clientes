@@ -1,0 +1,39 @@
+// Datos de negocio de Hotel Roseliere — fuente: cerebro 01-negocio-y-marca.md
+export const SITE = {
+  name: 'Hotel Roseliere',
+  tagline: 'Hotel boutique en Floridablanca, a 15 minutos de Bucaramanga', // ⚠️ validar el tiempo (tarea S-01)
+  description:
+    'Hotel boutique en Cañaveral, Floridablanca: habitaciones con vista 360°, desayuno incluido, coworking, piscina, spa y dos rooftops. Reserva directo y obtén el mejor precio garantizado.',
+  address: {
+    street: 'Cl. 30 #24-38, Cañaveral',
+    city: 'Floridablanca',
+    region: 'Santander',
+    country: 'CO',
+    full: 'Cl. 30 #24-38, Cañaveral, Floridablanca, Santander, Colombia',
+  },
+  phones: {
+    reservas: { display: '+57 300 474 7694', e164: '573004747694' },
+    eventos: { display: '+57 304 267 1223', e164: '573042671223' },
+  },
+  rnt: '', // ⚠️ pendiente: número de RNT
+  social: {
+    instagram: 'https://www.instagram.com/hotelroseliere/', // ⚠️ confirmar
+    vertigo: 'https://vertigorooftop.co',
+  },
+  bookingBase: 'https://direct-book.com/properties/hotelroseliere',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Roseliere+Floridablanca',
+};
+
+// Incluido en cada reserva (confirmado por Felipe 13 dic 2026)
+export const INCLUDED = [
+  { icon: 'breakfast', title: 'Desayuno incluido', text: 'Empieza el día con calma, sin costo adicional.' },
+  { icon: 'cowork', title: '2 h de coworking gratis', text: 'Un espacio para trabajar con buena conexión.' },
+  { icon: 'pool', title: 'Piscina con vista', text: 'En el piso 6, con la ciudad de fondo.' },
+  { icon: 'rooftop', title: 'Dos rooftops', text: 'Sky Bar (piso 21) y Restaurante Vértigo (piso 22).' },
+];
+
+export const DIRECT_PERKS = ['Mejor precio garantizado al reservar directo', 'Atención personal por WhatsApp', 'Pago seguro'];
+
+export function waLink(message: string, line: 'reservas' | 'eventos' = 'reservas') {
+  return `https://wa.me/${SITE.phones[line].e164}?text=${encodeURIComponent(message)}`;
+}

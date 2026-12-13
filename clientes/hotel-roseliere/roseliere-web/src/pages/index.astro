@@ -1,0 +1,331 @@
+---
+import Base from '../layouts/Base.astro';
+import BookingBar from '../components/BookingBar.astro';
+import RoomCard from '../components/RoomCard.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, INCLUDED, waLink } from '../data/site';
+import { MEDIA } from '../data/media';
+import { ROOMS, formatCOP } from '../data/rooms';
+import { PLANS, NEARBY } from '../data/plans';
+
+const faqs = [
+  { q: '¿A cuánto queda Hotel Roseliere de Bucaramanga?', a: 'Estamos en Cañaveral, Floridablanca, a unos 15 minutos en carro de Bucaramanga en horario normal, cerca de tres centros comerciales y del clúster de salud FOSCAL.' },
+  { q: '¿Qué incluye la reserva?', a: 'Cada estadía incluye desayuno, 2 horas de coworking, acceso a la piscina y a nuestros dos rooftops: el Sky Bar (piso 21) y el Restaurante Vértigo (piso 22).' },
+  { q: '¿Por qué reservar en la web oficial?', a: 'Reservando directo obtienes el mejor precio garantizado, atención personal por WhatsApp y pago seguro en nuestro motor de reservas.' },
+  { q: '¿Tienen salones para eventos?', a: 'Sí. Los salones Marsella y Versalles tienen equipos audiovisuales y planeación personalizada para reuniones, celebraciones y bodas.' },
+];
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const fromPrice = Math.min(...ROOMS.map((r) => r.refPrice));
+---
+<Base title="Hotel en Floridablanca a 15 min de Bucaramanga | Hotel Roseliere" pageType="home" schema={[faqSchema]}>
+
+  <!-- HERO -->
+  <section class="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-tinta text-white">
+    <img src={MEDIA.hero} alt={MEDIA.heroAlt} class="animate-slow-zoom absolute inset-0 -z-20 h-full w-full object-cover" fetchpriority="high" decoding="async" width="1920" height="1080" />
+    <div class="absolute inset-0 -z-10 bg-tinta/45"></div>
+    <div class="absolute inset-y-0 left-0 -z-10 w-full bg-amatista/35 md:w-[58%]"></div>
+    <div class="mx-auto w-full max-w-7xl px-5 pb-8 pt-32 md:px-8 md:pb-12">
+      <h1 class="eyebrow max-w-xl text-crema">{SITE.tagline}</h1>
+      <p class="mt-5 max-w-3xl font-display text-[2.7rem] leading-[1.02] md:text-[5.2rem]">Eleva tu manera <em class="font-normal italic text-crema">de descansar</em></p>
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">Vista 360° de la ciudad, desayuno y coworking incluidos, piscina, spa y dos rooftops. Reserva directo y obtén el mejor precio garantizado.</p>
+      <div class="mt-10 md:mt-14"><BookingBar /></div>
+    </div>
+  </section>
+
+  <!-- INCLUIDO -->
+  <section aria-labelledby="incluido-title" class="border-b border-crema bg-papel">
+    <div class="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-16">
+      <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+        <h2 id="incluido-title" class="text-3xl text-amatista md:text-4xl">Incluido en tu estadía</h2>
+        <p class="text-sm text-azul">Desde <strong class="font-semibold text-tinta">{formatCOP(fromPrice)}</strong> por noche · Mejor precio garantizado al reservar directo</p>
+      </div>
+      <ul class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {INCLUDED.map((i) => (
+          <li class="reveal flex gap-4">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center border border-amatista/30 text-amatista"><Icon name={i.icon} size={24} /></span>
+            <div><h3 class="font-sans text-[0.95rem] font-semibold text-tinta">{i.title}</h3><p class="mt-1 text-sm leading-relaxed text-tinta/70">{i.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- HABITACIONES -->
+  <section id="habitaciones" aria-labelledby="hab-title" class="scroll-mt-20 bg-crema/40">
+    <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+      <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+        <div>
+          <p class="eyebrow text-amatista-2">Habitaciones</p>
+          <h2 id="hab-title" class="mt-3 max-w-2xl text-4xl leading-tight text-amatista md:text-5xl">La ciudad a tus pies, el descanso a tu medida</h2>
+        </div>
+        <p class="max-w-sm text-sm leading-relaxed text-tinta/75" data-rooms-status>Elige tus fechas para ver el precio exacto y la disponibilidad en tiempo real.</p>
+      </div>
+      <div class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        {ROOMS.map((room, i) => <RoomCard room={room} index={i} />)}
+        <article class="reveal flex flex-col justify-between bg-amatista p-8 text-crema">
+          <div>
+            <p class="eyebrow text-crema/70">¿Viajas en grupo o por trabajo?</p>
+            <p class="mt-4 font-display text-3xl leading-tight text-white">Te armamos la estadía ideal</p>
+            <p class="mt-4 text-sm leading-relaxed text-crema/85">Tarifas corporativas, estancias largas cerca de FOSCAL y grupos. Te respondemos por WhatsApp.</p>
+          </div>
+          <a href={waLink('Hola, quiero una cotización para grupo o empresa en Hotel Roseliere.')} data-track="hab-grupos" class="btn btn-light mt-8 self-start">Escribir por WhatsApp</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VÉRTIGO -->
+  <section id="vertigo" aria-labelledby="vertigo-title" class="relative isolate scroll-mt-20 overflow-hidden bg-tinta text-white">
+    <img src={MEDIA.vertigo} alt="Vértigo Rooftop de noche con vista a Bucaramanga" loading="lazy" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+    <div class="absolute inset-0 -z-10 bg-tinta/60"></div>
+    <div class="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-[1.1fr_.9fr] md:items-center md:px-8 md:py-36">
+      <div class="reveal">
+        <p class="eyebrow text-celeste">Pisos 21 y 22</p>
+        <h2 id="vertigo-title" class="mt-4 text-5xl leading-[1.02] md:text-7xl">Vértigo: la noche se ve desde aquí</h2>
+        <p class="mt-6 max-w-lg text-lg leading-relaxed text-white/85">El Sky Bar al aire libre del piso 21 y el Restaurante Vértigo del piso 22. Atardeceres, coctelería de autor y la ciudad iluminada a tu alrededor.</p>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <a href={SITE.social.vertigo} target="_blank" rel="noopener" class="btn btn-light">Conoce Vértigo</a>
+          <a href="#reservar" class="btn btn-outline text-white">Quédate esta noche</a>
+        </div>
+      </div>
+      <div class="reveal frame-offset hidden md:block">
+        <img src={MEDIA.vertigoRestaurante} alt="Restaurante Vértigo en el piso 22" loading="lazy" class="aspect-[4/5] w-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SPA -->
+  <section id="spa" aria-labelledby="spa-title" class="scroll-mt-20 bg-papel">
+    <div class="mx-auto grid max-w-7xl gap-14 px-5 py-20 md:grid-cols-2 md:items-center md:px-8 md:py-28">
+      <div class="reveal frame-offset frame-offset-amatista order-2 md:order-1">
+        <img src={MEDIA.spa} alt="Express Spa de Hotel Roseliere" loading="lazy" class="aspect-[5/4] w-full object-cover" />
+      </div>
+      <div class="reveal order-1 md:order-2">
+        <p class="eyebrow text-amatista-2">Express Spa · Piso 6</p>
+        <h2 id="spa-title" class="mt-3 text-4xl leading-tight text-amatista md:text-5xl">Un ritual para volver a ti</h2>
+        <p class="mt-6 text-lg leading-relaxed text-tinta/80">Aceites esenciales, piedras volcánicas y un circuito hídrico de tres zonas frente a la piscina con vista panorámica.</p>
+        <ul class="mt-8 space-y-3 text-sm text-tinta/80">
+          <li class="flex gap-3"><Icon name="spa" size={20} class="text-amatista" /> Masajes relajantes y descontracturantes</li>
+          <li class="flex gap-3"><Icon name="pool" size={20} class="text-amatista" /> Jacuzzi, turco y piscina con vista</li>
+          <li class="flex gap-3"><Icon name="star" size={20} class="text-amatista" /> Rituales para parejas</li>
+        </ul>
+        <a href={waLink('Hola, quiero información de los rituales del Spa.')} data-track="spa" class="btn btn-primary mt-10">Reservar un ritual</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANES -->
+  <section id="planes" aria-labelledby="planes-title" class="scroll-mt-20 bg-azul text-white">
+    <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+      <p class="eyebrow text-celeste">Planes</p>
+      <h2 id="planes-title" class="mt-3 max-w-2xl text-4xl leading-tight md:text-5xl">Momentos que se celebran en las alturas</h2>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {PLANS.map((p) => (
+          <article class="reveal flex flex-col bg-papel text-tinta">
+            <img src={p.image} alt={p.name} loading="lazy" class="aspect-[4/3] w-full object-cover" />
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="text-2xl leading-tight text-amatista">{p.name}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-tinta/75">{p.text}</p>
+              <p class="mt-auto pt-6 font-display text-2xl">{formatCOP(p.price)} <span class="font-sans text-xs text-tinta/60">{p.unit}</span></p>
+              <a href={waLink(p.wa)} data-track={`plan-${p.slug}`} class="btn btn-outline mt-4 text-amatista">Lo quiero</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN -->
+  <section id="ubicacion" aria-labelledby="ubi-title" class="scroll-mt-20 bg-papel">
+    <div class="mx-auto grid max-w-7xl gap-14 px-5 py-20 md:grid-cols-[.9fr_1.1fr] md:px-8 md:py-28">
+      <div class="reveal">
+        <p class="eyebrow text-amatista-2">Ubicación</p>
+        <h2 id="ubi-title" class="mt-3 text-4xl leading-tight text-amatista md:text-5xl">Cañaveral: cerca de todo, lejos del ruido</h2>
+        <p class="mt-6 text-lg leading-relaxed text-tinta/80">A unos 15 minutos de Bucaramanga, en la zona más tranquila del área metropolitana.</p>
+        <p class="mt-6 text-sm text-azul">{SITE.address.full}</p>
+        <a href={SITE.mapsUrl} target="_blank" rel="noopener" class="btn btn-outline mt-8 text-amatista">Ver en Google Maps</a>
+      </div>
+      <ul class="grid gap-px bg-crema sm:grid-cols-2">
+        {[
+          { i: 'shield', t: 'Zona segura', d: 'Cañaveral registra los menores índices de hurto y violencia interpersonal del área metropolitana (BMCV 2024).' },
+          { i: 'bag', t: 'Tres centros comerciales', d: 'Conectados a pie por puente peatonal: compras, cine y restaurantes.' },
+          { i: 'health', t: 'Clúster de salud', d: 'Cerca de FOSCAL: ideal para pacientes y acompañantes.' },
+          { i: 'plane', t: 'Aeropuerto Palonegro', d: 'Ruta directa y sin peaje al llegar.' },
+        ].map((f) => (
+          <li class="reveal bg-papel p-7">
+            <Icon name={f.i} class="text-amatista" />
+            <h3 class="mt-4 font-sans text-base font-semibold">{f.t}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-tinta/70">{f.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- GUÍA LOCAL -->
+  <section id="guia" aria-labelledby="guia-title" class="scroll-mt-20 bg-crema/40">
+    <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow text-amatista-2">Guía local</p>
+          <h2 id="guia-title" class="mt-3 max-w-2xl text-4xl leading-tight text-amatista md:text-5xl">Lo mejor de Floridablanca y Santander, contado por quienes vivimos aquí</h2>
+        </div>
+      </div>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {NEARBY.map((n) => (
+          <article class="reveal group">
+            <div class="overflow-hidden"><img src={n.image} alt={n.name} loading="lazy" class="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" /></div>
+            <h3 class="mt-4 text-xl text-amatista">{n.name}</h3>
+            <p class="mt-1 text-sm text-tinta/70">{n.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTOS -->
+  <section id="eventos" aria-labelledby="eventos-title" class="scroll-mt-20 bg-amatista text-crema">
+    <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:items-center md:px-8 md:py-24">
+      <div class="reveal">
+        <p class="eyebrow text-crema/70">Eventos y bodas</p>
+        <h2 id="eventos-title" class="mt-3 text-4xl leading-tight text-white md:text-5xl">Salones Marsella y Versalles</h2>
+        <p class="mt-6 text-lg leading-relaxed text-crema/85">Reuniones, celebraciones y bodas con equipos audiovisuales y planeación personalizada. Y para los momentos más especiales, Vértigo en privado.</p>
+        <a href={waLink('Hola, quiero cotizar un evento en Hotel Roseliere.', 'eventos')} data-track="eventos" class="btn btn-light mt-9">Cotizar mi evento</a>
+      </div>
+      <div class="reveal grid grid-cols-2 gap-4">
+        <img src={MEDIA.versalles} alt="Salón Versalles decorado para evento" loading="lazy" class="aspect-[3/4] w-full object-cover" />
+        <img src={MEDIA.marsella} alt="Salón Marsella" loading="lazy" class="mt-10 aspect-[3/4] w-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section aria-labelledby="faq-title" class="bg-papel">
+    <div class="mx-auto max-w-3xl px-5 py-20 md:py-24">
+      <h2 id="faq-title" class="text-center text-4xl text-amatista">Preguntas frecuentes</h2>
+      <div class="mt-10 divide-y divide-crema border-y border-crema">
+        {faqs.map((f) => (
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-xl text-tinta">
+              {f.q}<span class="text-amatista transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 leading-relaxed text-tinta/75">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="relative isolate overflow-hidden bg-tinta text-white">
+    <img src={MEDIA.piscina} alt="" loading="lazy" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+    <div class="absolute inset-0 -z-10 bg-amatista/80"></div>
+    <div class="mx-auto max-w-5xl px-5 py-20 text-center md:py-28">
+      <p class="font-display text-4xl leading-tight md:text-6xl">Tu próxima escapada empieza más arriba</p>
+      <p class="mx-auto mt-5 max-w-xl text-white/85">Desayuno, coworking, piscina y dos rooftops incluidos. Mejor precio garantizado al reservar directo.</p>
+      <div class="mt-10 flex flex-wrap justify-center gap-4">
+        <a href="#reservar" class="btn btn-light">Ver disponibilidad</a>
+        <a href={waLink('Hola, quiero consultar disponibilidad en Hotel Roseliere.')} data-track="cta-final" class="btn btn-outline text-white">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { getStay, fetchQuotes, matchLive, buildBookingUrl, track, stayPayload, nightsOf, type Stay, type LiveRoom } from '../lib/booking';
+
+  const fmt = (n: number) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-room]'));
+  const status = document.querySelector<HTMLElement>('[data-rooms-status]');
+  let live: LiveRoom[] | null = null;
+  let current: Stay | null = getStay();
+
+  function setLinks(stay: Stay | null) {
+    cards.forEach((c) => {
+      const a = c.querySelector<HTMLAnchorElement>('[data-book]')!;
+      const m = live ? matchLive(live, c.dataset.uuid || '', c.dataset.smname || '') : undefined;
+      a.href = buildBookingUrl(stay, { roomType: c.dataset.uuid || undefined, ratePlanId: m?.roomRateUuid });
+    });
+  }
+
+  function render(stay: Stay | null) {
+    cards.forEach((c) => {
+      const ref = Number(c.dataset.ref);
+      const label = c.querySelector<HTMLElement>('[data-price-label]')!;
+      const value = c.querySelector<HTMLElement>('[data-price-value]')!;
+      const note = c.querySelector<HTMLElement>('[data-price-note]')!;
+      const badge = c.querySelector<HTMLElement>('[data-badge]')!;
+      const btn = c.querySelector<HTMLAnchorElement>('[data-book]')!;
+      const m = live && stay ? matchLive(live, c.dataset.uuid || '', c.dataset.smname || '') : undefined;
+      c.classList.remove('opacity-60');
+      badge.classList.add('hidden');
+      if (live && stay && !m) {
+        label.textContent = 'Para tus fechas';
+        value.textContent = 'Sin disponibilidad';
+        note.textContent = 'Prueba otras fechas';
+        c.classList.add('opacity-60');
+        btn.textContent = 'Ver fechas';
+        c.parentElement?.appendChild(c);
+        return;
+      }
+      btn.textContent = 'Reservar';
+      if (m && stay) {
+        const n = nightsOf(stay);
+        label.textContent = `${n} ${n === 1 ? 'noche' : 'noches'} · impuestos incluidos`;
+        value.textContent = fmt(m.total);
+        note.textContent = `${fmt(m.perNight)} por noche · desayuno incluido`;
+        if (m.available > 0 && m.available <= 3) { // escasez real (regla del cerebro)
+          badge.textContent = `Quedan ${m.available} para tus fechas`;
+          badge.classList.remove('hidden');
+        }
+      } else {
+        label.textContent = 'Desde';
+        value.textContent = fmt(ref);
+        note.textContent = 'por noche · desayuno incluido';
+      }
+    });
+    setLinks(stay);
+  }
+
+  async function load(stay: Stay) {
+    current = stay;
+    status && (status.textContent = 'Buscando la mejor tarifa para ti…');
+    cards.forEach((c) => c.querySelector('[data-price-value]')?.classList.add('animate-pulse'));
+    live = await fetchQuotes(stay);
+    cards.forEach((c) => c.querySelector('[data-price-value]')?.classList.remove('animate-pulse'));
+    render(stay);
+    const n = nightsOf(stay);
+    if (status) status.textContent = live
+      ? `Precios reales para ${n} ${n === 1 ? 'noche' : 'noches'}, ${stay.ad} adulto${stay.ad > 1 ? 's' : ''}${stay.ch ? ` y ${stay.ch} niño${stay.ch > 1 ? 's' : ''}` : ''}.`
+      : 'Te mostramos precios de referencia. Al continuar verás la tarifa exacta para tus fechas.';
+    document.dispatchEvent(new CustomEvent('rh:prices', { detail: { live: !!live } }));
+    if (live) {
+      track('view_item_list', {
+        ecommerce: { currency: 'COP', items: cards.map((c) => {
+          const m = matchLive(live!, c.dataset.uuid || '', c.dataset.smname || '');
+          return { item_id: c.dataset.room, item_name: c.dataset.name, item_category: 'habitacion', price: m ? m.perNight : Number(c.dataset.ref) };
+        }) },
+        stay: stayPayload(stay),
+      });
+    }
+  }
+
+  // Clic en Reservar → begin_checkout (el linker de GTM decora el enlace a direct-book.com)
+  cards.forEach((c) => c.querySelector<HTMLAnchorElement>('[data-book]')!.addEventListener('click', () => {
+    const m = live && current ? matchLive(live, c.dataset.uuid || '', c.dataset.smname || '') : undefined;
+    const nights = current ? nightsOf(current) : 1;
+    const perNight = m ? m.perNight : Number(c.dataset.ref);
+    track('begin_checkout', {
+      ecommerce: { currency: 'COP', value: m ? m.total : perNight * nights,
+        items: [{ item_id: c.dataset.room, item_name: c.dataset.name, item_category: 'habitacion', price: perNight, quantity: nights }] },
+      ...(current ? { stay: stayPayload(current) } : {}),
+    });
+  }));
+
+  document.addEventListener('rh:stay', (e) => load((e as CustomEvent<Stay>).detail));
+  render(current);
+  if (current) load(current);
+</script>

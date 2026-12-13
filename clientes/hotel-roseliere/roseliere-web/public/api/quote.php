@@ -1,0 +1,110 @@
+<?php
+/**
+ * Proxy de cotizaciones: SiteMinder Direct Booking API → JSON limpio para el sitio.
+ * La API key NO vive aquí: se lee de /home/u165461641/config/roseliere.php (fuera de la web y del repo).
+ * Doc: cerebro/04-siteminder-integracion.md
+ */
+declare(strict_types=1);
+header('Content-Type: application/json; charset=utf-8');
+header('X-Robots-Tag: noindex');
+header('Cache-Control: no-store');
+
+function out(int $code, array $data): void { http_response_code($code); echo json_encode($data, JSON_UNESCAPED_UNICODE); exit; }
+
+$cfgFile = getenv('ROSELIERE_CONFIG') ?: '/home/u165461641/config/roseliere.php';
+if (!is_file($cfgFile)) out(503, ['fallback' => true, 'reason' => 'config']);
+$cfg = require $cfgFile;
+$key = $cfg['sm_api_key'] ?? '';
+$uuid = $cfg['sm_property_uuid'] ?? '';
+if ($key === '' || $uuid === '') out(503, ['fallback' => true, 'reason' => 'config']);
+
+// ---------- Validación de entrada ----------
+$in = $_GET['in'] ?? '';
+$outD = $_GET['out'] ?? '';
+$ad = max(1, min(6, (int)($_GET['ad'] ?? 2)));
+$ch = max(0, min(4, (int)($_GET['ch'] ?? 0)));
+$promo = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($_GET['promo'] ?? ''));
+$re = '/^\d{4}-\d{2}-\d{2}$/';
+if (!preg_match($re, $in) || !preg_match($re, $outD)) out(400, ['error' => 'fechas']);
+$tz = new DateTimeZone('America/Bogota');
+$dIn = DateTime::createFromFormat('!Y-m-d', $in, $tz);
+$dOut = DateTime::createFromFormat('!Y-m-d', $outD, $tz);
+$today = new DateTime('today', $tz);
+if (!$dIn || !$dOut) out(400, ['error' => 'fechas']);
+$nights = (int)$dIn->diff($dOut)->format('%r%a');
+if ($nights < 1 || $nights > 31 || $dIn < $today) out(400, ['error' => 'rango']);
+
+// ---------- Utilidades ----------
+$base = 'https://directbooking.siteminder.com/public-api/api/properties/' . rawurlencode($uuid);
+$cacheDir = sys_get_temp_dir() . '/roseliere_sm';
+if (!is_dir($cacheDir)) @mkdir($cacheDir, 0700, true);
+
+function sm_get(string $url, string $key): ?array {
+  $c = curl_init($url);
+  curl_setopt_array($c, [
+    CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_HEADER => true,
+    CURLOPT_HTTPHEADER => ['x-sm-api-key: ' . $key, 'Accept: application/json'],
+  ]);
+  $resp = curl_exec($c);
+  $code = (int)curl_getinfo($c, CURLINFO_HTTP_CODE);
+  $hs = (int)curl_getinfo($c, CURLINFO_HEADER_SIZE);
+  curl_close($c);
+  if ($resp === false || $code !== 200) {
+    preg_match('/x-sm-trace-token:\s*(\S+)/i', substr((string)$resp, 0, $hs), $m);
+    error_log("[roseliere] SiteMinder $code trace=" . ($m[1] ?? '-') . " url=" . preg_replace('/\?.*/', '', $url));
+    return null;
+  }
+  $j = json_decode(substr($resp, $hs), true);
+  return is_array($j) ? $j : null;
+}
+
+function cached(string $file, int $ttl, callable $fn): ?array {
+  if (is_file($file) && (time() - filemtime($file)) < $ttl) {
+    $j = json_decode((string)file_get_contents($file), true);
+    if (is_array($j)) return $j;
+  }
+  $data = $fn();
+  if ($data !== null) @file_put_contents($file, json_encode($data), LOCK_EX);
+  return $data;
+}
+
+// ---------- Catálogo de habitaciones (24 h) para poner nombre a cada roomTypeUuid ----------
+$roomNames = cached("$cacheDir/room-types.json", 86400, function () use ($base, $key) {
+  $names = []; $page = 1;
+  do {
+    $j = sm_get("$base/room-types?perPage=50&page=$page", $key);
+    if ($j === null) return null;
+    foreach (($j['results'] ?? []) as $r) $names[$r['uuid']] = $r['name'];
+    $total = (int)($j['totalPages'] ?? 1); $page++;
+  } while ($page <= $total && $page < 10);
+  return $names;
+}) ?? [];
+
+// ---------- Cotización (120 s) ----------
+$q = http_build_query(array_filter([
+  'checkIn' => $in, 'checkOut' => $outD, 'adults' => $ad, 'children' => $ch, 'promocode' => $promo ?: null,
+], fn($v) => $v !== null));
+$quotes = cached("$cacheDir/q_" . md5($q) . '.json', 120, fn() => sm_get("$base/quotes?$q", $key));
+if ($quotes === null) out(502, ['fallback' => true]);
+
+// Una fila por tipo de habitación con la tarifa más baja disponible
+$rooms = [];
+foreach ($quotes as $qt) {
+  $avail = (int)($qt['availability'] ?? 0);
+  if ($avail < 1) continue;
+  $t = $qt['roomTypeUuid'] ?? '';
+  $gross = (float)($qt['price']['gross'] ?? 0);
+  if ($t === '' || $gross <= 0) continue;
+  if (!isset($rooms[$t]) || $gross < $rooms[$t]['total']) {
+    $rooms[$t] = [
+      'roomTypeUuid' => $t,
+      'roomRateUuid' => $qt['roomRateUuid'] ?? '',
+      'name' => $roomNames[$t] ?? '',
+      'total' => round($gross),
+      'perNight' => round($gross / max(1, (int)($qt['lengthOfStay'] ?? $nights))),
+      'available' => $avail,
+      'currency' => $qt['price']['currency'] ?? 'COP',
+    ];
+  }
+}
+out(200, ['nights' => $nights, 'rooms' => array_values($rooms)]);

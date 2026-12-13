@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+const nav = [
+  { href: '/#habitaciones', label: 'Habitaciones' },
+  { href: '/#planes', label: 'Planes' },
+  { href: '/#spa', label: 'Spa' },
+  { href: '/#vertigo', label: 'Vértigo' },
+  { href: '/#eventos', label: 'Eventos' },
+  { href: '/#guia', label: 'Guía local' },
+];
+---
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300 text-white" data-solid="false">
+  <div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 md:h-20 md:px-8">
+    <a href="/" class="flex items-center gap-3" aria-label="Hotel Roseliere, inicio">
+      <span class="font-display text-2xl leading-none tracking-wide md:text-[1.7rem]">Roseliere</span>
+      <span class="hidden h-6 w-px bg-current opacity-40 sm:block"></span>
+      <span class="eyebrow hidden opacity-80 sm:block">Hotel boutique</span>
+    </a>
+    <nav aria-label="Principal" class="hidden lg:block">
+      <ul class="flex items-center gap-8 text-[0.82rem] font-medium tracking-wide">
+        {nav.map((n) => <li><a href={n.href} class="opacity-90 hover:opacity-100 hover:underline underline-offset-8 decoration-1">{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#reservar" class="btn btn-light hidden py-3 sm:inline-flex" data-header-cta>Reservar</a>
+      <button type="button" class="p-2 lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+        <Icon name="menu" size={26} />
+      </button>
+    </div>
+  </div>
+  <div id="mobile-nav" class="hidden border-t border-white/15 bg-amatista lg:hidden">
+    <ul class="mx-auto max-w-7xl px-5 py-4">
+      {nav.map((n) => <li><a href={n.href} class="block py-3 font-display text-xl text-crema">{n.label}</a></li>)}
+    </ul>
+  </div>
+</header>
+
+<style>
+  #site-header[data-solid='true'] { background: var(--color-amatista); box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+  .h-18 { height: 4.5rem; }
+</style>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const onScroll = () => header.dataset.solid = String(window.scrollY > 40 || document.body.dataset.pageType !== 'home');
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const panel = document.getElementById('mobile-nav')!;
+  toggle.addEventListener('click', () => {
+    const open = panel.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+    header.dataset.solid = open ? 'true' : String(window.scrollY > 40);
+  });
+  panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { panel.classList.add('hidden'); toggle.setAttribute('aria-expanded', 'false'); }));
+</script>

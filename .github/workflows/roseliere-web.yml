@@ -1,0 +1,58 @@
+# Hotel Roseliere · sitio web
+# develop → rama deploy/roseliere-staging (nuevo.hotelroseliere.com)
+# main    → rama deploy/roseliere-production (hotelroseliere.com, solo en el lanzamiento)
+# Hostinger publica cada rama de deploy con su auto-deploy de Git.
+name: roseliere-web · build
+
+on:
+  push:
+    branches: [develop, main]
+    paths:
+      - 'clientes/hotel-roseliere/roseliere-web/**'
+      - '.github/workflows/roseliere-web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roseliere-web-${{ github.ref_name }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: clientes/hotel-roseliere/roseliere-web
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SITE_ENV: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
+      SITE_URL: ${{ github.ref_name == 'main' && 'https://hotelroseliere.com' || 'https://nuevo.hotelroseliere.com' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: clientes/hotel-roseliere/roseliere-web/package-lock.json
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Reglas de staging (noindex + contraseña)
+        if: env.SITE_ENV == 'staging'
+        run: |
+          cp deploy/staging.htaccess dist/.htaccess
+          printf "User-agent: *\nDisallow: /\n" > dist/robots.txt
+
+      - name: Publicar en la rama de deploy
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: clientes/hotel-roseliere/roseliere-web/dist
+          publish_branch: ${{ env.SITE_ENV == 'production' && 'deploy/roseliere-production' || 'deploy/roseliere-staging' }}
+          force_orphan: false
+          enable_jekyll: true
+          commit_message: "roseliere-web: ${{ github.event.head_commit.message }}"

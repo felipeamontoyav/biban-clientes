@@ -1,0 +1,35 @@
+# Ejecutar a mano (Actions → "roseliere · importar imágenes" → Run workflow).
+# Descarga las fotos originales del WordPress actual (scripts/imagenes.txt) a public/assets/img/ y las hace commit.
+# Después: cambiar MEDIA_MODE a 'local' en src/data/media.ts. Necesario ANTES de reemplazar WordPress en producción.
+name: roseliere · importar imágenes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: clientes/hotel-roseliere/roseliere-web
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar originales
+        run: |
+          set -e
+          while IFS= read -r p; do
+            [ -z "$p" ] && continue
+            mkdir -p "public/assets/img/$(dirname "$p")"
+            curl -fsSL --retry 3 "https://hotelroseliere.com/wp-content/uploads/$p" -o "public/assets/img/$p"
+            echo "ok $p"
+          done < scripts/imagenes.txt
+      - name: Commit
+        run: |
+          git config user.name "biban-bot"
+          git config user.email "felipemontoya@biban.co"
+          git add public/assets/img
+          git diff --cached --quiet || git commit -m "roseliere-web: importa imágenes originales del sitio actual"
+          git push

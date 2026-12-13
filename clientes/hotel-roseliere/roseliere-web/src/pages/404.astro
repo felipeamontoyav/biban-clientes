@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { waLink } from '../data/site';
+---
+<Base title="Página no encontrada | Hotel Roseliere" pageType="404">
+  <section class="mx-auto flex min-h-[70vh] max-w-3xl flex-col items-start justify-center px-5 pt-28">
+    <p class="eyebrow text-amatista-2">Error 404</p>
+    <h1 class="mt-3 text-5xl text-amatista">Esta página no existe, pero tu habitación sí</h1>
+    <p class="mt-5 text-lg text-tinta/75">Vuelve al inicio para ver disponibilidad o escríbenos y te ayudamos.</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="/" class="btn btn-primary">Ir al inicio</a>
+      <a href={waLink('Hola, necesito ayuda con mi reserva.')} class="btn btn-outline text-amatista">WhatsApp</a>
+    </div>
+  </section>
+</Base>

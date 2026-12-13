@@ -1,0 +1,25 @@
+---
+// Banner de cookies (Ley 1581) + Consent Mode v2. Empuja `consent_update` al dataLayer (lo consume GTM).
+---
+<div id="consent" class="fixed inset-x-3 bottom-[4.5rem] z-[60] hidden max-w-md border border-crema bg-papel p-4 text-[0.8rem] shadow-xl md:inset-x-auto md:bottom-6 md:right-6 md:p-5 md:text-sm" role="dialog" aria-live="polite" aria-label="Preferencias de cookies">
+  <p class="leading-relaxed text-tinta/85">Usamos cookies para medir el sitio y mostrarte ofertas relevantes. <a href="/politicas/cookies" class="text-amatista underline underline-offset-2">Más información</a></p>
+  <div class="mt-3 grid grid-cols-2 gap-2 md:flex md:gap-3">
+    <button type="button" class="btn btn-primary px-4 py-2.5" data-consent="all">Aceptar todas</button>
+    <button type="button" class="btn btn-outline px-4 py-2.5 text-amatista" data-consent="essential">Solo esenciales</button>
+  </div>
+</div>
+<script>
+  const box = document.getElementById('consent')!;
+  let saved = null;
+  try { saved = localStorage.getItem('rh_consent'); } catch {}
+  if (!saved) box.classList.remove('hidden');
+  box.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) => b.addEventListener('click', () => {
+    const all = b.dataset.consent === 'all';
+    const c = { analytics: all ? 'granted' : 'denied', ads: all ? 'granted' : 'denied' };
+    try { localStorage.setItem('rh_consent', JSON.stringify(c)); } catch {}
+    const w = window as unknown as { gtag?: (...a: unknown[]) => void; dataLayer: Record<string, unknown>[] };
+    w.gtag?.('consent', 'update', { analytics_storage: c.analytics, ad_storage: c.ads, ad_user_data: c.ads, ad_personalization: c.ads });
+    w.dataLayer.push({ event: 'consent_update', consent_analytics: c.analytics, consent_ads: c.ads });
+    box.classList.add('hidden');
+  }));
+</script>
