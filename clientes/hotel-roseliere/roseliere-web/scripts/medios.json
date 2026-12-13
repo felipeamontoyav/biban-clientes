@@ -234,9 +234,21 @@
  ],
  "videos": [
   {
-   "nombre": "dron-piscina-atardecer",
-   "drive_id": "1dxmq84CPMp35Xzn8cCvjNRRleq2jnDhx",
-   "inicio": 3,
+   "nombre": "dron-skybar-atardecer",
+   "drive_id": "1jtxZgNEQSvtA5HnESxLUkNXwR-L6_UBf",
+   "inicio": 4,
+   "duracion": 10
+  },
+  {
+   "nombre": "dron-skybar-manana",
+   "drive_id": "1DiXxvmEBvycde8I5DgTfnJKKgg8XRQ_q",
+   "inicio": 4,
+   "duracion": 10
+  },
+  {
+   "nombre": "dron-cima-torre",
+   "drive_id": "1ks4e6ZdW4U2FTjf3tyLpVdotxMwqLLX4",
+   "inicio": 4,
    "duracion": 10
   },
   {
@@ -246,9 +258,9 @@
    "duracion": 10
   },
   {
-   "nombre": "dron-skybar-atardecer",
-   "drive_id": "1jtxZgNEQSvtA5HnESxLUkNXwR-L6_UBf",
-   "inicio": 4,
+   "nombre": "dron-piscina-atardecer",
+   "drive_id": "1dxmq84CPMp35Xzn8cCvjNRRleq2jnDhx",
+   "inicio": 3,
    "duracion": 10
   }
  ]
