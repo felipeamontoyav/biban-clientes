@@ -173,7 +173,7 @@ async function priceCards(chosen: Stay | null) {
     const btn = c.querySelector<HTMLElement>('[data-book]')!;
     c.classList.remove('is-soldout'); badge.hidden = true;
     const bedsEl = c.querySelector<HTMLElement>('[data-rc-beds]');
-    if (bedsEl && live?.beds) { bedsEl.textContent = `Cama: ${live.beds}`; bedsEl.hidden = false; }
+    if (bedsEl && live?.beds) { bedsEl.textContent = bedsEs(live.beds); bedsEl.hidden = false; }
     if (live && live.available > 0) {
       label.textContent = implicit ? `Desde · precio para el ${fmtDay(stay.in)}` : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · precio por noche`;
       price.textContent = COP(live.perNight); unit.textContent = ' / noche';
@@ -208,6 +208,16 @@ async function priceCards(chosen: Stay | null) {
   renderPayment(LIVE);
   if (!implicit) track('view_item_list', { stay: stayPayload(stay), ecommerce: { currency: 'COP', items: shown } });
   document.dispatchEvent(new CustomEvent('rh:prices', { detail: { live: !!LIVE } }));
+}
+
+/* ---------- Camas (texto del motor en inglés → español) ---------- */
+function bedsEs(txt: string) {
+  const T: Record<string, [string, string]> = { 'king bed': ['cama King', 'camas King'], 'queen bed': ['cama Queen', 'camas Queen'], 'double bed': ['cama doble', 'camas dobles'], 'single bed': ['cama sencilla', 'camas sencillas'], 'twin bed': ['cama sencilla', 'camas sencillas'], 'sofa bed': ['sofá cama', 'sofás cama'] };
+  return txt.split(' + ').map((p) => {
+    const m = p.match(/^(\d+)\s+(.*)$/); if (!m) return p;
+    const n = +m[1], k = m[2].toLowerCase(), t = T[k];
+    return t ? `${n} ${n === 1 ? t[0] : t[1]}` : p;
+  }).join(' + ');
 }
 
 /* ---------- Condiciones de pago y tarjetas (datos del motor) ---------- */
