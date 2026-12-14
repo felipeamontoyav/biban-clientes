@@ -28,7 +28,7 @@ const { plan: p } = Astro.props as { plan: Plan };
         <p class="eyebrow text-crema">Precio</p>
         <p class="pl-amount">{p.price}</p>
         <p class="pl-note">{p.priceNote}</p>
-        <a href={p.cta.href} class="btn btn-light w-full mt-6" target="_blank" rel="noopener" data-track={`plan-${p.slug}`}>{p.cta.text}</a>
+        <a href={p.cta.href} class="btn btn-light w-full mt-6 whitespace-normal text-center" target="_blank" rel="noopener" data-track={`plan-${p.slug}`}>{p.cta.text}</a>
         <p class="pl-small">Te confirmamos disponibilidad y detalles antes de pagar.</p>
       </aside>
     </div>

@@ -53,7 +53,7 @@ export const PLANS: Plan[] = [
       { name: 'Otros servicios', price: 'Consúltalos por WhatsApp' },
     ],
     gallery: ['bodas-01', 'suite-03', 'hab-03', 'suite-02', 'skybar21-noche'],
-    cta: { text: 'Reservar la Noche de bodas por WhatsApp', href: waLink('Hola, quiero reservar el plan Noche de bodas en la Suite Presidencial. Nuestra fecha es: '), external: true },
+    cta: { text: 'Consultar por WhatsApp', href: waLink('Hola, quiero consultar el plan Noche de bodas. Nuestra fecha es: '), external: true },
     wa: 'Hola, quiero reservar el plan Noche de bodas en la Suite Presidencial.',
     faqs: [
       { q: '¿Qué incluye la Noche de bodas?', a: 'Alojamiento en nuestra habitación presidencial con jacuzzi, desayuno y decoración. Según su elección, hay planes con servicios como SPA y alimentación, entre otros. El valor se consulta por WhatsApp.' },
