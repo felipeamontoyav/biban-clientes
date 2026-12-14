@@ -76,3 +76,24 @@ Ejecutiva y Twin Doble = Deluxe + 20.000 aprox.; Suite = Deluxe × 1,47 (mismo %
 - **Expedia (revisado 13 dic, sin cambios):** promociones activas: "Contracted Improved Member Only Deal" 10 % (negociada, solo miembros), "MinimaEstadia" 15 % (2+ noches), "Ultima hora" 15 % (mismo día) y "Reserva anticipada" 15 %. Auto-stack **inactivo** y la oferta de miembros **no se acumula**, así que el huésped recibe solo el mayor descuento (15 %). Con comisión 18 %: 1,28 × 0,85 × 0,82 = 0,892 ≥ 0,87, cumple el piso. **No activar el auto-stack ni el stacking de miembros**: 10 % + 15 % daría 0,803. Pendiente confirmar la comisión real de Expedia (se asumió 18 %; el piso aguanta hasta una comisión del 20 % con 15 % de descuento).
 - **Verificación del motor directo (13 dic, 21:00):** el motor sí sigue la base. 31 dic Deluxe 515.000 → 463.500 (−10 %). 12–15 ene (3 noches): Deluxe y Twin Sencilla 326.250/noche, Ejecutiva y Twin Doble 343.650, Suite 478.500 (−13 %). El descuento de miembros (13 %) **no se suma** al de 3+ noches: el precio más bajo posible queda por encima de los mínimos de Felipe. Lo que se veía el 30 dic (435.000) era caché del motor.
 - **OTAs frente a Sonesta y Dann:** con el mínimo neto de Felipe (Deluxe 319.000), el precio más bajo posible en Booking para un cliente Genius con promoción es 319.000 ÷ 0,82 = 389.000 + IVA ≈ 463.000. En noches normales Sonesta y Dann están entre 324.000 y 356.000 con impuestos en Booking: quedar por debajo de ellos en la OTA exigiría un neto cercano a 234.000. No es posible sin romper los mínimos. La ventaja de precio frente a ellos está en el canal directo.
+
+## 8. Booking por debajo de Sonesta y Dann (13 dic 2026, 21:45, decisión de Felipe: "hay que bajar")
+- **Comparación** hecha en Booking.com público, sin sesión (precio que ve cualquier cliente, sin Genius), 1 noche, 2 adultos, sin impuestos (Booking suma 19 % a los tres hoteles). Tarifa más barata de cada hotel.
+- **Regla:** precio en Booking = 3 % por debajo del más barato entre Sonesta y Dann ese día. Por encima de los mínimos de la web; Felipe aceptó bajar del mínimo en Booking para ganar posición.
+- **Cómo se aplicó:** ofertas estándar en la extranet de Booking, para todo el público, acumulables con Genius. Booking aplica solo la promoción más alta, así que en esas fechas reemplazan al Early Booker y al Last Minute. SiteMinder y la web no se tocaron.
+
+| Oferta | Fechas de estancia | Precio Deluxe en Booking (sin IVA) | Más barato Sonesta/Dann |
+|---|---|---|---|
+| Competitivo 18 % | 14–17 dic | 381.300 (14, 17) · 423.000 (15) · 389.400 (16) | 400.200 · 437.840 · 437.060 · 400.200 |
+| Competitivo 27 % | 18–23 dic y 27 dic | 339.450 | 350.740 (Dann) |
+| Competitivo 20 % | 24–28 dic (27 queda con 27 %) | 372.000 | 384.480 (Dann) |
+| Competitivo 17 % | 29 dic–2 ene | 411.680 · 523.860 · 530.040 · 469.320 · 438.440 | 451.920 · 568.840 · 554.600 · 492.100 · 456.860 |
+| Competitivo 23 % | 3–4 ene | 358.050 · 362.820 | 373.000 · 402.400 |
+| Competitivo 14 % | 5–7 ene | 399.900 | 413.120 · 418.600 · 423.680 |
+| Competitivo 23 % | 8–11 ene | 358.050 | 373.260 · 387.040 · 383.180 · 389.220 |
+| Competitivo 17 % | 12–17 ene | 385.950 | 399.860–416.400 (Sonesta) |
+
+- **Lo que recibe el hotel** (Deluxe, comisión 18 %): con 27 % unos 278.000 por noche; con Genius además unos 250.000. En esas fechas el cliente Genius ve en Booking un precio menor que la web (319.125). Decisión aceptada para ganar posición.
+- **Pendiente:** las ofertas tienen fecha de reserva desde el 14 dic; verificar en Booking público el 14 dic. Desde el 18 ene ya se estaba por debajo con el Early Booker (por ejemplo 19 ene: 432.460 frente a 453.280 / 462.200), pero cuando esas fechas entren a menos de 30 días se pierde el 7 % y hay que revisarlas.
+- **Expedia (muestra, 13 dic):** Roseliere tiene 15 % sobre la tarifa OTAS. 19 y 22 dic: Roseliere 395.250 frente a Dann 353.988 (Sonesta 401.123 / 409.080). 8 ene: 395.250 frente a Sonesta 365.931. 15 ene: 371.535 frente a Sonesta 352.802. 30 dic: 526.076, por debajo de los dos. Pendiente alinear Expedia con el mismo método.
+- **Revisión semanal:** repetir el barrido en Booking (y Expedia) cada lunes para las próximas 6 semanas y ajustar las ofertas "Competitivo".
