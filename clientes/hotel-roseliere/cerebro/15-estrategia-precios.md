@@ -27,7 +27,7 @@
 | Directo · Tarifa estándar | −14,9 % desde 1 noche (desde el 13 dic, 21:15; sin regla de 3+ noches; membresía desactivada) | 319.125 + IVA | 319.125 |
 | Booking · Genius + 1 promoción | Recargo 24 % · Genius 10 % · una promoción de 7 % | 389.205 + IVA | 319.148 |
 | Booking · sin Genius con promoción | Recargo 24 % · 7 % | 432.450 + IVA | 354.609 |
-| Expedia | Recargo 28 % · promoción ≤ 15 % si no hay otra apilada (pendiente revisar la extranet) | 408.000 + IVA | ≈334.600 (con 18 %) |
+| Expedia | Recargo 24 % · una promoción de 15 % (sin acumulación) | 395.250 + IVA | ≈324.100 (con 18 %) |
 | Demand Plus | Vende con la tarifa directa; 15 % de comisión se trata como **costo de marketing por estancia** (no como descuento) | igual al directo | ≈287.000 |
 
 ### Promociones de Booking (objetivo)
