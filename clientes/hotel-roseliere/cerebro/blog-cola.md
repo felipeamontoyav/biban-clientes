@@ -49,10 +49,10 @@
 |---|---|---|---|---|
 | [x] 2026-12-13 | noticias | Navidad 2026 en Bucaramanga y Floridablanca | alumbrados bucaramanga | /guia-local/familias, /reservar |
 | [x] 2026-12-13 | bienestar | Spa en Bucaramanga: cómo elegir masaje | spa bucaramanga (1.900) | /spa |
-| [ ] | viajero | Clima en Bucaramanga mes a mes: temperatura, lluvias y la mejor época para viajar | clima en bucaramanga (33.100) | /reservar |
+| [x] 2026-12-14 | viajero | Clima en Bucaramanga mes a mes: temperatura, lluvias y la mejor época para viajar | clima en bucaramanga (33.100) | /reservar |
+| [ ] | familias | Parque del Agua de Bucaramanga: horarios, show de luces y cómo llegar | parque del agua bucaramanga (1.900; 6.600 en dic) | /guia-local/familias |
 | [ ] | pueblos | Zapatoca: qué hacer, cómo llegar desde Bucaramanga y cuánto tiempo darle | zapatoca (40.500) | /guia-local/pueblos |
 | [ ] | escapadas | Mesa de los Santos: qué hacer en un fin de semana (mercado, cascadas, parapente y glamping) | mesa de los santos (14.800) · glamping mesa de los santos (590) | /guia-local/escapadas |
-| [ ] | familias | Parque del Agua de Bucaramanga: horarios, show de luces y cómo llegar | parque del agua bucaramanga (1.900; 6.600 en dic) | /guia-local/familias |
 | [ ] | pueblos | Girón, el pueblo patrimonio a 20 minutos: qué ver en un día | girón santander (6.600) | /guia-local/que-hacer |
 | [ ] | gastronomia | Obleas de Floridablanca: historia, dónde comerlas y cómo pedirlas | obleas floridablanca (6.600) | /guia-local/gastronomia |
 | [ ] | pueblos | San Gil: qué hacer, Parque El Gallineral y deportes de aventura | san gil santander (12.100) · parque gallineral (2.900) · rafting san gil (390) | /guia-local/escapadas |
@@ -80,6 +80,9 @@
 | [ ] | salud | Turismo de salud en Bucaramanga: cómo organizar el viaje de un paciente | turismo de salud bucaramanga | /estancias-salud |
 | [ ] | bienestar | Piscinas y pasadías en Bucaramanga | pasadía bucaramanga (720) | /planes/pasadia |
 | [ ] | noticias | Agenda de ferias y congresos 2027 en Bucaramanga | eventos bucaramanga 2027 | /corporativo |
+| [ ] | pueblos | Barbosa, Santander: qué hacer, cómo llegar y paradas en la ruta a Bogotá | barbosa santander (18.100; 22.200 en ene) | /guia-local/pueblos |
+| [ ] | pueblos | Aratoca: el pueblo a la entrada del Chicamocha, qué ver y cómo llegar | aratoca (6.600) | /guia-local/escapadas |
+| [ ] | pueblos | Puente Nacional: qué hacer y cómo llegar desde Bucaramanga | puente nacional santander (3.600) | /guia-local/pueblos |
 | [ ] | noticias | Feria Bonita 2027: fechas y programación (publicar en agosto) | feria bonita bucaramanga (210 en ago–sep) | /reservar |
 
 ## Publicados
@@ -98,3 +101,4 @@
 | 2026-12-13 | gastronomia/hormigas-culonas-y-comida-santandereana |
 | 2026-12-13 | noticias/navidad-en-bucaramanga-y-floridablanca |
 | 2026-12-13 | bienestar/spa-en-bucaramanga-como-elegir-masaje |
+| 2026-12-14 | viajero/clima-en-bucaramanga-mes-a-mes |
