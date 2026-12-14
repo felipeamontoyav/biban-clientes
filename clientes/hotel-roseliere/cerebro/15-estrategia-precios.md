@@ -1,0 +1,59 @@
+# 15 · Estrategia de precios (revenue) · Hotel Roseliere
+
+> Definida con Felipe el 13 dic 2026. Fuente de tarifas de la competencia: SiteMinder › Insights › Tarifas de la competencia (Booking.com, tarifa más baja, 2 adultos, impuestos incluidos).
+
+## 1. Reglas de Felipe (no negociables)
+1. **Tarifa base** = plan "Oferta por tiempo limitado" en SiteMinder, **sin IVA**. Trae un 13 % de margen para bajar.
+2. **Piso**: ningún canal puede dejarle al hotel menos de **base × 0,87** neto (después de comisiones y descuentos).
+3. **Posicionamiento**: quedar **un poco más económicos que Sonesta y Dann Carlton**. BGA Hotel no se usa como referencia (siempre muy bajo).
+4. Los descuentos se usan como herramienta de venta, pero nunca rompen el piso.
+
+## 2. Fórmulas
+- Neto OTA = base × (1 + recargo) × (1 − descuentos apilados) × (1 − comisión).
+- Booking: comisión 18 %, Genius 10 %. Con recargo 28 %: 1,28 × 0,90 × (1 − p) × 0,82 ≥ 0,87 → **p ≤ 7,9 %** (una sola promoción además de Genius).
+- Directo: el huésped paga base × (1 − d) + IVA; **d ≤ 13 %**.
+- Base por fecha (para quedar 3 % debajo del más barato entre Sonesta y Dann en el canal directo): **base = máx(375.000; 0,97 × mín(Sonesta, Dann) ÷ (1,19 × 0,87))** para la Deluxe. Las demás habitaciones se mueven en el mismo porcentaje.
+
+## 3. Hallazgo clave
+- Con base 375.000, el precio más bajo posible respetando el piso es **388.238 con IVA en directo** y **≈478.000 con IVA en Booking** (por la comisión).
+- **En directo** Roseliere queda por debajo de Sonesta casi todas las noches y por debajo de Dann en temporada y en enero. **En Booking no puede quedar por debajo de Sonesta/Dann en noches normales sin romper el piso.**
+- Por eso la estrategia es: **Booking da visibilidad con precios que respetan el piso; el precio ganador está en el canal directo** (sitio, Google Hotel Ads/Demand Plus, WhatsApp), y se comunica como "hasta 13 % menos reservando directo".
+- Antes del cambio, Booking apilaba Genius 10 % + Early Booker 15 % + tarifa por país 5 %: el huésped Genius pagaba 348.840 sin IVA y el hotel recibía ≈286.000 (76 % de la base, **por debajo del piso**).
+
+## 4. Configuración por canal
+| Canal | Configuración | Precio huésped (Deluxe, base 375.000) | Neto hotel |
+|---|---|---|---|
+| Directo · Tarifa estándar (flexible) | −10 % (descuento dinámico del plan, 1+ noches) | 337.500 + IVA | 337.500 |
+| Directo · 3 noches o más | −13 % (descuento dinámico 3+ noches) | 326.250 + IVA | 326.250 |
+| Directo · Miembros | −13 % (antes 15 %, rompía el piso) | 326.250 + IVA | 326.250 |
+| Booking · Genius + 1 promoción | Recargo 28 % · Genius 10 % · una promoción de 7 % | 401.760 + IVA | 329.400 |
+| Booking · sin Genius con promoción | Recargo 28 % · 7 % | 446.400 + IVA | 366.000 |
+| Expedia | Recargo 28 % · promoción ≤ 15 % si no hay otra apilada (pendiente revisar la extranet) | 408.000 + IVA | ≈334.600 (con 18 %) |
+| Demand Plus | Vende con la tarifa directa; 15 % de comisión se trata como **costo de marketing por estancia** (no como descuento) | igual al directo | ≈287.000 |
+
+### Promociones de Booking (objetivo)
+- **Genius**: se mantiene (visibilidad).
+- **Early Booker**: de "más de 5 días" y 15 % → **30 días o más, 7 %**.
+- **Last Minute**: de "0–8 horas" → **0–2 días, 7 %**.
+- **Estadía larga** (3+ noches): **7 %**.
+- **Late Escape**: **eliminar** (se cruzaba con Early Booker).
+- **Tarifas por país 5 %** (Colombia, internacional, EE. UU., Reino Unido, Brasil, EEE; creadas el 13 dic): **desactivar**, se apilan con todo.
+
+## 5. Base por fecha (dic 2026 – ene 2027)
+| Fecha | Más barato (Sonesta/Dann) | Base Deluxe | Directo máx. desc. (con IVA) | Booking Genius + 7 % (con IVA) |
+|---|---|---|---|---|
+| 15 dic | 444.387 | 416.000 | 430.685 | 530.366 |
+| 19–28 dic | 324–356 mil | 375.000 (piso) | 388.238 | 478.094 |
+| 29 dic | 426.753 | 400.000 | 414.120 | 509.967 |
+| 30 dic | 543.140 | 509.000 | 526.968 | 648.933 |
+| 31 dic | 550.193 (Sonesta) | 515.000 | 533.180 | 656.583 |
+| 1 ene | 486.710 (Sonesta) | 456.000 | 472.097 | 581.363 |
+| 2 ene | 454.968 | 426.000 | 441.038 | 543.115 |
+| 3–10 ene | 370–395 mil | 375.000 (4 ene: 380.000) | 388–393 mil | 478–484 mil |
+
+Ejecutiva y Twin Doble = Deluxe + 20.000 aprox.; Suite = Deluxe × 1,47 (mismo % de cambio por fecha).
+
+## 6. Ritmo de revisión
+- Semanal (lunes): actualizar la base de las próximas 8 semanas con la regla del §2 usando Insights.
+- Diario: si la ocupación de una fecha supera 85 % a 7 días, +10 % a la base de esa fecha; si está por debajo de 40 % a 3 días, base al piso (375.000).
+- Activar la automatización de la tarificación dinámica de SiteMinder con mínimo = 375.000 (Deluxe) y máximo = 620.000.
