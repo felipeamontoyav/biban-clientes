@@ -24,11 +24,9 @@
 ## 4. Configuración por canal
 | Canal | Configuración | Precio huésped (Deluxe, base 375.000) | Neto hotel |
 |---|---|---|---|
-| Directo · Tarifa estándar (flexible) | −10 % (descuento dinámico del plan, 1+ noches) | 337.500 + IVA | 337.500 |
-| Directo · 3 noches o más | −13 % (descuento dinámico 3+ noches) | 326.250 + IVA | 326.250 |
-| Directo · Miembros | −13 % (antes 15 %, rompía el piso) | 326.250 + IVA | 326.250 |
-| Booking · Genius + 1 promoción | Recargo 28 % · Genius 10 % · una promoción de 7 % | 401.760 + IVA | 329.400 |
-| Booking · sin Genius con promoción | Recargo 28 % · 7 % | 446.400 + IVA | 366.000 |
+| Directo · Tarifa estándar | −14,9 % desde 1 noche (desde el 13 dic, 21:15; sin regla de 3+ noches; membresía desactivada) | 319.125 + IVA | 319.125 |
+| Booking · Genius + 1 promoción | Recargo 24 % · Genius 10 % · una promoción de 7 % | 389.205 + IVA | 319.148 |
+| Booking · sin Genius con promoción | Recargo 24 % · 7 % | 432.450 + IVA | 354.609 |
 | Expedia | Recargo 28 % · promoción ≤ 15 % si no hay otra apilada (pendiente revisar la extranet) | 408.000 + IVA | ≈334.600 (con 18 %) |
 | Demand Plus | Vende con la tarifa directa; 15 % de comisión se trata como **costo de marketing por estancia** (no como descuento) | igual al directo | ≈287.000 |
 
@@ -71,7 +69,7 @@ Ejecutiva y Twin Doble = Deluxe + 20.000 aprox.; Suite = Deluxe × 1,47 (mismo %
   | 1 ene | 456.000 | 480.000 | 669.000 |
   | 2 ene | 426.000 | 449.000 | 625.000 |
   | 4 ene | 380.000 | 400.000 | 557.000 |
-- **Motor directo:** descuento dinámico del plan base 1+ noches 10 % y 3+ noches 13 % (antes 13 % para todas); membresía 13 % (antes 15 %). Tarifa directa Deluxe ahora deriva de la base (antes precios manuales fijos) y se llama "Tarifa estándar".
+- **Motor directo (actualizado 13 dic, 21:15, decisión de Felipe):** el descuento dinámico del plan base quedó en una sola regla: **14,9 % desde 1 noche**. Se eliminó la regla de 3+ noches. **Membresía desactivada** (0 %). Así la web llega exactamente a los mínimos de Felipe en noches normales. Verificado en el motor el 19 ene 2027: Deluxe y Twin Sencilla 375.000 → 319.125, Ejecutiva y Twin Doble 395.000 → 336.145, Suite 550.000 → 468.050 (el motor redondea el aviso a "Ahorre un 15 %"). Las tarifas directas derivan de la base y se muestran como "Tarifa estándar". Antes: 10 % desde 1 noche, 13 % desde 3 noches, membresía 13 %.
 - **Tarificación dinámica:** mínimos/máximos guardados (Deluxe y Twin Sencilla 375.000–620.000; Ejecutiva y Twin Doble 395.000–650.000; Suite 550.000–900.000). **La automatización no se activó**: aplicaría las recomendaciones del algoritmo y sobrescribiría las bases por fecha fijadas contra Sonesta y Dann. Se activa solo si Felipe prefiere el algoritmo.
 - **OTAS:** recargo bajado de +28 % a **+24 %** el 13 dic a las 21:10, con aprobación de Felipe. Se cambió en el plan y en las 5 tarifas de habitación. Así el neto mínimo en Booking (Genius 10 % + promoción 7 % + comisión 18 %) queda en el mínimo de la web: 1,24 × 0,90 × 0,93 × 0,82 = 0,851. Deluxe 319.200, Ejecutiva 336.200, Suite 468.100. En Expedia (15 %, comisión 18 %) el neto es 0,864. Verificado en el inventario: OTAS Deluxe 465.000 en noches normales, 631.160 el 30 dic; Ejecutiva 489.800. **No se puede agregar ningún descuento más en las OTAs sin romper los mínimos.**
 - **Booking:** Late Escape desactivada; Early Booker → 30 días o más, 7 %; Last Minute → 0–2 días, 7 %. Las promociones de Booking se acumulan con Genius y con la tarifa móvil o por país, por eso las tarifas por país del 5 % se desactivan (con ellas: 1,28 × 0,90 × 0,93 × 0,95 × 0,82 = 0,834 < 0,87). Las 6 tarifas por país (Brasil, nacional, EEE, internacional, Reino Unido, EE. UU.) quedaron desactivadas. Creada "Estadia larga 3+ noches" (oferta estándar, 7 %, mínimo 3 noches, acumulable con Genius, estancias 13 dic 2026–13 mar 2027): 1,28 × 0,90 × 0,93 × 0,82 = 0,879 ≥ 0,87. Activas al cierre: Early Booker 7 %, Last Minute 7 %, Estadía larga 7 %. Las promociones estándar de Booking no se suman entre sí (aplica la mayor). Renovar la estadía larga antes del 13 mar 2027.
