@@ -16,7 +16,7 @@ faq:
   - p: "¿Hay hoteles con jacuzzi en Bucaramanga?"
     r: "Sí. En Roseliere, en Floridablanca, la Suite Presidencial tiene jacuzzi y 43 m², y el Plan Romántico incluye spa y jacuzzi."
   - p: "¿Puedo decorar la habitación para una sorpresa?"
-    r: "En Roseliere sí: hay ambientaciones Platino, Gold y Diamante, y también una opción de noche de bodas. Se coordinan por WhatsApp antes de tu llegada."
+    r: "En Roseliere sí: hay ambientaciones Gold y Diamante, y también una opción de noche de bodas. Se coordinan por WhatsApp antes de tu llegada."
 fuentes:
   - { nombre: "La FM: Parque Cerro del Santísimo, un destino obligado", url: "https://www.lafm.com.co/estilo-de-vida/parque-cerro-del-santisimo-un-destino-obligado-si-viaja-santander" }
   - { nombre: "Colombia Travel: Parque del Agua de Bucaramanga", url: "https://colombia.travel/es/bucaramanga/disfruta-del-parque-del-agua" }
@@ -52,7 +52,7 @@ La **Suite Presidencial** es la habitación más amplia del hotel: 43 m², jacuz
 
 ## 7. El Plan Romántico
 
-Si prefieres que todo esté resuelto, el [Plan Romántico](/planes/romantico) incluye la noche, spa y jacuzzi y desayuno para dos; el Vértigo Sky Bar y el Restaurante Vértigo quedan en el mismo edificio, con consumo aparte. Puedes sumar una ambientación en la habitación (Platino, Gold o Diamante) o la opción de noche de bodas.
+Si prefieres que todo esté resuelto, el [Plan Romántico](/planes/romantico) tiene dos opciones, en habitación Deluxe o en habitación presidencial, con desayuno y SPA; el Vértigo Sky Bar y el Restaurante Vértigo quedan en el mismo edificio, con consumo aparte. Puedes sumar una ambientación en la habitación (Gold o Diamante) o la opción de noche de bodas.
 
 ## 8. Un día en Barichara
 
