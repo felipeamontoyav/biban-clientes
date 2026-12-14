@@ -10,7 +10,7 @@
 | GA4 | Propiedad `434471822` · Measurement ID `G-WZMTZFB1X0` | Activo; recibe los eventos del motor SiteMinder |
 | Google Ads | `558-614-7291` (MCC `6287287923`) | PMax activa |
 | Search Console | `https://hotelroseliere.com/` (propiedad de prefijo de URL) | Activo; falta la propiedad de dominio |
-| Meta Pixel / CAPI | ⚠️ No existe en el sitio | **Crear** |
+| Meta Pixel / CAPI | Conjunto "Pixel Checkout" `690939433535824` (sitio nuevo vía GTM v14 + motor SiteMinder + API de conversiones diaria). "Pixel Roselier" `474490488848572` está inactivo: no usar | Activo desde 13 dic 2026 (ver §14) |
 | Microsoft Clarity | ⚠️ No existe | **Crear** (gratis) |
 | Kommo | CRM de WhatsApp | Activo; sin retorno de conversiones a Ads |
 
@@ -188,3 +188,26 @@ La mayoría de las reservas que se cierran por WhatsApp hoy no le enseñan nada 
 ## 13. UTM y consentimiento
 - UTM: `utm_source={google|meta|ig|email|whatsapp|gbp}&utm_medium={cpc|paid_social|organic|crm}&utm_campaign={objetivo}_{segmento}_{mes}`.
 - Consentimiento (Ley 1581): banner con "solo esenciales" y "aceptar todo"; empuja `consent_update` al dataLayer; la política de datos se enlaza en todos los formularios.
+
+## 14. Estado real al 13 dic 2026 (lo que quedó en producción)
+
+**GTM versión 14 — "Embudo, llamadas y pixel Meta (dic 2026)"** (publicada con aprobación de Felipe; fuente: `medicion/build_gtm_v2.py` → `medicion/gtm-roseliere-v2-embudo-meta.json`, importada en modo *Combinar*, solo agrega):
+- `GA4 v2 - Embudo del sitio nuevo`: search, view_item_list, view_item, select_item, add_to_cart, generate_lead → G-WZMTZFB1X0.
+- Píxel Meta `690939433535824`: PageView (al cargar y en `consent_update`), Search, ViewContent, AddToCart con valor, Lead, Contact WhatsApp/Teléfono con valor 50.000 COP. Requieren consentimiento `ad_storage`.
+- `Atribución v2`: guarda gclid/gbraid/wbraid/fbclid/UTM 90 días y los agrega a los enlaces de direct-book.com.
+- Verificado en staging (`?gtm=1`): Meta recibe PageView; GA4 recibe page_view y view_item_list.
+
+**Limitación del WordPress actual:** allí GTM-58786PTM no está instalado con su snippet; se carga como *destino* de otra etiqueta de Google (Tag Assistant: "se ha cargado mediante un evento enviado a un destino") y en ese modo no ejecuta las etiquetas de carga de página. Por eso las etiquetas nuevas **solo funcionan en el sitio nuevo**. Se decidió no tocar el WordPress (sale esta semana). Si el lanzamiento se demora, instalar el snippet estándar de GTM en WP y revisar que no duplique GA4.
+
+**Meta — lo que manda SiteMinder:** el plug-in de Meta del motor solo envía `Purchase` en la confirmación, con value y currency, sin datos del cliente y solo si el huésped acepta cookies (7 compras en 4 semanas). No se puede poner código propio en el motor.
+
+**API de conversiones (reservas directas con datos del huésped):** tarea programada diaria "Roseliere · reservas directas a Meta (API de conversiones)" (8:11 a. m. Bogotá, usa Claude in Chrome en el computador de Felipe):
+1. SiteMinder › Reservas, filtro *Fecha de realización* = ayer, solo canal Direct Booking (referencias BBE…).
+2. En cada detalle se revelan correo y teléfono (botón junto a "Contactos").
+3. Se normaliza y cifra con SHA-256 (em, ph, fn, ln, ct, country) y se envía `Purchase` con `event_id` = `order_id` = número de reserva, valor real en COP, `action_source: website`.
+4. Envío: Ryze `meta_ads.runGraphWrite` a `690939433535824/events` (usa la conexión de Meta de Ryze; no hizo falta token nuevo). Prueba con `test_event_code` aceptada el 13 dic.
+- Se envían **todas** las reservas directas: Meta decide cuáles vienen de sus anuncios.
+- Pendiente revisar en Meta (Pixel Checkout › Comprar › Deduplicación) si el plug-in de SiteMinder manda event_id; si hay duplicados, decidir con Felipe.
+- Ley 1581: la política de privacidad y las condiciones de reserva deben mencionar que se comparten datos cifrados con plataformas de publicidad para medir. **Pendiente** confirmar con el hotel y agregar el texto en el sitio nuevo.
+
+**Google Ads (pendiente):** importar desde GA4 como secundarias view_item_list ("Paso 1 · Vio precios"), add_to_cart ("Paso 2 · Eligió habitación"), begin_checkout ("Paso 3 · Datos de reserva"), add_shipping_info ("Paso 4 · Datos de pago") y purchase como respaldo; SiteMinder sigue como primaria; Teléfono a "Una" conversión por clic.
