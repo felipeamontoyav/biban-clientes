@@ -14,18 +14,19 @@ import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import { ROOMS } from '../data/rooms';
 import { SITE, waLink } from '../data/site';
-import { MEDIA, foto, video, poster, NEARBY_IMG } from '../data/media';
+import { video } from '../data/media';
+import PostCard from '../components/guide/PostCard.astro';
+import { GUIDE_IMG } from '../data/guide';
+import { publishedPosts, topicsWithPosts, nArticulos } from '../lib/guide';
 
 const faqs = [
   { q: '¿Qué incluye la reserva?', a: 'Cada estadía incluye desayuno, 2 horas de coworking, piscina, wifi y parqueadero sujeto a disponibilidad. En el mismo edificio están el Vértigo Sky Bar al aire libre del piso 21 y el Restaurante Vértigo del piso 22, abiertos al público, con consumo aparte.' },
   { q: '¿Dónde queda Hotel Roseliere?', a: 'En Cañaveral, Floridablanca (Cl. 30 #24-38), en el área metropolitana de Bucaramanga. En el primer piso de la torre hay una zona comercial con restaurantes, minimercado, droguería y oficinas, y a pie tienes tres centros comerciales conectados por puente peatonal.' },
   { q: '¿Por qué reservar en el sitio oficial?', a: 'Reservando directo tienes el mejor precio que ofrece el hotel y atención personal por WhatsApp antes y durante tu estadía.' },
 ];
-const guide = [
-  { href: '/guia-local/que-hacer', kicker: 'Qué hacer', title: 'Qué hacer en Bucaramanga y Floridablanca', img: NEARBY_IMG.santisimo },
-  { href: '/guia-local/escapadas', kicker: 'Escapadas', title: 'Barichara, Chicamocha y Mesa de los Santos', img: NEARBY_IMG.barichara },
-  { href: '/guia-local/gastronomia', kicker: 'Gastronomía', title: 'Dónde comer en Cañaveral y Floridablanca', img: foto('desayuno-01', 960) },
-];
+const posts = await publishedPosts();
+const latest = posts.slice(0, 3);
+const guideTopics = topicsWithPosts(posts);
 ---
 <Base
   title="Hotel Roseliere · Hotel boutique en Floridablanca, a 15 minutos de Bucaramanga"
@@ -125,21 +126,31 @@ const guide = [
     </div>
   </section>
 
-  <!-- 10 · Guía local -->
-  <section class="sec">
+  <!-- 10 · Roseliere Recomienda · Guía local (mismo lenguaje que la sección: papel, firma editorial, ilustraciones) -->
+  <section class="sec bg-papel hg">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="hg-top">
         <div>
-          <p class="eyebrow text-amatista-2">Guía local</p>
-          <h2 class="sec-title">Lo que sabemos de aquí</h2>
+          <p class="hg-brand"><span>Roseliere Recomienda</span> · Guía local</p>
+          <h2 class="hg-title">Lo que les recomendamos a nuestros huéspedes</h2>
+          <p class="hg-lead">Planes en Bucaramanga, Floridablanca, Girón y Piedecuesta, pueblos y escapadas por Santander, dónde comer y cómo moverte, con tiempos reales desde el hotel.</p>
+          <p class="hg-meta" data-noi18n>{nArticulos(posts.length)} · {guideTopics.length} temas</p>
+          <div class="hg-cta">
+            <a href="/guia-local" class="btn btn-primary">Ver Roseliere Recomienda</a>
+            <a href="/guia-local#temas" class="link-arrow">Explorar por tema <Icon name="arrow" size={16} /></a>
+          </div>
         </div>
-        <a href="/guia-local" class="link-arrow">Ir a la Guía local <Icon name="arrow" size={16} /></a>
+        <figure class="hg-fig"><img src={GUIDE_IMG} alt="Ilustración de un mapa de la ciudad con teleférico, brújula, café y una amatista" width="1200" height="800" loading="lazy" decoding="async" /></figure>
       </div>
-      <div class="guide">
-        {guide.map((g) => (
-          <a href={g.href} class="gd reveal"><span class="gd-img"><img src={g.img} alt="" loading="lazy" decoding="async" /></span><span class="gd-k">{g.kicker}</span><span class="gd-t">{g.title}</span></a>
-        ))}
-      </div>
+      {latest.length > 0 && (
+        <>
+          <p class="eyebrow text-amatista-2 mt-14">Recién recomendado</p>
+          <div class="hg-grid mt-5">{latest.map((p) => <div class="reveal"><PostCard post={p} /></div>)}</div>
+        </>
+      )}
+      <nav class="hg-topics" aria-label="Temas de la guía local">
+        {guideTopics.map((t) => <a href={`/guia-local/${t.slug}`}>{t.name}</a>)}
+      </nav>
     </div>
   </section>
 
@@ -189,12 +200,20 @@ const guide = [
   .ev-title { margin-top: 12px; font-size: clamp(38px, 5.4vw, 76px); line-height: 1.02; font-weight: 400; max-width: 14ch; }
   .ev-text { margin: 18px 0 30px; max-width: 32rem; color: rgba(255,255,255,.86); line-height: 1.65; }
 
-  .guide { display: grid; gap: 16px; }
-  @media (min-width: 900px) { .guide { grid-template-columns: repeat(3, 1fr); } }
-  .gd { display: block; }
-  .gd-img { display: block; aspect-ratio: 3/2; overflow: hidden; background: var(--color-crema); }
-  .gd-img img { width: 100%; height: 100%; object-fit: cover; max-width: none; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-  .gd:hover .gd-img img { transform: scale(1.05); }
-  .gd-k { display: block; margin-top: 16px; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--color-amatista-2); }
-  .gd-t { display: block; margin-top: 6px; font-family: var(--font-display); font-size: 24px; line-height: 1.2; color: var(--color-tinta); }
+  .hg-top { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 1024px) { .hg-top { grid-template-columns: 1.05fr 1fr; gap: 56px; } }
+  .hg-brand { font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--color-azul); }
+  .hg-brand span { color: var(--color-amatista-2); }
+  .hg-title { margin-top: 12px; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.06; color: var(--color-amatista); font-weight: 400; text-wrap: balance; }
+  .hg-lead { margin-top: 16px; max-width: 540px; font-size: 16px; line-height: 1.6; color: rgba(30,21,41,.78); }
+  .hg-meta { margin-top: 14px; font-family: var(--font-cta); font-size: 12px; font-weight: 600; color: var(--color-amatista-2); }
+  .hg-cta { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .hg-cta .link-arrow { margin-top: 0; }
+  .hg-fig { background: var(--color-crema); }
+  .hg-fig img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; display: block; }
+  .hg-grid { display: grid; gap: 24px; }
+  @media (min-width: 760px) { .hg-grid { grid-template-columns: repeat(3, 1fr); } }
+  .hg-topics { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .hg-topics a { font-family: var(--font-cta); font-size: 12px; font-weight: 600; padding: 8px 14px; border: 1px solid #e3d6bb; background: #fff; color: var(--color-amatista); transition: border-color .2s, background .2s; }
+  .hg-topics a:hover { border-color: var(--color-amatista); background: var(--color-crema); }
 </style>
