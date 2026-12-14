@@ -16,6 +16,7 @@ import { SITE, waLink } from '../data/site';
     <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.2fr]">
       <div class="grid content-start gap-4">
         <a href={waLink('Hola, quiero consultar disponibilidad en Hotel Roseliere.')} target="_blank" rel="noopener" class="ct" data-track="contacto-reservas"><Icon name="whatsapp" size={28} /><span><small>Reservas</small><b>{SITE.phones.reservas.display}</b></span></a>
+        <a href={`tel:+${SITE.phones.reservas.e164}`} class="ct" data-track="contacto-llamada"><Icon name="phone" size={28} /><span><small>Llamar a reservas</small><b>{SITE.phones.reservas.display}</b></span></a>
         <a href={waLink('Hola, quiero cotizar un evento.', 'eventos')} target="_blank" rel="noopener" class="ct" data-track="contacto-eventos"><Icon name="whatsapp" size={28} /><span><small>Eventos y bodas</small><b>{SITE.phones.eventos.display}</b></span></a>
         <a href={SITE.mapsUrl} target="_blank" rel="noopener" class="ct"><Icon name="pin" size={28} /><span><small>Dirección</small><b>{SITE.address.full}</b></span></a>
         <a href={SITE.social.vertigo} target="_blank" rel="noopener" class="ct"><Icon name="rooftop" size={28} /><span><small>Mesas en Vértigo</small><b>vertigorooftop.co</b></span></a>

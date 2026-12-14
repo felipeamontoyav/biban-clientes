@@ -66,6 +66,7 @@ const enPath = noEn ? '/en/guia-local' : '/en' + (esPath === '/' ? '' : esPath);
 
     <div class="hd-actions">
       <div class="lang lang-hd" data-lang-switch data-noi18n aria-label="Idioma / Language"><a href={esPath} data-lang="es" hreflang="es" lang="es" aria-current="true" class="is-on">ES</a><span aria-hidden="true">|</span><a href={enPath} data-lang="en" hreflang="en" lang="en">EN</a></div>
+      <a href={`tel:+${SITE.phones.reservas.e164}`} class="hd-call" aria-label={`Llamar a reservas ${SITE.phones.reservas.display}`} data-track="header"><Icon name="phone" size={18} /><span>{SITE.phones.reservas.display}</span></a>
       <a href="/reservar" class="btn hd-book" data-open-search>Reservar</a>
       <button type="button" class="hd-burger" aria-label="Abrir menú" aria-expanded="false" data-menu-open><Icon name="menu" size={26} /></button>
     </div>
@@ -93,7 +94,8 @@ const enPath = noEn ? '/en/guia-local' : '/en' + (esPath === '/' ? '' : esPath);
     <div class="mm-foot">
       <div class="lang lang-mm" data-lang-switch data-noi18n aria-label="Idioma / Language"><a href={esPath} data-lang="es" hreflang="es" lang="es" aria-current="true" class="is-on">ES</a><span aria-hidden="true">|</span><a href={enPath} data-lang="en" hreflang="en" lang="en">EN</a></div>
       <a href="/reservar" class="btn btn-light w-full" data-open-search>Ver disponibilidad</a>
-      <a href={waLink('Hola, quiero consultar disponibilidad en Hotel Roseliere.')} class="btn btn-outline w-full text-crema" target="_blank" rel="noopener" data-track="menu"><Icon name="whatsapp" size={18} /> {SITE.phones.reservas.display}</a>
+      <a href={waLink('Hola, quiero consultar disponibilidad en Hotel Roseliere.')} class="btn btn-outline w-full text-crema" target="_blank" rel="noopener" data-track="menu"><Icon name="whatsapp" size={18} /> WhatsApp</a>
+      <a href={`tel:+${SITE.phones.reservas.e164}`} class="btn btn-outline w-full text-crema" data-track="menu"><Icon name="phone" size={18} /> Llamar {SITE.phones.reservas.display}</a>
     </div>
   </div>
 </header>
@@ -120,6 +122,11 @@ const enPath = noEn ? '/en/guia-local' : '/en' + (esPath === '/' ? '' : esPath);
   .hd-book { background: var(--color-crema); color: var(--color-amatista); border: 1px solid var(--color-crema); padding: .7rem 1.2rem; font-size: .82rem; }
   .hd-book:hover { background: #fff; }
   @media (min-width: 1024px) { .hd-book { padding: .85rem 1.6rem; } }
+  .hd-call { display: none; align-items: center; gap: 6px; font-family: var(--font-cta); font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.85); padding: 6px 4px; transition: color .2s; }
+  .hd-call:hover { color: #fff; }
+  .hd-call span { display: none; }
+  @media (min-width: 1024px) { .hd-call { display: inline-flex; } }
+  @media (min-width: 1280px) { .hd-call span { display: inline; } }
   .lang { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-cta); font-size: 12px; font-weight: 600; letter-spacing: .1em; }
   .lang a { padding: 6px 4px; color: rgba(255,255,255,.62); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
   .lang a:hover { color: #fff; }

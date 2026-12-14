@@ -1,7 +1,7 @@
 ---
 // Barra inferior fija en móvil: fechas elegidas + Ver precios + WhatsApp. Abre la hoja de búsqueda.
 import Icon from './Icon.astro';
-import { waLink } from '../data/site';
+import { waLink, SITE } from '../data/site';
 ---
 <div class="mb" data-mobile-bar>
   <button type="button" class="mb-dates" data-open-search>
@@ -9,11 +9,12 @@ import { waLink } from '../data/site';
     <span class="mb-txt"><small>Tu estadía</small><b data-mb-dates>Elige fechas</b></span>
   </button>
   <a href="/reservar" class="mb-go" data-mb-go>Ver precios</a>
+  <a href={`tel:+${SITE.phones.reservas.e164}`} class="mb-wa mb-call" aria-label="Llamar a reservas" data-track="barra-movil"><Icon name="phone" size={24} /></a>
   <a href={waLink('Hola, quiero consultar disponibilidad en Hotel Roseliere.')} class="mb-wa" target="_blank" rel="noopener" aria-label="WhatsApp" data-track="barra-movil"><Icon name="whatsapp" size={28} /></a>
 </div>
 
 <style>
-  .mb { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; display: grid; grid-template-columns: 1fr auto auto; align-items: stretch; background: var(--color-papel); border-top: 1px solid #e3d6bb; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -12px 30px -18px rgba(13,10,18,.35); }
+  .mb { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; display: grid; grid-template-columns: 1fr auto auto auto; align-items: stretch; background: var(--color-papel); border-top: 1px solid #e3d6bb; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -12px 30px -18px rgba(13,10,18,.35); }
   @media (min-width: 1024px) { .mb { display: none; } }
   :global(body[data-page-type='home']:not(.past-hero)) .mb { transform: translateY(110%); }
   .mb { transition: transform .35s; }
@@ -22,5 +23,5 @@ import { waLink } from '../data/site';
   .mb-txt small { font-family: var(--font-cta); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--color-azul); }
   .mb-txt b { font-weight: 600; font-size: 14px; color: var(--color-tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mb-go { display: flex; align-items: center; padding: 0 20px; background: var(--color-amatista); color: #fff; font-family: var(--font-cta); font-weight: 600; font-size: 14px; letter-spacing: .03em; }
-  .mb-wa { display: flex; align-items: center; justify-content: center; width: 56px; color: var(--color-amatista); border-left: 1px solid #e3d6bb; }
+  .mb-wa { display: flex; align-items: center; justify-content: center; width: 52px; color: var(--color-amatista); border-left: 1px solid #e3d6bb; }
 </style>

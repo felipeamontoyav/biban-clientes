@@ -1,7 +1,12 @@
 // Lógica de interfaz compartida: header, menú móvil, buscadores, hoja de búsqueda, precios en vivo y botón Reservar.
 import { CARD_ALIAS, CARD_NAMES } from '../data/card-icons';
+
 import { initDatepickers, syncDates } from './datepicker';
 import { initGuests, setRooms } from './guests';
+
+// Valor estimado de un contacto (WhatsApp o llamada) = reserva promedio × cierre estimado. Ajustar con el dato real de Kommo.
+const CONTACT_VALUE = 50000;
+
 // Flujo de reserva: el huésped elige fechas y habitación UNA vez; el motor abre con room_type + ratePlanId.
 import {
   captureAttribution, defaultStay, getStay, saveStay, track, stayPayload, buildBookingUrl, iso,
@@ -69,7 +74,8 @@ function goToEngine(stay: Stay, card?: HTMLElement | null, live?: LiveRoom) {
   const rooms = roomsOf(stay).length;
   const item = { item_id: d.slug || 'motor', item_name: d.name || 'Motor de reservas', price: rooms > 1 ? value / rooms : value, quantity: rooms };
   if (card) track('select_item', { ecommerce: { items: [item] } });
-  track('begin_checkout', { stay: stayPayload(stay), ecommerce: { currency: 'COP', value, items: [item] } });
+  // Paso «Eligió habitación»: mismo nombre que usa el motor (add_to_cart) para que GA4/Ads/Meta vean un solo embudo.
+  track('add_to_cart', { stay: stayPayload(stay), ecommerce: { currency: 'COP', value, items: [item] } });
   // Con la tarifa en vivo de esta habitación el huésped llega directo a «Sus datos» en el motor
   // (una tarifa por habitación: cada una según su ocupación)
   const rateUuid = live?.roomRateUuid || d.rateuuid || '';
@@ -465,8 +471,9 @@ function initTracking() {
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a');
     if (!a) return;
-    if (a.href.includes('wa.me/')) track('contact', { method: 'whatsapp', link_text: a.dataset.track || '' });
-    else if (a.href.startsWith('tel:')) track('contact', { method: 'phone' });
+    // Contactos: conversión primaria en Google Ads con valor estimado (cerebro 05 §7). El valor viaja también a GA4 y Meta.
+    if (a.href.includes('wa.me/')) track('contact', { method: 'whatsapp', link_text: a.dataset.track || '', value: CONTACT_VALUE, currency: 'COP' });
+    else if (a.href.startsWith('tel:')) track('contact', { method: 'phone', link_text: a.dataset.track || '', value: CONTACT_VALUE, currency: 'COP' });
   });
   const pt = document.body.dataset.pageType || '';
   if (pt.startsWith('space_')) track('view_space', { space: pt.replace('space_', '') });
