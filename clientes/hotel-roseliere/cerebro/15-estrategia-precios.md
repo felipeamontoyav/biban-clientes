@@ -57,3 +57,21 @@ Ejecutiva y Twin Doble = Deluxe + 20.000 aprox.; Suite = Deluxe × 1,47 (mismo %
 - Semanal (lunes): actualizar la base de las próximas 8 semanas con la regla del §2 usando Insights.
 - Diario: si la ocupación de una fecha supera 85 % a 7 días, +10 % a la base de esa fecha; si está por debajo de 40 % a 3 días, base al piso (375.000).
 - Activar la automatización de la tarificación dinámica de SiteMinder con mínimo = 375.000 (Deluxe) y máximo = 620.000.
+
+## 7. Aplicado el 13 dic 2026 (con aprobación de Felipe)
+- **SiteMinder, bases por fecha** ("Oferta por tiempo limitado"; OTAS, Channel Plus, Airbnb y "Tarifa Estandar" derivan de ella):
+  | Fecha | Deluxe / Twin Sencilla | Ejecutiva / Twin Doble | Suite |
+  |---|---|---|---|
+  | 15 dic | 416.000 | 438.000 | 610.000 |
+  | 19–28 dic | 375.000 | 395.000 | 550.000 |
+  | 29 dic | 400.000 | 421.000 | 587.000 |
+  | 30 dic | 509.000 | 536.000 | 747.000 |
+  | 31 dic | 515.000 | 542.000 | 755.000 |
+  | 1 ene | 456.000 | 480.000 | 669.000 |
+  | 2 ene | 426.000 | 449.000 | 625.000 |
+  | 4 ene | 380.000 | 400.000 | 557.000 |
+- **Motor directo:** descuento dinámico del plan base 1+ noches 10 % y 3+ noches 13 % (antes 13 % para todas); membresía 13 % (antes 15 %). Tarifa directa Deluxe ahora deriva de la base (antes precios manuales fijos) y se llama "Tarifa estándar".
+- **Tarificación dinámica:** mínimos/máximos guardados (Deluxe y Twin Sencilla 375.000–620.000; Ejecutiva y Twin Doble 395.000–650.000; Suite 550.000–900.000). **La automatización no se activó**: aplicaría las recomendaciones del algoritmo y sobrescribiría las bases por fecha fijadas contra Sonesta y Dann. Se activa solo si Felipe prefiere el algoritmo.
+- **OTAS:** se mantiene +28 % (cubre Genius + comisión con el piso del 13 %).
+- **Booking:** Late Escape desactivada; Early Booker → 30 días o más, 7 %; Last Minute → 0–2 días, 7 %. Las promociones de Booking se acumulan con Genius y con la tarifa móvil o por país, por eso las tarifas por país del 5 % se desactivan (con ellas: 1,28 × 0,90 × 0,93 × 0,95 × 0,82 = 0,834 < 0,87). Pendiente al cierre de esta nota: 2 tarifas por país y crear estadía larga 3+ noches 7 %.
+- **Expedia:** pendiente revisar en Partner Central (promoción del 15 % vista en el sitio público).
