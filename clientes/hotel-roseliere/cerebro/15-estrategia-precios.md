@@ -95,5 +95,19 @@ Ejecutiva y Twin Doble = Deluxe + 20.000 aprox.; Suite = Deluxe × 1,47 (mismo %
 
 - **Lo que recibe el hotel** (Deluxe, comisión 18 %): con 27 % unos 278.000 por noche; con Genius además unos 250.000. En esas fechas el cliente Genius ve en Booking un precio menor que la web (319.125). Decisión aceptada para ganar posición.
 - **Pendiente:** las ofertas tienen fecha de reserva desde el 14 dic; verificar en Booking público el 14 dic. Desde el 18 ene ya se estaba por debajo con el Early Booker (por ejemplo 19 ene: 432.460 frente a 453.280 / 462.200), pero cuando esas fechas entren a menos de 30 días se pierde el 7 % y hay que revisarlas.
-- **Expedia (muestra, 13 dic):** Roseliere tiene 15 % sobre la tarifa OTAS. 19 y 22 dic: Roseliere 395.250 frente a Dann 353.988 (Sonesta 401.123 / 409.080). 8 ene: 395.250 frente a Sonesta 365.931. 15 ene: 371.535 frente a Sonesta 352.802. 30 dic: 526.076, por debajo de los dos. Pendiente alinear Expedia con el mismo método.
+- **Expedia (aplicado 13 dic, 22:30):** barrido de Expedia.com público (1 noche, 2 adultos) del 14 dic al 17 ene; mismo objetivo (3 % por debajo del más barato entre Sonesta y Dann). Promociones "Create your own" para todo el público, sin acumulación (auto-stack inactivo), así que reemplazan al 15 % en esas fechas. La fecha de reserva termina el mismo día que la estancia (Expedia lo exige).
+
+| Promoción Expedia | Estancias | Precio Deluxe en Expedia | Más barato Sonesta/Dann en Expedia |
+|---|---|---|---|
+| Competitivo 30 % | 15 dic | 361.094 | Sonesta 375.014 |
+| Competitivo 22 % | 14–17 dic (15 queda con 30 %) | 362.700 · 370.406 · 362.700 | 378.296 · 402.901 · 400.797 |
+| Competitivo 27 % | 18–23 dic y 27 dic (sin 24–26) | 339.450 | Dann 351.260–353.988 |
+| Competitivo 20 % | 24–28 dic (27 queda con 27 %) | 372.000 | Dann 388.026 |
+| Competitivo 18 % | 31 dic–1 ene | 523.652 · 463.661 | Sonesta 543.717 · 482.432 |
+| Competitivo 24 % | 2–13 ene (sin 5–7) | 353.400–401.462 | Sonesta 357.839–426.560 |
+| Competitivo 17 % | 5–6 ene | 385.950 | Sonesta 400.932 · 406.230 |
+| Competitivo 27 % | 14–17 ene | 339.450 | Sonesta 352.802–365.809 |
+
+- 29 y 30 dic y 7 ene ya estaban por debajo de los dos con el 15 % actual; no se tocaron. Con 27–30 % en Expedia el hotel recibe unos 278.000–296.000 por noche (comisión 18 % supuesta).
+- Expedia no reflejó los cambios en el buscador en los primeros minutos; verificar el 14 dic.
 - **Revisión semanal:** repetir el barrido en Booking (y Expedia) cada lunes para las próximas 6 semanas y ajustar las ofertas "Competitivo".
