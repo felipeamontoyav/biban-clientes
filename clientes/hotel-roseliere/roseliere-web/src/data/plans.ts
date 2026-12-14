@@ -38,7 +38,7 @@ export const PLANS: Plan[] = [
     faqs: [
       { q: '¿Qué opciones tiene el Plan Romántico?', a: 'Dos: el Plan Romántico Deluxe ($600.000), con habitación Deluxe, desayuno, piscina y SPA, y el Plan Romántico Presidencial ($800.000), con habitación presidencial, desayuno, ambientación Gold, jacuzzi y SPA. El SPA incluye masaje craneofacial, hidratación facial, descontracturante de medio cuerpo, aromaterapia, musicoterapia e hidroterapia en el jacuzzi.' },
       { q: '¿Puedo decorar la habitación?', a: 'Sí. Hay ambientaciones Gold ($100.000: botella de vino, tabla de quesos, chocolates y decoración) y Diamante ($150.000: champaña, fresas, chocolates y decoración), con impuestos incluidos, para habitaciones Deluxe, presidencial o ejecutiva.' },
-      { q: '¿Recién se casan?', a: 'Tenemos un plan de Noche de bodas en la Suite Presidencial, con jacuzzi, desayuno y decoración.' },
+      { q: '¿Recién se casan?', a: 'Tenemos un plan de Noche de bodas en la Suite Presidencial, con jacuzzi, desayuno y decoración. El valor se consulta por WhatsApp.' },
     ],
   },
   {
@@ -54,7 +54,7 @@ export const PLANS: Plan[] = [
     ],
     gallery: ['bodas-01', 'suite-03', 'hab-03', 'suite-02', 'skybar21-noche'],
     cta: { text: 'Consultar por WhatsApp', href: waLink('Hola, quiero consultar el plan Noche de bodas. Nuestra fecha es: '), external: true },
-    wa: 'Hola, quiero reservar el plan Noche de bodas en la Suite Presidencial.',
+    wa: 'Hola, quiero consultar el plan Noche de bodas. Nuestra fecha es: ',
     faqs: [
       { q: '¿Qué incluye la Noche de bodas?', a: 'Alojamiento en nuestra habitación presidencial con jacuzzi, desayuno y decoración. Según su elección, hay planes con servicios como SPA y alimentación, entre otros. El valor se consulta por WhatsApp.' },
       { q: '¿Podemos sumar spa o alimentación?', a: 'Sí. Según su elección hay planes con servicios como SPA y alimentación, entre otros. Escríbenos por WhatsApp y les armamos el plan con el valor para su fecha.' },

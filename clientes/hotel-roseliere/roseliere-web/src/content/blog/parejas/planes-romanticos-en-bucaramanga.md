@@ -14,7 +14,7 @@ faq:
   - p: "¿Qué hacer en pareja en Bucaramanga?"
     r: "Ver el atardecer desde el Cerro del Santísimo o desde un rooftop, volar en parapente biplaza, pasar una tarde de spa, cenar con vista a la ciudad y escaparse un día a Barichara son algunos de los planes favoritos de las parejas."
   - p: "¿Hay hoteles con jacuzzi en Bucaramanga?"
-    r: "Sí. En Roseliere, en Floridablanca, la Suite Presidencial tiene jacuzzi y 43 m², y el Plan Romántico incluye spa y jacuzzi."
+    r: "Sí. En Roseliere, en Floridablanca, la Suite Presidencial tiene jacuzzi y 43 m², y el Plan Romántico incluye SPA y, en su opción presidencial, jacuzzi."
   - p: "¿Puedo decorar la habitación para una sorpresa?"
     r: "En Roseliere sí: hay ambientaciones Gold y Diamante, y también una opción de noche de bodas. Se coordinan por WhatsApp antes de tu llegada."
 fuentes:

@@ -117,6 +117,7 @@ const schema = [
   .bp-meta { margin-top: 16px; font-size: 13px; color: rgba(30,21,41,.62); }
   .bp-fig img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; display: block; }
   .bp-grid { display: grid; gap: 40px; padding-top: 48px; padding-bottom: 72px; }
+  .bp-grid > * { min-width: 0; }
   @media (min-width: 1024px) { .bp-grid { grid-template-columns: minmax(0, 720px) 320px; justify-content: space-between; } }
   .bp-quick { background: var(--color-crema); border-left: 4px solid var(--color-amatista); padding: 18px 22px; font-size: 16px; line-height: 1.6; color: var(--color-tinta); }
   .bp-quick-h { font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--color-amatista-2); margin-bottom: 6px; }
