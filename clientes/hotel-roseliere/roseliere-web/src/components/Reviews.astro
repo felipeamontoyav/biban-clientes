@@ -1,25 +1,28 @@
 ---
-// Reseñas reales de Google (5 estrellas) + puntaje global real con su fuente.
+// Calificaciones reales de Google, Booking.com y Expedia + reseñas literales con su fuente.
 import Icon from './Icon.astro';
-import { GOOGLE, REVIEWS } from '../data/reviews';
-const stars = '★★★★★';
+import { PLATFORMS, REVIEWS } from '../data/reviews';
 ---
 <section class="rv-sec">
   <div class="wrap">
     <div class="rv-head">
-      <div>
-        <p class="eyebrow text-amatista-2">Lo que dicen nuestros huéspedes</p>
-        <h2 class="sec-title">{GOOGLE.rating} en Google</h2>
-        <p class="rv-meta"><span class="rv-stars" aria-hidden="true">{stars}</span> {GOOGLE.count} reseñas en Google Maps · {GOOGLE.five} de 5 estrellas · {GOOGLE.asOf}</p>
-      </div>
-      <a href={GOOGLE.url} target="_blank" rel="noopener" class="btn btn-outline text-amatista">Leer todas en Google</a>
+      <p class="eyebrow text-amatista-2">Lo que dicen nuestros huéspedes</p>
+      <h2 class="sec-title">Calificados por quienes ya se hospedaron</h2>
+    </div>
+    <div class="rv-scores">
+      {PLATFORMS.map((p) => (
+        <a href={p.url} target="_blank" rel="noopener" class="rv-score" data-track={`resenas-${p.name.toLowerCase().replace('.com','')}`}>
+          <span class="rv-score-n">{p.rating}<small>/{p.scale}</small></span>
+          <span class="rv-score-t"><b>{p.name}</b><span>{p.label} · {p.count} opiniones</span></span>
+        </a>
+      ))}
     </div>
     <div class="rv-track">
       {REVIEWS.map((r) => (
         <figure class="rv-card reveal">
-          <p class="rv-stars" aria-label="5 de 5 estrellas">{stars}</p>
+          <p class="rv-src"><b>{r.source}</b>{r.score && <span>{r.score}</span>}</p>
           <blockquote class="rv-q">“{r.text}”</blockquote>
-          <figcaption class="rv-by"><b>{r.name}</b><span>{r.when} · Google</span></figcaption>
+          <figcaption class="rv-by"><b>{r.name}</b><span>{r.when}</span></figcaption>
           <span class="rv-tag">{r.topic}</span>
         </figure>
       ))}
@@ -34,9 +37,17 @@ const stars = '★★★★★';
 <style>
   .rv-sec { padding: 80px 0; background: var(--color-papel); }
   @media (min-width: 1024px) { .rv-sec { padding: 120px 0; } }
-  .rv-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 36px; }
-  .rv-meta { margin-top: 10px; font-size: 14px; color: rgba(30,21,41,.72); }
-  .rv-stars { color: var(--color-amatista-2); letter-spacing: 2px; }
+  .rv-head { margin-bottom: 28px; }
+  .rv-scores { display: grid; gap: 12px; margin-bottom: 28px; }
+  @media (min-width: 700px) { .rv-scores { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+  .rv-score { display: flex; align-items: center; gap: 16px; background: var(--color-amatista); color: #fff; padding: 18px 22px; transition: background-color .2s; }
+  .rv-score:hover { background: var(--color-amatista-2); }
+  .rv-score-n { font-family: var(--font-display); font-size: 40px; line-height: 1; white-space: nowrap; }
+  .rv-score-n small { font-size: 16px; opacity: .7; }
+  .rv-score-t b { display: block; font-family: var(--font-cta); font-size: 13px; letter-spacing: .06em; }
+  .rv-score-t span { font-size: 12.5px; color: var(--color-crema); }
+  .rv-src { display: flex; gap: 10px; align-items: baseline; font-family: var(--font-cta); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-amatista-2); }
+  .rv-src span { color: rgba(30,21,41,.6); letter-spacing: .04em; }
   .rv-track { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 6px; scrollbar-width: none; }
   .rv-track::-webkit-scrollbar { display: none; }
   @media (min-width: 900px) { .rv-track { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; margin: 0; padding: 0; gap: 16px; } }
