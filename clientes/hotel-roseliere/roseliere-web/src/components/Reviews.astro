@@ -2,6 +2,7 @@
 // Calificaciones reales de Google, Booking.com y Expedia + reseñas literales con su fuente.
 import Icon from './Icon.astro';
 import { PLATFORMS, REVIEWS } from '../data/reviews';
+import { PLATFORM_LOGOS as L } from '../data/platform-logos';
 ---
 <section class="rv-sec">
   <div class="wrap">
@@ -11,7 +12,8 @@ import { PLATFORMS, REVIEWS } from '../data/reviews';
     </div>
     <div class="rv-scores">
       {PLATFORMS.map((p) => (
-        <a href={p.url} target="_blank" rel="noopener" class="rv-score" data-track={`resenas-${p.name.toLowerCase().replace('.com','')}`}>
+        <a href={p.url} target="_blank" rel="noopener" class="rv-score" style={`--brand:${L[p.name].color}`} data-track={`resenas-${p.name.toLowerCase().replace('.com','')}`}>
+          <svg class="rv-logo" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d={L[p.name].path} /></svg>
           <span class="rv-score-n">{p.rating}<small>/{p.scale}</small></span>
           <span class="rv-score-t"><b>{p.name}</b><span>{p.label} · {p.count} opiniones</span></span>
         </a>
@@ -19,8 +21,8 @@ import { PLATFORMS, REVIEWS } from '../data/reviews';
     </div>
     <div class="rv-track">
       {REVIEWS.map((r) => (
-        <figure class="rv-card reveal">
-          <p class="rv-src"><b>{r.source}</b>{r.score && <span>{r.score}</span>}</p>
+        <figure class="rv-card reveal" style={`--brand:${L[r.source].color}`}>
+          <p class="rv-src"><svg class="rv-logo-s" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d={L[r.source].path} /></svg><b>{r.source}</b>{r.score && <span>{r.score}</span>}</p>
           <blockquote class="rv-q">“{r.text}”</blockquote>
           <figcaption class="rv-by"><b>{r.name}</b><span>{r.when}</span></figcaption>
           <span class="rv-tag">{r.topic}</span>
@@ -40,13 +42,18 @@ import { PLATFORMS, REVIEWS } from '../data/reviews';
   .rv-head { margin-bottom: 28px; }
   .rv-scores { display: grid; gap: 12px; margin-bottom: 28px; }
   @media (min-width: 700px) { .rv-scores { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
-  .rv-score { display: flex; align-items: center; gap: 16px; background: var(--color-amatista); color: #fff; padding: 18px 22px; transition: background-color .2s; }
-  .rv-score:hover { background: var(--color-amatista-2); }
+  .rv-score { display: flex; align-items: center; gap: 16px; background: var(--color-amatista); color: #fff; padding: 18px 22px; border: 1px solid var(--color-amatista); transition: background-color .25s, color .25s; }
+  .rv-logo { flex: none; fill: var(--color-crema); transition: fill .25s; }
+  .rv-score:hover, .rv-score:focus-visible { background: #fff; color: var(--color-tinta); }
+  .rv-score:hover .rv-logo, .rv-score:focus-visible .rv-logo { fill: var(--brand); }
+  .rv-score:hover .rv-score-t span, .rv-score:focus-visible .rv-score-t span { color: rgba(30,21,41,.7); }
+  .rv-logo-s { flex: none; align-self: center; fill: var(--color-amatista-2); transition: fill .25s; }
+  .rv-card:hover .rv-logo-s { fill: var(--brand); }
   .rv-score-n { font-family: var(--font-display); font-size: 40px; line-height: 1; white-space: nowrap; }
   .rv-score-n small { font-size: 16px; opacity: .7; }
   .rv-score-t b { display: block; font-family: var(--font-cta); font-size: 13px; letter-spacing: .06em; }
   .rv-score-t span { font-size: 12.5px; color: var(--color-crema); }
-  .rv-src { display: flex; gap: 10px; align-items: baseline; font-family: var(--font-cta); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-amatista-2); }
+  .rv-src { display: flex; gap: 8px; align-items: baseline; font-family: var(--font-cta); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-amatista-2); }
   .rv-src span { color: rgba(30,21,41,.6); letter-spacing: .04em; }
   .rv-track { display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 6px; scrollbar-width: none; }
   .rv-track::-webkit-scrollbar { display: none; }
