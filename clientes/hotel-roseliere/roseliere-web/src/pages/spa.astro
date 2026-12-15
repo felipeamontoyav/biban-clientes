@@ -16,19 +16,19 @@ import { SITE, waLink } from '../data/site';
 
 const wa = (name: string) => waLink(`Hola, quiero reservar ${name} en el Express Spa Roseliere.`, 'spa');
 const faqs = [
-  { q: '¿Quién presta los servicios del spa?', a: 'El Express Spa Roseliere, que funciona en el piso 6 del hotel, junto a la piscina. Tiene su propia línea de reservas por WhatsApp.' },
-  { q: '¿Necesito estar hospedado?', a: 'No. El spa atiende a huéspedes y visitantes con reserva previa.' },
-  { q: '¿Cómo reservo?', a: `Escribe a la línea del Express Spa (${SITE.phones.spa.display}) con el ritual que elegiste y el día que prefieres; allí te confirman el horario disponible.` },
-  { q: '¿Hay planes para dos?', a: 'Sí: Desfatigante Relax ($175.000), Romance Relax ($220.000), Escape Relax ($280.000) y Primavera Relax ($350.000), con jacuzzi, turco o piscina según el protocolo.' },
-  { q: '¿Puedo regalar un ritual?', a: 'Sí. El Spa Cumpleaños se vende como bono regalo: $200.000 para una persona y $300.000 para dos, con decoración de obsequio.' },
-  { q: '¿Tienen spa para niños?', a: 'Sí, el Relax Spa Chocolate para niños ($120.000 por niño, 1 hora y 45 minutos). Desde el quinto niño, la decoración de cumpleaños es de obsequio.' },
-  { q: '¿Puedo combinarlo con una noche en el hotel?', a: 'Sí. Reserva tu habitación en el sitio y agenda el ritual con el spa. El Plan Romántico del hotel ya incluye SPA para dos.' },
+  { q: '¿Es mi primera vez, qué ritual me recomiendan?', a: 'Si quieres probar, la Terapia Antiestrés (45 minutos, $75.000) es una buena puerta de entrada. Si vienes en pareja, el Romance Relax incluye masaje, mascarilla facial y jacuzzi. Escríbenos y te ayudamos a elegir.' },
+  { q: '¿Tengo que estar hospedado en el hotel?', a: 'No. El spa recibe a huéspedes y visitantes, siempre con reserva previa.' },
+  { q: '¿Cómo reservo?', a: `Escríbenos por WhatsApp al ${SITE.phones.spa.display} con el ritual que te gustó y el día que prefieres, y te confirmamos la hora.` },
+  { q: '¿Qué rituales hay para dos?', a: 'Cuatro: Desfatigante Relax ($175.000), Romance Relax ($220.000), Escape Relax ($280.000) y Primavera Relax ($350.000). Todos terminan con jacuzzi o turco, y el Primavera suma dos horas de piscina.' },
+  { q: '¿Puedo regalar un ritual?', a: 'Sí. El Spa Cumpleaños se regala como bono: $200.000 para una persona y $300.000 para dos, y la decoración va por nuestra cuenta.' },
+  { q: '¿Tienen spa para niños?', a: 'Sí, el Relax Spa Chocolate para niños: 1 hora y 45 minutos, $120.000 por niño. Si celebran un cumpleaños de cinco niños o más, la decoración es un obsequio.' },
+  { q: '¿Puedo quedarme la noche en el hotel?', a: 'Claro. Reserva tu habitación aquí con tus fechas y agenda tu ritual por WhatsApp. Si vienen en pareja, el Plan Romántico del hotel ya incluye SPA para dos.' },
 ];
 const steps = [
-  { t: 'Elige tu ritual', d: 'Mira la carta: cada ritual dice qué incluye, cuánto dura y su valor.' },
-  { t: 'Escribe a la línea del spa', d: `Por WhatsApp (${SITE.phones.spa.display}), con el ritual y el día que prefieres.` },
-  { t: 'Te confirman tu horario', d: 'El equipo del Express Spa te responde con la disponibilidad.' },
-  { t: 'Llega al piso 6', d: 'El spa está junto a la piscina con vista a la ciudad.' },
+  { t: 'Elige tu ritual', d: 'En la carta ves qué incluye cada uno, cuánto dura y cuánto cuesta.' },
+  { t: `Escríbenos al ${SITE.phones.spa.display}`, d: 'Cuéntanos qué ritual quieres y qué día te queda bien.' },
+  { t: 'Confirmamos tu hora', d: 'Te respondemos por el mismo chat con la disponibilidad.' },
+  { t: 'Sube al piso 6', d: 'Entra por la recepción del hotel; el spa está junto a la piscina.' },
 ];
 const from = '$75.000';
 const TOUR = [
@@ -43,14 +43,14 @@ const TOUR = [
 ];
 ---
 <Base title="Express Spa Roseliere · Masajes, rituales en pareja y faciales en Floridablanca" description="Carta del Express Spa Roseliere, en el piso 6 de Hotel Roseliere: rituales en pareja con jacuzzi, masajes, faciales y spa de cumpleaños, desde $75.000." pageType="space_spa" overlay>
-  <PageHero image="spa-04" alt="Express Spa Roseliere en el piso 6" kicker="Piso 6 · Express Spa Roseliere" title="Un ritual para volver a ti" lead="Masajes, rituales en pareja con jacuzzi y faciales, junto a la piscina con vista. Para huéspedes y visitantes, con reserva previa." floor="6" cta={{ text: 'Reservar por WhatsApp del spa', href: waLink('Hola, quiero reservar un ritual en el Express Spa Roseliere.', 'spa'), external: true }} cta2={{ text: 'Ver la carta', href: '#carta' }} />
+  <PageHero image="spa-04" alt="Express Spa Roseliere en el piso 6" kicker="Piso 6 · Express Spa Roseliere" title="Un ritual para volver a ti" lead="Masajes, jacuzzi con vista y rituales para compartir, en el piso 6 de Hotel Roseliere. Te hospedes o no, aquí tienes un rato solo para ti." floor="6" cta={{ text: 'Reservar mi ritual', href: waLink('Hola, quiero reservar un ritual en el Express Spa Roseliere.', 'spa'), external: true }} cta2={{ text: 'Ver la carta', href: '#carta' }} />
 
   <section class="sx-facts">
     <div class="wrap sx-facts-in">
-      <div><span>Rituales y tratamientos</span><b>{SPA.length} en la carta</b></div>
+      <div><span>Rituales</span><b>{SPA.length}, de 45 min a 2 horas</b></div>
       <div><span>Valores</span><b>Desde {from}</b></div>
       <div><span>Dónde</span><b>Piso 6, junto a la piscina</b></div>
-      <div><span>Reservas</span><b><a href={waLink('Hola, quiero reservar un ritual en el Express Spa Roseliere.', 'spa')} target="_blank" rel="noopener" data-track="spa-wa-facts" data-noi18n>{SITE.phones.spa.display}</a></b></div>
+      <div><span>Reservas por WhatsApp</span><b><a href={waLink('Hola, quiero reservar un ritual en el Express Spa Roseliere.', 'spa')} target="_blank" rel="noopener" data-track="spa-wa-facts" data-noi18n>{SITE.phones.spa.display}</a></b></div>
     </div>
   </section>
 
@@ -59,7 +59,7 @@ const TOUR = [
     <div class="wrap">
       <div class="st-head">
         <div><p class="eyebrow text-amatista-2">Así es el spa</p><h2 class="sec-title">Conócelo antes de venir</h2></div>
-        <p class="st-lead">El Express Spa está en el piso 6 de la torre de Hotel Roseliere, en Cañaveral, junto a la piscina. Entras por la recepción del hotel y subes en ascensor.</p>
+        <p class="st-lead">Estamos en el piso 6 de Hotel Roseliere, en Cañaveral, junto a la piscina. Entras por la recepción del hotel, subes en ascensor y te recibimos arriba, con la ciudad de fondo.</p>
       </div>
       <div class="st-grid">
         {TOUR.map((t, i) => (
@@ -71,7 +71,7 @@ const TOUR = [
       </div>
       <div class="st-trust">
         <div><Icon name="pin" size={20} /><span><b>{SITE.address.street}, Floridablanca</b>Torre Hotel Roseliere · piso 6</span></div>
-        <div><Icon name="whatsapp" size={20} /><span><b>{SITE.phones.spa.display}</b>Línea de reservas del spa</span></div>
+        <div><Icon name="whatsapp" size={20} /><span><b>{SITE.phones.spa.display}</b>Reservas por WhatsApp</span></div>
         <a href="https://www.instagram.com/expresssparoseliere/" target="_blank" rel="noopener" data-track="spa-instagram"><Icon name="instagram" size={20} /><span><b>@expresssparoseliere</b>Más de 15.000 seguidores en Instagram</span></a>
       </div>
     </div>
@@ -80,7 +80,7 @@ const TOUR = [
     <div class="wrap">
       <div class="sx-head">
         <div><p class="eyebrow text-amatista-2">La carta</p><h2 class="sec-title">Elige tu ritual</h2></div>
-        <p class="sx-note">Los rituales los presta el <b>Express Spa Roseliere</b>, que funciona dentro del hotel y tiene su propia línea de reservas.</p>
+        <p class="sx-note">Cada ritual tiene su tiempo y su propósito. Si no sabes cuál elegir, escríbenos y te ayudamos a encontrar el tuyo.</p>
       </div>
       <nav class="sx-tabs" aria-label="Categorías del spa">
         <button type="button" class="is-on" data-cat="all">Todos</button>
@@ -98,7 +98,7 @@ const TOUR = [
                   <h4 class="sx-name">{s.name}</h4>
                   {s.lead && <p class="sx-lead">{s.lead}</p>}
                   <details class="sx-inc">
-                    <summary>Qué incluye · {s.items.length}<span aria-hidden="true">+</span></summary>
+                    <summary><span class="sx-open">Ver qué incluye</span><span class="sx-close">Ocultar</span><i aria-hidden="true">+</i></summary>
                     <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
                   </details>
                   <div class="sx-foot">
@@ -121,7 +121,7 @@ const TOUR = [
       <div>
         <p class="eyebrow text-amatista-2">Quédate esta noche</p>
         <h2 class="sx-stay-t">Termina el ritual y sube a tu habitación</h2>
-        <p class="sx-stay-p">El Plan Romántico del hotel ya incluye SPA para dos, con decoración y desayuno. También puedes agendar tu ritual con el spa y reservar aquí tu habitación, con precio real para tus fechas.</p>
+        <p class="sx-stay-p">Después del ritual, lo mejor es no tener que manejar. Reserva tu habitación con precio real para tus fechas, o elige el Plan Romántico, que ya incluye SPA para dos con decoración y desayuno.</p>
       </div>
       <div class="sx-stay-cta">
         <a href="/planes/romantico" class="btn btn-primary">Ver el Plan Romántico</a>
@@ -197,8 +197,9 @@ const TOUR = [
   .sx-inc { margin-top: 12px; border-top: 1px solid #ece1cb; }
   .sx-inc summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; padding: 12px 0; font-family: var(--font-cta); font-size: 12.5px; font-weight: 600; color: var(--color-amatista); }
   .sx-inc summary::-webkit-details-marker { display: none; }
-  .sx-inc[open] summary span { transform: rotate(45deg); }
-  .sx-inc summary span { transition: transform .2s; }
+  .sx-inc[open] summary i { transform: rotate(45deg); }
+  .sx-inc summary i { font-style: normal; transition: transform .2s; }
+  .sx-close, .sx-inc[open] .sx-open { display: none; } .sx-inc[open] .sx-close { display: inline; }
   .sx-inc ul { display: grid; gap: 7px; padding-bottom: 12px; font-size: 13.5px; line-height: 1.45; color: rgba(30,21,41,.82); list-style: disc; padding-left: 18px; }
   .sx-foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #ece1cb; }
   .sx-price { font-family: var(--font-display); font-size: 24px; color: var(--color-amatista); line-height: 1.1; }
