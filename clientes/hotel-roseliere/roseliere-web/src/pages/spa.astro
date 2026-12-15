@@ -31,6 +31,16 @@ const steps = [
   { t: 'Llega al piso 6', d: 'El spa está junto a la piscina con vista a la ciudad.' },
 ];
 const from = '$75.000';
+const TOUR = [
+  { img: 'spa-02', cap: 'Jacuzzi con vista a la ciudad' },
+  { img: 'spa-03', cap: 'Cabina de masajes para dos' },
+  { img: '/assets/media/spa/pareja-desfatigante.webp', cap: 'Pasillo del spa, con ventanales' },
+  { img: '/assets/media/spa/pareja-escape.webp', cap: 'Jacuzzi con cascada' },
+  { img: '/assets/media/spa/relajacion-express.webp', cap: 'Masajes en la terraza' },
+  { img: 'piscina-03', cap: 'Piscina del piso 6, junto al spa' },
+  { img: 'lobby-01', cap: 'Recepción del hotel: el spa está en el piso 6' },
+  { img: 'torre-01', cap: 'Torre Hotel Roseliere, en Cañaveral' },
+];
 ---
 <Base title="Express Spa Roseliere · Masajes, rituales en pareja y faciales en Floridablanca" description="Carta del Express Spa Roseliere, en el piso 6 de Hotel Roseliere: rituales en pareja con jacuzzi, masajes, faciales y spa de cumpleaños, desde $75.000." pageType="space_spa" overlay>
   <PageHero image="spa-04" alt="Express Spa Roseliere en el piso 6" kicker="Piso 6 · Express Spa Roseliere" title="Un ritual para volver a ti" lead="Masajes, rituales en pareja con jacuzzi y faciales, junto a la piscina con vista. Para huéspedes y visitantes, con reserva previa." floor="6" cta={{ text: 'Reservar por WhatsApp del spa', href: waLink('Hola, quiero reservar un ritual en el Express Spa Roseliere.', 'spa'), external: true }} cta2={{ text: 'Ver la carta', href: '#carta' }} />
@@ -44,6 +54,28 @@ const from = '$75.000';
     </div>
   </section>
 
+
+  <section class="st">
+    <div class="wrap">
+      <div class="st-head">
+        <div><p class="eyebrow text-amatista-2">Así es el spa</p><h2 class="sec-title">Conócelo antes de venir</h2></div>
+        <p class="st-lead">El Express Spa está en el piso 6 de la torre de Hotel Roseliere, en Cañaveral, junto a la piscina. Entras por la recepción del hotel y subes en ascensor.</p>
+      </div>
+      <div class="st-grid">
+        {TOUR.map((t, i) => (
+          <figure class:list={['st-item', i === 0 && 'st-big']}>
+            <Img name={t.img} alt={t.cap} sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'} class="h-full w-full object-cover" />
+            <figcaption>{t.cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="st-trust">
+        <div><Icon name="pin" size={20} /><span><b>{SITE.address.street}, Floridablanca</b>Torre Hotel Roseliere · piso 6</span></div>
+        <div><Icon name="whatsapp" size={20} /><span><b>{SITE.phones.spa.display}</b>Línea de reservas del spa</span></div>
+        <a href="https://www.instagram.com/expresssparoseliere/" target="_blank" rel="noopener" data-track="spa-instagram"><Icon name="instagram" size={20} /><span><b>@expresssparoseliere</b>Más de 15.000 seguidores en Instagram</span></a>
+      </div>
+    </div>
+  </section>
   <section class="sec" id="carta">
     <div class="wrap">
       <div class="sx-head">
@@ -185,6 +217,24 @@ const from = '$75.000';
   .sr-stars { letter-spacing: 2px; font-size: 12px; color: var(--color-amatista-2); }
   .sr-card blockquote { flex: 1; font-family: var(--font-display); font-size: 18.5px; line-height: 1.45; color: var(--color-tinta); }
   .sr-card figcaption b { display: block; font-size: 13.5px; } .sr-card figcaption span { font-size: 12px; color: rgba(30,21,41,.6); }
+  .st { padding: 64px 0; background: #fff; }
+  @media (min-width: 1024px) { .st { padding: 88px 0; } }
+  .st-head { display: grid; gap: 14px; margin-bottom: 26px; }
+  @media (min-width: 1024px) { .st-head { grid-template-columns: 1fr 440px; align-items: end; gap: 40px; } }
+  .st-lead { font-size: 15px; line-height: 1.65; color: rgba(30,21,41,.78); }
+  .st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (min-width: 1024px) { .st-grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 10px; } }
+  .st-item { position: relative; overflow: hidden; aspect-ratio: 4/3; background: var(--color-crema); }
+  @media (min-width: 1024px) { .st-item { aspect-ratio: auto; } .st-big { grid-column: span 2; grid-row: span 2; } }
+  .st-big { grid-column: span 2; }
+  .st-item :global(img) { max-width: none; transition: transform 1s; }
+  .st-item:hover :global(img) { transform: scale(1.04); }
+  .st-item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; font-size: 12.5px; font-weight: 500; color: #fff; background: rgba(30,21,41,.62); }
+  .st-trust { margin-top: 22px; display: grid; gap: 10px; }
+  @media (min-width: 900px) { .st-trust { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+  .st-trust > * { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border: 1px solid #ece1cb; background: var(--color-papel); color: var(--color-amatista); }
+  .st-trust span { font-size: 12.5px; color: rgba(30,21,41,.65); }
+  .st-trust b { display: block; font-size: 14.5px; color: var(--color-amatista); }
   .sx-stay { background: var(--color-crema); padding: 64px 0; }
   .sx-stay-in { display: grid; gap: 24px; }
   @media (min-width: 1024px) { .sx-stay-in { grid-template-columns: 1fr auto; align-items: center; gap: 56px; } }
