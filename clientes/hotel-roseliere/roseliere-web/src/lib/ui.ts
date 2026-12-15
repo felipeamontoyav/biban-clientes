@@ -384,7 +384,7 @@ async function priceCards(chosen: Stay | null) {
 /* ---------- Camas (texto del motor en inglés → español) ---------- */
 function bedsEs(txt: string) {
   // Medidas estándar en Colombia (ancho × largo, cm). ⚠️ Reemplazar por las medidas reales del hotel cuando las confirme.
-  const T: Record<string, [string, string, string]> = { 'king bed': ['cama King', 'camas King', '200 × 200 cm'], 'queen bed': ['cama Queen', 'camas Queen', '160 × 190 cm'], 'double bed': ['cama doble', 'camas dobles', '140 × 190 cm'], 'single bed': ['cama sencilla', 'camas sencillas', '100 × 190 cm'], 'twin bed': ['cama sencilla', 'camas sencillas', '100 × 190 cm'], 'sofa bed': ['sofá cama', 'sofás cama', ''] };
+  const T: Record<string, [string, string, string]> = { 'king bed': ['cama King', 'camas King', '200 × 200 cm'], 'queen bed': ['cama Queen', 'camas Queen', '160 × 190 cm'], 'double bed': ['cama doble', 'camas dobles', '140 × 190 cm'], 'single bed': ['cama sencilla', 'camas sencillas', '120 × 190 cm'], 'twin bed': ['cama sencilla', 'camas sencillas', '120 × 190 cm'], 'sofa bed': ['sofá cama', 'sofás cama', ''] };
   return txt.split(' + ').map((p) => {
     const m = p.match(/^(\d+)\s+(.*)$/); if (!m) return p;
     const n = +m[1], k = m[2].toLowerCase(), t = T[k];
@@ -393,7 +393,7 @@ function bedsEs(txt: string) {
 }
 
 function bedsEn(txt: string) {
-  const T: Record<string, string> = { 'king bed': '200 × 200 cm', 'queen bed': '160 × 190 cm', 'double bed': '140 × 190 cm', 'single bed': '100 × 190 cm', 'twin bed': '100 × 190 cm', 'sofa bed': '' };
+  const T: Record<string, string> = { 'king bed': '200 × 200 cm', 'queen bed': '160 × 190 cm', 'double bed': '140 × 190 cm', 'single bed': '120 × 190 cm', 'twin bed': '120 × 190 cm', 'sofa bed': '' };
   return txt.split(' + ').map((p) => {
     const m = p.match(/^(\d+)\s+(.*)$/); if (!m) return p;
     const n = +m[1], k = m[2].toLowerCase(), size = T[k];

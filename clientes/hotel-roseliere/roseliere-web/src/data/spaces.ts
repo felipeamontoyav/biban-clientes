@@ -95,7 +95,7 @@ export const SPACES: Space[] = [
       { title: 'Con tu estadía', text: 'Combínalo con una noche en la Suite Presidencial o con el Plan Romántico.' },
     ],
     cta: { text: 'Reservar por WhatsApp del spa', href: waLink('Hola, quiero reservar un ritual en el Express Spa Roseliere.', 'spa'), external: true },
-    cta2: { text: 'Ver Spa + noche', href: '/planes/spa-y-noche' },
+    cta2: { text: 'Ver la carta del spa', href: '/spa#carta' },
     bridge: 'Termina el ritual y sube a tu habitación: quédate esta noche.',
     faqs: [
       { q: '¿Necesito estar hospedado para usar el spa?', a: 'No. Los rituales están abiertos a visitantes con reserva previa.' },

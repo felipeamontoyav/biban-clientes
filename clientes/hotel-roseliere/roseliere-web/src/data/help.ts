@@ -69,7 +69,7 @@ export const HELP: HelpCat[] = [
       { q: '¿Desde qué edad un niño cuenta como adulto?', a: 'Desde los 13 años cuentan como adultos. Niños son los de 2 a 12 años: el niño que va como tercer huésped tiene un valor por noche, que verás sumado al elegir tus fechas. Bebés son los menores de 2 años: no tienen costo, no cuentan para el máximo de huéspedes y podemos dejarles una cuna si la pides. Al reservar, indica cada persona en la categoría que le corresponde.' },
       { q: '¿Tienen cunas o camas adicionales?', a: 'Sí, tenemos cunas para bebés. Pídela al reservar en el campo «petición especial» de la página de reservas o escríbenos por WhatsApp y la dejamos lista en tu habitación. El hotel no ofrece camas supletorias, así que te recomendamos elegir la habitación según el número de personas.' },
       { q: '¿Qué tipos de habitación tiene el hotel?', a: 'Cinco: Suite Presidencial (43 m², jacuzzi y zona de estar), Ejecutiva, Deluxe, Twin Doble y Twin Sencilla (26 m²).' },
-      { q: '¿Qué cama tiene cada habitación?', a: 'Suite Presidencial: 1 cama King (200 × 200 cm). Ejecutiva: 1 cama doble (180 × 190 cm). Deluxe: 1 cama Queen (160 × 190 cm). Twin Doble: 2 camas semidobles (120 × 190 cm). Twin Sencilla: 2 camas sencillas (100 × 190 cm).' },
+      { q: '¿Qué cama tiene cada habitación?', a: 'Suite Presidencial: 1 cama King (200 × 200 cm). Ejecutiva: 1 cama doble (180 × 190 cm). Deluxe: 1 cama Queen (160 × 190 cm). Twin Doble: 2 camas semidobles (120 × 190 cm). Twin Sencilla: 2 camas sencillas (120 × 190 cm).' },
       { q: '¿Qué tienen todas las habitaciones?', a: 'Baño privado, escritorio, aire acondicionado, Smart TV, wifi, cortinas de piso a techo, clóset, caja de seguridad y acceso con tarjeta inteligente. La Suite Presidencial suma jacuzzi y zona de estar.' },
       { q: '¿Cuál es la mejor habitación para una ocasión especial?', a: 'La Suite Presidencial: es la más amplia, con jacuzzi y vista a la ciudad. Puedes sumar una ambientación Gold o Diamante.', link: { text: 'Ver la Suite Presidencial', href: '/habitaciones/suite-presidencial' } },
       { q: '¿Qué habitación me conviene si viajo por trabajo?', a: 'La Ejecutiva o la Deluxe: escritorio, wifi y 2 horas de coworking incluidas en tu reserva.' },
@@ -100,7 +100,7 @@ export const HELP: HelpCat[] = [
       { q: '¿Hay rituales para parejas?', a: `Sí, cuatro: Desfatigante Relax ($175.000), Romance Relax ($220.000), Escape Relax ($280.000) y Primavera Relax ($350.000), con jacuzzi, turco o piscina según el protocolo. Se reservan con el spa al ${S}.`, link: { text: 'Ver los rituales en pareja', href: '/spa#carta' } },
       { q: '¿Puedo ir a la piscina sin hospedarme?', a: 'Sí, con el pasadía: piscina y terraza para dos personas de lunes a miércoles, de 10:00 a. m. a 6:00 p. m.', link: { text: 'Ver el pasadía', href: '/planes/pasadia' } },
       { q: '¿Cuál es el horario de la piscina para huéspedes?', a: 'Consulta el horario vigente en recepción o al WhatsApp de reservas: puede variar por mantenimiento o eventos.' },
-      { q: '¿Puedo combinar spa y noche de hotel?', a: 'Sí, con el plan Spa + noche: cotizas el ritual con la línea del spa y reservas tu habitación en este sitio con tus fechas.', link: { text: 'Ver el plan Spa + noche', href: '/planes/spa-y-noche' } },
+      { q: '¿Puedo combinar spa y noche de hotel?', a: 'Sí. Reservas tu habitación en este sitio con tus fechas y agendas el ritual con la línea del spa. El Plan Romántico ya incluye SPA para dos.', link: { text: 'Ver la carta del spa', href: '/spa#carta' } },
     ],
   },
   {

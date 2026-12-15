@@ -78,4 +78,4 @@ Si vienes a Floridablanca por un tratamiento en el clúster de salud, revisa tam
 
 ## Dónde quedarte
 
-El **Express Spa** de Roseliere está en el piso 6, junto a la [piscina y terraza](/espacios/piscina), en Cañaveral, Floridablanca. Tiene rituales individuales y para pareja, aceites esenciales y un circuito hídrico de tres zonas. Recibe visitantes con reserva previa, y los rituales, valores y horarios se consultan por su propio WhatsApp: **+57 320 817 1932**. Si quieres quedarte la noche, el plan [Spa y noche](/planes/spa-y-noche) combina el ritual con tu habitación, o puedes conocer más del [Express Spa](/spa).
+El **Express Spa** de Roseliere está en el piso 6, junto a la [piscina y terraza](/espacios/piscina), en Cañaveral, Floridablanca. Tiene rituales individuales y para pareja, aceites esenciales y un circuito hídrico de tres zonas. Recibe visitantes con reserva previa y se reserva por su propio WhatsApp: **+57 320 817 1932**. Su carta completa, con rituales desde $75.000, está en la página del [Express Spa](/spa). Si quieres quedarte la noche, reserva tu habitación en este sitio; el [Plan Romántico](/planes/romantico) ya incluye SPA para dos.

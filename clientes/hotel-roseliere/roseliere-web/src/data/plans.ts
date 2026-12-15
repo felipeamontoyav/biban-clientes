@@ -131,22 +131,6 @@ export const PLANS: Plan[] = [
     ],
   },
   {
-    slug: 'spa-y-noche', name: 'Spa + noche', segment: 'Bienestar',
-    title: 'Un ritual y tu noche en lo alto',
-    lead: 'Empieza con un ritual en el Express Spa y sube a dormir con la ciudad a tus pies.',
-    hero: 'spa-04', price: 'Desde $75.000', priceNote: 'Rituales del Express Spa desde $75.000, más tu habitación con precio real para tus fechas',
-    includes: ['Ritual en el Express Spa', 'Piscina y circuito hídrico', 'Noche en la habitación que elijas', 'Desayuno y coworking'],
-    gallery: ['spa-04', 'spa-03', 'piscina-03', 'hab-01'],
-    cta: { text: 'Reservar el ritual por WhatsApp', href: waLink('Hola, quiero reservar un ritual con noche de hotel (plan Spa + noche).', 'spa'), external: true },
-    wa: 'Hola, quiero el plan Spa + noche.',
-    steps: [{ t: 'Elige tu ritual', d: 'En la carta del Express Spa, y resérvalo con su línea de WhatsApp.' }, { t: 'Reserva tu habitación', d: 'Aquí, con precio real para tus fechas y el descuento de reserva directa.' }, { t: 'Llega y desconéctate', d: 'Spa y piscina en el piso 6; tu habitación, unos pisos más arriba.' }],
-    proof: ['descanso', 'piscina', 'servicio'], temas: ['bienestar'], help: ['spa-y-piscina', 'que-incluye-tu-reserva'],
-    faqs: [
-      { q: '¿Cómo reservo el ritual y la noche?', a: 'Elige tu ritual en la carta del Express Spa, resérvalo con la línea del spa (+57 320 817 1932) y reserva tu habitación aquí con tus fechas.' },
-      { q: '¿Qué rituales puedo elegir?', a: 'Masajes desde $75.000 (Terapia Antiestrés, 45 minutos), rituales en pareja desde $175.000 y faciales desde $100.000. Mira la carta completa en la página del spa.' },
-    ],
-  },
-  {
     slug: 'pasadia', name: 'Pasadía', segment: 'Entre semana',
     title: 'Un día de sol sin salir de la ciudad',
     lead: 'Piscina y terraza del piso 6 para dos, de lunes a miércoles de 10 a. m. a 6 p. m.',

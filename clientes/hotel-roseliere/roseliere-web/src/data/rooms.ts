@@ -74,7 +74,7 @@ const ROOMS_RAW: Room[] = [
   },
   {
     slug: 'twin-sencilla', name: 'Habitación Twin Sencilla', smName: 'twin sencilla', roomTypeUuid: '', roomType: '442993', ratePlanId: '',
-    beds: '2 camas sencillas (100 × 190 cm)', bedsEn: '2 single beds (100 × 190 cm)',
+    beds: '2 camas sencillas (120 × 190 cm)', bedsEn: '2 single beds (120 × 190 cm)',
     m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 330000, label: 'Ideal para amigos o colegas',
     cover: 'hab-twin-01', gallery: ['hab-twin-01', 'drv-twin-sencilla-camas', 'drv-twin-ventana', 'drv-twin-bano'],
     lead: 'Dos camas sencillas y todo lo necesario para un viaje de trabajo o de amigos.',
