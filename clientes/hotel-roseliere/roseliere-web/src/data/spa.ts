@@ -68,3 +68,14 @@ export const SPA: SpaItem[] = [
   { slug: 'spa-chocolate-ninos', cat: 'celebra', name: 'Relax Spa Chocolate para niños', dur: '1 hora y 45 min', price: '$120.000', priceNote: 'por niño', gift: 'Decoración de cumpleaños a partir del 5.º niño', img: img('chocolate-ninos'), alt: 'Niños jugando con espuma en el jacuzzi del spa',
     items: ['Mascarilla facial hidratante frutal', 'Criopepinos con chocolate facial', 'ChocoMasaje de pies a cabeza', 'Aromaterapia y musicoterapia', 'Hidroterapia en jacuzzi con agua tibia, espuma y pelotas de colores', 'Copa de helado'] },
 ];
+
+// Reseñas de 5 estrellas del Express Spa en Google (ficha "Spa Roseliere"), tomadas el 15 dic 2026. Texto literal.
+export const SPA_GOOGLE_URL = 'https://www.google.com/maps/place/Spa+Roseliere/@7.0694605,-73.1071335,17z/data=!4m8!3m7!1s0x8e683f8a2c63b0d1:0xd460eaf8b123a06f!8m2!3d7.0694605!4d-73.1071335!9m1!1b1';
+export const SPA_REVIEWS: { name: string; when: string; text: string }[] = [
+  { name: 'Angie P.', when: 'nov. 2026', text: 'Exelente servicio me encantó todo muy amables. El masaje espectacular un espacio demaciado lindo y relajante volveré a ir con mi pareja total mente recomendados' },
+  { name: 'Andrea A.', when: 'may. 2026', text: 'Hola, tuve una experiencia espectacular, me encanto la vista ,el ambiente muy agradable y todo impecable y las esteticistas con una energía increíble definitivamente me encanto todo desde recepción en adelante volvería sin duda muchas gracias' },
+  { name: 'Isabel Q.', when: '2025', text: 'Excelente atención, sitio agradable, hermoso, masajes sanadores, aromaterapia, relajación total con profesionales eficientes, delicioso, súper recomendado.' },
+  { name: 'Sandra P.', when: '2025', text: 'La terapia super renovadora las niñas muy profesionales, llegue con una dolencia y la verdad me fue súper... Los espacios son muy acogedores y las instalaciones muy lindas la verdad espectacular servicio super recomendados' },
+  { name: 'Luis G.', when: '2023', text: 'Excelente, deberían darse la oportunidad de venir al Spa, es delicioso el Masaje, el Jacuzzi los recomiendo en la tarde, el atardecer se ve espectacular' },
+  { name: 'Alberto T.', when: '2023', text: 'Un trato excelente. El masaje muy bueno y a tu gusto en dureza, se interesan mucho por ti. El jacuzzi muy bueno.' },
+];

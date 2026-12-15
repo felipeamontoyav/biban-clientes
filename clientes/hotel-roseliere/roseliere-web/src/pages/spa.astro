@@ -7,11 +7,11 @@ import Gallery from '../components/Gallery.astro';
 import Faq from '../components/Faq.astro';
 import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
-import ProofStrip from '../components/ProofStrip.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import KeepReading from '../components/KeepReading.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { SPA, SPA_CATS } from '../data/spa';
+import { SPA, SPA_CATS, SPA_REVIEWS, SPA_GOOGLE_URL } from '../data/spa';
+import { PLATFORM_LOGOS as L } from '../data/platform-logos';
 import { SITE, waLink } from '../data/site';
 
 const wa = (name: string) => waLink(`Hola, quiero reservar ${name} en el Express Spa Roseliere.`, 'spa');
@@ -99,7 +99,23 @@ const from = '$75.000';
   </section>
 
   <section class="py-20 md:py-28"><Gallery names={['spa-03', 'spa-04', 'piscina-03', 'piscina-01']} alt="Express Spa Roseliere y piscina del piso 6" /></section>
-  <ProofStrip tags={['descanso', 'piscina', 'servicio']} />
+  <section class="sr">
+    <div class="wrap">
+      <div class="sr-head">
+        <div><p class="eyebrow text-amatista-2">Lo que dicen en Google</p><h2 class="sr-title">Reseñas de 5 estrellas del Express Spa</h2></div>
+        <a href={SPA_GOOGLE_URL} target="_blank" rel="noopener" class="link-arrow" data-track="spa-resenas-google">Ver todas las reseñas en Google <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="sr-grid">
+        {SPA_REVIEWS.map((r) => (
+          <figure class="sr-card">
+            <p class="sr-src"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d={L['Google'].path} /></svg><b>Google</b><span class="sr-stars" aria-label="5 de 5 estrellas">★★★★★</span></p>
+            <blockquote>“{r.text}”</blockquote>
+            <figcaption><b>{r.name}</b><span>{r.when}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
   <section class="sec"><Faq items={faqs} /></section>
   <KeepReading temas={['bienestar', 'parejas']} help={['spa-y-piscina', 'que-incluye-tu-reserva']} title="Para tu día de bienestar" />
   <CtaBand />
@@ -156,6 +172,19 @@ const from = '$75.000';
   .sx-price { font-family: var(--font-display); font-size: 24px; color: var(--color-amatista); line-height: 1.1; }
   .sx-price small { display: block; margin-top: 2px; font-family: var(--font-body, inherit); font-size: 11.5px; color: rgba(30,21,41,.6); }
   .sx-btn { padding: .7rem 1.1rem; font-size: .8rem; flex: none; }
+  .sr { padding: 64px 0; background: var(--color-papel); }
+  @media (min-width: 1024px) { .sr { padding: 88px 0; } }
+  .sr-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: 28px; }
+  .sr-title { margin-top: 10px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; color: var(--color-amatista); font-weight: 400; }
+  .sr-grid { display: grid; gap: 14px; }
+  @media (min-width: 768px) { .sr-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .sr-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+  .sr-card { background: #fff; border: 1px solid #ece1cb; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .sr-src { display: flex; gap: 8px; align-items: center; font-family: var(--font-cta); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-amatista-2); }
+  .sr-src svg { fill: var(--color-amatista-2); transition: fill .2s; } .sr-card:hover .sr-src svg { fill: #4285F4; }
+  .sr-stars { letter-spacing: 2px; font-size: 12px; color: var(--color-amatista-2); }
+  .sr-card blockquote { flex: 1; font-family: var(--font-display); font-size: 18.5px; line-height: 1.45; color: var(--color-tinta); }
+  .sr-card figcaption b { display: block; font-size: 13.5px; } .sr-card figcaption span { font-size: 12px; color: rgba(30,21,41,.6); }
   .sx-stay { background: var(--color-crema); padding: 64px 0; }
   .sx-stay-in { display: grid; gap: 24px; }
   @media (min-width: 1024px) { .sx-stay-in { grid-template-columns: 1fr auto; align-items: center; gap: 56px; } }
