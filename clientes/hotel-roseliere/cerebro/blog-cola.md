@@ -50,7 +50,7 @@
 | [x] 2026-12-13 | noticias | Navidad 2026 en Bucaramanga y Floridablanca | alumbrados bucaramanga | /guia-local/familias, /reservar |
 | [x] 2026-12-13 | bienestar | Spa en Bucaramanga: cómo elegir masaje | spa bucaramanga (1.900) | /spa |
 | [x] 2026-12-14 | viajero | Clima en Bucaramanga mes a mes: temperatura, lluvias y la mejor época para viajar | clima en bucaramanga (33.100) | /reservar |
-| [ ] | familias | Parque del Agua de Bucaramanga: horarios, show de luces y cómo llegar | parque del agua bucaramanga (1.900; 6.600 en dic) | /guia-local/familias |
+| [x] 2026-12-15 | familias | Parque del Agua de Bucaramanga: horarios, show de luces y cómo llegar | parque del agua bucaramanga (1.900; 6.600 en dic) | /guia-local/familias |
 | [ ] | pueblos | Zapatoca: qué hacer, cómo llegar desde Bucaramanga y cuánto tiempo darle | zapatoca (40.500) | /guia-local/pueblos |
 | [ ] | escapadas | Mesa de los Santos: qué hacer en un fin de semana (mercado, cascadas, parapente y glamping) | mesa de los santos (14.800) · glamping mesa de los santos (590) | /guia-local/escapadas |
 | [ ] | pueblos | Girón, el pueblo patrimonio a 20 minutos: qué ver en un día | girón santander (6.600) | /guia-local/que-hacer |
@@ -102,3 +102,4 @@
 | 2026-12-13 | noticias/navidad-en-bucaramanga-y-floridablanca |
 | 2026-12-13 | bienestar/spa-en-bucaramanga-como-elegir-masaje |
 | 2026-12-14 | viajero/clima-en-bucaramanga-mes-a-mes |
+| 2026-12-15 | familias/parque-del-agua-bucaramanga |
