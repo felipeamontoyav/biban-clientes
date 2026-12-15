@@ -61,8 +61,8 @@ function initHeader() {
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   const menu = hd.querySelector<HTMLElement>('[data-menu]');
-  hd.querySelector('[data-menu-open]')?.addEventListener('click', () => { menu!.hidden = false; document.body.style.overflow = 'hidden'; });
-  hd.querySelector('[data-menu-close]')?.addEventListener('click', () => { menu!.hidden = true; document.body.style.overflow = ''; });
+  hd.querySelector('[data-menu-open]')?.addEventListener('click', () => { menu!.hidden = false; document.body.style.overflow = 'hidden'; document.documentElement.classList.add('menu-open'); });
+  hd.querySelector('[data-menu-close]')?.addEventListener('click', () => { menu!.hidden = true; document.body.style.overflow = ''; document.documentElement.classList.remove('menu-open'); });
 }
 
 /* ---------- Buscadores ---------- */

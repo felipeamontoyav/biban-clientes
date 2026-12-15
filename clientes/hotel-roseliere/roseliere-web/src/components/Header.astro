@@ -161,6 +161,9 @@ const enPath = noEn ? '/en/guia-local' : '/en' + (esPath === '/' ? '' : esPath);
 
   .mm { position: fixed; inset: 0; z-index: 70; background: var(--color-amatista); color: #fff; display: flex; flex-direction: column; padding: 0 20px 24px; overflow-y: auto; }
   .mm[hidden] { display: none; }
+  /* El menú vive dentro del header (z 50); al abrirlo, el header sube por encima de la barra móvil (z 55) para que no tape los botones. */
+  :global(.menu-open) .hd, .hd:has(.mm:not([hidden])) { z-index: 80; }
+  .mm { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
   .mm-top { height: 64px; display: flex; align-items: center; justify-content: space-between; }
   .mm-nav { margin-top: 18px; }
   .mm-door { display: block; padding: 18px 0; border-bottom: 1px solid rgba(239,225,195,.22); }
