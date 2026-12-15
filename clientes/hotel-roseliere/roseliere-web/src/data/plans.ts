@@ -11,7 +11,10 @@ export interface Plan {
   hero: string;
   price: string;
   priceNote: string;
-  includes: string[];
+  includes?: string[];
+  options?: { name: string; price?: string; items: string[] }[];
+  lists?: { title: string; items: string[] }[];
+  conditions?: string[];
   extras?: { name: string; price: string }[];
   gallery: string[];
   cta: { text: string; href: string; external?: boolean; book?: boolean };
@@ -23,44 +26,73 @@ export const PLANS: Plan[] = [
   {
     slug: 'romantico', name: 'Plan Romántico', segment: 'Parejas',
     title: 'Una noche para celebrarse',
-    lead: 'Dos opciones para celebrar: habitación Deluxe o habitación presidencial, con desayuno y SPA. Termina la noche con un cóctel en el Vértigo Sky Bar del piso 21.',
-    hero: 'romance-01', price: 'Desde $600.000', priceNote: 'Romántico Deluxe $600.000 · Romántico Presidencial $800.000 · por noche',
-    includes: ['Plan Romántico Deluxe: habitación Deluxe, desayuno, piscina y SPA', 'Plan Romántico Presidencial: habitación presidencial, desayuno, ambientación Gold, jacuzzi y SPA', 'SPA: masaje craneofacial, hidratación facial, descontracturante de medio cuerpo, aromaterapia, musicoterapia e hidroterapia en el jacuzzi'],
+    lead: 'Dos opciones para celebrar en pareja, en habitación Deluxe o en la Suite Presidencial: decoración, desayuno buffet y SPA para dos, con impuestos incluidos.',
+    hero: 'romance-01', price: 'Desde $600.000', priceNote: 'Para dos personas · impuestos incluidos · Deluxe $600.000 · Suite Presidencial $800.000',
+    options: [
+      { name: 'Noche Romántica Deluxe', price: '$600.000', items: ['Habitación Deluxe para dos', 'Decoración romántica', '2 copas de vino (tinto o blanco) y copa de maní', 'Desayuno tipo buffet', 'SPA para dos', 'Piscina, aire acondicionado y wifi'] },
+      { name: 'Noche Romántica Suite Presidencial', price: '$800.000', items: ['Suite Presidencial con jacuzzi para dos', 'Decoración romántica', 'Champaña JP de 200 ml y entrada de fresas', 'Desayuno tipo buffet', 'SPA para dos', 'Piscina, aire acondicionado y wifi'] },
+    ],
+    lists: [
+      { title: 'El SPA incluye', items: ['Masaje craneofacial con piedras tibias', 'Hidratación facial', 'Masaje descontracturante de medio cuerpo', 'Aromaterapia y musicoterapia', 'Hidroterapia en el jacuzzi', 'Copas de champaña'] },
+    ],
     extras: [
-      { name: 'Plan Romántico Deluxe', price: '$600.000' },
-      { name: 'Plan Romántico Presidencial', price: '$800.000' },
       { name: 'Ambientación Gold · botella de vino, tabla de quesos, chocolates y decoración', price: '$100.000' },
       { name: 'Ambientación Diamante · champaña, fresas, chocolates y decoración', price: '$150.000' },
+    ],
+    conditions: [
+      'La reserva se garantiza con el pago del 100 % del plan.',
+      'Puedes cancelar hasta 48 horas antes de tu llegada.',
+      'No hay devoluciones de dinero: el valor queda como saldo a favor por 3 meses para otra reserva, para consumir en el hotel o para cederlo a otra persona con tu autorización.',
+      'Si no te presentas, se cobra la estadía completa.',
+      'Si necesitas factura a nombre de una empresa o aplicar una retención, avísanos antes de pagar.',
     ],
     gallery: ['romance-01', 'romantico-deluxe', 'romantico-presidencial', 'deco-gold', 'deco-diamante'],
     cta: { text: 'Reservar el plan por WhatsApp', href: waLink('Hola, quiero reservar el Plan Romántico.'), external: true },
     wa: 'Hola, quiero reservar el Plan Romántico.',
     faqs: [
-      { q: '¿Qué opciones tiene el Plan Romántico?', a: 'Dos: el Plan Romántico Deluxe ($600.000), con habitación Deluxe, desayuno, piscina y SPA, y el Plan Romántico Presidencial ($800.000), con habitación presidencial, desayuno, ambientación Gold, jacuzzi y SPA. El SPA incluye masaje craneofacial, hidratación facial, descontracturante de medio cuerpo, aromaterapia, musicoterapia e hidroterapia en el jacuzzi.' },
-      { q: '¿Puedo decorar la habitación?', a: 'Sí. Hay ambientaciones Gold ($100.000: botella de vino, tabla de quesos, chocolates y decoración) y Diamante ($150.000: champaña, fresas, chocolates y decoración), con impuestos incluidos, para habitaciones Deluxe, presidencial o ejecutiva.' },
+      { q: '¿Qué opciones tiene el Plan Romántico?', a: 'Dos, para dos personas y con impuestos incluidos. Deluxe ($600.000): habitación Deluxe, decoración, 2 copas de vino y copa de maní, desayuno buffet y SPA. Suite Presidencial ($800.000): suite con jacuzzi, decoración, champaña JP de 200 ml y entrada de fresas, desayuno buffet y SPA.' },
+      { q: '¿Qué incluye el SPA?', a: 'Masaje craneofacial con piedras tibias, hidratación facial, masaje descontracturante de medio cuerpo, aromaterapia y musicoterapia, hidroterapia en el jacuzzi y copas de champaña.' },
+      { q: '¿Puedo sumar otra ambientación?', a: 'Sí. Hay ambientaciones Gold ($100.000: botella de vino, tabla de quesos, chocolates y decoración) y Diamante ($150.000: champaña, fresas, chocolates y decoración), con impuestos incluidos.' },
+      { q: '¿Cómo se reserva y qué pasa si cancelo?', a: 'La reserva se garantiza con el pago del 100 %. Puedes cancelar hasta 48 horas antes; no hay devoluciones de dinero, pero el valor queda como saldo a favor por 3 meses. Si no te presentas, se cobra la estadía completa.' },
       { q: '¿Recién se casan?', a: 'Tenemos un plan de Noche de bodas en la Suite Presidencial, con jacuzzi, desayuno y decoración. El valor se consulta por WhatsApp.' },
     ],
   },
   {
     slug: 'noche-de-bodas', name: 'Noche de bodas', segment: 'Recién casados',
     title: 'Su primera noche, en lo más alto',
-    lead: 'La Suite Presidencial con jacuzzi, decorada para ustedes, la ciudad iluminada detrás del ventanal y el desayuno a la mañana siguiente.',
-    hero: 'bodas-01', price: 'Se consulta', priceNote: 'El valor depende de la fecha y de los servicios que elijan; consúltalo por WhatsApp',
-    includes: ['Alojamiento en la habitación presidencial', 'Jacuzzi en la habitación', 'Desayuno', 'Decoración'],
+    lead: 'Dos opciones en la Suite Presidencial: decoración, espuma relajante para el jacuzzi, desayuno buffet y, en la opción 2, vino blanco y fresas.',
+    hero: 'bodas-01', price: 'Se consulta', priceNote: 'El valor depende de la fecha y de la opción que elijan; consúltalo por WhatsApp',
+    options: [
+      { name: 'Opción 1', items: ['Alojamiento para dos en la Suite Presidencial', 'Decoración sencilla: lencería elegante y velas artificiales', 'Espuma relajante para el jacuzzi de hidromasaje', 'Desayuno tipo buffet, también en la habitación', 'Piscina exterior y wifi', 'Parqueadero para 1 automóvil', '20 % de descuento en el Express Spa'] },
+      { name: 'Opción 2', items: ['Todo lo de la opción 1', 'Botella de vino blanco de 750 ml con dos copas en la habitación', 'Copa de fresas'] },
+    ],
     extras: [
-      { name: 'SPA', price: 'Según el plan que elijan' },
+      { name: 'SPA', price: '20 % de descuento' },
       { name: 'Alimentación', price: 'Según el plan que elijan' },
       { name: 'Otros servicios', price: 'Consúltalos por WhatsApp' },
+    ],
+    conditions: [
+      'El plan se garantiza con el pago total.',
+      'Puedes cancelar hasta 72 horas antes de tu llegada. Las tarifas promocionales y los descuentos no son reembolsables.',
+      'No hay devoluciones de dinero: el valor queda como saldo a favor por 6 meses para alojamiento o restaurante, o para cederlo a otra persona con tu autorización.',
+      'Si no se presentan, se cobra el alojamiento completo.',
+      'Check-in desde las 9:00 a. m., sujeto a disponibilidad. Check-out hasta la 1:00 p. m.',
+      'La habitación se decora hasta las 5:00 p. m.',
+      'En la suite pueden estar hasta 7 personas, anunciadas en recepción con documento de identidad. Cada persona adicional paga $60.000.',
+      'El parqueadero incluido es para 1 vehículo, registrado en el check-in.',
+      'El personal externo (decoradores, fotógrafos) ingresa con ARL y EPS.',
+      'Todos los huéspedes presentan documento de identidad. El hotel es un espacio libre de humo.',
     ],
     gallery: ['bodas-01', 'suite-03', 'hab-03', 'suite-02', 'skybar21-noche'],
     cta: { text: 'Consultar por WhatsApp', href: waLink('Hola, quiero consultar el plan Noche de bodas. Nuestra fecha es: '), external: true },
     wa: 'Hola, quiero consultar el plan Noche de bodas. Nuestra fecha es: ',
     faqs: [
-      { q: '¿Qué incluye la Noche de bodas?', a: 'Alojamiento en nuestra habitación presidencial con jacuzzi, desayuno y decoración. Según su elección, hay planes con servicios como SPA y alimentación, entre otros. El valor se consulta por WhatsApp.' },
-      { q: '¿Podemos sumar spa o alimentación?', a: 'Sí. Según su elección hay planes con servicios como SPA y alimentación, entre otros. Escríbenos por WhatsApp y les armamos el plan con el valor para su fecha.' },
-      { q: '¿Con cuánta anticipación debo reservar?', a: 'Lo antes posible, sobre todo si la boda es en fin de semana o en temporada alta. Escríbenos con tu fecha y coordinamos la decoración antes de su llegada.' },
-      { q: '¿A qué hora es el check-in y el check-out?', a: 'El check-in es desde las 3:00 p. m. y el check-out hasta la 1:00 p. m. Si la celebración termina tarde, avísanos tu hora estimada de llegada; la recepción funciona 24 horas.' },
-      { q: '¿Y si la boda es en el hotel?', a: 'Celebramos bodas en el Restaurante Vértigo del piso 22 y en los salones Marsella y Versalles. Tus invitados pueden hospedarse en el mismo edificio.' },
+      { q: '¿Qué incluye la Noche de bodas?', a: 'Alojamiento para dos en la Suite Presidencial, decoración sencilla (lencería elegante y velas artificiales), espuma relajante para el jacuzzi, desayuno buffet, piscina, wifi, parqueadero para un automóvil y 20 % de descuento en el Express Spa. La opción 2 suma una botella de vino blanco de 750 ml con dos copas y una copa de fresas. El valor se consulta por WhatsApp.' },
+      { q: '¿A qué hora podemos llegar?', a: 'El check-in de este plan es desde las 9:00 a. m., sujeto a disponibilidad, y el check-out hasta la 1:00 p. m. Si la celebración termina tarde, avísanos tu hora estimada de llegada; la recepción funciona 24 horas.' },
+      { q: '¿Pueden entrar familiares o amigos a la suite?', a: 'Sí, hasta 7 personas en la habitación, anunciadas en recepción con documento de identidad. Cada persona adicional paga $60.000.' },
+      { q: '¿Podemos traer decorador o fotógrafo?', a: 'Sí. El personal externo ingresa con ARL y EPS, y la habitación se decora hasta las 5:00 p. m.' },
+      { q: '¿Cómo se reserva y qué pasa si cancelamos?', a: 'El plan se garantiza con el pago total. Pueden cancelar hasta 72 horas antes; no hay devoluciones de dinero, pero el valor queda como saldo a favor por 6 meses. Si no se presentan, se cobra el alojamiento completo.' },
+      { q: '¿Y si la boda es en el hotel?', a: 'Celebramos bodas en el Restaurante Vértigo del piso 22 y en los salones Marsella y Versalles. Sus invitados pueden hospedarse en el mismo edificio.' },
     ],
   },
   {

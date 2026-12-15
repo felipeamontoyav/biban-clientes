@@ -52,7 +52,7 @@ La **Suite Presidencial** es la habitación más amplia del hotel: 43 m², jacuz
 
 ## 7. El Plan Romántico
 
-Si prefieres que todo esté resuelto, el [Plan Romántico](/planes/romantico) tiene dos opciones, en habitación Deluxe o en habitación presidencial, con desayuno y SPA; el Vértigo Sky Bar y el Restaurante Vértigo quedan en el mismo edificio, con consumo aparte. Puedes sumar una ambientación en la habitación (Gold o Diamante) o la opción de noche de bodas.
+Si prefieres que todo esté resuelto, el [Plan Romántico](/planes/romantico) tiene dos opciones para dos personas, en habitación Deluxe ($600.000) o en la Suite Presidencial con jacuzzi ($800.000), con decoración, desayuno buffet y SPA, impuestos incluidos; el Vértigo Sky Bar y el Restaurante Vértigo quedan en el mismo edificio, con consumo aparte. Puedes sumar una ambientación en la habitación (Gold o Diamante) o la opción de noche de bodas.
 
 ## 8. Un día en Barichara
 

@@ -16,11 +16,33 @@ const { plan: p } = Astro.props as { plan: Plan };
       <div class="reveal">
         <p class="eyebrow text-amatista-2">Qué incluye</p>
         <h2 class="sec-title">{p.name}</h2>
-        <ul class="pl-inc">{p.includes.map((i) => <li><span></span>{i}</li>)}</ul>
+        {p.includes && <ul class="pl-inc">{p.includes.map((i) => <li><span></span>{i}</li>)}</ul>}
+        {p.options && (
+          <div class="pl-opts">
+            {p.options.map((o) => (
+              <div class="pl-opt">
+                <p class="pl-opt-h"><span>{o.name}</span>{o.price && <b>{o.price}</b>}</p>
+                <ul class="pl-inc">{o.items.map((i) => <li><span></span>{i}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        )}
+        {p.lists && p.lists.map((l) => (
+          <>
+            <h3 class="pl-h">{l.title}</h3>
+            <ul class="pl-inc">{l.items.map((i) => <li><span></span>{i}</li>)}</ul>
+          </>
+        ))}
         {p.extras && (
           <>
             <h3 class="pl-h">Para hacerla inolvidable</h3>
             <ul class="pl-extra">{p.extras.map((e) => <li><span>{e.name}</span><b>{e.price}</b></li>)}</ul>
+          </>
+        )}
+        {p.conditions && (
+          <>
+            <h3 class="pl-h">Condiciones del plan</h3>
+            <ul class="pl-cond">{p.conditions.map((c) => <li>{c}</li>)}</ul>
           </>
         )}
       </div>
@@ -42,7 +64,15 @@ const { plan: p } = Astro.props as { plan: Plan };
   .pl-grid { display: grid; gap: 40px; }
   @media (min-width: 1024px) { .pl-grid { grid-template-columns: 1fr 380px; gap: 80px; align-items: start; } }
   .pl-inc { margin-top: 24px; display: grid; gap: 14px; font-size: 17px; }
-  .pl-inc li { display: flex; gap: 12px; align-items: center; }
+  .pl-inc li { display: flex; gap: 12px; align-items: baseline; }
+  .pl-inc li span { transform: translateY(-2px); }
+  .pl-opts { margin-top: 28px; display: grid; gap: 16px; }
+  @media (min-width: 768px) { .pl-opts { grid-template-columns: repeat(2, 1fr); } }
+  .pl-opt { background: #fff; border: 1px solid #e3d6bb; padding: 24px; }
+  .pl-opt .pl-inc { margin-top: 16px; gap: 10px; font-size: 15.5px; }
+  .pl-opt-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--font-display); font-size: 22px; color: var(--color-amatista); line-height: 1.2; }
+  .pl-opt-h b { font-family: var(--font-cta); font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .pl-cond { margin-top: 12px; display: grid; gap: 10px; font-size: 14.5px; color: rgba(30,21,41,.8); list-style: disc; padding-left: 20px; }
   .pl-inc span { width: 8px; height: 8px; background: var(--color-amatista); flex: none; }
   .pl-h { margin-top: 40px; font-size: 24px; color: var(--color-amatista); }
   .pl-extra { margin-top: 12px; border-top: 1px solid #e3d6bb; }
