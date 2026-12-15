@@ -1,5 +1,165 @@
 ---
-import SpacePage from '../components/SpacePage.astro';
-import { spaceBySlug } from '../data/spaces';
+// Express Spa Roseliere (piso 6): carta completa de rituales y tratamientos. El spa es un servicio propio del Express Spa Roseliere,
+// con su línea de reservas; la página conserva la tipografía y la marca del hotel (no la de los flyers del spa).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Gallery from '../components/Gallery.astro';
+import Faq from '../components/Faq.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import ProofStrip from '../components/ProofStrip.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import KeepReading from '../components/KeepReading.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SPA, SPA_CATS } from '../data/spa';
+import { SITE, waLink } from '../data/site';
+
+const wa = (name: string) => waLink(`Hola, quiero reservar ${name} en el Express Spa Roseliere.`, 'spa');
+const faqs = [
+  { q: '¿Quién presta los servicios del spa?', a: 'El Express Spa Roseliere, que funciona en el piso 6 del hotel, junto a la piscina. Tiene su propia línea de reservas por WhatsApp.' },
+  { q: '¿Necesito estar hospedado?', a: 'No. El spa atiende a huéspedes y visitantes con reserva previa.' },
+  { q: '¿Cómo reservo?', a: `Escribe a la línea del Express Spa (${SITE.phones.spa.display}) con el ritual que elegiste y el día que prefieres; allí te confirman el horario disponible.` },
+  { q: '¿Hay planes para dos?', a: 'Sí: Desfatigante Relax ($175.000), Romance Relax ($220.000), Escape Relax ($280.000) y Primavera Relax ($350.000), con jacuzzi, turco o piscina según el protocolo.' },
+  { q: '¿Puedo regalar un ritual?', a: 'Sí. El Spa Cumpleaños se vende como bono regalo: $200.000 para una persona y $300.000 para dos, con decoración de obsequio.' },
+  { q: '¿Tienen spa para niños?', a: 'Sí, el Relax Spa Chocolate para niños ($120.000 por niño, 1 hora y 45 minutos). Desde el quinto niño, la decoración de cumpleaños es de obsequio.' },
+  { q: '¿Puedo combinarlo con una noche en el hotel?', a: 'Sí. Reserva tu habitación en el sitio y agenda el ritual con el spa. El Plan Romántico del hotel ya incluye SPA para dos.' },
+];
+const steps = [
+  { t: 'Elige tu ritual', d: 'Mira la carta: cada ritual dice qué incluye, cuánto dura y su valor.' },
+  { t: 'Escribe a la línea del spa', d: `Por WhatsApp (${SITE.phones.spa.display}), con el ritual y el día que prefieres.` },
+  { t: 'Te confirman tu horario', d: 'El equipo del Express Spa te responde con la disponibilidad.' },
+  { t: 'Llega al piso 6', d: 'El spa está junto a la piscina con vista a la ciudad.' },
+];
+const from = '$75.000';
 ---
-<SpacePage space={spaceBySlug('spa')!} />
+<Base title="Express Spa Roseliere · Masajes, rituales en pareja y faciales en Floridablanca" description="Carta del Express Spa Roseliere, en el piso 6 de Hotel Roseliere: rituales en pareja con jacuzzi, masajes, faciales y spa de cumpleaños, desde $75.000." pageType="space_spa" overlay>
+  <PageHero image="spa-04" alt="Express Spa Roseliere en el piso 6" kicker="Piso 6 · Express Spa Roseliere" title="Un ritual para volver a ti" lead="Masajes, rituales en pareja con jacuzzi y faciales, junto a la piscina con vista. Para huéspedes y visitantes, con reserva previa." floor="6" cta={{ text: 'Reservar por WhatsApp del spa', href: waLink('Hola, quiero reservar un ritual en el Express Spa Roseliere.', 'spa'), external: true }} cta2={{ text: 'Ver la carta', href: '#carta' }} />
+
+  <section class="sx-facts">
+    <div class="wrap sx-facts-in">
+      <div><span>Rituales y tratamientos</span><b>{SPA.length} en la carta</b></div>
+      <div><span>Valores</span><b>Desde {from}</b></div>
+      <div><span>Dónde</span><b>Piso 6, junto a la piscina</b></div>
+      <div><span>Reservas</span><b><a href={waLink('Hola, quiero reservar un ritual en el Express Spa Roseliere.', 'spa')} target="_blank" rel="noopener" data-track="spa-wa-facts" data-noi18n>{SITE.phones.spa.display}</a></b></div>
+    </div>
+  </section>
+
+  <section class="sec" id="carta">
+    <div class="wrap">
+      <div class="sx-head">
+        <div><p class="eyebrow text-amatista-2">La carta</p><h2 class="sec-title">Elige tu ritual</h2></div>
+        <p class="sx-note">Los rituales los presta el <b>Express Spa Roseliere</b>, que funciona dentro del hotel y tiene su propia línea de reservas.</p>
+      </div>
+      <nav class="sx-tabs" aria-label="Categorías del spa">
+        <button type="button" class="is-on" data-cat="all">Todos</button>
+        {SPA_CATS.map((c) => <button type="button" data-cat={c.slug}>{c.name}</button>)}
+      </nav>
+      {SPA_CATS.map((c) => (
+        <div class="sx-cat" data-cat={c.slug}>
+          <div class="sx-cat-h"><h3>{c.name}</h3><p>{c.lead}</p></div>
+          <div class="sx-grid">
+            {SPA.filter((s) => s.cat === c.slug).map((s) => (
+              <article class="sx-card" id={s.slug}>
+                <span class="sx-img"><Img name={s.img} alt={s.alt} sizes="(min-width: 1100px) 25vw, (min-width: 640px) 50vw, 100vw" w={800} h={1000} class="h-full w-full object-cover" />{s.gift && <span class="sx-gift"><Icon name="star" size={13} /> Obsequio: {s.gift}</span>}</span>
+                <div class="sx-body">
+                  <p class="sx-dur"><Icon name="clock" size={14} /> {s.dur}</p>
+                  <h4 class="sx-name">{s.name}</h4>
+                  {s.lead && <p class="sx-lead">{s.lead}</p>}
+                  <details class="sx-inc">
+                    <summary>Qué incluye · {s.items.length}<span aria-hidden="true">+</span></summary>
+                    <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+                  </details>
+                  <div class="sx-foot">
+                    <p class="sx-price">{s.price}{s.priceNote && <small>{s.priceNote}</small>}</p>
+                    <a href={wa(s.name)} target="_blank" rel="noopener" class="btn btn-primary sx-btn" data-track={`spa-${s.slug}`}>Reservar</a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div style="--n:4"><HowItWorks steps={steps} title="Así reservas en el spa" /></div>
+
+  <section class="sx-stay">
+    <div class="wrap sx-stay-in">
+      <div>
+        <p class="eyebrow text-amatista-2">Quédate esta noche</p>
+        <h2 class="sx-stay-t">Termina el ritual y sube a tu habitación</h2>
+        <p class="sx-stay-p">El Plan Romántico del hotel ya incluye SPA para dos, con decoración y desayuno. O arma tu propio Spa + noche: agenda el ritual con el spa y reserva aquí tu habitación.</p>
+      </div>
+      <div class="sx-stay-cta">
+        <a href="/planes/romantico" class="btn btn-primary">Ver el Plan Romántico</a>
+        <a href="/planes/spa-y-noche" class="btn btn-outline text-amatista">Ver Spa + noche</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 md:py-28"><Gallery names={['spa-03', 'spa-04', 'piscina-03', 'piscina-01']} alt="Express Spa Roseliere y piscina del piso 6" /></section>
+  <ProofStrip tags={['descanso', 'piscina', 'servicio']} />
+  <section class="sec"><Faq items={faqs} /></section>
+  <KeepReading temas={['bienestar', 'parejas']} help={['spa-y-piscina', 'que-incluye-tu-reserva']} title="Para tu día de bienestar" />
+  <CtaBand />
+</Base>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.sx-tabs button');
+  const cats = document.querySelectorAll<HTMLElement>('.sx-cat');
+  tabs.forEach((b) => b.addEventListener('click', () => {
+    tabs.forEach((t) => t.classList.toggle('is-on', t === b));
+    const c = b.dataset.cat;
+    cats.forEach((el) => { el.hidden = c !== 'all' && el.dataset.cat !== c; });
+  }));
+</script>
+
+<style>
+  .sx-facts { background: var(--color-papel); border-bottom: 1px solid #ece1cb; }
+  .sx-facts-in { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (min-width: 900px) { .sx-facts-in { grid-template-columns: repeat(4, 1fr); } }
+  .sx-facts-in > div { padding: 20px 0; border-bottom: 1px solid #ece1cb; }
+  @media (min-width: 900px) { .sx-facts-in > div { border-bottom: 0; border-right: 1px solid #ece1cb; padding: 26px 22px; } .sx-facts-in > div:first-child { padding-left: 0; } .sx-facts-in > div:last-child { border-right: 0; } }
+  .sx-facts-in span { display: block; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--color-azul); }
+  .sx-facts-in b { display: block; margin-top: 6px; font-family: var(--font-display); font-weight: 500; font-size: 20px; color: var(--color-amatista); }
+  .sx-head { display: grid; gap: 16px; margin-bottom: 28px; }
+  @media (min-width: 1024px) { .sx-head { grid-template-columns: 1fr 420px; align-items: end; gap: 40px; } }
+  .sx-note { font-size: 14.5px; line-height: 1.6; color: rgba(30,21,41,.75); border-left: 3px solid var(--color-amatista); padding-left: 14px; }
+  .sx-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px 8px; padding: 0 20px 4px; }
+  .sx-tabs::-webkit-scrollbar { display: none; }
+  .sx-tabs button { flex: none; padding: 10px 16px; border: 1px solid #e3d6bb; background: #fff; font-family: var(--font-cta); font-size: 12.5px; font-weight: 600; letter-spacing: .04em; color: var(--color-amatista); transition: background-color .2s, color .2s; }
+  .sx-tabs button.is-on, .sx-tabs button:hover { background: var(--color-amatista); border-color: var(--color-amatista); color: #fff; }
+  .sx-cat { margin-top: 36px; }
+  .sx-cat-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 16px; }
+  .sx-cat-h h3 { font-size: 28px; color: var(--color-amatista); }
+  .sx-cat-h p { font-size: 14.5px; color: rgba(30,21,41,.7); }
+  .sx-grid { display: grid; gap: 16px; }
+  @media (min-width: 640px) { .sx-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .sx-grid { grid-template-columns: repeat(4, 1fr); } }
+  .sx-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #ece1cb; }
+  .sx-img { position: relative; display: block; aspect-ratio: 4/5; overflow: hidden; background: var(--color-crema); }
+  .sx-img :global(img) { max-width: none; transition: transform 1s; }
+  .sx-card:hover .sx-img :global(img) { transform: scale(1.04); }
+  .sx-gift { position: absolute; left: 12px; bottom: 12px; right: 12px; display: inline-flex; gap: 6px; align-items: center; width: fit-content; background: var(--color-crema); color: var(--color-amatista); padding: 6px 10px; font-family: var(--font-cta); font-size: 11px; font-weight: 600; }
+  .sx-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+  .sx-dur { display: flex; gap: 6px; align-items: center; font-family: var(--font-cta); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-amatista-2); }
+  .sx-name { margin-top: 8px; font-family: var(--font-display); font-size: 23px; line-height: 1.2; color: var(--color-tinta); }
+  .sx-lead { margin-top: 8px; font-size: 14px; line-height: 1.55; color: rgba(30,21,41,.75); }
+  .sx-inc { margin-top: 12px; border-top: 1px solid #ece1cb; }
+  .sx-inc summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; padding: 12px 0; font-family: var(--font-cta); font-size: 12.5px; font-weight: 600; color: var(--color-amatista); }
+  .sx-inc summary::-webkit-details-marker { display: none; }
+  .sx-inc[open] summary span { transform: rotate(45deg); }
+  .sx-inc summary span { transition: transform .2s; }
+  .sx-inc ul { display: grid; gap: 7px; padding-bottom: 12px; font-size: 13.5px; line-height: 1.45; color: rgba(30,21,41,.82); list-style: disc; padding-left: 18px; }
+  .sx-foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #ece1cb; }
+  .sx-price { font-family: var(--font-display); font-size: 24px; color: var(--color-amatista); line-height: 1.1; }
+  .sx-price small { display: block; margin-top: 2px; font-family: var(--font-body, inherit); font-size: 11.5px; color: rgba(30,21,41,.6); }
+  .sx-btn { padding: .7rem 1.1rem; font-size: .8rem; flex: none; }
+  .sx-stay { background: var(--color-crema); padding: 64px 0; }
+  .sx-stay-in { display: grid; gap: 24px; }
+  @media (min-width: 1024px) { .sx-stay-in { grid-template-columns: 1fr auto; align-items: center; gap: 56px; } }
+  .sx-stay-t { margin-top: 10px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; color: var(--color-amatista); font-weight: 400; }
+  .sx-stay-p { margin-top: 12px; max-width: 640px; font-size: 15px; line-height: 1.65; color: rgba(30,21,41,.8); }
+  .sx-stay-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

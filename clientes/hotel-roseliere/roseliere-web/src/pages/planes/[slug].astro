@@ -14,11 +14,11 @@ import { PLANS, type Plan } from '../../data/plans';
 export function getStaticPaths() { return PLANS.map((p) => ({ params: { slug: p.slug }, props: { plan: p } })); }
 const { plan: p } = Astro.props as { plan: Plan };
 const others = PLANS.filter((x) => x.slug !== p.slug);
-import { SITE } from '../../data/site';
+import { SITE, waLink } from '../../data/site';
 ---
 <Base title={`${p.name}: ${p.title} | Hotel Roseliere`} description={p.lead} pageType={`plan_${p.slug}`} overlay>
-  <PageHero image={p.hero} alt={p.name} kicker={`Planes · ${p.segment}`} title={p.title} lead={p.lead} cta={p.cta} cta2={{ text: 'Ver habitaciones', href: '/reservar', book: true }} size="tall" />
-  <section class="sec">
+  <PageHero image={p.hero} alt={p.name} kicker={`Planes · ${p.segment}`} title={p.title} lead={p.lead} cta={p.cta} cta2={{ text: 'Ver qué incluye', href: '#incluye' }} size="tall" />
+  <section class="sec" id="incluye">
     <div class="wrap pl-grid">
       <div class="reveal">
         <p class="eyebrow text-amatista-2">Qué incluye</p>
@@ -42,8 +42,14 @@ import { SITE } from '../../data/site';
         ))}
         {p.extras && (
           <>
-            <h3 class="pl-h">Para hacerla inolvidable</h3>
-            <ul class="pl-extra">{p.extras.map((e) => <li><span>{e.name}</span><b>{e.price}</b></li>)}</ul>
+            <h3 class="pl-h">{p.extrasTitle || 'Para hacerla inolvidable'}</h3>
+            {p.extras.some((e) => e.img) ? (
+              <div class="pl-deco">{p.extras.map((e) => (
+                <figure><span class="pl-deco-img">{e.img && <Img name={e.img} alt={`${e.name}: ${e.text}`} sizes="(min-width: 768px) 30vw, 100vw" class="h-full w-full object-cover" />}</span><figcaption><b>{e.name}</b>{e.text && <span>{e.text}</span>}{e.price && <em>{e.price}</em>}</figcaption></figure>
+              ))}</div>
+            ) : (
+              <ul class="pl-extra">{p.extras.map((e) => <li><span>{e.name}</span><b>{e.price}</b></li>)}</ul>
+            )}
           </>
         )}
         {p.conditions && (
@@ -54,11 +60,26 @@ import { SITE } from '../../data/site';
         )}
       </div>
       <aside class="pl-price reveal">
-        <p class="eyebrow text-crema">Precio</p>
-        <p class="pl-amount">{p.price}</p>
-        <p class="pl-note">{p.priceNote}</p>
-        <a href={p.cta.href} class="btn btn-light w-full mt-6 whitespace-normal text-center" target="_blank" rel="noopener" data-track={`plan-${p.slug}`}>{p.cta.text}</a>
-        <p class="pl-small">Te confirmamos disponibilidad y detalles antes de pagar.</p>
+        {p.bookBox ? (
+          <>
+            <p class="eyebrow text-crema">{p.bookBox.kicker}</p>
+            <p class="pl-box-t">{p.bookBox.title}</p>
+            <p class="pl-note">{p.bookBox.text}</p>
+            <div class="pl-box-btns">
+              {p.bookBox.buttons.map((b, i) => (
+                <a href={waLink(b.wa)} class:list={['btn w-full whitespace-normal text-center', i === 0 ? 'btn-light' : 'btn-outline text-crema']} target="_blank" rel="noopener" data-track={`plan-${p.slug}-${i + 1}`}><Icon name="whatsapp" size={16} /> {b.text}</a>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <p class="eyebrow text-crema">Precio</p>
+            <p class="pl-amount">{p.price}</p>
+            <p class="pl-note">{p.priceNote}</p>
+            <a href={p.cta.href} class="btn btn-light w-full mt-6 whitespace-normal text-center" target="_blank" rel="noopener" data-track={`plan-${p.slug}`}>{p.cta.text}</a>
+            <p class="pl-small">Te confirmamos disponibilidad y detalles antes de pagar.</p>
+          </>
+        )}
         <ul class="pl-trust">
           <li><Icon name="star" size={15} /> 4,6 en Google · 8,4 en Booking · 8,8 en Expedia</li>
           <li><Icon name="shield" size={15} /> Hotel registrado · RNT {SITE.rnt}</li>
@@ -67,6 +88,13 @@ import { SITE } from '../../data/site';
       </aside>
     </div>
   </section>
+  {p.highlights && (
+    <section class="pl-hl">
+      <div class="wrap pl-hl-in">
+        {p.highlights.map((h) => <div class="pl-hl-i"><Icon name={h.icon} size={26} /><b>{h.t}</b><span>{h.d}</span></div>)}
+      </div>
+    </section>
+  )}
   {p.steps && <div style={`--n:${p.steps.length}`}><HowItWorks steps={p.steps} /></div>}
   <section class="py-20 md:py-28"><Gallery names={p.gallery} alt={p.name} /></section>
   <ProofStrip tags={p.proof} />
@@ -116,6 +144,26 @@ import { SITE } from '../../data/site';
   .pl-more-k { display: block; padding: 16px 20px 0; font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--color-amatista-2); }
   .pl-more-t { display: block; padding: 4px 20px 0; font-family: var(--font-display); font-size: 24px; color: var(--color-amatista); }
   .pl-more-p { display: block; padding: 4px 20px 18px; font-size: 13.5px; color: rgba(30,21,41,.7); }
+  .pl-deco { margin-top: 16px; display: grid; gap: 16px; }
+  @media (min-width: 640px) { .pl-deco { grid-template-columns: repeat(2, 1fr); } }
+  .pl-deco figure { background: #fff; border: 1px solid #e3d6bb; }
+  .pl-deco-img { display: block; aspect-ratio: 4/3; overflow: hidden; }
+  .pl-deco-img :global(img) { max-width: none; }
+  .pl-deco figcaption { padding: 14px 18px 16px; }
+  .pl-deco figcaption b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 20px; color: var(--color-amatista); }
+  .pl-deco figcaption span { display: block; margin-top: 4px; font-size: 14px; color: rgba(30,21,41,.75); }
+  .pl-deco figcaption em { display: block; margin-top: 6px; font-style: normal; font-weight: 600; color: var(--color-amatista); }
+  .pl-box-t { margin-top: 8px; font-family: var(--font-display); font-size: 34px; line-height: 1.1; }
+  .pl-box-btns { margin-top: 20px; display: grid; gap: 10px; }
+  .pl-box-btns .btn { gap: 8px; }
+  .pl-hl { background: var(--color-papel); border-top: 1px solid #ece1cb; border-bottom: 1px solid #ece1cb; }
+  .pl-hl-in { display: grid; gap: 0; }
+  @media (min-width: 768px) { .pl-hl-in { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .pl-hl-in { grid-template-columns: repeat(4, 1fr); } }
+  .pl-hl-i { display: grid; gap: 6px; padding: 26px 0; border-bottom: 1px solid #ece1cb; color: var(--color-amatista); }
+  @media (min-width: 1100px) { .pl-hl-i { padding: 32px 24px; border-bottom: 0; border-right: 1px solid #ece1cb; } .pl-hl-i:first-child { padding-left: 0; } .pl-hl-i:last-child { border-right: 0; } }
+  .pl-hl-i b { font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.2; }
+  .pl-hl-i span { font-size: 14px; line-height: 1.55; color: rgba(30,21,41,.75); }
   .pl-trust { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(239,225,195,.3); display: grid; gap: 8px; font-size: 12.5px; color: rgba(255,255,255,.85); }
   .pl-trust li { display: flex; gap: 8px; align-items: center; }
   .pl-small { margin-top: 12px; font-size: 12px; color: rgba(255,255,255,.7); }

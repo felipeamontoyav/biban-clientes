@@ -95,9 +95,9 @@ export const HELP: HelpCat[] = [
     seoTitle: 'Spa y piscina en Floridablanca · Centro de ayuda Hotel Roseliere',
     seoDesc: 'Cómo reservar en el Express Spa de Hotel Roseliere, acceso a la piscina del piso 6 y pasadía de lunes a miércoles para visitantes.',
     items: [
-      { q: '¿Cómo reservo en el Express Spa?', a: `El Express Spa tiene su propia línea de WhatsApp: ${S}. Allí te informan rituales, valores y horarios.`, link: { text: 'Conocer el spa', href: '/spa' } },
+      { q: '¿Cómo reservo en el Express Spa?', a: `El Express Spa tiene su propia línea de WhatsApp: ${S}. Allí te confirman el horario. La carta completa, con valores desde $75.000, está en la página del spa.`, link: { text: 'Ver la carta del spa', href: '/spa' } },
       { q: '¿Necesito estar hospedado para usar el spa?', a: 'No. Los rituales del Express Spa están abiertos a visitantes con reserva previa.' },
-      { q: '¿Hay rituales para parejas?', a: `Sí, el spa tiene rituales para compartir en pareja, con piscina y circuito hídrico. Cotízalos con el spa al ${S}.` },
+      { q: '¿Hay rituales para parejas?', a: `Sí, cuatro: Desfatigante Relax ($175.000), Romance Relax ($220.000), Escape Relax ($280.000) y Primavera Relax ($350.000), con jacuzzi, turco o piscina según el protocolo. Se reservan con el spa al ${S}.`, link: { text: 'Ver los rituales en pareja', href: '/spa#carta' } },
       { q: '¿Puedo ir a la piscina sin hospedarme?', a: 'Sí, con el pasadía: piscina y terraza para dos personas de lunes a miércoles, de 10:00 a. m. a 6:00 p. m.', link: { text: 'Ver el pasadía', href: '/planes/pasadia' } },
       { q: '¿Cuál es el horario de la piscina para huéspedes?', a: 'Consulta el horario vigente en recepción o al WhatsApp de reservas: puede variar por mantenimiento o eventos.' },
       { q: '¿Puedo combinar spa y noche de hotel?', a: 'Sí, con el plan Spa + noche: cotizas el ritual con la línea del spa y reservas tu habitación en este sitio con tus fechas.', link: { text: 'Ver el plan Spa + noche', href: '/planes/spa-y-noche' } },

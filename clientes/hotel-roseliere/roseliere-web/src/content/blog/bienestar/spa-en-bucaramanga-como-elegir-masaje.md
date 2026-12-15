@@ -18,7 +18,7 @@ faq:
   - p: "¿Quién debe consultar al médico antes de un masaje?"
     r: "Mayo Clinic recomienda hablar antes con el médico si estás embarazada, tienes cáncer o un dolor sin explicación. El masaje puede no ser adecuado si tomas anticoagulantes, tienes trombosis venosa profunda, fracturas, osteoporosis severa, quemaduras o heridas en cicatrización."
   - p: "¿Hay spa en Floridablanca para personas que no están hospedadas?"
-    r: "Sí. El Express Spa de Hotel Roseliere, en el piso 6, recibe visitantes con reserva previa. Rituales, valores y horarios se consultan por su WhatsApp: +57 320 817 1932."
+    r: "Sí. El Express Spa de Hotel Roseliere, en el piso 6, recibe visitantes con reserva previa. Su carta, con valores desde $75.000, está en hotelroseliere.com/spa, y las reservas se hacen por su WhatsApp: +57 320 817 1932."
 fuentes:
   - { nombre: "Mayo Clinic News Network: Los beneficios del masaje", url: "https://newsnetwork.mayoclinic.org/es/2017/05/05/consejos-de-salud-ponerse-en-contacto-con-los-muchos-beneficios-del-masaje" }
   - { nombre: "Manual MSD: Terapia con masajes", url: "https://www.msdmanuals.com/es/hogar/temas-especiales/medicina-alternativa-complementaria-e-integrativa/terapia-con-masajes" }
