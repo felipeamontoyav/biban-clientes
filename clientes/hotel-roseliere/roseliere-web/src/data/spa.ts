@@ -40,7 +40,7 @@ export const SPA: SpaItem[] = [
   { slug: 'terapia-antiestres', cat: 'rituales', name: 'Terapia Antiestrés', dur: '45 minutos', price: '$75.000', img: img('antiestres'), alt: 'Masaje facial con piedras tibias en el Express Spa',
     lead: 'Masaje descontracturante en puntos clave de tensión que reduce el estrés y la tensión muscular de cuello y espalda, con una sensación de bienestar.',
     items: ['Masaje craneal sensitivo', 'Masaje facial con piedras tibias', 'Terapia descontracturante en espalda, cuello, hombros y brazos', 'Técnica respiratoria con aceites esenciales de Biocorp', 'Ambiente relajante'] },
-  { slug: 'terapia-renovadora', cat: 'rituales', name: 'Terapia Renovadora', dur: '45 minutos', price: 'Consulta el valor', img: img('renovadora'), alt: 'Masaje de espalda en camilla del Express Spa',
+  { slug: 'terapia-renovadora', cat: 'rituales', name: 'Terapia Renovadora', dur: '45 minutos', price: '$110.000', img: img('renovadora'), alt: 'Masaje de espalda en camilla del Express Spa',
     lead: 'Terapia de pies a cabeza, energizante, para una sensación de bienestar profundo y duradero.',
     items: ['Masaje capilar', 'Masaje sensitivo facial con piedras tibias', 'Terapia renovadora en todo el cuerpo', 'Ambiente relajante', 'Técnica respiratoria con aceites esenciales', 'Piedras volcánicas en puntos clave de tensión', 'Hidratación facial en tres pasos'] },
   { slug: 'relajacion-express-spa', cat: 'rituales', name: 'Relajación Express Spa', dur: '1 hora y 30 min', price: '$149.000', img: img('relajacion-express'), alt: 'Masaje de espalda en la terraza del piso 6 con vista a la ciudad',
