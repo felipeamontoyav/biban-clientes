@@ -5,6 +5,8 @@ import Img from '../../components/Img.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { PLANS } from '../../data/plans';
+import ProofStrip from '../../components/ProofStrip.astro';
+import KeepReading from '../../components/KeepReading.astro';
 ---
 <Base title="Planes y ofertas · Hotel Roseliere" description="Plan Romántico, Noche de bodas, Spa + noche y Pasadía entre semana en Hotel Roseliere, Floridablanca." pageType="plans" overlay>
   <PageHero image="romance-01" alt="Mesa preparada para una noche romántica" kicker="Planes" title="Una razón para venir" lead="Planes para celebrar, descansar o simplemente tomar el sol entre semana." size="mid" />
@@ -21,6 +23,8 @@ import { PLANS } from '../../data/plans';
       ))}
     </div>
   </section>
+  <ProofStrip tags={['pareja', 'suite', 'piscina', 'descanso']} tone="crema" />
+  <KeepReading temas={['parejas', 'bienestar']} help={['que-incluye-tu-reserva', 'cancelacion-y-cambios', 'spa-y-piscina']} title="Ideas para tu escapada" />
   <CtaBand />
 </Base>
 <style>

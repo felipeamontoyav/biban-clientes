@@ -11,6 +11,7 @@ const faqs = [
   { q: '¿El desayuno está incluido?', a: 'Sí. Todas las reservas incluyen desayuno, 2 horas de coworking, piscina y wifi.' },
   { q: '¿Cuál es la habitación más amplia?', a: 'La Suite Presidencial, con 43 m², jacuzzi y sala.' },
 ];
+import ProofStrip from '../../components/ProofStrip.astro';
 ---
 <Base title="Habitaciones con vista · Hotel Roseliere, Floridablanca" description="Cinco tipos de habitación con vista a la ciudad, desayuno, coworking y piscina incluidos. Compara precios reales y reserva directo." pageType="rooms" overlay>
   <PageHero image="hab-01" alt="Habitación Deluxe de Hotel Roseliere con ventanales y vista a la ciudad" kicker="Habitaciones" title="La ciudad a tus pies, desde tu cama" lead="Cinco formas de quedarte. Elige fechas y compara el precio real de cada una." cta={{ text: 'Ver precios con mis fechas', href: '/reservar', book: true }} size="mid" />
@@ -20,6 +21,7 @@ const faqs = [
       {ROOMS.map((r) => <RoomCard room={r} layout="row" />)}
     </div>
   </section>
-  <section class="sec pt-0"><Faq items={faqs} /></section>
+  <ProofStrip tags={['habitaciones', 'descanso', 'vista']} tone="crema" />
+  <section class="sec"><Faq items={faqs} /></section>
   <CtaBand image="hab-03" />
 </Base>

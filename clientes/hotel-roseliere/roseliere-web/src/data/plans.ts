@@ -15,6 +15,10 @@ export interface Plan {
   options?: { name: string; price?: string; items: string[] }[];
   lists?: { title: string; items: string[] }[];
   conditions?: string[];
+  steps?: { t: string; d: string }[];
+  proof?: string[];
+  temas?: string[];
+  help?: string[];
   extras?: { name: string; price: string }[];
   gallery: string[];
   cta: { text: string; href: string; external?: boolean; book?: boolean };
@@ -49,19 +53,21 @@ export const PLANS: Plan[] = [
     gallery: ['romance-01', 'romantico-deluxe', 'romantico-presidencial', 'deco-gold', 'deco-diamante'],
     cta: { text: 'Reservar el plan por WhatsApp', href: waLink('Hola, quiero reservar el Plan Romántico.'), external: true },
     wa: 'Hola, quiero reservar el Plan Romántico.',
+    steps: [{ t: 'Escríbenos tu fecha', d: 'Por WhatsApp, con la opción que te interesa. Te responde el equipo de reservas del hotel.' }, { t: 'Te confirmamos disponibilidad y valor', d: 'Antes de pagar sabes exactamente qué incluye tu plan y cuánto cuesta.' }, { t: 'Garantizas con el pago', d: 'La reserva queda confirmada cuando el pago se ve reflejado en la cuenta del hotel.' }, { t: 'Llegas y todo está listo', d: 'Preparamos la habitación antes de tu llegada para que solo te ocupes de celebrar.' }],
+    proof: ['pareja', 'suite', 'vista', 'habitaciones'], temas: ['parejas', 'bienestar'], help: ['que-incluye-tu-reserva', 'cancelacion-y-cambios', 'spa-y-piscina'],
     faqs: [
       { q: '¿Qué opciones tiene el Plan Romántico?', a: 'Dos, para dos personas y con impuestos incluidos. Deluxe ($600.000): habitación Deluxe, decoración, 2 copas de vino y copa de maní, desayuno buffet y SPA. Suite Presidencial ($800.000): suite con jacuzzi, decoración, champaña JP de 200 ml y entrada de fresas, desayuno buffet y SPA.' },
       { q: '¿Qué incluye el SPA?', a: 'Masaje craneofacial con piedras tibias, hidratación facial, masaje descontracturante de medio cuerpo, aromaterapia y musicoterapia, hidroterapia en el jacuzzi y copas de champaña.' },
       { q: '¿Puedo sumar otra ambientación?', a: 'Sí. Hay ambientaciones Gold ($100.000: botella de vino, tabla de quesos, chocolates y decoración) y Diamante ($150.000: champaña, fresas, chocolates y decoración), con impuestos incluidos.' },
       { q: '¿Cómo se reserva y qué pasa si cancelo?', a: 'La reserva se garantiza con el pago del 100 %. Puedes cancelar hasta 48 horas antes; no hay devoluciones de dinero, pero el valor queda como saldo a favor por 3 meses. Si no te presentas, se cobra la estadía completa.' },
-      { q: '¿Recién se casan?', a: 'Tenemos un plan de Noche de bodas en la Suite Presidencial, con jacuzzi, desayuno y decoración. El valor se consulta por WhatsApp.' },
+      { q: '¿Recién se casan?', a: 'Tenemos un plan de Noche de bodas en la Suite Presidencial, con jacuzzi, desayuno y decoración. Escríbannos su fecha y les enviamos el precio por WhatsApp.' },
     ],
   },
   {
     slug: 'noche-de-bodas', name: 'Noche de bodas', segment: 'Recién casados',
     title: 'Su primera noche, en lo más alto',
     lead: 'Dos opciones en la Suite Presidencial: decoración, espuma relajante para el jacuzzi, desayuno buffet y, en la opción 2, vino blanco y fresas.',
-    hero: 'bodas-01', price: 'Se consulta', priceNote: 'El valor depende de la fecha y de la opción que elijan; consúltalo por WhatsApp',
+    hero: 'bodas-01', price: 'Según su fecha', priceNote: 'El valor cambia según el día y la opción que elijan. Escríbannos su fecha y les enviamos el precio exacto por WhatsApp, sin compromiso.',
     options: [
       { name: 'Opción 1', items: ['Alojamiento para dos en la Suite Presidencial', 'Decoración sencilla: lencería elegante y velas artificiales', 'Espuma relajante para el jacuzzi de hidromasaje', 'Desayuno tipo buffet, también en la habitación', 'Piscina exterior y wifi', 'Parqueadero para 1 automóvil', '20 % de descuento en el Express Spa'] },
       { name: 'Opción 2', items: ['Todo lo de la opción 1', 'Botella de vino blanco de 750 ml con dos copas en la habitación', 'Copa de fresas'] },
@@ -84,10 +90,12 @@ export const PLANS: Plan[] = [
       'Todos los huéspedes presentan documento de identidad. El hotel es un espacio libre de humo.',
     ],
     gallery: ['bodas-01', 'suite-03', 'hab-03', 'suite-02', 'skybar21-noche'],
-    cta: { text: 'Consultar por WhatsApp', href: waLink('Hola, quiero consultar el plan Noche de bodas. Nuestra fecha es: '), external: true },
-    wa: 'Hola, quiero consultar el plan Noche de bodas. Nuestra fecha es: ',
+    cta: { text: 'Pedir el precio por WhatsApp', href: waLink('Hola, quiero el precio del plan Noche de bodas. Nuestra fecha es: '), external: true },
+    wa: 'Hola, quiero el precio del plan Noche de bodas. Nuestra fecha es: ',
+    steps: [{ t: 'Escríbenos tu fecha', d: 'Por WhatsApp, con la opción que te interesa. Te responde el equipo de reservas del hotel.' }, { t: 'Te confirmamos disponibilidad y valor', d: 'Antes de pagar sabes exactamente qué incluye tu plan y cuánto cuesta.' }, { t: 'Garantizas con el pago', d: 'La reserva queda confirmada cuando el pago se ve reflejado en la cuenta del hotel.' }, { t: 'Llegas y todo está listo', d: 'Preparamos la habitación antes de tu llegada para que solo te ocupes de celebrar.' }],
+    proof: ['pareja', 'suite', 'servicio', 'vista'], temas: ['parejas'], help: ['eventos-y-empresas', 'cancelacion-y-cambios', 'llegada-y-estadia'],
     faqs: [
-      { q: '¿Qué incluye la Noche de bodas?', a: 'Alojamiento para dos en la Suite Presidencial, decoración sencilla (lencería elegante y velas artificiales), espuma relajante para el jacuzzi, desayuno buffet, piscina, wifi, parqueadero para un automóvil y 20 % de descuento en el Express Spa. La opción 2 suma una botella de vino blanco de 750 ml con dos copas y una copa de fresas. El valor se consulta por WhatsApp.' },
+      { q: '¿Qué incluye la Noche de bodas?', a: 'Alojamiento para dos en la Suite Presidencial, decoración sencilla (lencería elegante y velas artificiales), espuma relajante para el jacuzzi, desayuno buffet, piscina, wifi, parqueadero para un automóvil y 20 % de descuento en el Express Spa. La opción 2 suma una botella de vino blanco de 750 ml con dos copas y una copa de fresas. Escríbannos su fecha y les enviamos el precio exacto por WhatsApp.' },
       { q: '¿A qué hora podemos llegar?', a: 'El check-in de este plan es desde las 9:00 a. m., sujeto a disponibilidad, y el check-out hasta la 1:00 p. m. Si la celebración termina tarde, avísanos tu hora estimada de llegada; la recepción funciona 24 horas.' },
       { q: '¿Pueden entrar familiares o amigos a la suite?', a: 'Sí, hasta 7 personas en la habitación, anunciadas en recepción con documento de identidad. Cada persona adicional paga $60.000.' },
       { q: '¿Podemos traer decorador o fotógrafo?', a: 'Sí. El personal externo ingresa con ARL y EPS, y la habitación se decora hasta las 5:00 p. m.' },
@@ -104,6 +112,8 @@ export const PLANS: Plan[] = [
     gallery: ['spa-04', 'spa-03', 'piscina-03', 'hab-01'],
     cta: { text: 'Cotizar con el spa por WhatsApp', href: waLink('Hola, quiero cotizar un ritual con noche de hotel (plan Spa + noche).', 'spa'), external: true },
     wa: 'Hola, quiero el plan Spa + noche.',
+    steps: [{ t: 'Cotiza tu ritual', d: 'Con la línea del Express Spa, por WhatsApp.' }, { t: 'Reserva tu habitación', d: 'Aquí, con precio real para tus fechas y el descuento de reserva directa.' }, { t: 'Llega y desconéctate', d: 'Spa y piscina en el piso 6; tu habitación, unos pisos más arriba.' }],
+    proof: ['descanso', 'piscina', 'servicio'], temas: ['bienestar'], help: ['spa-y-piscina', 'que-incluye-tu-reserva'],
     faqs: [
       { q: '¿Cómo reservo el ritual y la noche?', a: 'Cotiza el ritual con la línea del spa (+57 320 817 1932) y reserva tu habitación aquí con tus fechas.' },
     ],
@@ -117,6 +127,8 @@ export const PLANS: Plan[] = [
     gallery: ['piscina-01', 'piscina-03', 'piscina-04', 'piscina-dron-01'],
     cta: { text: 'Reservar pasadía por WhatsApp', href: waLink('Hola, quiero reservar un Pasadía para dos.'), external: true },
     wa: 'Hola, quiero reservar un Pasadía para dos.',
+    steps: [{ t: 'Escríbenos el día', d: 'Por WhatsApp; el pasadía aplica de lunes a miércoles.' }, { t: 'Te confirmamos el cupo', d: 'Para el día que elegiste, por el mismo chat.' }, { t: 'Disfruta de 10 a. m. a 6 p. m.', d: 'Piscina y terraza del piso 6 para dos.' }],
+    proof: ['piscina', 'vista', 'familias'], temas: ['bienestar', 'familias'], help: ['spa-y-piscina', 'ubicacion-y-como-llegar'],
     faqs: [
       { q: '¿Qué días aplica el pasadía?', a: 'De lunes a miércoles, de 10 a. m. a 6 p. m.' },
       { q: '¿Puedo quedarme la noche?', a: 'Sí. Si reservas una habitación, la piscina ya está incluida en tu estadía.' },

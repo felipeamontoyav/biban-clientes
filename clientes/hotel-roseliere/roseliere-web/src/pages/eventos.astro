@@ -15,8 +15,10 @@ const faqs = [
   { q: '¿Qué espacios hay para eventos?', a: 'Los salones Marsella y Versalles, y eventos privados en el Restaurante Vértigo del piso 22.' },
   { q: '¿Cómo pido una cotización?', a: `Llena el formulario o escribe al WhatsApp de eventos ${SITE.phones.eventos.display} con la fecha y el número de personas.` },
   { q: '¿Pueden hospedarse los invitados?', a: 'Sí. Coordinamos bloques de habitaciones para invitados de fuera de la ciudad.' },
-  { q: '¿Tienen plan para la noche de bodas?', a: 'Sí. La Noche de bodas tiene dos opciones en la Suite Presidencial, con decoración, espuma relajante para el jacuzzi, desayuno buffet, parqueadero y 20 % de descuento en el Express Spa; la opción 2 suma vino blanco y fresas. El valor se consulta por WhatsApp con tu fecha.' },
+  { q: '¿Tienen plan para la noche de bodas?', a: 'Sí. La Noche de bodas tiene dos opciones en la Suite Presidencial, con decoración, espuma relajante para el jacuzzi, desayuno buffet, parqueadero y 20 % de descuento en el Express Spa; la opción 2 suma vino blanco y fresas. Escríbenos tu fecha y te enviamos el precio por WhatsApp.' },
 ];
+import ProofStrip from '../components/ProofStrip.astro';
+import KeepReading from '../components/KeepReading.astro';
 ---
 <Base title="Eventos y bodas en Floridablanca · Hotel Roseliere y Vértigo" description="Bodas en Vértigo, eventos sociales y de empresa en los salones Marsella y Versalles de Hotel Roseliere, Floridablanca." pageType="events" overlay>
   <PageHero image="boda-04" alt="Montaje de boda en el Restaurante Vértigo" kicker="Eventos y bodas" title="Celebraciones en lo más alto" lead="Bodas en el piso 22, cenas y reuniones en los salones Marsella y Versalles, con un equipo que lo coordina todo." cta={{ text: 'Cotizar mi evento', href: '#cotizar' }} cta2={{ text: 'WhatsApp de eventos', href: waLink('Hola, quiero cotizar un evento.', 'eventos'), external: true }} />
@@ -51,7 +53,9 @@ const faqs = [
       <LeadForm kind="evento" />
     </div>
   </section>
+  <ProofStrip tags={['eventos', 'servicio', 'gastronomia', 'vertigo']} />
   <section class="sec"><Faq items={faqs} /></section>
+  <KeepReading temas={['negocios', 'parejas']} help={['eventos-y-empresas', 'vertigo-rooftop']} title="Para organizar tu evento" />
 </Base>
 
 <style>

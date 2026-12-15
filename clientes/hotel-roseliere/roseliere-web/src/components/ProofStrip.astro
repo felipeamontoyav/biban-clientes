@@ -1,0 +1,57 @@
+---
+// Prueba social para páginas de contenido: calificaciones reales de Google, Booking y Expedia + 3 reseñas literales del tema.
+import { PLATFORMS, reviewsFor } from '../data/reviews';
+import { PLATFORM_LOGOS as L } from '../data/platform-logos';
+interface Props { tags?: string[]; title?: string; kicker?: string; tone?: 'papel' | 'crema' | 'blanco' }
+const { tags = [], title = 'Lo que dicen quienes ya vinieron', kicker = 'Huéspedes reales', tone = 'papel' } = Astro.props;
+const items = reviewsFor(tags, 3);
+---
+<section class:list={['ps', `ps-${tone}`]}>
+  <div class="wrap">
+    <div class="ps-head">
+      <div><p class="eyebrow text-amatista-2">{kicker}</p><h2 class="ps-title">{title}</h2></div>
+      <div class="ps-scores">
+        {PLATFORMS.map((p) => (
+          <a href={p.url} target="_blank" rel="noopener" class="ps-score" style={`--brand:${L[p.name].color}`} data-track={`resenas-${p.name.toLowerCase().replace('.com', '')}`}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={L[p.name].path} /></svg>
+            <span class="ps-n">{p.rating}<small>/{p.scale}</small></span>
+            <span class="ps-c">{p.name} · {p.count} opiniones</span>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="ps-grid">
+      {items.map((r) => (
+        <figure class="ps-card" style={`--brand:${L[r.source].color}`}>
+          <p class="ps-src"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d={L[r.source].path} /></svg><b>{r.source}</b>{r.score && <span>{r.score}</span>}</p>
+          <blockquote>“{r.text}”</blockquote>
+          <figcaption><b>{r.name}</b><span>{r.when}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .ps { padding: 64px 0; }
+  @media (min-width: 1024px) { .ps { padding: 88px 0; } }
+  .ps-papel { background: var(--color-papel); } .ps-crema { background: var(--color-crema); } .ps-blanco { background: #fff; }
+  .ps-head { display: grid; gap: 22px; margin-bottom: 28px; }
+  @media (min-width: 1024px) { .ps-head { grid-template-columns: 1fr auto; align-items: end; gap: 40px; } }
+  .ps-title { margin-top: 10px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; color: var(--color-amatista); font-weight: 400; }
+  .ps-scores { display: grid; gap: 8px; }
+  @media (min-width: 640px) { .ps-scores { grid-template-columns: repeat(3, auto); gap: 10px; } }
+  .ps-score { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 10px 16px; background: #fff; border: 1px solid #e3d6bb; transition: border-color .2s; }
+  .ps-score svg { grid-row: span 2; fill: var(--color-amatista); transition: fill .2s; }
+  .ps-score:hover { border-color: var(--color-amatista); } .ps-score:hover svg { fill: var(--brand); }
+  .ps-n { font-family: var(--font-display); font-size: 24px; line-height: 1; color: var(--color-amatista); }
+  .ps-n small { font-size: 12px; opacity: .65; }
+  .ps-c { font-size: 11.5px; color: rgba(30,21,41,.65); white-space: nowrap; }
+  .ps-grid { display: grid; gap: 14px; }
+  @media (min-width: 900px) { .ps-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+  .ps-card { background: #fff; border: 1px solid #ece1cb; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .ps-src { display: flex; gap: 8px; align-items: center; font-family: var(--font-cta); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-amatista-2); }
+  .ps-src svg { fill: var(--color-amatista-2); transition: fill .2s; } .ps-card:hover .ps-src svg { fill: var(--brand); }
+  .ps-src span { color: rgba(30,21,41,.6); letter-spacing: .04em; }
+  .ps-card blockquote { flex: 1; font-family: var(--font-display); font-size: 19px; line-height: 1.4; color: var(--color-tinta); }
+  .ps-card figcaption b { display: block; font-size: 13.5px; } .ps-card figcaption span { font-size: 12px; color: rgba(30,21,41,.6); }
+</style>

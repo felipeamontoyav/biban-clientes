@@ -20,6 +20,8 @@ const faqs = [
   { q: '¿Cuál es la política de cancelación?', a: 'Puedes cancelar gratis hasta 72 horas antes de tu llegada, también con la tarifa con descuento. Pagas en el hotel; la tarjeta solo garantiza la reserva.' },
 ];
 const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: room.name, description: room.lead, floorSize: { '@type': 'QuantitativeValue', value: room.m2, unitCode: 'MTK' }, occupancy: { '@type': 'QuantitativeValue', maxValue: 3 } }];
+import ProofStrip from '../../components/ProofStrip.astro';
+import KeepReading from '../../components/KeepReading.astro';
 ---
 <Base title={`${room.name} · ${room.m2} m² | Hotel Roseliere`} description={room.lead} pageType="room" schema={schema}>
   <section class="rm-gal">
@@ -85,7 +87,8 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
     </div>
   </section>
 
-  <section class="sec pt-0"><Faq items={faqs} /></section>
+  <ProofStrip tags={room.slug === 'suite-presidencial' ? ['suite', 'pareja', 'habitaciones'] : ['habitaciones', 'descanso', 'vista']} />
+  <section class="sec"><Faq items={faqs} /></section>
 
   <section class="sec sec-crema">
     <div class="wrap">
@@ -93,6 +96,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'HotelRoom', name: 
       <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{others.map((r) => <RoomCard room={r} />)}</div>
     </div>
   </section>
+  <KeepReading temas={['viajero', 'que-hacer']} help={['habitaciones-y-huespedes', 'llegada-y-estadia', 'que-incluye-tu-reserva']} />
 </Base>
 
 <script>

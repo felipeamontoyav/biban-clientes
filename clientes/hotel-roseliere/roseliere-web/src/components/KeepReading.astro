@@ -1,0 +1,49 @@
+---
+// Contenido que acompaña la decisión: artículos de la guía local del tema y respuestas del centro de ayuda.
+import PostCard from './guide/PostCard.astro';
+import Icon from './Icon.astro';
+import { publishedPosts } from '../lib/guide';
+import { HELP } from '../data/help';
+interface Props { temas?: string[]; help?: string[]; title?: string; exclude?: string }
+const { temas = [], help = [], title = 'Antes de venir', exclude } = Astro.props;
+const all = (await publishedPosts()).filter((p) => p.id !== exclude);
+const picked = [...all.filter((p) => temas.includes(p.data.tema)).sort((a, b) => temas.indexOf(a.data.tema) - temas.indexOf(b.data.tema)), ...all.filter((p) => !temas.includes(p.data.tema))].slice(0, 2);
+const cats = help.map((h) => HELP.find((c) => c.slug === h)).filter(Boolean);
+---
+<section class="kr">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow text-amatista-2">Para planear mejor</p><h2 class="kr-title">{title}</h2></div><a href="/guia-local" class="link-arrow">Guía local <Icon name="arrow" size={16} /></a></div>
+    <div class="kr-grid">
+      {picked.map((p) => <div><PostCard post={p} /></div>)}
+      <aside class="kr-help">
+        <p class="kr-help-k">Centro de ayuda</p>
+        <p class="kr-help-t">Resuelve tus dudas antes de reservar</p>
+        <ul>
+          {cats.map((c) => (
+            <li><a href={`/centro-de-ayuda/${c!.slug}`}><Icon name={c!.icon} size={18} /><span><b>{c!.name}</b><small>{c!.items.length} respuestas</small></span><Icon name="arrow" size={14} /></a></li>
+          ))}
+        </ul>
+        <a href="/centro-de-ayuda" class="kr-help-all">Ver todas las preguntas <Icon name="arrow" size={14} /></a>
+      </aside>
+    </div>
+  </div>
+</section>
+<style>
+  .kr { padding: 64px 0; background: var(--color-papel); }
+  @media (min-width: 1024px) { .kr { padding: 88px 0; } }
+  .kr-title { margin-top: 10px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; color: var(--color-amatista); font-weight: 400; }
+  .kr-grid { display: grid; gap: 16px; }
+  @media (min-width: 768px) { .kr-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .kr-grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .kr-help { background: var(--color-amatista); color: #fff; padding: 26px; display: flex; flex-direction: column; }
+  @media (min-width: 768px) and (max-width: 1099px) { .kr-help { grid-column: span 2; } }
+  .kr-help-k { font-family: var(--font-cta); font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--color-crema); }
+  .kr-help-t { margin-top: 8px; font-family: var(--font-display); font-size: 24px; line-height: 1.2; }
+  .kr-help ul { margin-top: 18px; display: grid; }
+  .kr-help li a { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(239,225,195,.3); }
+  .kr-help li a span { flex: 1; }
+  .kr-help li b { display: block; font-size: 14.5px; font-weight: 600; }
+  .kr-help li small { font-size: 12px; color: rgba(255,255,255,.7); }
+  .kr-help li a:hover b { color: var(--color-crema); }
+  .kr-help-all { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-cta); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-crema); }
+</style>

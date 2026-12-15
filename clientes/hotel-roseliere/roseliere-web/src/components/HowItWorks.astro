@@ -1,0 +1,26 @@
+---
+// Cómo funciona una reserva por WhatsApp: pasos claros para quitar la duda antes de escribir.
+interface Props { steps: { t: string; d: string }[]; title?: string }
+const { steps, title = 'Así reservas tu plan' } = Astro.props;
+---
+<section class="hw">
+  <div class="wrap">
+    <p class="eyebrow text-crema">Paso a paso</p>
+    <h2 class="hw-title">{title}</h2>
+    <ol class="hw-list">
+      {steps.map((s, i) => (<li><span class="hw-n">0{i + 1}</span><b>{s.t}</b><p>{s.d}</p></li>))}
+    </ol>
+  </div>
+</section>
+<style>
+  .hw { background: var(--color-amatista); color: #fff; padding: 64px 0; }
+  @media (min-width: 1024px) { .hw { padding: 80px 0; } }
+  .hw-title { margin-top: 10px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; font-weight: 400; }
+  .hw-list { margin-top: 32px; display: grid; gap: 24px; }
+  @media (min-width: 768px) { .hw-list { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .hw-list { grid-template-columns: repeat(var(--n, 4), 1fr); gap: 32px; } }
+  .hw-list li { border-top: 1px solid rgba(239,225,195,.4); padding-top: 18px; }
+  .hw-n { display: block; font-family: var(--font-display); font-size: 34px; color: var(--color-crema); line-height: 1; }
+  .hw-list b { display: block; margin-top: 12px; font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.25; }
+  .hw-list p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,.82); }
+</style>

@@ -12,6 +12,16 @@ interface Props { space: Space }
 const { space: s } = Astro.props;
 const others = SPACES.filter((x) => x.slug !== s.slug).slice(0, 3);
 const isBook = s.cta.href === '/reservar';
+import ProofStrip from './ProofStrip.astro';
+import KeepReading from './KeepReading.astro';
+const MAP: Record<string, { proof: string[]; temas: string[]; help: string[] }> = {
+  'sky-bar': { proof: ['vista', 'vertigo'], temas: ['que-hacer', 'parejas'], help: ['vertigo-rooftop', 'ubicacion-y-como-llegar'] },
+  vertigo: { proof: ['vertigo', 'gastronomia', 'vista'], temas: ['gastronomia', 'parejas'], help: ['vertigo-rooftop', 'eventos-y-empresas'] },
+  spa: { proof: ['descanso', 'servicio', 'piscina'], temas: ['bienestar'], help: ['spa-y-piscina', 'que-incluye-tu-reserva'] },
+  piscina: { proof: ['piscina', 'familias', 'vista'], temas: ['bienestar', 'familias'], help: ['spa-y-piscina', 'que-incluye-tu-reserva'] },
+  salones: { proof: ['eventos', 'servicio', 'gastronomia'], temas: ['negocios', 'parejas'], help: ['eventos-y-empresas'] },
+  coworking: { proof: ['negocios', 'servicio'], temas: ['negocios', 'viajero'], help: ['que-incluye-tu-reserva', 'eventos-y-empresas'] },
+};
 ---
 <Base title={`${s.name}${s.floor ? ` · piso ${s.floor}` : ''} | Hotel Roseliere`} description={s.lead} pageType={s.pageType} overlay>
   <PageHero image={s.hero} alt={`${s.name} de Hotel Roseliere`} videoName={s.heroVideo} kicker={s.kicker} title={s.title} lead={s.lead} floor={s.floor} cta={{ ...s.cta, book: isBook }} cta2={s.cta2} />
@@ -31,6 +41,8 @@ const isBook = s.cta.href === '/reservar';
   </section>
 
   <section class="pb-20 md:pb-28"><Gallery names={s.gallery} alt={s.name} /></section>
+
+  <ProofStrip tags={MAP[s.slug]?.proof} />
 
   <section class="sp-bridge">
     <div class="wrap sp-bridge-in">
@@ -55,6 +67,7 @@ const isBook = s.cta.href === '/reservar';
       </div>
     </div>
   </section>
+  <KeepReading temas={MAP[s.slug]?.temas} help={MAP[s.slug]?.help} />
 </Base>
 
 <style>

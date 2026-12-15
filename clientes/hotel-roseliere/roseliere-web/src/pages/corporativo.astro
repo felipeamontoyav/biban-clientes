@@ -15,6 +15,8 @@ const faqs = [
   { q: '¿Tienen tarifa corporativa?', a: 'Sí, por solicitud. Déjanos los datos de tu empresa y te enviamos la propuesta.' },
   { q: '¿Emiten factura electrónica?', a: 'Sí, emitimos factura electrónica a nombre de la empresa.' },
 ];
+import ProofStrip from '../components/ProofStrip.astro';
+import KeepReading from '../components/KeepReading.astro';
 ---
 <Base title="Hotel para viajes de negocios en Floridablanca · Hotel Roseliere" description="Tarifa empresarial, factura electrónica y 2 horas de coworking incluidas en cada reserva. Hotel Roseliere, Cañaveral, Floridablanca." pageType="corporate" overlay>
   <PageHero image="suite-01" alt="Habitación Ejecutiva de Hotel Roseliere" kicker="Empresas" title="Viaja por trabajo, descansa como en casa" lead="Tarifa empresarial, factura electrónica y coworking incluido, a minutos de CENFER y Neomundo." cta={{ text: 'Solicitar tarifa', href: '#tarifa' }} size="tall" />
@@ -29,6 +31,8 @@ const faqs = [
       <LeadForm kind="corporativo" />
     </div>
   </section>
+  <ProofStrip tags={['negocios', 'servicio', 'descanso']} />
   <section class="sec"><Faq items={faqs} /></section>
+  <KeepReading temas={['negocios', 'viajero']} help={['eventos-y-empresas', 'reservas-y-pagos', 'que-incluye-tu-reserva']} title="Para tu viaje de trabajo" />
   <CtaBand image="/assets/media/hero/coworking2-d.webp" title="Reserva tu próximo viaje de trabajo" />
 </Base>

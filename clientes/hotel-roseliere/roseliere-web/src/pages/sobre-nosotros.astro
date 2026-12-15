@@ -38,6 +38,7 @@ const explore = [
   { icon: 'cowork', t: 'Coworking incluido', href: '/espacios/coworking' },
   { icon: 'pin', t: 'Roseliere Recomienda', href: '/guia-local' },
 ];
+import ProofStrip from '../components/ProofStrip.astro';
 ---
 <Base title="Sobre Hotel Roseliere · Hotel boutique en Floridablanca desde 2018" description="Roseliere es Cañaveral en francés: el hotel boutique que nació en 2018 en Cañaveral, Floridablanca, con talento santandereano, concepto amatista, habitaciones con vista, spa, piscina y dos rooftops." pageType="about" overlay>
   <PageHero image="fachada-01" videoName="dron-torre-atardecer" alt="Torre de Hotel Roseliere al atardecer en Cañaveral, Floridablanca" kicker="Sobre nosotros · desde 2018" title="Un hotel que te eleva" lead="Nacimos en Cañaveral y llevamos su nombre en francés. Una torre de 22 pisos pensada para que descanses mejor y veas la ciudad desde lo más alto." size="full" cta={{ text: 'Ver habitaciones', href: '/habitaciones' }} />
@@ -134,6 +135,7 @@ const explore = [
     </div>
   </section>
 
+  <ProofStrip tags={['servicio', 'vista', 'habitaciones']} />
   <section class="sec">
     <div class="wrap grid gap-10 lg:grid-cols-2">
       <div>

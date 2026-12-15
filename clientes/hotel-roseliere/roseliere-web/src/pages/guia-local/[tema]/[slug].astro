@@ -44,6 +44,7 @@ const schema = [
   },
   ...(d.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) }] : []),
 ];
+import ProofStrip from '../../../components/ProofStrip.astro';
 ---
 <Base title={d.seoTitle || `${d.title} | Hotel Roseliere`} description={d.description} pageType="blog_post" image={d.imagen} schema={schema}>
   <article>
@@ -88,6 +89,7 @@ const schema = [
       </aside>
     </div>
 
+    <ProofStrip tone="blanco" kicker="Quiénes se hospedan aquí" title="Calificado por huéspedes reales" tags={({ parejas: ['pareja', 'suite'], bienestar: ['descanso', 'piscina'], negocios: ['negocios'], salud: ['salud', 'descanso'], familias: ['familias', 'piscina'], gastronomia: ['gastronomia', 'vertigo'], viajero: ['ubicacion'], 'que-hacer': ['vista', 'ubicacion'], escapadas: ['ubicacion', 'descanso'] } as Record<string, string[]>)[d.tema] || []} />
     {related.length > 0 && (
       <section class="bp-rel">
         <div class="wrap">

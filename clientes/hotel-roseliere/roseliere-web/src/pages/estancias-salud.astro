@@ -15,6 +15,8 @@ const faqs = [
   { q: '¿Qué tan cerca está el hotel de FOSCAL?', a: 'Hotel Roseliere está en Cañaveral, Floridablanca, cerca del clúster de salud FOSCAL. Escríbenos y te indicamos la mejor ruta.' },
   { q: '¿Tienen tarifas para estancias largas?', a: 'Consulta por WhatsApp las condiciones para estancias de varias semanas.' },
 ];
+import ProofStrip from '../components/ProofStrip.astro';
+import KeepReading from '../components/KeepReading.astro';
 ---
 <Base title="Hotel cerca de FOSCAL en Floridablanca · Hotel Roseliere" description="Hospedaje para pacientes y acompañantes cerca del clúster de salud FOSCAL, en la zona más tranquila del área metropolitana de Bucaramanga." pageType="health" overlay>
   <PageHero image="hab-04" alt="Habitación luminosa de Hotel Roseliere" kicker="Estancias de salud" title="Cerca de lo que importa, lejos del estrés" lead="Un lugar tranquilo para descansar entre citas, a minutos del clúster de salud FOSCAL." cta={{ text: 'Ver disponibilidad', href: '/reservar', book: true }} cta2={{ text: 'Consultar estancia larga', href: waLink('Hola, necesito hospedaje cerca de FOSCAL para una estancia larga.'), external: true }} size="tall" />
@@ -23,6 +25,8 @@ const faqs = [
       {items.map((p) => <div class="reveal"><Icon name={p.i} size={30} class="text-amatista" /><h2 class="mt-4 text-2xl text-amatista">{p.t}</h2><p class="mt-2 text-sm leading-relaxed text-tinta/75">{p.d}</p></div>)}
     </div>
   </section>
-  <section class="sec pt-0"><Faq items={faqs} /></section>
+  <ProofStrip tags={['salud', 'descanso', 'servicio']} />
+  <section class="sec"><Faq items={faqs} /></section>
+  <KeepReading temas={['salud', 'viajero']} help={['llegada-y-estadia', 'ubicacion-y-como-llegar', 'cancelacion-y-cambios']} title="Para tu cita o tratamiento" />
   <CtaBand image="lobby-01" title="Descansa cerca, vuelve con calma" />
 </Base>
