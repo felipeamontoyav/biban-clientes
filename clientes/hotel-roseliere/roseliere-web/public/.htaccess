@@ -20,6 +20,16 @@ RewriteRule ^micrositios/blog/?$ /guia-local/articulos/ [L,R=301]
 RewriteRule ^politica-de-tratamiento-de-datos/?$ /legal/politica-de-privacidad/ [L,R=301]
 RewriteRule ^politica-de-reservas/?$ /legal/cancelacion-y-reservas/ [L,R=301]
 RewriteRule ^politica-de-cookies/?$ /legal/cookies/ [L,R=301]
+# Redirecciones que ya tenía el plugin Redirection del WordPress (revisadas el 16 dic 2026)
+RewriteRule ^services/express-spa-roseliere/?$ /spa/ [L,R=301]
+RewriteRule ^(inicio|servicios|services|hoteles-en-bucaramanga(-2)?)(/.*)?$ / [L,R=301]
+RewriteRule ^(accommodation|accommodation-facility)(/.*)?$ /habitaciones/ [L,R=301]
+RewriteRule ^restaurante/?$ /vertigo/ [L,R=301]
+RewriteRule ^ofertas/?$ /planes/ [L,R=301]
+RewriteRule ^mapa/?$ /ubicacion/ [L,R=301]
+RewriteRule ^contacto-y-politicas/?$ /contacto/ [L,R=301]
+RewriteRule ^terminos-y-condiciones/?$ /legal/terminos-y-condiciones/ [L,R=301]
+RewriteRule ^whatsapp/?$ https://wa.me/573004747694 [L,R=302]
 # Sitemaps viejos de WordPress/Yoast → sitemap nuevo
 RewriteRule ^(page-sitemap|post-sitemap|sitemap_index|wp-sitemap)\.xml$ /sitemap-index.xml [L,R=301]
 
