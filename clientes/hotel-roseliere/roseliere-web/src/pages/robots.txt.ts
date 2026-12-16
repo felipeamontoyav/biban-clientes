@@ -1,0 +1,10 @@
+// robots.txt de producción (en staging, el workflow lo reemplaza por "Disallow: /").
+// El Sitemap sale de SITE_URL, así que al lanzar en hotelroseliere.com apunta solo al dominio principal.
+import type { APIRoute } from 'astro';
+
+export const GET: APIRoute = ({ site }) => {
+  const sitemap = new URL('/sitemap-index.xml', site).toString();
+  return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${sitemap}\n`, {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+};

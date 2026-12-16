@@ -36,6 +36,7 @@ Cada decisión de diseño o código se justifica contra esa métrica.
 | `cerebro/11-seo-estrategia.md` | Posicionamiento, palabras clave con volumen, SEO local, técnico y para IA |
 | `cerebro/12-seo-plan-editorial.md` | Calendario del blog, plantilla de artículo y flujo de producción |
 | `cerebro/13-crecimiento-y-caso-de-exito.md` | Pauta, distribución, ingresos, CRM, reputación, cumplimiento y cómo convertir Roseliere en caso replicable de Biban |
+| `cerebro/16-serp-hoteles-y-lanzamiento-seo.md` | Quién gana "hoteles en Bucaramanga/Floridablanca" y cómo superarlos; indexación y redirecciones al lanzar en la raíz del dominio |
 | `cerebro/medicion/gtm-contenedor-roseliere-v1.json` | Contenedor de GTM listo para importar (lo genera `cerebro/medicion/build_gtm.py`) |
 | `roseliere-web/` | Código del sitio (Astro). Proxy SiteMinder en `public/api/`, datos en `src/data/` |
 

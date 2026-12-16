@@ -239,7 +239,8 @@ El archivo `.htpasswd-nuevo` se crea una vez (usuario `roseliere` + contraseña)
 
 ## 10. Lanzamiento a producción (checklist)
 - [ ] Respaldo completo de WordPress (archivos + base de datos) desde hPanel → Respaldos, y descarga local en `material\respaldo-wordpress-AAAA-MM-DD`
-- [ ] `redirects.csv` aplicado como reglas 301 en `public/.htaccess` (URLs viejas de WordPress → nuevas)
+- [x] 301 y 410 de las URLs viejas de WordPress en `public/.htaccess` (16 dic 2026, ver 16 §4; incluye limpieza de páginas spam en hebreo)
+- [ ] Pasos de Search Console del día del lanzamiento (16 §4)
 - [ ] QA completo en staging (archivo 04 §9 + tracking del archivo 05)
 - [ ] Merge `develop` → `main` → Claude conecta `deploy/roseliere-production` a la raíz de hotelroseliere.com (con tu aprobación explícita: reemplaza WordPress)
 - [ ] Verificar el sitio, el SSL, GA4 Realtime, la etiqueta de Google Ads y el Pixel

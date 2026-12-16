@@ -35,11 +35,23 @@
    → abrir el artículo en staging y confirmar que carga con su imagen. Nunca tocar `main` ni producción.
 6. **Apoyo a "hoteles en Bucaramanga" y "hoteles en Floridablanca" (decisión de Felipe, 16 dic 2026).** Son las búsquedas de reserva de más
    tráfico (ver tabla abajo). **El blog no las ataca como keyword** (canibalizaría a la Home): las posiciona la Home `/` y `/ubicacion`, y el blog
-   las **respalda**. Cada artículo nuevo incluye, en "## Dónde quedarte", **un enlace a `/`** con un anchor natural que rote entre: "hotel en
+   las **respalda**. Única excepción: la guía pilar "Dónde hospedarse en Bucaramanga y Floridablanca" (ver `16-serp-hoteles-y-lanzamiento-seo.md`),
+   que compite por el plural "hoteles en Bucaramanga" con formato de guía por zonas, como hacen los que hoy están en el top. Cada artículo nuevo incluye, en "## Dónde quedarte", **un enlace a `/`** con un anchor natural que rote entre: "hotel en
    Floridablanca", "hoteles en Floridablanca, Santander", "hotel en Cañaveral", "hotel cerca de Bucaramanga" y "hotel en el área metropolitana de
    Bucaramanga" (los 3 artículos del día llevan anchors distintos; nunca "a 15 minutos" hasta que se mida, ver 11 §1). Además del enlace a su página de
    dinero temática. En el cuerpo, cuando sea natural, menciona que Roseliere está en Floridablanca, área metropolitana de Bucaramanga.
 7. **Cerrar:** marcar el tema con `[x] AAAA-MM-DD` aquí y aplicar SIEMPRE la "Investigación continua" (sección de abajo).
+
+## Lo que aprendimos de la SERP (16 dic 2026, ver `16-serp-hoteles-y-lanzamiento-seo.md`)
+
+Los que ganan en Google usan: títulos con número, año o dato ("12 planes", "2027", "a 68 km"), tablas con datos concretos por opción,
+respuesta directa a las "Otras preguntas de los usuarios", y fecha de actualización visible. Por eso, en cada artículo:
+- **Antes de escribir**, consulta la SERP de su keyword con DataForSEO (`/v3/serp/google/organic/live/regular`, location_code 2170, language_code "es",
+  device "mobile", depth 10, una tarea por llamada) y anota los 5 primeros resultados y las preguntas de "Otras preguntas de los usuarios".
+- Las FAQ del artículo usan **esas preguntas reales** (redactadas igual o casi igual) cuando haya datos verificados para responderlas.
+- El título lleva un número, el año o un dato concreto cuando sea natural.
+- Cubre lo que tienen los 3 primeros resultados **y** agrega lo que ninguno tiene (tiempos desde Floridablanca, tablas, datos con fecha).
+- Si un artículo se actualiza con datos nuevos, agrega `actualizado:` (sale en el sitemap como lastmod).
 
 ## Alcance y método de investigación (actualizado 13 dic 2026)
 
@@ -75,6 +87,7 @@ el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos
 | [x] 2026-12-14 | viajero | Clima en Bucaramanga mes a mes: temperatura, lluvias y la mejor época para viajar | clima en bucaramanga (33.100) | /reservar |
 | [x] 2026-12-15 | familias | Parque del Agua de Bucaramanga: horarios, show de luces y cómo llegar | parque del agua bucaramanga (1.900; 6.600 en dic) | /guia-local/familias |
 | [x] 2026-12-16 | pueblos | Zapatoca: qué hacer, cómo llegar desde Bucaramanga y cuánto tiempo darle | zapatoca (40.500) | /guia-local/pueblos |
+| [ ] | viajero | Dónde hospedarse en Bucaramanga y Floridablanca: zonas, precios y cómo elegir hotel (2027) | hoteles en bucaramanga (5.400) · hoteles en floridablanca (1.000) · hoteles en cabecera bucaramanga (590) · hoteles en cañaveral (390) | / (Home) y /ubicacion |
 | [ ] | que-hacer | Floridablanca, Santander: qué hacer, cómo moverte y por qué es buena base para conocer el área metropolitana | floridablanca santander (8.100, comp. baja) · qué hacer en floridablanca (90) | / (Home) |
 | [ ] | que-hacer | Centro Comercial Cañaveral: qué hay, cómo llegar y qué más hacer en Cañaveral | centro comercial cañaveral (9.900, comp. baja) | /ubicacion |
 | [ ] | noticias | Festivos y puentes 2027 en Colombia: escapadas desde Bucaramanga para cada puente | festivos 2027 colombia (4.400; 18.100 en nov) | /reservar |
