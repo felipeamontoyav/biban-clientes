@@ -259,4 +259,7 @@ los algoritmos optimicen por reservas reales y no por clics a WhatsApp.
 **Revertido el mismo 16 dic 2026 por decisión de Felipe:** las campañas inteligentes son las que históricamente le traen reservas, WhatsApp y
 llamadas → **reactivadas** ("Parejas Luna de Miel y Aniversarios (local)" y "Ubicación del hotel (Nacional e Internacional)"). La campaña
 Search | Hotel Floridablanca y Bucaramanga queda **pausada** (construida, lista si se decide probarla con presupuesto adicional). Se mantienen:
-WhatsApp como conversión principal, YouTube fuera de los objetivos, PMax en $80.000/día y los cambios de Meta.
+YouTube fuera de los objetivos, PMax en $80.000/día y los cambios de Meta.
+
+**Decisión de Felipe (16 dic 2026): la única conversión principal de Google Ads es "Reserva confirmada SiteMinder".** "GA - WhatsApp"
+volvió a **secundaria** (no se vuelve a subir a principal). Como esa conversión no registra desde el 12 nov, arreglarla con SiteMinder es la prioridad.
