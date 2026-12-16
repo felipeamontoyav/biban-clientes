@@ -255,3 +255,8 @@ imprimir; la campaña "Prueba de entrega" es de **conversaciones** (WhatsApp/IG 
 **Pendiente (Felipe):** (1) pedir a SiteMinder que revise la integración de Google Ads del motor (sin conversiones desde el 12 nov);
 (2) marcar en Kommo qué conversaciones terminan en reserva para subirlas como conversiones offline a Google y Meta: es la única forma de que
 los algoritmos optimicen por reservas reales y no por clics a WhatsApp.
+
+**Revertido el mismo 16 dic 2026 por decisión de Felipe:** las campañas inteligentes son las que históricamente le traen reservas, WhatsApp y
+llamadas → **reactivadas** ("Parejas Luna de Miel y Aniversarios (local)" y "Ubicación del hotel (Nacional e Internacional)"). La campaña
+Search | Hotel Floridablanca y Bucaramanga queda **pausada** (construida, lista si se decide probarla con presupuesto adicional). Se mantienen:
+WhatsApp como conversión principal, YouTube fuera de los objetivos, PMax en $80.000/día y los cambios de Meta.
