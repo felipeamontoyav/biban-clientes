@@ -74,6 +74,8 @@ respuesta directa a las "Otras preguntas de los usuarios", y fecha de actualizac
 | hoteles con piscina en bucaramanga | 590 | Alta | `/planes/pasadia` y Home |
 | hoteles en cañaveral | 390 | Media | `/ubicacion` |
 | hotel cañaveral floridablanca | 260 | Alta | `/ubicacion` |
+| hotel 5 estrellas bucaramanga (nueva, 16 dic) | 170 (260 en ene) | Alta | No se ataca (Roseliere no se promociona por estrellas) |
+| hoteles cerca al aeropuerto de bucaramanga (nueva, 16 dic) | 90 | Alta | `/ubicacion` + artículo del aeropuerto |
 
 Hoy estas SERP las dominan las OTAs y el panel de hoteles de Google (ver 11 §2): el primer lugar se gana con la Home y la ubicación muy completas,
 el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos enlazando a la Home. Nada posiciona mientras el sitio siga en staging (noindex).
@@ -87,17 +89,18 @@ el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos
 | [x] 2026-12-14 | viajero | Clima en Bucaramanga mes a mes: temperatura, lluvias y la mejor época para viajar | clima en bucaramanga (33.100) | /reservar |
 | [x] 2026-12-15 | familias | Parque del Agua de Bucaramanga: horarios, show de luces y cómo llegar | parque del agua bucaramanga (1.900; 6.600 en dic) | /guia-local/familias |
 | [x] 2026-12-16 | pueblos | Zapatoca: qué hacer, cómo llegar desde Bucaramanga y cuánto tiempo darle | zapatoca (40.500) | /guia-local/pueblos |
-| [ ] | viajero | Dónde hospedarse en Bucaramanga y Floridablanca: zonas, precios y cómo elegir hotel (2027) | hoteles en bucaramanga (5.400) · hoteles en floridablanca (1.000) · hoteles en cabecera bucaramanga (590) · hoteles en cañaveral (390) | / (Home) y /ubicacion |
-| [ ] | que-hacer | Floridablanca, Santander: qué hacer, cómo moverte y por qué es buena base para conocer el área metropolitana | floridablanca santander (8.100, comp. baja) · qué hacer en floridablanca (90) | / (Home) |
-| [ ] | que-hacer | Centro Comercial Cañaveral: qué hay, cómo llegar y qué más hacer en Cañaveral | centro comercial cañaveral (9.900, comp. baja) | /ubicacion |
+| [x] 2026-12-16 | viajero | Dónde hospedarse en Bucaramanga y Floridablanca: zonas, precios y cómo elegir hotel (2027) | hoteles en bucaramanga (5.400) · hoteles en floridablanca (1.000) · hoteles en cabecera bucaramanga (590) · hoteles en cañaveral (390) | / (Home) y /ubicacion |
+| [x] 2026-12-16 | que-hacer | Floridablanca, Santander: qué hacer, cómo moverte y por qué es buena base para conocer el área metropolitana | floridablanca santander (8.100, comp. baja) · qué hacer en floridablanca (90) | / (Home) |
+| [x] 2026-12-16 | que-hacer | Centro Comercial Cañaveral: qué hay, cómo llegar y qué más hacer en Cañaveral | centro comercial cañaveral (9.900, comp. baja) | /ubicacion |
+| [ ] | gastronomia | Tamal santandereano: qué lleva, en qué se diferencia y dónde probarlo en Bucaramanga y Floridablanca (pico en diciembre) | tamal santandereano (1.900; 4.400 en dic, comp. baja) | /guia-local/gastronomia, /vertigo |
 | [ ] | noticias | Festivos y puentes 2027 en Colombia: escapadas desde Bucaramanga para cada puente | festivos 2027 colombia (4.400; 18.100 en nov) | /reservar |
-| [ ] | escapadas | Mesa de los Santos: qué hacer en un fin de semana (mercado, cascadas, parapente y glamping) | mesa de los santos (14.800) · glamping mesa de los santos (590) | /guia-local/escapadas |
+| [ ] | escapadas | Mesa de los Santos: qué hacer en un fin de semana (mercado, cascadas, parapente y glamping) | mesa de los santos (14.800) · glamping mesa de los santos (590) · hoteles en la mesa de los santos (1.600, comp. media: ángulo "duerme en Floridablanca y sube de día") | /guia-local/escapadas |
 | [ ] | pueblos | Girón, el pueblo patrimonio a 20 minutos: qué ver en un día | girón santander (6.600) | /guia-local/que-hacer |
 | [ ] | gastronomia | Obleas de Floridablanca: historia, dónde comerlas y cómo pedirlas | obleas floridablanca (6.600) | /guia-local/gastronomia |
-| [ ] | pueblos | San Gil: qué hacer, Parque El Gallineral y deportes de aventura | san gil santander (12.100) · parque gallineral (2.900) · rafting san gil (390) | /guia-local/escapadas |
+| [ ] | pueblos | San Gil: qué hacer, Parque El Gallineral y deportes de aventura | san gil santander (12.100) · parque gallineral (2.900) · rafting san gil (390) · pozo azul san gil (390) | /guia-local/escapadas |
 | [ ] | gastronomia | Mute y pepitoria: los platos santandereanos que tienes que probar | pepitoria (6.600) · mute santandereano (5.400) | /guia-local/gastronomia |
 | [ ] | que-hacer | Jardín Botánico Eloy Valenzuela: guía para visitarlo | jardín botánico eloy valenzuela (4.400) | /guia-local/que-hacer |
-| [ ] | pueblos | Piedecuesta: qué hacer, dulces y planes de un día | piedecuesta santander (8.100) | /guia-local/que-hacer |
+| [ ] | pueblos | Piedecuesta: qué hacer, dulces y planes de un día | piedecuesta santander (8.100) · hoteles en piedecuesta (1.900, comp. media: ángulo "base en Floridablanca, al lado") | /guia-local/que-hacer |
 | [ ] | negocios | Cómo llegar a CENFER desde Cañaveral (y qué saber si vas a una feria) | cenfer (5.400) | /corporativo |
 | [ ] | gastronomia | Restaurantes en Bucaramanga y Floridablanca por zona | restaurantes en bucaramanga (14.800) · restaurantes en floridablanca (2.400) | /vertigo |
 | [ ] | pueblos | Socorro: la cuna de los comuneros en un día | socorro santander (9.900) | /guia-local/pueblos |
@@ -124,6 +127,9 @@ el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos
 | [ ] | pueblos | Puente Nacional: qué hacer y cómo llegar desde Bucaramanga | puente nacional santander (3.600) | /guia-local/pueblos |
 | [ ] | viajero | Terminal de Transportes de Bucaramanga: cómo llegar desde Floridablanca y rutas a los pueblos | terminal de transporte bucaramanga (8.100, comp. baja) | /ubicacion |
 | [ ] | que-hacer | Estadio Alfonso López: cómo ir a un partido del Atlético Bucaramanga desde Floridablanca | estadio alfonso lopez (880) · atletico bucaramanga partidos (590) | / (Home) |
+| [ ] | escapadas | Cascada Juan Curí: cómo llegar desde Floridablanca, qué llevar y cuándo ir | cascada juan curí (590; 1.000 en ene, comp. baja) · cascadas en santander (260) | /guia-local/escapadas |
+| [ ] | que-hacer | Parque La Flora de Bucaramanga: qué hacer y cómo combinarlo con Cabecera | parque la flora bucaramanga (390, comp. baja) · lugares turísticos de bucaramanga (210, comp. baja) | /guia-local/que-hacer |
+| [ ] | gastronomia | Mercado campesino de Bucaramanga: días, lugares y qué comprar | mercado campesino bucaramanga (390; 720 en jul–ago) | /guia-local/gastronomia |
 | [ ] | noticias | Feria Bonita 2027: fechas y programación (publicar en agosto) | feria bonita bucaramanga (210 en ago–sep) | /reservar |
 
 ## Publicados
@@ -145,3 +151,6 @@ el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos
 | 2026-12-14 | viajero/clima-en-bucaramanga-mes-a-mes |
 | 2026-12-15 | familias/parque-del-agua-bucaramanga |
 | 2026-12-16 | pueblos/zapatoca-que-hacer-como-llegar |
+| 2026-12-16 | viajero/donde-hospedarse-en-bucaramanga-y-floridablanca |
+| 2026-12-16 | que-hacer/floridablanca-santander-que-hacer |
+| 2026-12-16 | que-hacer/centro-comercial-canaveral-floridablanca |
