@@ -76,3 +76,14 @@ hreflang, Open Graph, schema y sitemap con el dominio principal.
 3. Probar con curl 5 URL viejas (301) y 2 de spam (410), y que `robots.txt` y `sitemap-index.xml` respondan 200.
 4. Dejar `nuevo.hotelroseliere.com` con contraseña (bloque comentado en `deploy/staging.htaccess`) para que nunca compita con el dominio.
 5. Revisar en Search Console, a los 7 y 30 días, cobertura, páginas 404 y la consulta "hotel roseliere" (CTR).
+
+## 5. Limpieza del WordPress actual (16 dic 2026, aprobada por Felipe)
+- Escáner Monarx de Hostinger: sin malware en archivos. Revisión manual: `.htaccess`, `index.php`, mu-plugins, temas y `uploads` limpios.
+- El spam estaba en la base de datos: 2 entradas en hebreo (prostitución y masajes; 28 dic 2025 y 6 ene 2026, ya en la papelera) creadas por
+  un usuario que ya no existe (ID 275), 2 etiquetas spam y 2 comentarios spam. **Borrados definitivamente.** Copia exacta de lo borrado en
+  `~/respaldo-spam-2026-12-16.json` (fuera de public_html) y respaldo automático de la base de datos del 16 dic 2026, 09:42 UTC.
+- `.htaccess` del WordPress: bloque "Limpieza spam" que responde **410** a URLs con caracteres no latinos y a `/tag/` y `/author/`.
+  Verificado: `/`, `/contactenos/`, `/sobre-nosotros/` → 200; spam y etiquetas → 410.
+- SSH se encendió solo para la limpieza y se apagó al terminar.
+- **Pendiente (Felipe):** confirmar que los 3 administradores son legítimos (fmontoya, alemonve@gmail.com, fmontoya@globalassistgroup.com),
+  cambiar sus contraseñas y activar 2FA de Wordfence; hay plugins sin uso que conviene desactivar hasta el lanzamiento.
