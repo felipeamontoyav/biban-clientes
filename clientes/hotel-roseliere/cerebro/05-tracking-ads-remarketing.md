@@ -211,3 +211,21 @@ La mayoría de las reservas que se cierran por WhatsApp hoy no le enseñan nada 
 - Ley 1581: la política de privacidad y las condiciones de reserva deben mencionar que se comparten datos cifrados con plataformas de publicidad para medir. **Pendiente** confirmar con el hotel y agregar el texto en el sitio nuevo.
 
 **Google Ads (hecho el 13 dic por API):** activadas como **secundarias** las importaciones de GA4 "Paso 1 · Vio precios (GA4 view_item_list)" (7943710509), "Paso 2 · Eligió habitación (GA4 add_to_cart)" (7075418795, categoría Agregar al carrito), "Paso 3 · Datos de reserva (GA4 begin_checkout)" (7075713277, Inicio de compra), "Paso 4 · Datos de pago (GA4 add_shipping_info)" (7633709731, Inicio de compra) y "Reserva confirmada GA4 (respaldo)" (6672150375). Primarias: "Reserva confirmada SiteMinder", WhatsApp y Teléfono (50.000 COP). El recuento de "GA - Telefono" no se puede cambiar en importaciones de GA4 (ni por API ni en la interfaz): queda en "Todas"; en el sitio nuevo el clic de teléfono llega como `contact`.
+
+## 15. Píxel en el WordPress actual y audiencias de remarketing (16 dic 2026)
+- **El píxel `690939433535824` ya funciona en el WordPress** (hotelroseliere.com): el WordPress carga GTM-58786PTM v14 y Meta registra
+  PageView y Contact (WhatsApp/teléfono) desde ese dominio desde el 14 dic 2026 en la noche (Graph API, `stats?aggregation=host|event`).
+  No hizo falta instalar nada nuevo; instalar otro píxel duplicaría eventos. (Esto corrige la "limitación del WordPress" del §14.)
+- Audiencias creadas en la cuenta publicitaria **Hotel Roseliere** (`act_1146621849637944`), con datos desde hoy hacia atrás (prefill),
+  excluyendo el staging `nuevo.`:
+
+| Audiencia | ID | Uso |
+|---|---|---|
+| Roseliere \| Visitantes del sitio sin reserva \| 30 días | 120255610306340198 | Remarketing principal |
+| Roseliere \| Visitantes del sitio \| 180 días | 120255610307280198 | Remarketing amplio y semilla de similares |
+| Roseliere \| Contactó por WhatsApp o teléfono sin reserva \| 30 días | 120255610307560198 | Remarketing de intención alta |
+| Roseliere \| Reservaron (Purchase) \| 180 días | 120255610307670198 | Excluir de prospección; semilla de similares |
+| Roseliere \| Visitantes motor de reservas \| 30 días (ya existía) | 120255564037640198 | Abandono del motor |
+
+- Las audiencias viejas ("web 180 día", "Visitantes web 03042025", "Vis. Checkout", etc.) están desactualizadas o usan el píxel inactivo
+  `474490488848572`: no usarlas. Meta necesita ~1.000 personas para entregar bien; hoy el tráfico es bajo, así que el remarketing crecerá con la pauta.
