@@ -1,7 +1,7 @@
 # Roseliere Recomienda · cola de publicación diaria
 
-> La tarea programada «Roseliere Recomienda · artículo diario» toma **el primer tema sin marcar** (ignora los marcados [x]) de la tabla, lo escribe,
-> lo ilustra, lo publica en staging y lo marca con `[x]` y la fecha. Felipe o Claude pueden reordenar, agregar o quitar temas aquí.
+> La tarea programada «Roseliere Recomienda · 3 artículos diarios» toma **los tres primeros temas sin marcar** (ignora los marcados [x]) de la tabla,
+> los escribe, los ilustra, los publica en staging y los marca con `[x]` y la fecha (ritmo de 3 artículos por día, decidido por Felipe el 16 dic 2026). Felipe o Claude pueden reordenar, agregar o quitar temas aquí.
 > Los artículos viven en `roseliere-web/src/content/blog/<tema>/<slug>.md` y las ilustraciones en `src/content/blog-imagenes.json`.
 
 ## Reglas obligatorias (no negociables)
@@ -33,15 +33,38 @@
 5. **Publicar:** `npm run build` sin errores (el esquema valida el frontmatter) → commit en español → push a `develop` → esperar el workflow
    `roseliere-web.yml` en verde → deploy con Hostinger (`hosting_git_deploy-website-repository`, rama `deploy/roseliere-staging`, carpeta `nuevo`)
    → abrir el artículo en staging y confirmar que carga con su imagen. Nunca tocar `main` ni producción.
-6. **Cerrar:** marcar el tema con `[x] AAAA-MM-DD` aquí y aplicar la "Investigación continua" (sección de abajo) si quedan menos de 10 temas pendientes.
+6. **Apoyo a "hoteles en Bucaramanga" y "hoteles en Floridablanca" (decisión de Felipe, 16 dic 2026).** Son las búsquedas de reserva de más
+   tráfico (ver tabla abajo). **El blog no las ataca como keyword** (canibalizaría a la Home): las posiciona la Home `/` y `/ubicacion`, y el blog
+   las **respalda**. Cada artículo nuevo incluye, en "## Dónde quedarte", **un enlace a `/`** con un anchor natural que rote entre: "hotel en
+   Floridablanca", "hoteles en Floridablanca, Santander", "hotel en Cañaveral", "hotel cerca de Bucaramanga" y "hotel en el área metropolitana de
+   Bucaramanga" (los 3 artículos del día llevan anchors distintos; nunca "a 15 minutos" hasta que se mida, ver 11 §1). Además del enlace a su página de
+   dinero temática. En el cuerpo, cuando sea natural, menciona que Roseliere está en Floridablanca, área metropolitana de Bucaramanga.
+7. **Cerrar:** marcar el tema con `[x] AAAA-MM-DD` aquí y aplicar SIEMPRE la "Investigación continua" (sección de abajo).
 
 ## Alcance y método de investigación (actualizado 13 dic 2026)
 
 - **Alcance:** el área metropolitana de Bucaramanga (Bucaramanga, Floridablanca, Girón, Piedecuesta y la Mesa de los Santos/Lebrija como vecinos) y **todo Santander** (pueblos, parques, naturaleza, gastronomía, eventos). Siempre con el ángulo "desde Floridablanca": cómo llegar, cuánto tarda, cuándo ir y dónde dormir antes o después.
 - **Volúmenes:** DataForSEO (Google Ads, Colombia, `location_code` 2170, español), medidos el 13 dic 2026. Prioridad = volumen alto + competencia baja + que el hotel sea una base lógica.
-- **Investigación continua (cada ejecución):** si quedan menos de 10 temas pendientes, consulta en DataForSEO 20 a 40 búsquedas nuevas de Santander (municipios, atractivos, platos, eventos con fecha) y agrega a la cola las 5 mejores con su volumen. **Cada lunes**, el reporte a Felipe incluye 3 temas nuevos encontrados y por qué.
+- **Investigación continua (cada ejecución, siempre; decisión de Felipe, 16 dic 2026):** en **todas** las ejecuciones, además de las palabras de dinero de la tabla, consulta en DataForSEO 20 a 40 búsquedas nuevas que puedan traer **tráfico de alto valor**: (a) intención de reserva o de viaje con fecha (hotel + zona, + piscina, + cerca de un lugar, ferias, congresos, temporadas, puentes festivos) y (b) planeación de viaje en Santander (municipios, atractivos, platos, eventos). Prioriza volumen alto + competencia baja/media + que el hotel sea una base lógica. Agrega a la cola las 3 a 5 mejores con su volumen (mínimo una de intención cercana a la reserva cuando exista), anota en la tabla de palabras de dinero las que deban ir a una página del hotel y no al blog, y mantén siempre más de 10 temas pendientes. **Cada lunes**, el reporte a Felipe incluye 3 temas nuevos encontrados y por qué.
 - **Estacionalidad:** subir en la cola los temas con pico próximo (Parque del Agua en diciembre, Feria Bonita en septiembre, Semana Santa en Girón/Barichara, vacaciones de mitad de año).
 - Temas por municipio van en `pueblos`; los planes de un día con naturaleza o aventura en `escapadas`; el área metropolitana en `que-hacer`.
+
+## Palabras de dinero que el blog respalda (DataForSEO, Colombia, 16 dic 2026)
+
+| Keyword | Vol./mes | Competencia | Página que debe posicionar |
+|---|---|---|---|
+| hoteles en bucaramanga · hoteles bucaramanga · hotel en bucaramanga (Google las agrupa) | 5.400 (6.600 en ene, mar y ago) | Alta | `/` |
+| hotel bucaramanga | 3.600 (4.400 en dic–ene) | Alta | `/` |
+| hotel floridablanca | 1.300 | Media | `/` + `/ubicacion` |
+| hoteles en floridablanca · hoteles floridablanca · hoteles en floridablanca santander | 1.000 (1.300 en ene y oct) | Alta | `/` + `/ubicacion` |
+| hoteles baratos en bucaramanga | 880 | Alta | No se ataca (no es el posicionamiento) |
+| hoteles en cabecera bucaramanga | 590 | Alta | `/` + `/ubicacion` |
+| hoteles con piscina en bucaramanga | 590 | Alta | `/planes/pasadia` y Home |
+| hoteles en cañaveral | 390 | Media | `/ubicacion` |
+| hotel cañaveral floridablanca | 260 | Alta | `/ubicacion` |
+
+Hoy estas SERP las dominan las OTAs y el panel de hoteles de Google (ver 11 §2): el primer lugar se gana con la Home y la ubicación muy completas,
+el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos enlazando a la Home. Nada posiciona mientras el sitio siga en staging (noindex).
 
 ## Cola (de arriba hacia abajo)
 
@@ -52,6 +75,9 @@
 | [x] 2026-12-14 | viajero | Clima en Bucaramanga mes a mes: temperatura, lluvias y la mejor época para viajar | clima en bucaramanga (33.100) | /reservar |
 | [x] 2026-12-15 | familias | Parque del Agua de Bucaramanga: horarios, show de luces y cómo llegar | parque del agua bucaramanga (1.900; 6.600 en dic) | /guia-local/familias |
 | [x] 2026-12-16 | pueblos | Zapatoca: qué hacer, cómo llegar desde Bucaramanga y cuánto tiempo darle | zapatoca (40.500) | /guia-local/pueblos |
+| [ ] | que-hacer | Floridablanca, Santander: qué hacer, cómo moverte y por qué es buena base para conocer el área metropolitana | floridablanca santander (8.100, comp. baja) · qué hacer en floridablanca (90) | / (Home) |
+| [ ] | que-hacer | Centro Comercial Cañaveral: qué hay, cómo llegar y qué más hacer en Cañaveral | centro comercial cañaveral (9.900, comp. baja) | /ubicacion |
+| [ ] | noticias | Festivos y puentes 2027 en Colombia: escapadas desde Bucaramanga para cada puente | festivos 2027 colombia (4.400; 18.100 en nov) | /reservar |
 | [ ] | escapadas | Mesa de los Santos: qué hacer en un fin de semana (mercado, cascadas, parapente y glamping) | mesa de los santos (14.800) · glamping mesa de los santos (590) | /guia-local/escapadas |
 | [ ] | pueblos | Girón, el pueblo patrimonio a 20 minutos: qué ver en un día | girón santander (6.600) | /guia-local/que-hacer |
 | [ ] | gastronomia | Obleas de Floridablanca: historia, dónde comerlas y cómo pedirlas | obleas floridablanca (6.600) | /guia-local/gastronomia |
@@ -78,11 +104,13 @@
 | [ ] | gastronomia | Restaurantes con vista en Bucaramanga: comer en las alturas | rooftop bucaramanga (320) | /vertigo |
 | [ ] | parejas | Dónde celebrar un aniversario en Bucaramanga | aniversario bucaramanga | /planes/romantico |
 | [ ] | salud | Turismo de salud en Bucaramanga: cómo organizar el viaje de un paciente | turismo de salud bucaramanga | /estancias-salud |
-| [ ] | bienestar | Piscinas y pasadías en Bucaramanga | pasadía bucaramanga (720) | /planes/pasadia |
+| [ ] | bienestar | Piscinas y pasadías en Bucaramanga | piscinas en bucaramanga (1.900, comp. baja) · pasadía bucaramanga (720) | /planes/pasadia |
 | [ ] | noticias | Agenda de ferias y congresos 2027 en Bucaramanga | eventos bucaramanga 2027 | /corporativo |
 | [ ] | pueblos | Barbosa, Santander: qué hacer, cómo llegar y paradas en la ruta a Bogotá | barbosa santander (18.100; 22.200 en ene) | /guia-local/pueblos |
 | [ ] | pueblos | Aratoca: el pueblo a la entrada del Chicamocha, qué ver y cómo llegar | aratoca (6.600) | /guia-local/escapadas |
 | [ ] | pueblos | Puente Nacional: qué hacer y cómo llegar desde Bucaramanga | puente nacional santander (3.600) | /guia-local/pueblos |
+| [ ] | viajero | Terminal de Transportes de Bucaramanga: cómo llegar desde Floridablanca y rutas a los pueblos | terminal de transporte bucaramanga (8.100, comp. baja) | /ubicacion |
+| [ ] | que-hacer | Estadio Alfonso López: cómo ir a un partido del Atlético Bucaramanga desde Floridablanca | estadio alfonso lopez (880) · atletico bucaramanga partidos (590) | / (Home) |
 | [ ] | noticias | Feria Bonita 2027: fechas y programación (publicar en agosto) | feria bonita bucaramanga (210 en ago–sep) | /reservar |
 
 ## Publicados
