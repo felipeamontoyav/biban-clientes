@@ -229,3 +229,29 @@ La mayoría de las reservas que se cierran por WhatsApp hoy no le enseñan nada 
 
 - Las audiencias viejas ("web 180 día", "Visitantes web 03042025", "Vis. Checkout", etc.) están desactualizadas o usan el píxel inactivo
   `474490488848572`: no usarlas. Meta necesita ~1.000 personas para entregar bien; hoy el tráfico es bajo, así que el remarketing crecerá con la pauta.
+
+## 16. Reestructuración de pauta para reservas (16 dic 2026, aprobada por Felipe: "soluciona todo")
+**Diagnóstico.** Google Ads gastó ≈ $3,2 M COP en 30 días con 0 reservas registradas: la conversión "Reserva confirmada SiteMinder" no
+registra desde el 12 nov; "GA - WhatsApp" estaba como **secundaria** (no como dice el §2.4) y "suscripciones de YouTube" contaba como objetivo
+ofertable. Las 2 campañas inteligentes ($1,09 M, 4.062 clics baratos, 10 llamadas) traían tráfico de baja intención. GA4 sí ve 7 compras
+($11,1 M) en 30 días, pero sin atribución a Ads (D1). En Meta, el remarketing (tráfico, público del motor ≈ 20 personas) llevaba 3 días sin
+imprimir; la campaña "Prueba de entrega" es de **conversaciones** (WhatsApp/IG Direct): 81 conversaciones a ≈ $2.450 en 4 días.
+
+**Google Ads (cuenta 558-614-7291):**
+- "Hotel Roseliere (web) GA - WhatsApp" → **principal** (valor 50.000). Objetivo ENGAGEMENT/YouTube → no ofertable.
+- Nueva campaña **Search | Hotel Floridablanca y Bucaramanga** (24636851693), activa: $40.000/día, Maximizar clics con tope de CPC $2.500,
+  solo Búsqueda de Google, Colombia, español, `utm_campaign=search_hotel_floridablanca`. Grupos: *Hotel en Floridablanca y Cañaveral*,
+  *Hoteles en Bucaramanga*, *Marca Roseliere* (frase), con anuncios RSA solo con datos verificados y 10 negativas (motel, por horas, empleo, baratos…).
+- **Pausadas** las campañas inteligentes "Parejas Luna de Miel y Aniversarios (local)" y "Ubicación del hotel (Nacional e Internacional)".
+- PMax: presupuesto de $210.000 → **$80.000/día** (gastaba ≈ $70.000; con la nueva señal de WhatsApp podía dispararse).
+- **A los 14 días** (30 dic): si la Search tiene ≥ 15 conversiones, pasar a Maximizar conversiones; revisar términos de búsqueda y negativas.
+
+**Meta (act_1146621849637944):**
+- Remarketing: ad set renombrado "Remarketing cálido (web, motor, WhatsApp, IG y FB)", optimiza **vistas de página de destino**,
+  públicos: motor 30 d + web sin reserva 30 d + contactó 30 d + **Instagram 180 d** (120255610421170198) + **Facebook 180 d** (120255610421400198);
+  excluye "Reservaron 180 d". $20.000/día.
+- "Alojamiento local - Prueba de entrega" → renombrada **"Roseliere | Conversaciones WhatsApp e IG | Prospección"** y se mantiene ($60.000/día).
+
+**Pendiente (Felipe):** (1) pedir a SiteMinder que revise la integración de Google Ads del motor (sin conversiones desde el 12 nov);
+(2) marcar en Kommo qué conversaciones terminan en reserva para subirlas como conversiones offline a Google y Meta: es la única forma de que
+los algoritmos optimicen por reservas reales y no por clics a WhatsApp.
