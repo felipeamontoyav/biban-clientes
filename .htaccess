@@ -1,0 +1,65 @@
+# Producción hotelroseliere.com (en staging se reemplaza por deploy/staging.htaccess)
+RewriteEngine On
+
+# Roseliere Recomienda: el listado de artículos vive en /guia-local/articulos (antes /blog)
+RewriteRule ^blog/?$ /guia-local/articulos/ [L,R=301]
+RewriteRule ^en/blog/?$ /en/guia-local/articulos/ [L,R=301]
+RewriteRule ^planes/spa-y-noche/?$ /spa/ [L,R=301]
+RewriteRule ^en/planes/spa-y-noche/?$ /en/spa/ [L,R=301]
+Options -Indexes
+
+# HTTPS y dominio sin www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://hotelroseliere.com%{REQUEST_URI} [L,R=301]
+
+# Redirecciones 301 del sitio WordPress anterior (URLs con impresiones en Search Console, sep 2025 – dic 2026; tarea S-06)
+RewriteRule ^contactenos/?$ /contacto/ [L,R=301]
+RewriteRule ^micrositios/welcome/?$ / [L,R=301]
+RewriteRule ^micrositios/blog/?$ /guia-local/articulos/ [L,R=301]
+RewriteRule ^politica-de-tratamiento-de-datos/?$ /legal/politica-de-privacidad/ [L,R=301]
+RewriteRule ^politica-de-reservas/?$ /legal/cancelacion-y-reservas/ [L,R=301]
+RewriteRule ^politica-de-cookies/?$ /legal/cookies/ [L,R=301]
+# Redirecciones que ya tenía el plugin Redirection del WordPress (revisadas el 16 dic 2026)
+RewriteRule ^services/express-spa-roseliere/?$ /spa/ [L,R=301]
+RewriteRule ^(inicio|servicios|services|hoteles-en-bucaramanga(-2)?)(/.*)?$ / [L,R=301]
+RewriteRule ^(accommodation|accommodation-facility)(/.*)?$ /habitaciones/ [L,R=301]
+RewriteRule ^restaurante/?$ /vertigo/ [L,R=301]
+RewriteRule ^ofertas/?$ /planes/ [L,R=301]
+RewriteRule ^mapa/?$ /ubicacion/ [L,R=301]
+RewriteRule ^contacto-y-politicas/?$ /contacto/ [L,R=301]
+RewriteRule ^terminos-y-condiciones/?$ /legal/terminos-y-condiciones/ [L,R=301]
+RewriteRule ^whatsapp/?$ https://wa.me/573004747694 [L,R=302]
+# Sitemaps viejos de WordPress/Yoast → sitemap nuevo
+RewriteRule ^(page-sitemap|post-sitemap|sitemap_index|wp-sitemap)\.xml$ /sitemap-index.xml [L,R=301]
+
+# Basura del WordPress anterior: 410 (Gone) para que Google la saque rápido del índice.
+# Incluye las páginas spam en hebreo que Search Console muestra indexadas (URLs con caracteres no ASCII).
+RewriteRule ^(category|tag|author|e-floating-buttons|wp-content|wp-includes|wp-json|feed|comments)(/|$) - [G,L]
+RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php)(/|$) - [G,L]
+RewriteCond %{REQUEST_URI} [^\x00-\x7F]
+RewriteRule ^ - [G,L]
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id|cat|author)=\d+ [NC]
+RewriteRule ^$ - [G,L]
+
+# Seguridad
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+
+# Caché: archivos con hash (1 año) · imágenes (30 días) · HTML (sin caché larga)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/avif "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+<FilesMatch "\.[A-Za-z0-9_-]{8}\.(js|css)$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+
+ErrorDocument 404 /404.html
