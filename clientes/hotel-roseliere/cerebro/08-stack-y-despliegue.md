@@ -247,6 +247,8 @@ El archivo `.htpasswd-nuevo` se crea una vez (usuario `roseliere` + contraseña)
 - **No se tocan:** `nuevo/` (staging), `tour/`, `micrositios/`, `new/` (excluidos en `.git/info/exclude`).
 - **Respaldos:** respaldo completo de Hostinger del 17 dic 2026 17:12 UTC (archive `ce41b5cf0a30404af804e01610274d2e`, archivos + 3 bases de datos)
   y `~/backups/wp-roseliere-files-20261217.tar.gz`. Conservar 90 días.
+- **Verificado al lanzar:** raíz, páginas, `/api/quote.php` con precio real, robots.txt y sitemap en 200; 301 de las URLs viejas; 410 de basura de WordPress; www y http → https sin www; `/sitio-anterior/` y `/nuevo/` con `X-Robots-Tag: noindex`; GTM-58786PTM presente; canonical al dominio. Search Console: enviado `sitemap-index.xml` y retirado `page-sitemap.xml`. SSH apagado al terminar.
+- **La tarea diaria "Roseliere Recomienda"** publica en staging y luego en producción (`git push origin develop:main` + cron).
 
 ### Checklist original
 - [ ] Respaldo completo de WordPress (archivos + base de datos) desde hPanel → Respaldos, y descarga local en `material\respaldo-wordpress-AAAA-MM-DD`
