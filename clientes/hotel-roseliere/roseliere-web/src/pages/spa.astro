@@ -43,7 +43,11 @@ const TOUR = [
 ];
 ---
 <Base title="Express Spa Roseliere · Masajes, rituales en pareja y faciales en Floridablanca" description="Carta del Express Spa Roseliere, en el piso 6 de Hotel Roseliere: rituales en pareja con jacuzzi, masajes, faciales y spa de cumpleaños, desde $75.000." pageType="space_spa" overlay>
-  <PageHero image="spa-04" alt="Express Spa Roseliere en el piso 6" kicker="Piso 6 · Express Spa Roseliere" title="Un ritual para volver a ti" lead="Masajes, jacuzzi con vista y rituales para compartir, en el piso 6 de Hotel Roseliere. Te hospedes o no, aquí tienes un rato solo para ti." floor="6" cta={{ text: 'Reservar mi ritual', href: waLink('Hola, quiero reservar un ritual en el Express Spa Roseliere.', 'spa'), external: true }} cta2={{ text: 'Ver la carta', href: '#carta' }} />
+  <PageHero slides={[
+    { base: '/assets/media/spa/hero-pareja', alt: 'Masaje en pareja en la cabina del Express Spa Roseliere', pos: '42% 50%' },
+    { base: '/assets/media/spa/hero-cabina', alt: 'Cabina para dos del Express Spa Roseliere con pétalos de rosa', pos: '50% 60%' },
+    { base: '/assets/media/spa/hero-amigas', alt: 'Amigas compartiendo en la cabina del Express Spa Roseliere', pos: '45% 45%' },
+  ]} image="spa-04" alt="Express Spa Roseliere en el piso 6" kicker="Piso 6 · Express Spa Roseliere" title="Un ritual para volver a ti" lead="Masajes, jacuzzi con vista y rituales para compartir, en el piso 6 de Hotel Roseliere. Te hospedes o no, aquí tienes un rato solo para ti." floor="6" cta={{ text: 'Reservar mi ritual', href: waLink('Hola, quiero reservar un ritual en el Express Spa Roseliere.', 'spa'), external: true }} cta2={{ text: 'Ver la carta', href: '#carta' }} />
 
   <section class="sx-facts">
     <div class="wrap sx-facts-in">
