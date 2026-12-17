@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 import { SPACES } from '../data/spaces';
 const order = ['sky-bar', 'vertigo', 'spa', 'piscina', 'salones', 'coworking'];
 const list = order.map((s) => SPACES.find((x) => x.slug === s)!);
-const pic: Record<string, string> = { 'sky-bar': 'skybar21-noche', vertigo: 'rooftop-cristal-noche', spa: 'spa-04', piscina: 'piscina-03', salones: 'salones-02', coworking: '/assets/media/hero/coworking-d.webp' };
+const pic: Record<string, string> = { 'sky-bar': 'skybar21-noche', vertigo: 'rooftop-cristal-noche', spa: 'spa-pareja', piscina: 'piscina-03', salones: 'salones-02', coworking: '/assets/media/hero/coworking-d.webp' };
 ---
 <div class="sg">
   {list.map((s, i) => (

@@ -82,7 +82,7 @@ export const SPACES: Space[] = [
     title: 'Un ritual para volver a ti',
     lead: 'Aceites esenciales, protocolos para pareja y un circuito hídrico de tres zonas junto a la piscina con vista.',
     card: 'Rituales en pareja, masajes y faciales desde $75.000',
-    hero: 'spa-04',
+    hero: 'spa-pareja',
     gallery: ['spa-03', 'spa-04', 'piscina-03', 'piscina-01'],
     facts: [
       { label: 'Ubicación', value: 'Piso 6, junto a la piscina' },
