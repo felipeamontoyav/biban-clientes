@@ -237,7 +237,18 @@ El archivo `.htpasswd-nuevo` se crea una vez (usuario `roseliere` + contraseña)
 | 6 | Felipe | Administrador de archivos de Hostinger → crear `/home/u165461641/domains/hotelroseliere.com/config/roseliere.php` con la API key de SiteMinder (plantilla en §7) y `.htpasswd-nuevo` (usuario y contraseña de staging) |
 | 7 | Claude | Primer deploy y verificación: sitio en staging, `.htaccess` activo, `/api/quote.php` respondiendo |
 
-## 10. Lanzamiento a producción (checklist)
+## 10. Lanzamiento a producción (hecho el 17 dic 2026)
+**Estado:** el sitio nuevo está en vivo en la raíz de hotelroseliere.com desde el 17 dic 2026.
+- **Cómo se publica:** todo cambio va a `develop` (staging) y luego `git push origin develop:main`. El CI genera `deploy/roseliere-production`
+  y un cron del servidor (`*/5 * * * *` → `~/deploy-produccion.sh`) hace `git reset --hard` a esa rama en `public_html` en máximo 5 minutos.
+  Registro en `~/deploy-produccion.log`. Hostinger git deploy NO sirve para la raíz (rechaza la carpeta porque contiene `nuevo/` y `sitio-anterior/`).
+- **WordPress anterior:** movido a `public_html/sitio-anterior` (https://hotelroseliere.com/sitio-anterior, admin en /sitio-anterior/wp-admin).
+  `home`/`siteurl` actualizados, URLs de imágenes reemplazadas (2.998), `blog_public = 0` y cabecera `X-Robots-Tag: noindex`.
+- **No se tocan:** `nuevo/` (staging), `tour/`, `micrositios/`, `new/` (excluidos en `.git/info/exclude`).
+- **Respaldos:** respaldo completo de Hostinger del 17 dic 2026 17:12 UTC (archive `ce41b5cf0a30404af804e01610274d2e`, archivos + 3 bases de datos)
+  y `~/backups/wp-roseliere-files-20261217.tar.gz`. Conservar 90 días.
+
+### Checklist original
 - [ ] Respaldo completo de WordPress (archivos + base de datos) desde hPanel → Respaldos, y descarga local en `material\respaldo-wordpress-AAAA-MM-DD`
 - [x] 301 y 410 de las URLs viejas de WordPress en `public/.htaccess` (16 dic 2026, ver 16 §4; incluye limpieza de páginas spam en hebreo)
 - [ ] Pasos de Search Console del día del lanzamiento (16 §4)

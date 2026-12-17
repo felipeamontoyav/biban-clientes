@@ -1,7 +1,8 @@
 # Hotel Roseliere · sitio web
 # develop → rama deploy/roseliere-staging (nuevo.hotelroseliere.com)
-# main    → rama deploy/roseliere-production (hotelroseliere.com, solo en el lanzamiento)
-# Hostinger publica cada rama de deploy con su auto-deploy de Git.
+# main    → rama deploy/roseliere-production (hotelroseliere.com, en vivo desde el 17 dic 2026)
+# Staging: Hostinger git deploy a public_html/nuevo. Producción: un cron del servidor (~/deploy-produccion.sh,
+# cada 5 min) hace git reset a deploy/roseliere-production en public_html; sitio-anterior/ y nuevo/ no se tocan.
 name: roseliere-web · build
 
 on:
