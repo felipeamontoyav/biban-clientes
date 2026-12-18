@@ -102,6 +102,9 @@ const hotelSchema = {
         region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
       // Resto del mundo (Colombia incluida): medición activa con aviso; el visitante puede desactivarla en "Personalizar" o "Preferencias de cookies" (decisión de Felipe, 18 dic 2026).
       gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted', functionality_storage: 'granted', security_storage: 'granted' });
+      // Dominio cruzado con el motor de reservas (direct-book.com): la etiqueta de Google agrega _gl a los enlaces y acepta el
+      // _gl de vuelta, para que GA4 y Google Ads conserven el origen de la visita hasta la reserva (cerebro 05 §18).
+      gtag('set', 'linker', { domains: ['direct-book.com', 'hotelroseliere.com'], decorate_forms: true, accept_incoming: true });
       try {
         var c = JSON.parse(localStorage.getItem('rh_consent') || 'null');
         if (c) gtag('consent', 'update', { analytics_storage: c.analytics, ad_storage: c.ads, ad_user_data: c.ads, ad_personalization: c.ads });

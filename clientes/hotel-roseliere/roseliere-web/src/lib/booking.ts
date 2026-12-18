@@ -115,33 +115,35 @@ export function buildBookingUrl(s: Stay | null, opts: { roomType?: string; rateP
 // El motor vive en direct-book.com: para que GA4 y Google Ads unan la visita del sitio con la reserva, el enlace debe llevar
 // el parámetro _gl de la etiqueta de Google. La etiqueta solo decora enlaces <a> que el usuario pulsa (mousedown/keyup),
 // no las navegaciones hechas con location.href, así que se crea un enlace temporal y se le dispara ese evento.
-// Respaldo: si no quedó decorado, se genera _gl con glBridge a partir de las cookies _ga y _gcl.
-// Requiere direct-book.com en «Configurar sus dominios» de la etiqueta G-WZMTZFB1X0 (cerebro 05 §18).
+// Requiere el vinculador de conversiones con dominio cruzado direct-book.com en GTM-58786PTM (cerebro 05 §18).
 export function decorateCrossDomain(url: string): string {
   if (typeof document === 'undefined') return url;
   try {
+    // 1) Con el vinculador de conversiones (GTM) activo existe glBridge: se genera un _gl con TODAS las cookies
+    //    (_ga y _ga_<ID> para GA4, _gcl_* para Google Ads), porque el vinculador por sí solo solo incluye las de Ads.
+    const gb = (window as unknown as { google_tag_data?: { glBridge?: { generate?: (c: Record<string, string>) => string } } }).google_tag_data?.glBridge;
+    if (gb?.generate) {
+      const ck: Record<string, string> = {};
+      document.cookie.split('; ').forEach((c) => {
+        const i = c.indexOf('=');
+        if (i < 1) return;
+        const k = c.slice(0, i);
+        const v = decodeURIComponent(c.slice(i + 1));
+        if (/^_ga(_[A-Z0-9]+)?$/.test(k)) { const m = v.match(/^G[AS]\d\.\d\.(.+)$/); if (m) ck[k] = m[1]; }
+        else if (/^_gcl_(au|aw|gb|dc)$/.test(k)) ck[k] = v;
+      });
+      const gl = Object.keys(ck).length ? gb.generate(ck) : '';
+      if (gl) { const u = new URL(url); u.searchParams.set('_gl', gl); return u.toString(); }
+    }
+    // 2) Respaldo: enlace temporal decorado por la etiqueta de Google (mousedown/keyup).
     const a = document.createElement('a');
     a.href = url;
     a.style.display = 'none';
     document.body.appendChild(a);
     a.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
     a.dispatchEvent(new KeyboardEvent('keyup', { bubbles: true, key: 'Enter' }));
-    let out = a.href;
+    const out = a.href;
     a.remove();
-    if (/[?&]_gl=/.test(out)) return out;
-    const gb = (window as unknown as { google_tag_data?: { glBridge?: { generate?: (c: Record<string, string>) => string } } }).google_tag_data?.glBridge;
-    if (!gb?.generate) return out;
-    const ck: Record<string, string> = {};
-    document.cookie.split('; ').forEach((c) => {
-      const i = c.indexOf('=');
-      if (i < 1) return;
-      const k = c.slice(0, i);
-      const v = decodeURIComponent(c.slice(i + 1));
-      if (/^_ga(_[A-Z0-9]+)?$/.test(k)) { const m = v.match(/^G[AS]\d\.\d\.(.+)$/); if (m) ck[k] = m[1]; }
-      else if (/^_gcl_(au|aw|gb|dc)$/.test(k)) ck[k] = v;
-    });
-    const gl = Object.keys(ck).length ? gb.generate(ck) : '';
-    if (gl) { const u = new URL(out); u.searchParams.set('_gl', gl); out = u.toString(); }
     return out;
   } catch {
     return url;
