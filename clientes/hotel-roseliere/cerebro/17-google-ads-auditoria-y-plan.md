@@ -32,7 +32,7 @@ casi todas las reservas vienen de personas **fuera** del área; el tráfico loca
   `/contectenos/` (ya redirige), anclas `#habitaciones`, `#ofertas`, `#eventos` del sitio viejo.
 - Inversión 90 días: PMax $10,15 M (75 %), Smart $3,48 M, Search de prueba $0,03 M.
 
-## 5. Plan propuesto (pendiente de aprobación de Felipe)
+## 5. Plan (aprobado por Felipe el 18 dic 2026: "si por favor")
 1. **Búsqueda · Marca** ("roseliere" y variantes, exacta y frase) · Colombia + emisores · $15.000/día · llamada solo en horario de recepción.
 2. **Búsqueda · Viajeros**: segmentar Colombia (presencia) + EE. UU., España, Canadá, Alemania; **excluir por presencia** Bucaramanga,
    Floridablanca, Girón y Piedecuesta. Grupos: hotel en Bucaramanga/Floridablanca/Cañaveral · cerca a clínicas (FOSCAL, FOSUNAB) ·
@@ -44,3 +44,12 @@ casi todas las reservas vienen de personas **fuera** del área; el tráfico loca
    reservas reales por origen (Kommo + SiteMinder). Quitar temas "habitación con jacuzzi" y "noche romántica".
 5. **Recursos**: precio "Desde $319.000 la noche", llamada programada, enlaces de sitio nuevos, WhatsApp con mensaje de cotización.
 6. **Conversiones**: llamada ≥ 90 s; WhatsApp secundaria; importación offline desde Kommo.
+
+## 6. Ejecutado el 18 dic 2026 (API)
+- Lista compartida **"Hotel · negativas base"** (sharedSet 12398793650, 43 términos: motel, por horas, residencias, empleo, baratos, cerca de mí, competidores…) en Viajeros y PMax.
+- **Search | Viajeros · Hotel Floridablanca y Bucaramanga** (24636851693, antes la Search de prueba): Colombia por **presencia**, excluye por presencia Bucaramanga, Floridablanca, Girón y Piedecuesta (7 constantes), solo Búsqueda de Google (Display apagado), $70.000/día, Maximizar clics tope $3.500, `utm_campaign=search_viajeros`. Grupos: Floridablanca y Cañaveral, Bucaramanga (+ boutique, hospedaje, spa), **Salud · Cerca a FOSCAL** → /estancias-salud/, **Negocios · Viaje de trabajo** → /corporativo/. Grupo Marca pausado; "hotel con jacuzzi bucaramanga" pausada. Se dejó solo Colombia (PMax ya excluía EE. UU.); el exterior se evalúa después.
+- **Search | Marca Roseliere** (24651524371): roseliere / hotel roseliere / variantes, Colombia, $15.000/día, tope CPC $1.500, negativas spa, restaurante, empleo.
+- **PMax**: ubicación Colombia por presencia, excluye presencia del área metro, negativas de marca (roseliere, roselier, rosellier) + lista base, $40.000/día.
+- **Smart**: $10.000/día cada una (prueba de 2 semanas, revisar el 4 ene 2027); quitados los temas "noche romántica Bucaramanga" y "habitación con jacuzzi" (×2).
+- **Enlaces de sitio**: 7 nuevos a nivel de cuenta (Habitaciones, Ver precios y reservar, Cerca de la FOSCAL, Viajes de negocios, Eventos y bodas, Vértigo Sky Bar, Cómo llegar); pausados los 5 viejos de cuenta y 6 de PMax. Los de las campañas inteligentes no se pueden editar por API: `/e-floating-buttons/whatsapp/` se redirige a WhatsApp con mensaje de cotización.
+- **Llamadas**: los 3 recursos de llamada se muestran de 6:00 a 23:00. La conversión de llamada de las campañas inteligentes (30 s) no se puede cambiar por API.
