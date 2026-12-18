@@ -30,6 +30,8 @@ RewriteRule ^mapa/?$ /ubicacion/ [L,R=301]
 RewriteRule ^contacto-y-politicas/?$ /contacto/ [L,R=301]
 RewriteRule ^terminos-y-condiciones/?$ /legal/terminos-y-condiciones/ [L,R=301]
 RewriteRule ^whatsapp/?$ https://wa.me/573004747694 [L,R=302]
+# Enlace de sitio viejo de Google Ads (campañas inteligentes, no editable por API) → WhatsApp con mensaje de cotización
+RewriteRule ^e-floating-buttons/whatsapp/?$ https://wa.me/573004747694?text=Hola%2C%20quiero%20cotizar%20una%20habitaci%C3%B3n.%20Fechas%3A%20%20%C2%B7%20Personas%3A%20 [L,R=302,NE]
 # Sitemaps viejos de WordPress/Yoast → sitemap nuevo
 RewriteRule ^(page-sitemap|post-sitemap|sitemap_index|wp-sitemap)\.xml$ /sitemap-index.xml [L,R=301]
 
