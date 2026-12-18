@@ -267,3 +267,9 @@ volvió a **secundaria** (no se vuelve a subir a principal). Como esa conversió
 ## 17. Consent Mode por región (18 dic 2026, aprobado por Felipe)
 **Problema:** con el sitio nuevo (17 dic) el consentimiento arrancaba en *denied* para todos: GA4 pasó de 381 sesiones (17 dic) a ~1 (18 dic, mañana) mientras Google Ads llevaba ~145 clics; sin `ad_storage` el gclid no viaja al motor y la conversión de reserva no se atribuye.
 **Cambio:** `default` *denied* solo para UE/EEE, Reino Unido y Suiza (parámetro `region`); resto del mundo (Colombia incluida) *granted* con aviso y opción "Solo esenciales" (que hace `update` a *denied*). Política de cookies actualizada en ES/EN. También se redirige `/contectenos/` → `/contacto/` (sitelink de Ads con error de escritura).
+
+## 18. Dominio cruzado sitio → motor (18 dic 2026)
+**Hallazgo (revisión de Felipe + verificación):** al pulsar «Reservar esta habitación» el enlace a `direct-book.com` llegaba **sin `_gl`**. GA4 atribuyó las 5 compras del 18 nov–17 dic al propio sitio (referral) y Google Ads no registró ninguna.
+Causas: (1) la etiqueta de Google G-WZMTZFB1X0 tiene en «Configurar sus dominios» solo `hotelroseliere.com` (falta `direct-book.com`), por eso en el sitio no existe `google_tag_data.glBridge`; (2) el sitio navega al motor con `location.href`, que la etiqueta nunca decora.
+**Corrección en código:** `decorateCrossDomain()` en `src/lib/booking.ts` crea un enlace temporal, le dispara mousedown/keyup para que la etiqueta lo decore y, si no queda decorado, genera `_gl` con `glBridge.generate` a partir de las cookies `_ga`/`_gcl`. Se usa en `goToEngine` (`src/lib/ui.ts`). `gclid` y UTM ya viajaban en la URL.
+**Falta:** agregar `direct-book.com` en GA4 → Flujo web → Configurar ajustes de etiquetas → Configurar sus dominios; reserva de prueba cancelable con `?gclid=TEST` para comprobar `_gl`, origen en GA4 y conversión en Ads sin duplicar.

@@ -9,7 +9,7 @@ const CONTACT_VALUE = 50000;
 
 // Flujo de reserva: el huésped elige fechas y habitación UNA vez; el motor abre con room_type + ratePlanId.
 import {
-  captureAttribution, defaultStay, getStay, saveStay, track, stayPayload, buildBookingUrl, iso,
+  captureAttribution, defaultStay, getStay, saveStay, track, stayPayload, buildBookingUrl, decorateCrossDomain, iso,
   nightsOf, fetchQuotes, matchLive, roomsOf, totalsOf, encodeRooms, decodeRooms, type Stay, type LiveRoom,
 } from './booking';
 
@@ -79,7 +79,7 @@ function goToEngine(stay: Stay, card?: HTMLElement | null, live?: LiveRoom) {
   // Con la tarifa en vivo de esta habitación el huésped llega directo a «Sus datos» en el motor
   // (una tarifa por habitación: cada una según su ocupación)
   const rateUuid = live?.roomRateUuid || d.rateuuid || '';
-  location.href = buildBookingUrl(stay, { roomType, ratePlanId, rateUuid, rates: live?.rates });
+  location.href = decorateCrossDomain(buildBookingUrl(stay, { roomType, ratePlanId, rateUuid, rates: live?.rates }));
 }
 
 function fillForm(form: HTMLFormElement, s: Stay) {
