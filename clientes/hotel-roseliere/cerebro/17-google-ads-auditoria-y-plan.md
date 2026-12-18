@@ -1,0 +1,46 @@
+# 17 · Google Ads: auditoría desde cero y plan (18 dic 2026)
+
+> Aplica el estándar `_estandares/google-ads-hoteles.md`. Cuenta 558-614-7291 (MCC 6287287923). Periodo auditado: 19 sep – 18 dic 2026.
+> Motivo: recepción reporta llamadas y WhatsApp que no son para reservar.
+
+## 1. Ubicación: validada con datos (presencia vs. interés)
+| Campaña | Configuración | Clics de personas **en** el área metro (presencia) | Clics de personas **fuera** (interés) | Conversiones (primarias) |
+|---|---|---|---|---|
+| Parejas Luna de Miel y Aniversarios (local) · Smart | **Presencia** · Bucaramanga, Floridablanca | **20.809 (100 %)** | 0 | 6 (locales) |
+| Ubicación del hotel (Nacional e Internacional) · Smart | **Presencia** · Bucaramanga, Floridablanca, Girón, Piedecuesta | **16.214 (100 %)** — el nombre no corresponde a la configuración | 0 | 11 (locales) |
+| PMAX - Hotel Roseliere | **Presencia o interés** · Bucaramanga, Floridablanca (excluye 17 países) | 3.996 (39 %) · $1,17 M | 6.165 en Colombia + ~115 del exterior (61 %) · $8,8 M | **1 local vs. 22 de fuera** |
+
+Fuente: `geographic_view.location_type` y `user_location_view.targeting_location`.
+**Conclusión:** las campañas inteligentes solo le hablan a gente que ya está en el área metropolitana (es lo único que permiten). En PMax,
+casi todas las reservas vienen de personas **fuera** del área; el tráfico local de PMax costó $1,17 M para 1 conversión.
+
+## 2. Intención de búsqueda
+- Smart (muestra de 1.634 clics): **52 % "cerca de mí"** (hotels/hotel/hoteles cerca de mí), 5 % motel/jacuzzi/adultos, 4 % otros hoteles
+  (San Juan de Girón, Holiday Inn, Sonesta, Chicamocha, "números de hoteles"), piscina/spa/restaurante sueltos. Temas configurados con
+  "habitación con jacuzzi" y "noche romántica" refuerzan la lectura de motel para un público local.
+- PMax (categorías de búsqueda): marca "hotel roseliere" + "hotel roseliere bucaramanga" = 1.848 clics y **16 de 21** conversiones de
+  Búsqueda; genéricas (hoteles, hotel BRC, hoteles cerca de mí, spa, piscina) casi sin conversiones.
+- PMax por red: Búsqueda $8,3 M (21 conv.), **Maps $1,19 M (2)**, Display $0,55 M (0), Gmail/Discover/YouTube $0,09 M (0).
+
+## 3. Llamadas (`call_view`, 90 días)
+≈ 123 llamadas: ≈ 42 perdidas (varias entre 10 p. m. y 3 a. m.), la mayoría de las contestadas < 30 s, solo **10 > 90 s**.
+
+## 4. Otros hallazgos
+- Conversión principal "Reserva confirmada SiteMinder" sin registros desde el 12 nov (pendiente con SiteMinder, caso abierto).
+- Consent Mode bloqueaba GA4/Ads por defecto hasta el 18 dic (corregido, ver 05 §17).
+- Enlaces de sitio activos con URLs del WordPress: `/e-floating-buttons/whatsapp/` (410), `/sobre-nosotros/`, `/politica-de-reservas/`,
+  `/contectenos/` (ya redirige), anclas `#habitaciones`, `#ofertas`, `#eventos` del sitio viejo.
+- Inversión 90 días: PMax $10,15 M (75 %), Smart $3,48 M, Search de prueba $0,03 M.
+
+## 5. Plan propuesto (pendiente de aprobación de Felipe)
+1. **Búsqueda · Marca** ("roseliere" y variantes, exacta y frase) · Colombia + emisores · $15.000/día · llamada solo en horario de recepción.
+2. **Búsqueda · Viajeros**: segmentar Colombia (presencia) + EE. UU., España, Canadá, Alemania; **excluir por presencia** Bucaramanga,
+   Floridablanca, Girón y Piedecuesta. Grupos: hotel en Bucaramanga/Floridablanca/Cañaveral · cerca a clínicas (FOSCAL, FOSUNAB) ·
+   viaje de trabajo · hotel con piscina/spa · eventos y bodas. Lista "Hotel · negativas base" + competidores. $70.000/día.
+   Maximizar clics con tope de CPC hasta que la reserva vuelva a registrar; luego Maximizar conversiones.
+3. **PMax**: misma ubicación que #2 (excluir presencia local) + **exclusión de marca** + señales de audiencia (motor 30 d, huéspedes).
+   Pausada o en $40.000/día hasta que la conversión de reserva registre.
+4. **Smart**: bajar a $10.000/día 2 semanas (prueba controlada; Felipe reporta que históricamente traen reservas) y luego decidir con
+   reservas reales por origen (Kommo + SiteMinder). Quitar temas "habitación con jacuzzi" y "noche romántica".
+5. **Recursos**: precio "Desde $319.000 la noche", llamada programada, enlaces de sitio nuevos, WhatsApp con mensaje de cotización.
+6. **Conversiones**: llamada ≥ 90 s; WhatsApp secundaria; importación offline desde Kommo.
