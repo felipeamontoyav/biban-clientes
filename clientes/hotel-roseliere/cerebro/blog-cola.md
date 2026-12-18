@@ -77,6 +77,7 @@ respuesta directa a las "Otras preguntas de los usuarios", y fecha de actualizac
 | hotel 5 estrellas bucaramanga (nueva, 16 dic) | 170 (260 en ene) | Alta | No se ataca (Roseliere no se promociona por estrellas) |
 | hoteles cerca al aeropuerto de bucaramanga (nueva, 16 dic) | 90 | Alta | `/ubicacion` + artículo del aeropuerto |
 | hoteles en girón santander (nueva, 17 dic) | 880 (1.000 en pico) | Alta | `/` + `/ubicacion`, respaldada por el artículo de Girón |
+| hotel con jacuzzi bucaramanga (nueva, 18 dic) | 320 (390 en pico) | Alta | `/habitaciones` (Suite Presidencial, la única con jacuzzi) y Home |
 | hoteles en san gil · hoteles en barichara (nuevas, 17 dic) | 2.400 · 1.600 | Alta | No se atacan (Roseliere no es base lógica para dormir en esos pueblos); los artículos de San Gil y Barichara usan el ángulo "noche antes en Floridablanca" |
 
 Hoy estas SERP las dominan las OTAs y el panel de hoteles de Google (ver 11 §2): el primer lugar se gana con la Home y la ubicación muy completas,
@@ -97,12 +98,14 @@ el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos
 | [x] 2026-12-17 | gastronomia | Tamal santandereano: qué lleva, en qué se diferencia y dónde probarlo en Bucaramanga y Floridablanca (pico en diciembre) | tamal santandereano (1.900; 4.400 en dic, comp. baja) | /guia-local/gastronomia, /vertigo |
 | [x] 2026-12-17 | noticias | Festivos y puentes 2027 en Colombia: escapadas desde Bucaramanga para cada puente | festivos 2027 colombia (4.400; 18.100 en nov) | /reservar |
 | [x] 2026-12-17 | escapadas | Mesa de los Santos: qué hacer en un fin de semana (mercado, cascadas, parapente y glamping) | mesa de los santos (14.800) · glamping mesa de los santos (590) · hoteles en la mesa de los santos (1.600, comp. media: ángulo "duerme en Floridablanca y sube de día") | /guia-local/escapadas |
-| [ ] | pueblos | Girón, el pueblo patrimonio a 20 minutos: qué ver en un día | girón santander (6.600) · hoteles en girón santander (880, comp. alta: respalda `/` y `/ubicacion`) | /guia-local/que-hacer |
-| [ ] | escapadas | Cascada Juan Curí: cómo llegar desde Floridablanca, qué llevar y cuándo ir | cascada juan curí (590; 1.000 en ene, comp. baja) · cascadas en santander (260) | /guia-local/escapadas |
-| [ ] | gastronomia | Carne oreada y arepa santandereana: qué son, cómo se comen y dónde probarlas (nueva, 17 dic) | carne oreada (2.900, comp. baja) · arepa santandereana (1.900; 5.400 en pico, comp. baja) · cabrito santandereano (260) | /guia-local/gastronomia, /vertigo |
+| [x] 2026-12-18 | pueblos | Girón, el pueblo patrimonio a 20 minutos: qué ver en un día | girón santander (6.600) · hoteles en girón santander (880, comp. alta: respalda `/` y `/ubicacion`) | /guia-local/que-hacer |
+| [x] 2026-12-18 | escapadas | Cascada Juan Curí: cómo llegar desde Floridablanca, qué llevar y cuándo ir | cascada juan curí (590; 1.000 en ene, comp. baja) · cascadas en santander (260) | /guia-local/escapadas |
+| [x] 2026-12-18 | gastronomia | Carne oreada y arepa santandereana: qué son, cómo se comen y dónde probarlas (nueva, 17 dic) | carne oreada (2.900, comp. baja) · arepa santandereana (1.900; 5.400 en pico, comp. baja) · cabrito santandereano (260) | /guia-local/gastronomia, /vertigo |
 | [ ] | pueblos | Guadalupe, Santander, y Las Gachas: cómo llegar desde Floridablanca y qué saber antes de ir (nueva, 17 dic) | guadalupe santander (4.400; 6.600 en pico, comp. baja) · las gachas guadalupe (260) | /guia-local/pueblos |
 | [ ] | pueblos | Rionegro, Santander: qué hacer y cómo llegar desde el área metropolitana (nueva, 17 dic) | rionegro santander (4.400, comp. baja) | /guia-local/pueblos |
 | [ ] | pueblos | Oiba, Santander: qué ver y paradas en la ruta (nueva, 17 dic) | oiba santander (3.600; 6.600 en pico, comp. baja) | /guia-local/pueblos |
+| [ ] | pueblos | Tona y Berlín: páramo, frío y truchas a una hora del área metropolitana (nueva, 18 dic) | tona santander (1.900; 3.600 en pico, comp. baja) | /guia-local/pueblos |
+| [ ] | que-hacer | Parque San Pío de Bucaramanga: qué hay alrededor y cómo combinarlo con Cabecera (nueva, 18 dic) | parque san pio bucaramanga (590; 720 en pico, comp. baja) | /guia-local/que-hacer |
 | [ ] | gastronomia | Obleas de Floridablanca: historia, dónde comerlas y cómo pedirlas | obleas floridablanca (6.600) | /guia-local/gastronomia |
 | [ ] | pueblos | San Gil: qué hacer, Parque El Gallineral y deportes de aventura | san gil santander (12.100) · parque gallineral (2.900) · rafting san gil (390) · pozo azul san gil (390) | /guia-local/escapadas |
 | [ ] | gastronomia | Mute y pepitoria: los platos santandereanos que tienes que probar | pepitoria (6.600) · mute santandereano (5.400) | /guia-local/gastronomia |
@@ -129,6 +132,8 @@ el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos
 | [ ] | salud | Turismo de salud en Bucaramanga: cómo organizar el viaje de un paciente | turismo de salud bucaramanga | /estancias-salud |
 | [ ] | bienestar | Piscinas y pasadías en Bucaramanga | piscinas en bucaramanga (1.900, comp. baja) · pasadía bucaramanga (720) | /planes/pasadia |
 | [ ] | noticias | Agenda de ferias y congresos 2027 en Bucaramanga | eventos bucaramanga 2027 | /corporativo |
+| [ ] | pueblos | Vetas y California: la ruta del oro y el páramo de Santurbán desde Floridablanca (nueva, 18 dic) | vetas santander (1.900; 2.900 en pico) · california santander (1.600; 2.900 en pico), comp. baja | /guia-local/pueblos |
+| [ ] | pueblos | Matanza, Santander: qué ver y cómo llegar desde Bucaramanga (nueva, 18 dic) | matanza santander (1.300; 1.900 en pico, comp. baja) | /guia-local/pueblos |
 | [ ] | pueblos | Barbosa, Santander: qué hacer, cómo llegar y paradas en la ruta a Bogotá | barbosa santander (18.100; 22.200 en ene) | /guia-local/pueblos |
 | [ ] | pueblos | Aratoca: el pueblo a la entrada del Chicamocha, qué ver y cómo llegar | aratoca (6.600) | /guia-local/escapadas |
 | [ ] | pueblos | Puente Nacional: qué hacer y cómo llegar desde Bucaramanga | puente nacional santander (3.600) | /guia-local/pueblos |
@@ -163,3 +168,6 @@ el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos
 | 2026-12-17 | gastronomia/tamal-santandereano |
 | 2026-12-17 | noticias/festivos-y-puentes-2027-colombia |
 | 2026-12-17 | escapadas/mesa-de-los-santos-que-hacer |
+| 2026-12-18 | pueblos/giron-santander-que-ver-en-un-dia |
+| 2026-12-18 | escapadas/cascada-juan-curi-como-llegar |
+| 2026-12-18 | gastronomia/carne-oreada-y-arepa-santandereana |
