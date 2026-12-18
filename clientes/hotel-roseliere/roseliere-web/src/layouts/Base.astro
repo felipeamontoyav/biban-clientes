@@ -97,7 +97,11 @@ const hotelSchema = {
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){ dataLayer.push(arguments); }
-      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
+      // Unión Europea, EEE, Reino Unido y Suiza: todo bloqueado hasta que el visitante acepte (RGPD).
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500,
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+      // Resto del mundo (Colombia incluida): medición activa con aviso; el visitante puede rechazarla con "Solo esenciales" (decisión de Felipe, 18 dic 2026).
+      gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted', functionality_storage: 'granted', security_storage: 'granted' });
       try {
         var c = JSON.parse(localStorage.getItem('rh_consent') || 'null');
         if (c) gtag('consent', 'update', { analytics_storage: c.analytics, ad_storage: c.ads, ad_user_data: c.ads, ad_personalization: c.ads });

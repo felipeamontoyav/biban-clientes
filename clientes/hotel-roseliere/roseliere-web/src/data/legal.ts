@@ -40,7 +40,7 @@ export const LEGAL: LegalDoc[] = [
   },
   {
     slug: 'cookies', title: 'Política de cookies', updated: 'Actualizado en diciembre de 2026',
-    html: `<p>Este sitio usa cookies propias y de terceros. Las esenciales permiten que funcione, por ejemplo para recordar las fechas que buscaste. Las de medición y publicidad solo se activan si las aceptas en el aviso de cookies.</p>
+    html: `<p>Este sitio usa cookies propias y de terceros. Las esenciales permiten que funcione, por ejemplo para recordar las fechas que buscaste. Las de medición y publicidad se usan para saber cómo se usa el sitio y medir nuestras campañas: puedes rechazarlas en el aviso de cookies con «Solo esenciales». Si nos visitas desde la Unión Europea, el Reino Unido o Suiza, solo se activan si las aceptas.</p>
 <h2>Cookies de terceros</h2><ul><li>Google Tag Manager y Google Analytics 4: medición del uso del sitio.</li><li>Google Ads y Meta (Facebook e Instagram): medición de campañas y audiencias publicitarias.</li><li>Microsoft Clarity: mapas de calor y grabaciones anónimas de navegación.</li></ul>
 <h2>Cómo cambiar tu elección</h2><p>Puedes bloquear o borrar las cookies desde la configuración de tu navegador. Al volver al sitio verás de nuevo el aviso para elegir.</p>
 <h2>Contacto</h2><p><a href="mailto:${MAIL}">${MAIL}</a></p>`,

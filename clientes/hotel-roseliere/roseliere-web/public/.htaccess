@@ -14,7 +14,7 @@ RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://hotelroseliere.com%{REQUEST_URI} [L,R=301]
 
 # Redirecciones 301 del sitio WordPress anterior (URLs con impresiones en Search Console, sep 2025 – dic 2026; tarea S-06)
-RewriteRule ^contactenos/?$ /contacto/ [L,R=301]
+RewriteRule ^(contactenos|contectenos)/?$ /contacto/ [L,R=301]
 RewriteRule ^micrositios/welcome/?$ / [L,R=301]
 RewriteRule ^micrositios/blog/?$ /guia-local/articulos/ [L,R=301]
 RewriteRule ^politica-de-tratamiento-de-datos/?$ /legal/politica-de-privacidad/ [L,R=301]

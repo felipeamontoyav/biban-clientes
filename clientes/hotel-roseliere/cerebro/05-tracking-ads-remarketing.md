@@ -263,3 +263,7 @@ YouTube fuera de los objetivos, PMax en $80.000/día y los cambios de Meta.
 
 **Decisión de Felipe (16 dic 2026): la única conversión principal de Google Ads es "Reserva confirmada SiteMinder".** "GA - WhatsApp"
 volvió a **secundaria** (no se vuelve a subir a principal). Como esa conversión no registra desde el 12 nov, arreglarla con SiteMinder es la prioridad.
+
+## 17. Consent Mode por región (18 dic 2026, aprobado por Felipe)
+**Problema:** con el sitio nuevo (17 dic) el consentimiento arrancaba en *denied* para todos: GA4 pasó de 381 sesiones (17 dic) a ~1 (18 dic, mañana) mientras Google Ads llevaba ~145 clics; sin `ad_storage` el gclid no viaja al motor y la conversión de reserva no se atribuye.
+**Cambio:** `default` *denied* solo para UE/EEE, Reino Unido y Suiza (parámetro `region`); resto del mundo (Colombia incluida) *granted* con aviso y opción "Solo esenciales" (que hace `update` a *denied*). Política de cookies actualizada en ES/EN. También se redirige `/contectenos/` → `/contacto/` (sitelink de Ads con error de escritura).
