@@ -13,19 +13,25 @@ $main = <<<'HTML'
   <div class="wrap">
     <p class="eyebrow text-crema">PQR</p>
     <h1 class="mt-3 text-[clamp(40px,6vw,84px)] font-normal leading-none">Cuéntanos qué pasó</h1>
-    <p class="mt-4 max-w-xl text-white/85">Radica una petición, queja, reclamo, sugerencia o felicitación. Te enviamos un número de radicado a tu correo y te respondemos en máximo 15 días hábiles.</p>
+    <p class="mt-4 max-w-xl text-white/85">Si algo no salió como esperabas, queremos saberlo y ayudarte. Puedes hablar primero con nuestro equipo o dejar aquí tu petición, queja, reclamo, sugerencia o felicitación.</p>
   </div>
 </section>
 <section class="sec">
   <div class="wrap pqr-grid">
     <aside class="pqr-side">
-      <h2 class="pqr-h2">¿Cómo funciona?</h2>
+      <div class="pqr-first">
+        <p class="pqr-first-k">Antes de radicar</p>
+        <h2 class="pqr-h2">¿Lo resolvemos conversando?</h2>
+        <p class="pqr-first-p">Muchas situaciones se arreglan mejor hablando con una persona. Si estás en el hotel o es algo que podemos solucionar ahora, escríbenos y alguien de nuestro equipo te atiende de inmediato.</p>
+        <a class="btn btn-outline text-amatista pqr-wa" href="https://wa.me/573004747694?text=Hola%2C%20necesito%20ayuda%20con%20una%20situaci%C3%B3n%20en%20Hotel%20Roseliere." target="_blank" rel="noopener" data-track="pqr-whatsapp">Hablar con el equipo por WhatsApp</a>
+        <p class="pqr-first-s">Si prefieres dejar constancia formal, este formulario es el canal para radicar tu PQR: recibes un número de radicado y una respuesta de fondo.</p>
+      </div>
+      <h2 class="pqr-h2 pqr-h2-2">¿Cómo funciona la PQR?</h2>
       <ol class="pqr-steps">
         <li><b>Radicas</b> tu caso con este formulario. Si tienes fotos o soportes, adjúntalos.</li>
         <li><b>Recibes</b> un correo con tu número de radicado, la copia de tu solicitud y la fecha límite de respuesta.</li>
         <li><b>Te respondemos</b> de fondo en máximo <b>15 días hábiles</b>, por correo o WhatsApp, como prefieras.</li>
       </ol>
-      <p class="pqr-note">¿Es urgente y estás en el hotel? Escríbenos al <a class="underline" href="https://wa.me/573004747694" target="_blank" rel="noopener">WhatsApp +57 300 474 7694</a>. También puedes presentar tu PQR en recepción o por teléfono.</p>
       <p class="pqr-small">Si no estás conforme con nuestra respuesta, puedes acudir a la <a class="underline" href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a>.</p>
     </aside>
     <form class="pqr-form" id="pqr" novalidate autocomplete="on">
@@ -97,7 +103,13 @@ $main = <<<'HTML'
 @media(min-width:1024px){.pqr-grid{grid-template-columns:1fr 1.6fr}}
 .pqr-h2{font-size:clamp(26px,3vw,36px);line-height:1.1;color:#441d70}
 .pqr-steps{margin-top:1.25rem;display:grid;gap:.75rem;padding-left:1.2rem;list-style:decimal}
-.pqr-note{margin-top:1.5rem;padding:1rem;background:#f5f7f8;border-left:3px solid #441d70}
+.pqr-first{padding:1.5rem;background:#efe1c3;border-top:3px solid #441d70}
+.pqr-first-k{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#5e1c5e}
+.pqr-first .pqr-h2{margin-top:.4rem}
+.pqr-first-p{margin-top:.75rem;line-height:1.6}
+.pqr-wa{margin-top:1rem;display:inline-flex}
+.pqr-first-s{margin-top:1rem;font-size:.85rem;line-height:1.5;color:#3b5c75}
+.pqr-h2-2{margin-top:2.25rem}
 .pqr-small{margin-top:1rem;font-size:.85rem;color:#3b5c75}
 .pqr-form{display:grid;gap:1rem}
 .pqr-row{display:grid;gap:1rem}

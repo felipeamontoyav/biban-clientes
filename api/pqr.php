@@ -256,14 +256,14 @@ function mail_button(string $href, string $label): string {
        . '<a href="' . e($href) . '" style="display:inline-block;padding:13px 26px;font-family:' . RH_SANS . ';font-size:14px;font-weight:600;letter-spacing:.04em;color:#ffffff;text-decoration:none">' . e($label) . '</a></td></tr></table>';
 }
 function mail_layout(string $preheader, string $kicker, string $title, string $intro, string $boxLabel, string $boxValue, string $boxSub, string $content): string {
-  $logo = 'https://hotelroseliere.com/assets/marca/email/logo-blanco.png';
+  $logo = 'https://hotelroseliere.com/assets/marca/email/logo-email.png'; // mismo trazo del logo del sitio (src/data/logo.ts), 600×158 sobre amatista
   return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>' . e($title) . '</title></head>'
    . '<body style="margin:0;padding:0;background:#f6f1e8">'
    . '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' . e($preheader) . '</div>'
    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f6f1e8"><tr><td align="center" style="padding:24px 12px">'
    . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #e3d6bb">'
    // Encabezado amatista con logo
-   . '<tr><td style="background:' . RH_AMATISTA . ';padding:26px 32px"><a href="https://hotelroseliere.com" style="text-decoration:none"><img src="' . $logo . '" width="190" height="50" alt="Hotel Roseliere" style="display:block;border:0;width:190px;height:auto;color:#ffffff;font-family:' . RH_SERIF . ';font-size:22px"></a></td></tr>'
+   . '<tr><td style="background:' . RH_AMATISTA . ';padding:26px 32px"><a href="https://hotelroseliere.com" style="text-decoration:none"><img src="' . $logo . '" width="200" height="53" alt="Hotel Roseliere" style="display:block;border:0;width:200px;max-width:100%;height:auto;color:#ffffff;font-family:' . RH_SERIF . ';font-size:22px"></a></td></tr>'
    . '<tr><td style="height:4px;background:' . RH_CREMA . ';font-size:0;line-height:0">&nbsp;</td></tr>'
    // Cuerpo
    . '<tr><td style="padding:32px 32px 8px">'
