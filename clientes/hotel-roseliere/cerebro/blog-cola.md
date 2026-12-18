@@ -13,7 +13,7 @@
    se remite a los canales oficiales. Nunca afirmar que un lugar está abierto sin confirmarlo (ejemplo: Acualago está cerrado desde la
    pandemia; el Parque El Lago reabriría en 2027).
 2. **Hechos del hotel (solo estos):** Cl. 30 #24-38, Cañaveral, Floridablanca, **frente al Parque La Pera**. Incluido en la reserva: desayuno,
-   2 h de coworking, piscina (piso 6), wifi y parqueadero sujeto a disponibilidad. **Los rooftops NO están incluidos**: Vértigo Sky Bar
+   2 h de coworking, piscina (piso 6), wifi y parqueadero gratis sujeto a disponibilidad (gratis confirmado por Felipe, 18 dic 2026). **Los rooftops NO están incluidos**: Vértigo Sky Bar
    (piso 21, al aire libre) y Restaurante Vértigo (piso 22, vidrio) están en el mismo edificio, abiertos al público, consumo aparte.
    Express Spa (piso 6) con su propia línea de WhatsApp; nunca mostrar precios del spa. Check-in 3:00 p. m., check-out 1:00 p. m., recepción 24 h.
    Cancelación gratis hasta 72 h antes; se paga en el hotel. Hasta 3 huéspedes por habitación (2A+1N o 1A+2N) y hasta 2 bebés gratis; hay cunas.
