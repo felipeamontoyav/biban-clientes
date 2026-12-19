@@ -77,6 +77,7 @@ respuesta directa a las "Otras preguntas de los usuarios", y fecha de actualizac
 | hotel 5 estrellas bucaramanga (nueva, 16 dic) | 170 (260 en ene) | Alta | No se ataca (Roseliere no se promociona por estrellas) |
 | hoteles cerca al aeropuerto de bucaramanga (nueva, 16 dic) | 90 | Alta | `/ubicacion` + artículo del aeropuerto |
 | hoteles en girón santander (nueva, 17 dic) | 880 (1.000 en pico) | Alta | `/` + `/ubicacion`, respaldada por el artículo de Girón |
+| hoteles en lebrija santander (nueva, 19 dic) | 480 (590 en ene) | Alta | `/ubicacion` + artículo del aeropuerto Palonegro (respaldo con el artículo de Lebrija de la cola) |
 | hotel con jacuzzi bucaramanga (nueva, 18 dic) | 320 (390 en pico) | Alta | `/habitaciones` (Suite Presidencial, la única con jacuzzi) y Home |
 | hoteles en san gil · hoteles en barichara (nuevas, 17 dic) | 2.400 · 1.600 | Alta | No se atacan (Roseliere no es base lógica para dormir en esos pueblos); los artículos de San Gil y Barichara usan el ángulo "noche antes en Floridablanca" |
 
@@ -101,11 +102,14 @@ el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos
 | [x] 2026-12-18 | pueblos | Girón, el pueblo patrimonio a 20 minutos: qué ver en un día | girón santander (6.600) · hoteles en girón santander (880, comp. alta: respalda `/` y `/ubicacion`) | /guia-local/que-hacer |
 | [x] 2026-12-18 | escapadas | Cascada Juan Curí: cómo llegar desde Floridablanca, qué llevar y cuándo ir | cascada juan curí (590; 1.000 en ene, comp. baja) · cascadas en santander (260) | /guia-local/escapadas |
 | [x] 2026-12-18 | gastronomia | Carne oreada y arepa santandereana: qué son, cómo se comen y dónde probarlas (nueva, 17 dic) | carne oreada (2.900, comp. baja) · arepa santandereana (1.900; 5.400 en pico, comp. baja) · cabrito santandereano (260) | /guia-local/gastronomia, /vertigo |
-| [ ] | pueblos | Guadalupe, Santander, y Las Gachas: cómo llegar desde Floridablanca y qué saber antes de ir (nueva, 17 dic) | guadalupe santander (4.400; 6.600 en pico, comp. baja) · las gachas guadalupe (260) | /guia-local/pueblos |
-| [ ] | pueblos | Rionegro, Santander: qué hacer y cómo llegar desde el área metropolitana (nueva, 17 dic) | rionegro santander (4.400, comp. baja) | /guia-local/pueblos |
-| [ ] | pueblos | Oiba, Santander: qué ver y paradas en la ruta (nueva, 17 dic) | oiba santander (3.600; 6.600 en pico, comp. baja) | /guia-local/pueblos |
-| [ ] | pueblos | Tona y Berlín: páramo, frío y truchas a una hora del área metropolitana (nueva, 18 dic) | tona santander (1.900; 3.600 en pico, comp. baja) | /guia-local/pueblos |
+| [x] 2026-12-19 | pueblos | Guadalupe, Santander, y Las Gachas: cómo llegar desde Floridablanca y qué saber antes de ir (nueva, 17 dic) | guadalupe santander (4.400; 6.600 en pico, comp. baja) · las gachas guadalupe (260) | /guia-local/pueblos |
+| [x] 2026-12-19 | pueblos | Oiba, Santander: qué ver y paradas en la ruta (nueva, 17 dic) | oiba santander (3.600; 6.600 en pico, comp. baja) | /guia-local/pueblos |
+| [x] 2026-12-19 | pueblos | Tona y Berlín: páramo, frío y truchas a una hora del área metropolitana (nueva, 18 dic) | tona santander (1.900; 3.600 en pico, comp. baja) | /guia-local/pueblos |
 | [ ] | que-hacer | Parque San Pío de Bucaramanga: qué hay alrededor y cómo combinarlo con Cabecera (nueva, 18 dic) | parque san pio bucaramanga (590; 720 en pico, comp. baja) | /guia-local/que-hacer |
+| [ ] | pueblos | Suaita y San José de Suaita: qué ver y cómo llegar desde Floridablanca, en la ruta de Guadalupe (nueva, 19 dic) | suaita santander (1.900; 2.400 en ene, comp. baja) · san josé de suaita (480; 720 en pico) | /guia-local/pueblos |
+| [ ] | pueblos | Mogotes y la cascada Los Caballeros: cómo llegar y qué saber (nueva, 19 dic; pico en enero) | mogotes santander (1.600; 1.900 en pico, comp. baja) · cascada los caballeros (720; 1.000 en ene, comp. baja) | /guia-local/escapadas |
+| [ ] | pueblos | Villanueva, Santander: qué hacer y cómo llegar desde Floridablanca (nueva, 19 dic) | villanueva santander (3.600; 6.600 en ago, comp. baja) | /guia-local/pueblos |
+| [ ] | gastronomia | Cafés en Bucaramanga y Floridablanca: dónde tomar café de origen santandereano (nueva, 19 dic) | cafes en bucaramanga (720; 1.000 en ene, comp. baja) · bares en bucaramanga (590, comp. baja) | /vertigo |
 | [ ] | gastronomia | Obleas de Floridablanca: historia, dónde comerlas y cómo pedirlas | obleas floridablanca (6.600) | /guia-local/gastronomia |
 | [ ] | pueblos | San Gil: qué hacer, Parque El Gallineral y deportes de aventura | san gil santander (12.100) · parque gallineral (2.900) · rafting san gil (390) · pozo azul san gil (390) | /guia-local/escapadas |
 | [ ] | gastronomia | Mute y pepitoria: los platos santandereanos que tienes que probar | pepitoria (6.600) · mute santandereano (5.400) | /guia-local/gastronomia |
@@ -133,6 +137,7 @@ el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos
 | [ ] | bienestar | Piscinas y pasadías en Bucaramanga | piscinas en bucaramanga (1.900, comp. baja) · pasadía bucaramanga (720) | /planes/pasadia |
 | [ ] | noticias | Agenda de ferias y congresos 2027 en Bucaramanga | eventos bucaramanga 2027 | /corporativo |
 | [ ] | pueblos | Vetas y California: la ruta del oro y el páramo de Santurbán desde Floridablanca (nueva, 18 dic) | vetas santander (1.900; 2.900 en pico) · california santander (1.600; 2.900 en pico), comp. baja | /guia-local/pueblos |
+| [ ] | pueblos | Rionegro, Santander: qué hacer y cómo llegar desde el área metropolitana (nueva, 17 dic; saltado el 19 dic: sin fuentes confiables de atractivos, altitud contradictoria y Vanguardia reportó basuras en Puerto Amor en 2026; retomar con fuente oficial) | rionegro santander (4.400, comp. baja) | /guia-local/pueblos |
 | [ ] | pueblos | Matanza, Santander: qué ver y cómo llegar desde Bucaramanga (nueva, 18 dic) | matanza santander (1.300; 1.900 en pico, comp. baja) | /guia-local/pueblos |
 | [ ] | pueblos | Barbosa, Santander: qué hacer, cómo llegar y paradas en la ruta a Bogotá | barbosa santander (18.100; 22.200 en ene) | /guia-local/pueblos |
 | [ ] | pueblos | Aratoca: el pueblo a la entrada del Chicamocha, qué ver y cómo llegar | aratoca (6.600) | /guia-local/escapadas |
@@ -171,3 +176,6 @@ el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos
 | 2026-12-18 | pueblos/giron-santander-que-ver-en-un-dia |
 | 2026-12-18 | escapadas/cascada-juan-curi-como-llegar |
 | 2026-12-18 | gastronomia/carne-oreada-y-arepa-santandereana |
+| 2026-12-19 | pueblos/guadalupe-santander-las-gachas |
+| 2026-12-19 | pueblos/oiba-santander-que-ver |
+| 2026-12-19 | pueblos/tona-y-berlin-santander |
