@@ -334,22 +334,17 @@ async function priceCards(chosen: Stay | null) {
       if (!implicit) fromMin = Math.min(fromMin, netAll / n);
       c.dataset.sortp = String(netAll / n);
       shown.push({ item_id: d.slug, item_name: d.name, price: live.total, index: i });
-    } else if (LIVE && !live && !implicit && (multi || stay.ad + stay.ch > 2)) {
-      // Esta habitación no admite esta ocupación (según la configuración de SiteMinder) o no hay cupo para todas
-      if (c.matches('.rc')) { c.hidden = true; return; } // en listados solo se muestran las que sí la aceptan
-      c.classList.add('is-occ');
-      const over2 = roomsOf(stay).some((r) => r.ad + r.ch > 2);
-      label.textContent = over2 ? L('No disponible para 3 huéspedes', 'Not available for 3 guests') : L('No disponible para esta búsqueda', 'Not available for this search'); price.textContent = '—'; unit.textContent = '';
-      note.textContent = over2
-        ? L('Esta habitación no admite esta ocupación para tus fechas. Mira las demás opciones o escríbenos.', 'This room does not take this occupancy for your dates. See the other options or message us.')
-        : L(`No quedan ${T.rooms} habitaciones de este tipo para tus fechas. Mira las demás opciones.`, `There are not ${T.rooms} rooms of this type left for your dates. See the other options.`);
-      btn.textContent = over2 ? L('Ver habitaciones para 3', 'See rooms for 3') : L('Ver otras habitaciones', 'See other rooms');
-      btn.setAttribute('href', P('/reservar') + '?' + stayQuery(stay)); btn.removeAttribute('data-book');
-    } else if (live && live.available === 0 && !implicit) {
+    } else if (!implicit && ((live && live.available === 0) || (LIVE && !live))) {
+      // Agotada (decisión de Felipe, 19 dic 2026): se muestra siempre, nunca se oculta. SiteMinder no devuelve las habitaciones
+      // sin cupo para la búsqueda (fechas, huéspedes o cantidad de habitaciones), así que si no viene en la respuesta, está agotada.
       c.classList.add('is-soldout');
-      label.textContent = L('Sin disponibilidad', 'Not available'); price.textContent = '—'; unit.textContent = '';
-      note.textContent = L('No hay cupo para estas fechas · prueba otras', 'No availability for these dates · try others');
-      btn.textContent = L('Cambiar fechas', 'Change dates');
+      badge.textContent = L('Agotada', 'Sold out'); badge.hidden = false;
+      label.textContent = `${fmtDay(stay.in)} – ${fmtDay(stay.out)}`; price.textContent = L('Agotada', 'Sold out'); unit.textContent = '';
+      note.textContent = multi
+        ? L(`No quedan ${T.rooms} habitaciones de este tipo para tus fechas. Prueba otras fechas o mira las demás habitaciones.`, `There are not ${T.rooms} rooms of this type left for your dates. Try other dates or see the other rooms.`)
+        : L('No quedan habitaciones de este tipo para tus fechas. Prueba otras fechas o mira las demás habitaciones.', 'There are no rooms of this type left for your dates. Try other dates or see the other rooms.');
+      // En el listado: cambiar fechas. En la página de la habitación ya hay un botón de cambiar fechas: llevar a las disponibles.
+      btn.textContent = c.matches('.rc') ? L('Cambiar fechas', 'Change dates') : L('Ver habitaciones disponibles', 'See available rooms');
       c.parentElement?.appendChild(c); // agotadas al final
     } else {
       const ref = Number(d.ref || 0);
@@ -434,6 +429,7 @@ function initBook() {
     e.preventDefault();
     const card = btn.closest<HTMLElement>('[data-room-card]') || document.querySelector<HTMLElement>(`[data-room-card][data-slug="${btn.dataset.slug}"]`);
     const stay = currentStay();
+    if (card?.classList.contains('is-soldout') && stay && !card.matches('.rc')) { location.href = P('/reservar') + '?' + stayQuery(stay); return; }
     if (card?.classList.contains('is-soldout') || !stay) {
       openSheet(card?.dataset.slug, card?.dataset.name);
       return;
