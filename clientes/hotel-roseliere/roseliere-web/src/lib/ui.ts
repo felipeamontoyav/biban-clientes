@@ -276,7 +276,7 @@ async function priceCards(chosen: Stay | null) {
       const withKids = T.ch > 0 || g > 2;
       label.textContent = implicit
         ? L(`Desde · precio para el ${fmtDay(stay.in)}`, `From · rate for ${fmtDay(stay.in)}`)
-        : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${multi ? occTxt + ' · ' : ''}${gAll} ${guestsWord(gAll)} · ${L('por noche', 'per night')}`;
+        : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${multi ? occTxt + ' · ' : ''}${gAll} ${guestsWord(gAll)} · ${L(`total ${n} ${n === 1 ? 'noche' : 'noches'}`, `total for ${n} ${n === 1 ? 'night' : 'nights'}`)}`;
       const ex = c.querySelector<HTMLElement>('.rc-extra, .rm-extra');
       // Huésped adicional: valores en vivo de SiteMinder (nada fijo en el sitio); solo se muestra cuando aplica
       const xg = live.extraGuest || 0; // sin impuestos, como el precio grande
@@ -290,14 +290,16 @@ async function priceCards(chosen: Stay | null) {
         ex.textContent = t; ex.hidden = !t;
       }
       const netAll = live.net && live.net > 0 ? live.net : live.total / tax;
-      price.textContent = COP(netAll / n); unit.textContent = L(' / noche + impuestos', ' / night + taxes');
+      // Sin fechas: tarifa de una noche. Con fechas (decisión de Felipe, 19 dic 2026): el TOTAL de la estadía en grande, antes de ir al motor.
+      if (implicit) { price.textContent = COP(netAll / n); unit.textContent = L(' / noche + impuestos', ' / night + taxes'); }
+      else { price.textContent = COP(netAll); unit.textContent = L(` total · ${n} ${n === 1 ? 'noche' : 'noches'} + impuestos`, ` total · ${n} ${n === 1 ? 'night' : 'nights'} + taxes`); }
       note.textContent = implicit
         ? L(`Con impuestos: ${COP(live.total)} por noche · elige tus fechas para ver tu total`, `With taxes: ${COP(live.total)} per night · choose your dates to see your total`)
-        : L(`Con impuestos: ${COP(live.total / n)} por noche · Total ${n} ${n === 1 ? 'noche' : 'noches'}: ${COP(live.total)}`, `With taxes: ${COP(live.total / n)} per night · Total for ${n} ${n === 1 ? 'night' : 'nights'}: ${COP(live.total)}`);
+        : L(`Total con impuestos: ${COP(live.total)}${n > 1 ? ` · ${COP(netAll / n)} por noche + impuestos` : ''}`, `Total with taxes: ${COP(live.total)}${n > 1 ? ` · ${COP(netAll / n)} per night + taxes` : ''}`);
       // Descuento real del motor frente a la tarifa estándar (o código promocional): precio normal tachado + % + ahorro
       const saved = (live.discount || 0) + (live.promoDiscount || 0);
       if (saved > 0 && live.netBefore && live.pct) {
-        if (was) { was.textContent = COP(live.netBefore / n); was.hidden = false; }
+        if (was) { was.textContent = COP(implicit ? live.netBefore / n : live.netBefore); was.hidden = false; }
         if (off) { off.textContent = `-${live.pct} %`; off.hidden = false; }
         if (save) {
           const why = live.promoDiscount && live.promoCode ? L(`con el código ${live.promoCode}`, `with code ${live.promoCode}`) : L('frente a la tarifa estándar', 'vs. the standard rate');
