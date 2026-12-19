@@ -118,7 +118,9 @@ function open(form: HTMLFormElement, mode: 'in' | 'out', anchor: HTMLElement) {
   form.querySelectorAll('[data-date-for]').forEach((b) => b.classList.toggle('is-open', (b as HTMLElement).dataset.dateFor === mode));
   render();
   pop.addEventListener('click', onClick);
-  pop.addEventListener('mouseover', onHover);
+  // Vista previa del rango solo con mouse: en pantallas táctiles el toque disparaba un 'mouseover' que redibujaba el
+  // calendario y el navegador (iOS) descartaba el clic; la salida no se guardaba aunque el rango se viera marcado.
+  pop.addEventListener('pointerover', (e) => { if ((e as PointerEvent).pointerType === 'mouse') onHover(e); });
   setTimeout(() => (pop?.querySelector('.dp-start, .dp-c:not([disabled])') as HTMLElement | null)?.focus({ preventScroll: true }), 30);
 }
 
