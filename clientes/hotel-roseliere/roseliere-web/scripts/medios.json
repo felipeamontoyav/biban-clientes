@@ -1,292 +1,308 @@
 {
- "_nota": "Fuente: Drive 'Roseliere Web · selección'. Fotos <2560px escaladas a 4K con Higgsfield (bytedance upscale, sin alterar el contenido).",
- "fotos": [
-  {
-   "nombre": "boda-01",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=1sDlVqAgaAxx42RWNUy8KMO0sWHRdgUw2&export=download&confirm=t"
-  },
-  {
-   "nombre": "boda-02",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=1Pdvk6-fqOAeKZONZiQVQj4dMJu0alxRE&export=download&confirm=t"
-  },
-  {
-   "nombre": "boda-03",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=10SDE5y6tIV6t241TP6126TlPUDdhekS3&export=download&confirm=t"
-  },
-  {
-   "nombre": "boda-04",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=18ic1ykwJBAl26oNoYU3-tih1lTUFPJaQ&export=download&confirm=t"
-  },
-  {
-   "nombre": "coworking-01",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162640_97cff499-6ec1-4078-ba94-add09db9f4a3.png"
-  },
-  {
-   "nombre": "desayuno-01",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162644_33cd5c40-1fd2-4b5d-acc9-b8bb95c6970b.png"
-  },
-  {
-   "nombre": "fachada-01",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=14IYRGxtPW5_6m_kYF-ssTU-8mY0rnMur&export=download&confirm=t"
-  },
-  {
-   "nombre": "fachada-02",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163311_7d129829-e581-4020-9079-bce59e4c5dbb.png"
-  },
-  {
-   "nombre": "fachada-03",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=1zfXPM0RpZXIYLxIJY68trJox3IJAZpgM&export=download&confirm=t"
-  },
-  {
-   "nombre": "hab-01",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163239_a32379c3-1091-49e0-90cc-bf3150622125.png"
-  },
-  {
-   "nombre": "hab-02",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163237_f8df9304-48e3-4bb2-868f-645cb8a52bd8.png"
-  },
-  {
-   "nombre": "hab-03",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163208_5be727d3-af76-43b2-a5f6-cbc4c03a3a7a.png"
-  },
-  {
-   "nombre": "hab-04",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163207_566f742c-5050-4477-89e8-c1c134d365f7.png"
-  },
-  {
-   "nombre": "hab-05",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=1uHXiAGZGAzdT89JITbRAHZO6nEoChrOu&export=download&confirm=t"
-  },
-  {
-   "nombre": "hab-06",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=1I-oscC9ninSDgceOfG_htp_ZxL1VTKM5&export=download&confirm=t"
-  },
-  {
-   "nombre": "hab-07",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163138_0c205cd6-7cb3-4082-82fb-8fbc486665f1.png"
-  },
-  {
-   "nombre": "hab-detalle-01",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=1d3MJBHZNCQ5Gc4iCnDg9dfeBaMKgNYmG&export=download&confirm=t"
-  },
-  {
-   "nombre": "hab-detalle-02",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=1n70XM8F4hr0tHfFfLzSdmMVK2PLeT0Pg&export=download&confirm=t"
-  },
-  {
-   "nombre": "hab-detalle-03",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=12zpP-z-MFopzvch8J-o20GY31Pslu7Jg&export=download&confirm=t"
-  },
-  {
-   "nombre": "hab-twin-01",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163136_46e089a3-fa2b-41c7-8f83-c2113bfc5f53.png"
-  },
-  {
-   "nombre": "lobby-01",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163310_b28576df-fe89-44e6-9a4c-2d09ac217540.png"
-  },
-  {
-   "nombre": "lobby-02",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163240_95c8be88-2f7e-4c20-a5e4-4f1983e4db78.png"
-  },
-  {
-   "nombre": "mascotas-01",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162639_08af171f-1c3b-4186-b136-01970dbe770e.png"
-  },
-  {
-   "nombre": "piscina-01",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163037_14b7790a-bf88-4509-b39f-15c6bef694b4.png"
-  },
-  {
-   "nombre": "piscina-02",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163002_3fa2b6c8-aad3-499a-829d-701700670eac.png"
-  },
-  {
-   "nombre": "piscina-03",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163001_5c49d3b2-42e1-47fc-bd91-686c12b21610.png"
-  },
-  {
-   "nombre": "piscina-04",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162937_65d46448-cf25-4aba-a9d3-555f8beadaba.png"
-  },
-  {
-   "nombre": "romance-01",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=1FgZIL0YZmH_FBdZ34Wo9Ma1Sao47GToq&export=download&confirm=t"
-  },
-  {
-   "nombre": "salones-01",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=18EL1BW-BTkD_3Ajf3bosDBDNjnkHnAgW&export=download&confirm=t"
-  },
-  {
-   "nombre": "salones-02",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162648_eef6f2c5-9511-45dd-8dc9-3fbcee7f4151.png"
-  },
-  {
-   "nombre": "salones-03",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162646_f94d90b7-1dfa-4964-80ff-e4a0f9fe97e7.png"
-  },
-  {
-   "nombre": "salones-04",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162645_e4d40a20-d0b1-4165-ae41-2dad5c381740.png"
-  },
-  {
-   "nombre": "skybar-03",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162831_6d3d7cb5-e9b4-4458-a774-a93abe222b7b.png"
-  },
-  {
-   "nombre": "spa-01",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162907_290318ae-7e33-4600-ad49-244d904f5f41.png"
-  },
-  {
-   "nombre": "spa-02",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162906_c090edad-ed8b-4270-894b-5c215928c729.png"
-  },
-  {
-   "nombre": "spa-03",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162905_0ec6fb2e-13bc-4876-baa7-9ec0b2a45625.png"
-  },
-  {
-   "nombre": "spa-04",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162834_db7efd5c-865e-4f9d-a111-e04665b70b8b.png"
-  },
-  {
-   "nombre": "suite-01",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163108_8d453ee5-6caa-438d-8ff7-22efcc8db4c8.png"
-  },
-  {
-   "nombre": "suite-02",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163106_1a6073c8-594a-4fbf-b953-c97e9eab0dc8.png"
-  },
-  {
-   "nombre": "suite-03",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163038_38762201-4717-4c74-930a-3fcaa3934f45.png"
-  },
-  {
-   "nombre": "vertigo-01",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=1oSaJrc9gv7ULMEIO9ibNvt3aD6O03SVk&export=download&confirm=t"
-  },
-  {
-   "nombre": "vertigo-02",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=1fO11njJ8gN7b1YqQRk2ikstDNEccYXfg&export=download&confirm=t"
-  },
-  {
-   "nombre": "vertigo-03",
-   "origen": "original",
-   "url": "https://drive.usercontent.google.com/download?id=13Z6iO-iePsmCH29SGAjd32PsyoaMhw35&export=download&confirm=t"
-  },
-  {
-   "nombre": "vertigo-06",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162650_2891a26a-413d-45cb-93f8-750fb2c1c3d3.png"
-  },
-  {
-   "nombre": "rooftop-cristal-noche",
-   "origen": "higgsfield-noche-4k (recreación nocturna de la foto real del piso 21)",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_164703_f90b5f8f-725e-4ec0-ab5f-bb24e299f56b.png"
-  },
-  {
-   "nombre": "rooftop-cristal-atardecer",
-   "origen": "higgsfield-4k",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_153503_89cca94d-3cde-4295-aa9b-d96db43b2a0b.png"
-  },
-  {
-   "nombre": "skybar21-noche",
-   "origen": "higgsfield-noche-4k (recreación nocturna de la toma real de dron del piso 21)",
-   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_170452_5ab4d2bf-fe6e-42dc-bf86-47d02580e014.png"
-  },
-  {
-   "nombre": "guia-santisimo",
-   "origen": "wordpress (guía local)",
-   "url": "https://hotelroseliere.com/wp-content/uploads/2024/04/tour-cerro-del-santisimo-y-city-tour-en-bucaramanga.webp"
-  },
-  {
-   "nombre": "guia-parapente",
-   "origen": "wordpress (guía local)",
-   "url": "https://hotelroseliere.com/wp-content/uploads/2024/04/Parapente.webp"
-  },
-  {
-   "nombre": "guia-botanico",
-   "origen": "wordpress (guía local)",
-   "url": "https://hotelroseliere.com/wp-content/uploads/2024/04/jardin_botanico_eloy_valenzulea.webp"
-  },
-  {
-   "nombre": "guia-barichara",
-   "origen": "wordpress (guía local)",
-   "url": "https://hotelroseliere.com/wp-content/uploads/2024/04/Pueblo-Barichara-Santander.webp"
-  }
- ],
- "videos": [
-  {
-   "nombre": "dron-skybar-atardecer",
-   "drive_id": "1jtxZgNEQSvtA5HnESxLUkNXwR-L6_UBf",
-   "inicio": 4,
-   "duracion": 10
-  },
-  {
-   "nombre": "dron-skybar-manana",
-   "drive_id": "1DiXxvmEBvycde8I5DgTfnJKKgg8XRQ_q",
-   "inicio": 4,
-   "duracion": 10
-  },
-  {
-   "nombre": "dron-cima-torre",
-   "drive_id": "1ks4e6ZdW4U2FTjf3tyLpVdotxMwqLLX4",
-   "inicio": 4,
-   "duracion": 10
-  },
-  {
-   "nombre": "dron-torre-atardecer",
-   "drive_id": "1JQ3tOsV3BzDSaTLHRxA4Puhdj9chpm4u",
-   "inicio": 5,
-   "duracion": 10
-  },
-  {
-   "nombre": "dron-piscina-atardecer",
-   "drive_id": "1dxmq84CPMp35Xzn8cCvjNRRleq2jnDhx",
-   "inicio": 3,
-   "duracion": 10
-  }
- ]
+  "_nota": "Fuente: Drive 'Roseliere Web · selección'. Fotos <2560px escaladas a 4K con Higgsfield (bytedance upscale, sin alterar el contenido).",
+  "fotos": [
+    {
+      "nombre": "boda-01",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=1sDlVqAgaAxx42RWNUy8KMO0sWHRdgUw2&export=download&confirm=t"
+    },
+    {
+      "nombre": "boda-02",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=1Pdvk6-fqOAeKZONZiQVQj4dMJu0alxRE&export=download&confirm=t"
+    },
+    {
+      "nombre": "boda-03",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=10SDE5y6tIV6t241TP6126TlPUDdhekS3&export=download&confirm=t"
+    },
+    {
+      "nombre": "boda-04",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=18ic1ykwJBAl26oNoYU3-tih1lTUFPJaQ&export=download&confirm=t"
+    },
+    {
+      "nombre": "coworking-01",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162640_97cff499-6ec1-4078-ba94-add09db9f4a3.png"
+    },
+    {
+      "nombre": "desayuno-01",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162644_33cd5c40-1fd2-4b5d-acc9-b8bb95c6970b.png"
+    },
+    {
+      "nombre": "fachada-01",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=14IYRGxtPW5_6m_kYF-ssTU-8mY0rnMur&export=download&confirm=t"
+    },
+    {
+      "nombre": "fachada-02",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163311_7d129829-e581-4020-9079-bce59e4c5dbb.png"
+    },
+    {
+      "nombre": "fachada-03",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=1zfXPM0RpZXIYLxIJY68trJox3IJAZpgM&export=download&confirm=t"
+    },
+    {
+      "nombre": "hab-01",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163239_a32379c3-1091-49e0-90cc-bf3150622125.png"
+    },
+    {
+      "nombre": "hab-02",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163237_f8df9304-48e3-4bb2-868f-645cb8a52bd8.png"
+    },
+    {
+      "nombre": "hab-03",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163208_5be727d3-af76-43b2-a5f6-cbc4c03a3a7a.png"
+    },
+    {
+      "nombre": "hab-04",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163207_566f742c-5050-4477-89e8-c1c134d365f7.png"
+    },
+    {
+      "nombre": "hab-05",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=1uHXiAGZGAzdT89JITbRAHZO6nEoChrOu&export=download&confirm=t"
+    },
+    {
+      "nombre": "hab-06",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=1I-oscC9ninSDgceOfG_htp_ZxL1VTKM5&export=download&confirm=t"
+    },
+    {
+      "nombre": "hab-07",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163138_0c205cd6-7cb3-4082-82fb-8fbc486665f1.png"
+    },
+    {
+      "nombre": "hab-detalle-01",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=1d3MJBHZNCQ5Gc4iCnDg9dfeBaMKgNYmG&export=download&confirm=t"
+    },
+    {
+      "nombre": "hab-detalle-02",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=1n70XM8F4hr0tHfFfLzSdmMVK2PLeT0Pg&export=download&confirm=t"
+    },
+    {
+      "nombre": "hab-detalle-03",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=12zpP-z-MFopzvch8J-o20GY31Pslu7Jg&export=download&confirm=t"
+    },
+    {
+      "nombre": "hab-twin-01",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163136_46e089a3-fa2b-41c7-8f83-c2113bfc5f53.png"
+    },
+    {
+      "nombre": "lobby-01",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163310_b28576df-fe89-44e6-9a4c-2d09ac217540.png"
+    },
+    {
+      "nombre": "lobby-02",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163240_95c8be88-2f7e-4c20-a5e4-4f1983e4db78.png"
+    },
+    {
+      "nombre": "mascotas-01",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162639_08af171f-1c3b-4186-b136-01970dbe770e.png"
+    },
+    {
+      "nombre": "piscina-01",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163037_14b7790a-bf88-4509-b39f-15c6bef694b4.png"
+    },
+    {
+      "nombre": "piscina-02",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163002_3fa2b6c8-aad3-499a-829d-701700670eac.png"
+    },
+    {
+      "nombre": "piscina-03",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163001_5c49d3b2-42e1-47fc-bd91-686c12b21610.png"
+    },
+    {
+      "nombre": "piscina-04",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162937_65d46448-cf25-4aba-a9d3-555f8beadaba.png"
+    },
+    {
+      "nombre": "romance-01",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=1FgZIL0YZmH_FBdZ34Wo9Ma1Sao47GToq&export=download&confirm=t"
+    },
+    {
+      "nombre": "salones-01",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=18EL1BW-BTkD_3Ajf3bosDBDNjnkHnAgW&export=download&confirm=t"
+    },
+    {
+      "nombre": "salones-02",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162648_eef6f2c5-9511-45dd-8dc9-3fbcee7f4151.png"
+    },
+    {
+      "nombre": "salones-03",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162646_f94d90b7-1dfa-4964-80ff-e4a0f9fe97e7.png"
+    },
+    {
+      "nombre": "salones-04",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162645_e4d40a20-d0b1-4165-ae41-2dad5c381740.png"
+    },
+    {
+      "nombre": "skybar-03",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162831_6d3d7cb5-e9b4-4458-a774-a93abe222b7b.png"
+    },
+    {
+      "nombre": "spa-01",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162907_290318ae-7e33-4600-ad49-244d904f5f41.png"
+    },
+    {
+      "nombre": "spa-02",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162906_c090edad-ed8b-4270-894b-5c215928c729.png"
+    },
+    {
+      "nombre": "spa-03",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162905_0ec6fb2e-13bc-4876-baa7-9ec0b2a45625.png"
+    },
+    {
+      "nombre": "spa-04",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162834_db7efd5c-865e-4f9d-a111-e04665b70b8b.png"
+    },
+    {
+      "nombre": "suite-01",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163108_8d453ee5-6caa-438d-8ff7-22efcc8db4c8.png"
+    },
+    {
+      "nombre": "suite-02",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163106_1a6073c8-594a-4fbf-b953-c97e9eab0dc8.png"
+    },
+    {
+      "nombre": "suite-03",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_163038_38762201-4717-4c74-930a-3fcaa3934f45.png"
+    },
+    {
+      "nombre": "vertigo-01",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=1oSaJrc9gv7ULMEIO9ibNvt3aD6O03SVk&export=download&confirm=t"
+    },
+    {
+      "nombre": "vertigo-02",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=1fO11njJ8gN7b1YqQRk2ikstDNEccYXfg&export=download&confirm=t"
+    },
+    {
+      "nombre": "vertigo-03",
+      "origen": "original",
+      "url": "https://drive.usercontent.google.com/download?id=13Z6iO-iePsmCH29SGAjd32PsyoaMhw35&export=download&confirm=t"
+    },
+    {
+      "nombre": "vertigo-06",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_162650_2891a26a-413d-45cb-93f8-750fb2c1c3d3.png"
+    },
+    {
+      "nombre": "rooftop-cristal-noche",
+      "origen": "higgsfield-noche-4k (recreación nocturna de la foto real del piso 21)",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_164703_f90b5f8f-725e-4ec0-ab5f-bb24e299f56b.png"
+    },
+    {
+      "nombre": "rooftop-cristal-atardecer",
+      "origen": "higgsfield-4k",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_153503_89cca94d-3cde-4295-aa9b-d96db43b2a0b.png"
+    },
+    {
+      "nombre": "skybar21-noche",
+      "origen": "higgsfield-noche-4k (recreación nocturna de la toma real de dron del piso 21)",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261213_170452_5ab4d2bf-fe6e-42dc-bf86-47d02580e014.png"
+    },
+    {
+      "nombre": "guia-santisimo",
+      "origen": "wordpress (guía local)",
+      "url": "https://hotelroseliere.com/wp-content/uploads/2024/04/tour-cerro-del-santisimo-y-city-tour-en-bucaramanga.webp"
+    },
+    {
+      "nombre": "guia-parapente",
+      "origen": "wordpress (guía local)",
+      "url": "https://hotelroseliere.com/wp-content/uploads/2024/04/Parapente.webp"
+    },
+    {
+      "nombre": "guia-botanico",
+      "origen": "wordpress (guía local)",
+      "url": "https://hotelroseliere.com/wp-content/uploads/2024/04/jardin_botanico_eloy_valenzulea.webp"
+    },
+    {
+      "nombre": "guia-barichara",
+      "origen": "wordpress (guía local)",
+      "url": "https://hotelroseliere.com/wp-content/uploads/2024/04/Pueblo-Barichara-Santander.webp"
+    },
+    {
+      "nombre": "ejecutiva-hd-01",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261220_233231_08c19ef7-c5bb-4c0b-a880-9c5d7d2564b4.png"
+    },
+    {
+      "nombre": "ejecutiva-hd-02",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261220_233232_245830e9-92b8-4ce8-9c4f-ac8593b370cc.png"
+    },
+    {
+      "nombre": "ejecutiva-hd-03",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261220_233233_a881385a-f49e-4ccf-991a-05eff9c03bed.png"
+    },
+    {
+      "nombre": "ejecutiva-hd-04",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FB4EHE5oJxTlnQSPTMDySfC4H5/hf_20261220_233234_41c29437-e80a-414c-9de5-d728d3e1ee3f.png"
+    }
+  ],
+  "videos": [
+    {
+      "nombre": "dron-skybar-atardecer",
+      "drive_id": "1jtxZgNEQSvtA5HnESxLUkNXwR-L6_UBf",
+      "inicio": 4,
+      "duracion": 10
+    },
+    {
+      "nombre": "dron-skybar-manana",
+      "drive_id": "1DiXxvmEBvycde8I5DgTfnJKKgg8XRQ_q",
+      "inicio": 4,
+      "duracion": 10
+    },
+    {
+      "nombre": "dron-cima-torre",
+      "drive_id": "1ks4e6ZdW4U2FTjf3tyLpVdotxMwqLLX4",
+      "inicio": 4,
+      "duracion": 10
+    },
+    {
+      "nombre": "dron-torre-atardecer",
+      "drive_id": "1JQ3tOsV3BzDSaTLHRxA4Puhdj9chpm4u",
+      "inicio": 5,
+      "duracion": 10
+    },
+    {
+      "nombre": "dron-piscina-atardecer",
+      "drive_id": "1dxmq84CPMp35Xzn8cCvjNRRleq2jnDhx",
+      "inicio": 3,
+      "duracion": 10
+    }
+  ]
 }
