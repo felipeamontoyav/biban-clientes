@@ -49,7 +49,7 @@ const ROOMS_RAW: Room[] = [
     slug: 'ejecutiva', name: 'Habitación Ejecutiva', smName: 'ejecutiva', roomTypeUuid: '', roomType: '442995', ratePlanId: '',
     beds: '1 cama doble (180 × 190 cm)', bedsEn: '1 double bed (180 × 190 cm)',
     m2: 26, guests: '2 huéspedes incluidos · máx. 3 huéspedes (2 adultos + 1 niño o 1 adulto + 2 niños)', refPrice: 347600, label: 'Ideal para viajes de trabajo',
-    cover: 'ejecutiva-01', gallery: ['ejecutiva-01', 'ejecutiva-02', 'ejecutiva-03', 'ejecutiva-04'],
+    cover: 'ejecutiva-hd-01', gallery: ['ejecutiva-hd-01', 'ejecutiva-hd-02', 'ejecutiva-hd-03', 'ejecutiva-hd-04'],
     lead: 'Cabecero capitoné, escritorio y luz cálida. El refugio perfecto después de un día de trabajo, con el Vértigo Sky Bar a unos pisos.',
     tags: ['26 m²', 'Escritorio', 'Smart TV'],
     features: BASE_FEATURES,
