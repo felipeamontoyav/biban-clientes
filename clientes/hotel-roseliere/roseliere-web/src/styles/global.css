@@ -26,7 +26,7 @@
   }
   h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
   p, li, blockquote { text-wrap: pretty; }
-  *, *::before, *::after { border-radius: 0 !important; }
+  *:not(.is-round), *::before, *::after { border-radius: 0 !important; } /* .is-round: única excepción (íconos de amenidades en círculo, 20 dic 2026) */
   input, select, button { font: inherit; }
   :focus-visible { outline: 2px solid var(--color-celeste); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {

@@ -40,7 +40,7 @@ export const INCLUDED = [
   { icon: 'cowork', title: '2 h de coworking gratis', text: 'Un espacio para trabajar con buena conexión.' },
   { icon: 'pool', title: 'Piscina con vista', text: 'En el piso 6, con la ciudad de fondo.' },
   { icon: 'wifi', title: 'Wifi', text: 'Conexión en todo el edificio, también en el coworking.' },
-  { icon: 'pin', title: 'Parqueadero', text: 'Incluido en tu reserva, sujeto a disponibilidad.' },
+  { icon: 'pin', title: 'Parqueadero', text: 'Incluido en tu reserva.' },
 ];
 
 export const DIRECT_PERKS = ['El mejor precio que ofrece el hotel, al reservar directo', 'Atención personal por WhatsApp', 'Pago seguro'];

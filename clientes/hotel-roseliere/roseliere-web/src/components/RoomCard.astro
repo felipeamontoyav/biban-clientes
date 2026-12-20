@@ -32,17 +32,17 @@ const { room, layout = 'tile', eager = false } = Astro.props;
       <p class="rc-meta">{room.m2} m² · 2 huéspedes incluidos</p>
       <p class="rc-beds" data-rc-beds>{room.beds}</p>
       {layout === 'row' && <p class="rc-lead">{room.lead}</p>}
-      <ul class="rc-am">{[...(room.slug === 'suite-presidencial' ? ['Jacuzzi'] : []), 'Baño privado', 'Smart TV', 'Aire acondicionado', 'Escritorio', 'Caja de seguridad'].map((f) => <li><Icon name={FEATURE_ICON[f]} size={15} /> {f}</li>)}</ul>
+      <ul class="rc-am">{[...(room.slug === 'suite-presidencial' ? ['Jacuzzi'] : []), 'Baño privado', 'Smart TV', 'Aire acondicionado', 'Escritorio', 'Caja de seguridad'].map((f) => <li><span class="rc-ic is-round"><Icon name={FEATURE_ICON[f]} size={14} /></span> {f}</li>)}</ul>
       <p class="rc-inc-h">Servicios incluidos</p>
       <ul class="rc-inc">
-        <li><Icon name="cowork" size={16} /> 2 h de coworking</li>
-        <li><Icon name="pin" size={16} /> Parqueadero (sujeto a disponibilidad)</li>
-        <li><Icon name="pool" size={16} /> Piscina</li>
-        <li><Icon name="wifi" size={16} /> Wifi</li>
+        <li><span class="rc-ic is-round"><Icon name="breakfast" size={14} /></span> Desayuno</li>
+        <li><span class="rc-ic is-round"><Icon name="cowork" size={14} /></span> 2 h de coworking</li>
+        <li><span class="rc-ic is-round"><Icon name="pin" size={14} /></span> Parqueadero</li>
+        <li><span class="rc-ic is-round"><Icon name="pool" size={14} /></span> Piscina</li>
+        <li><span class="rc-ic is-round"><Icon name="wifi" size={14} /></span> Wifi</li>
       </ul>
     </div>
     <div class="rc-buy">
-      <p class="rc-bf"><Icon name="breakfast" size={15} /> Desayuno incluido</p>
       <div class="rc-skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <p class="rc-cheap" data-rc-cheap hidden>La opción más económica para tus fechas</p>
       <p class="rc-price-label" data-rc-label>Desde</p>
@@ -52,7 +52,11 @@ const { room, layout = 'tile', eager = false } = Astro.props;
       <p class="rc-note" data-rc-note>Elige fechas para ver el total exacto</p>
       <p class="rc-extra" hidden></p>
       <details class="rc-bd" data-rc-bd hidden><summary>Ver desglose del precio</summary><div class="rc-bd-b" data-rc-bd-body></div></details>
-      <p class="rc-pay" data-pay-short>Cancelación gratis hasta 72 h antes de tu llegada</p>
+      <ul class="rc-perks">
+        <li><Icon name="check" size={14} /> Desayuno incluido</li>
+        <li><Icon name="check" size={14} /> <span data-pay-short="split">Cancelación gratis hasta 72 h antes</span></li>
+        <li data-pay-nodep hidden><Icon name="check" size={14} /> Sin pago por adelantado: pagas en el hotel</li>
+      </ul>
       <a href="/reservar" class="btn btn-primary rc-btn" data-book>Reservar esta habitación</a>
       <p class="rc-next">En el siguiente paso solo confirmas tus datos</p>
       <a href={`/habitaciones/${room.slug}`} class="rc-more">Ver fotos y detalles</a>
@@ -77,13 +81,15 @@ const { room, layout = 'tile', eager = false } = Astro.props;
   .rc-beds { margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--color-amatista); }
   .rc-lead { margin-top: 10px; font-size: 14px; line-height: 1.6; color: rgba(30,21,41,.8); }
   .rc-am { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; line-height: 1.4; color: rgba(30,21,41,.75); }
-  .rc-am li { display: inline-flex; align-items: center; gap: 5px; }
-  .rc-am li :global(svg) { color: var(--color-amatista); flex: none; }
+  .rc-am li { display: inline-flex; align-items: center; gap: 7px; color: var(--color-tinta); }
+  /* Íconos en círculo de color sólido: más contraste y lectura rápida, como las amenidades de Booking/Expedia */
+  .rc-ic { width: 26px; height: 26px; flex: none; display: inline-grid; place-items: center; border-radius: 50%; background: var(--color-crema); color: var(--color-amatista); } /* excepción pedida por Felipe (20 dic 2026) a las esquinas rectas */
+  .rc-ic :global(svg) { stroke-width: 1.7; }
   .rc-inc-h { margin-top: 14px; font-family: var(--font-cta); font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--color-amatista-2); }
-  .rc-inc { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--color-azul); }
-  .rc-inc li { display: inline-flex; align-items: center; gap: 5px; }
+  .rc-inc { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12.5px; font-weight: 500; color: var(--color-tinta); }
+  .rc-inc li { display: inline-flex; align-items: center; gap: 7px; }
+  .rc-inc .rc-ic { background: var(--color-amatista); color: #fff; }
   .rc-buy { margin-top: auto; border-top: 1px solid #f0e7d6; padding-top: 16px; }
-  .rc-bf { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; background: var(--color-crema); color: var(--color-amatista); font-family: var(--font-cta); font-size: 11.5px; font-weight: 600; padding: 4px 9px; }
   .rc-price-label { font-family: var(--font-cta); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--color-azul); }
   .rc-price { font-family: var(--font-display); font-size: 24px; color: var(--color-tinta); line-height: 1.15; margin-top: 2px; }
   .rc-price span, .rc-price small { white-space: nowrap; display: inline-block; }
@@ -95,7 +101,11 @@ const { room, layout = 'tile', eager = false } = Astro.props;
   .rc-save { margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--color-amatista-2); }
   .rc-note { font-size: 12px; color: rgba(30,21,41,.6); margin-top: 4px; }
   .rc-extra { margin-top: 4px; font-size: 11.5px; color: rgba(30,21,41,.58); }
-  .rc-pay { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--color-azul); }
+  /* Lo que más pesa en la decisión, como en Booking: desayuno, cancelación gratis y sin pago por adelantado */
+  .rc-perks { margin-top: 10px; display: grid; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--color-azul); }
+  .rc-perks li { display: flex; align-items: flex-start; gap: 6px; }
+  .rc-perks li[hidden] { display: none; }
+  .rc-perks :global(svg) { flex: none; margin-top: 1px; color: var(--color-azul); stroke-width: 2.4; }
   .rc-btn { margin-top: 14px; width: 100%; }
   .rc-next { margin-top: 6px; font-size: 11px; color: rgba(30,21,41,.55); text-align: center; }
   .rc-more { display: block; margin-top: 10px; font-family: var(--font-cta); font-size: 12px; font-weight: 600; color: var(--color-amatista); text-align: center; text-decoration: underline; text-underline-offset: 3px; }

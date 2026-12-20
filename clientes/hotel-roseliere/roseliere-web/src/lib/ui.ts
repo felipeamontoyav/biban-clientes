@@ -276,7 +276,9 @@ async function priceCards(chosen: Stay | null) {
       const withKids = T.ch > 0 || g > 2;
       label.textContent = implicit
         ? L(`Desde · precio para el ${fmtDay(stay.in)}`, `From · rate for ${fmtDay(stay.in)}`)
-        : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${multi ? occTxt + ' · ' : ''}${gAll} ${guestsWord(gAll)} · ${L(`total ${n} ${n === 1 ? 'noche' : 'noches'}`, `total for ${n} ${n === 1 ? 'night' : 'nights'}`)}`;
+        : c.matches('.rc') // en el listado las fechas ya están arriba: solo noches y huéspedes
+          ? `${L(`${n} ${n === 1 ? 'noche' : 'noches'}`, `${n} ${n === 1 ? 'night' : 'nights'}`)} · ${multi ? occTxt + ' · ' : ''}${gAll} ${guestsWord(gAll)}`
+          : `${fmtDay(stay.in)} – ${fmtDay(stay.out)} · ${multi ? occTxt + ' · ' : ''}${gAll} ${guestsWord(gAll)} · ${L(`total ${n} ${n === 1 ? 'noche' : 'noches'}`, `total for ${n} ${n === 1 ? 'night' : 'nights'}`)}`;
       const ex = c.querySelector<HTMLElement>('.rc-extra, .rm-extra');
       // Huésped adicional: valores en vivo de SiteMinder (nada fijo en el sitio); solo se muestra cuando aplica
       const xg = live.extraGuest || 0; // sin impuestos, como el precio grande
@@ -419,7 +421,10 @@ function renderPayment(live: LiveRoom[] | null) {
     }
     b.hidden = false;
   });
-  document.querySelectorAll<HTMLElement>('[data-pay-short]').forEach((el) => { el.textContent = noDeposit ? L('Cancelación gratis hasta 72 h antes · pagas en el hotel', 'Free cancellation up to 72 h before · pay at the hotel') : L('Cancelación gratis hasta 72 h antes de tu llegada', 'Free cancellation up to 72 h before arrival'); el.hidden = false; });
+  // En las tarjetas del listado, «sin pago por adelantado» va en su propia línea y solo si es cierto para estas tarifas
+  document.querySelectorAll<HTMLElement>('[data-pay-nodep]').forEach((el) => { el.hidden = !noDeposit; });
+  document.querySelectorAll<HTMLElement>('[data-pay-short="split"]').forEach((el) => { el.textContent = L('Cancelación gratis hasta 72 h antes', 'Free cancellation up to 72 h before'); });
+  document.querySelectorAll<HTMLElement>('[data-pay-short]:not([data-pay-short="split"])').forEach((el) => { el.textContent = noDeposit ? L('Cancelación gratis hasta 72 h antes · pagas en el hotel', 'Free cancellation up to 72 h before · pay at the hotel') : L('Cancelación gratis hasta 72 h antes de tu llegada', 'Free cancellation up to 72 h before arrival'); el.hidden = false; });
 }
 
 function initBook() {
