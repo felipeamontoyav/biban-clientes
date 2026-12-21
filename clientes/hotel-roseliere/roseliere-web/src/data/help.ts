@@ -48,7 +48,7 @@ export const HELP: HelpCat[] = [
     seoTitle: 'Check-in, check-out y normas · Centro de ayuda Hotel Roseliere',
     seoDesc: 'Horario de check-in (3:00 p. m.) y check-out (1:00 p. m.) en Hotel Roseliere, documentos, edad mínima, visitantes y espacio libre de humo.',
     items: [
-      { q: '¿El hotel tiene parqueadero?', a: 'Sí. El parqueadero está incluido en tu reserva directa. Si llegas en carro, avísanos al reservar en el campo «petición especial» o por WhatsApp.' },
+      { q: '¿El hotel tiene parqueadero?', a: 'Sí, y es gratis para huéspedes. En fechas de alta ocupación se asigna según disponibilidad, así que si llegas en carro avísanos al reservar en el campo «petición especial» o por WhatsApp.' },
   { q: '¿A qué hora es el check-in y el check-out?', a: 'El check-in es desde las 3:00 p. m. y el check-out hasta la 1:00 p. m. La llegada anticipada y la salida tardía dependen de la disponibilidad y tienen costo adicional.' },
       { q: '¿Puedo llegar tarde en la noche?', a: `Sí, el ingreso es entre las 3:00 p. m. y la medianoche. Si llegas después, escríbenos al ${R} para dejar tu llegada coordinada.` },
       { q: '¿Qué documentos necesito para el check-in?', a: 'Un documento de identidad válido: cédula para colombianos y pasaporte para extranjeros. Los menores también presentan su documento.' },
@@ -82,7 +82,7 @@ export const HELP: HelpCat[] = [
     seoDesc: 'Toda reserva en Hotel Roseliere incluye desayuno, 2 horas de coworking, piscina y acceso al Vértigo Sky Bar (piso 21) y al Restaurante Vértigo (piso 22).',
     items: [
       { q: '¿El desayuno está incluido?', a: 'Sí. Todas las reservas incluyen desayuno.' },
-      { q: '¿Qué incluye mi reserva además de la habitación?', a: 'Desayuno, 2 horas de coworking, acceso a la piscina y la terraza del piso 6, wifi y parqueadero. Los rooftops Vértigo, en los pisos 21 y 22, están en el mismo edificio y abiertos al público: no están incluidos y el consumo se paga aparte.' },
+      { q: '¿Qué incluye mi reserva además de la habitación?', a: 'Desayuno, 2 horas de coworking, acceso a la piscina y la terraza del piso 6, wifi y parqueadero gratis (en fechas de alta ocupación, según disponibilidad). Los rooftops Vértigo, en los pisos 21 y 22, están en el mismo edificio y abiertos al público: no están incluidos y el consumo se paga aparte.' },
       { q: '¿El coworking tiene costo?', a: 'Cada reserva incluye 2 horas de coworking gratis, con wifi y sala de reuniones.', link: { text: 'Conocer el coworking', href: '/espacios/coworking' } },
       { q: '¿Puedo subir a los rooftops si me hospedo?', a: 'Sí. El Vértigo Sky Bar y el Restaurante Vértigo están abiertos al público, así que puedes subir cuando estén abiertos; no están incluidos en la tarifa y el consumo se paga aparte.' },
       { q: '¿La piscina está incluida?', a: 'Sí, todos los huéspedes tienen acceso a la piscina y la terraza del piso 6.' },
@@ -141,7 +141,7 @@ export const HELP: HelpCat[] = [
       { q: '¿El hotel queda cerca de FOSCAL?', a: 'Sí, el hotel está en Cañaveral, cerca del clúster de salud FOSCAL. Es una opción cómoda para pacientes y acompañantes.', link: { text: 'Estancias de salud', href: '/estancias-salud' } },
       { q: '¿Es segura la zona?', a: 'Cañaveral es uno de los sectores con menores índices de hurto y violencia del área metropolitana de Bucaramanga, con centros comerciales y servicios a pocos pasos.' },
       { q: '¿Cómo llego desde el aeropuerto Palonegro?', a: `Puedes llegar en taxi o vehículo particular. Escríbenos al ${R} antes de tu viaje y te indicamos la mejor ruta y las opciones de traslado.` },
-      { q: '¿El hotel tiene parqueadero?', a: `Escríbenos al ${R} antes de tu llegada para confirmar la disponibilidad de parqueadero.` },
+      { q: '¿El hotel tiene parqueadero?', a: `Sí, es gratis para huéspedes. En fechas de alta ocupación se asigna según disponibilidad: escríbenos al ${R} antes de tu llegada y lo tenemos en cuenta.` },
     ],
   },
   {

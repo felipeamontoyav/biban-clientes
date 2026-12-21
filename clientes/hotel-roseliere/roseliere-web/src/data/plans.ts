@@ -112,7 +112,7 @@ export const PLANS: Plan[] = [
       'Check-in desde las 9:00 a. m., sujeto a disponibilidad. Check-out hasta la 1:00 p. m.',
       'La habitación se decora hasta las 5:00 p. m.',
       'En la suite pueden estar hasta 7 personas, anunciadas en recepción con documento de identidad. Cada persona adicional paga $60.000.',
-      'El parqueadero incluido es para 1 vehículo, registrado en el check-in.',
+      'El parqueadero incluido es para 1 vehículo, registrado en el check-in; en fechas de alta ocupación se asigna según disponibilidad.',
       'El personal externo (decoradores, fotógrafos) ingresa con ARL y EPS.',
       'Todos los huéspedes presentan documento de identidad. El hotel es un espacio libre de humo.',
     ],
