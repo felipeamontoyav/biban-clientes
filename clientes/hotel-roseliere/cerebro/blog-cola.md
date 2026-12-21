@@ -80,6 +80,8 @@ respuesta directa a las "Otras preguntas de los usuarios", y fecha de actualizac
 | hoteles en lebrija santander (nueva, 19 dic) | 480 (590 en ene) | Alta | `/ubicacion` + artículo del aeropuerto Palonegro (respaldo con el artículo de Lebrija de la cola) |
 | hoteles en piedecuesta santander (nueva, 20 dic) | 480 (590 en oct–ene) | Alta | `/ubicacion`, respaldada por el artículo de Piedecuesta de la cola (ángulo "base en Floridablanca, al lado") |
 | hotel con jacuzzi bucaramanga (nueva, 18 dic) | 320 (390 en pico) | Alta | `/habitaciones` (Suite Presidencial, la única con jacuzzi) y Home |
+| hotel boutique bucaramanga (nueva, 21 dic) | 50 (70 en pico) | Alta | `/` (Roseliere es hotel boutique: usar la frase en la Home y en `/sobre-nosotros`) |
+| hotel campestre bucaramanga · hotel pet friendly bucaramanga (nuevas, 21 dic) | 170 · 50 | Media · Alta | No se atacan: Roseliere no es campestre y no hay política de mascotas confirmada (pendiente Felipe) |
 | hoteles en san gil · hoteles en barichara (nuevas, 17 dic) | 2.400 · 1.600 | Alta | No se atacan (Roseliere no es base lógica para dormir en esos pueblos); los artículos de San Gil y Barichara usan el ángulo "noche antes en Floridablanca" |
 
 Hoy estas SERP las dominan las OTAs y el panel de hoteles de Google (ver 11 §2): el primer lugar se gana con la Home y la ubicación muy completas,
@@ -108,13 +110,15 @@ el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos
 | [x] 2026-12-19 | pueblos | Tona y Berlín: páramo, frío y truchas a una hora del área metropolitana (nueva, 18 dic) | tona santander (1.900; 3.600 en pico, comp. baja) | /guia-local/pueblos |
 | [x] 2026-12-20 | que-hacer | Parque San Pío de Bucaramanga: qué hay alrededor y cómo combinarlo con Cabecera (nueva, 18 dic) | parque san pio bucaramanga (590; 720 en pico, comp. baja) | /guia-local/que-hacer |
 | [x] 2026-12-20 | pueblos | Suaita y San José de Suaita: qué ver y cómo llegar desde Floridablanca, en la ruta de Guadalupe (nueva, 19 dic; incluye la cascada Los Caballeros, que está en San José de Suaita y no en Mogotes) | suaita santander (1.900; 2.400 en ene, comp. baja) · san josé de suaita (480; 720 en pico) · cascada los caballeros (720) | /guia-local/pueblos |
-| [ ] | pueblos | Mogotes: Hoyo de los Pájaros, cascadas y cómo llegar (nueva, 19 dic; pico en enero; saltado el 20 dic: sin distancia ni transporte verificables desde Bucaramanga, fuentes de 2019–2020 y la web de la Alcaldía no cargó; la cascada Los Caballeros quedó en el artículo de Suaita) | mogotes santander (1.600; 1.900 en pico, comp. baja) · hoyo de los pajaros (720; 1.300 en ene, comp. baja) | /guia-local/escapadas |
-| [ ] | pueblos | Villanueva, Santander: qué hacer y cómo llegar desde Floridablanca (nueva, 19 dic; saltado el 20 dic: solo una crónica de 2021 como fuente; retomar con fuente oficial) | villanueva santander (3.600; 6.600 en ago, comp. baja) | /guia-local/pueblos |
-| [ ] | escapadas | Ventanas de Tisquizoque: qué son, cómo llegar a Florián y cuántos días darle desde Floridablanca (nueva, 20 dic) | ventanas de tisquizoque (6.600; 8.100 en abr y oct, comp. baja) | /guia-local/escapadas |
-| [ ] | pueblos | Pinchote, Santander: qué ver en el pueblo vecino de San Gil (nueva, 20 dic) | pinchote santander (1.000; 1.300 en nov, comp. baja) | /guia-local/pueblos |
-| [ ] | pueblos | Gámbita, Santander: qué ver y cómo combinarlo con Suaita (nueva, 20 dic) | gambita santander (1.300; 1.600 en ene y abr, comp. baja) | /guia-local/pueblos |
-| [ ] | pueblos | Los Santos, Santander: el municipio de la Mesa, qué hacer y cómo llegar desde Floridablanca (nueva, 20 dic; pico en agosto y diciembre; enlazar con el artículo de la Mesa sin repetirlo) | los santos santander (2.900; 9.900 en ago, 6.600 en dic, comp. baja) · salto del duende (390) | /guia-local/escapadas |
+| [ ] | pueblos | Mogotes: Hoyo de los Pájaros, cascadas y cómo llegar (nueva, 19 dic; pico en enero; saltado el 20 dic: sin distancia ni transporte verificables desde Bucaramanga, fuentes de 2019–2020 y la web de la Alcaldía no cargó; la cascada Los Caballeros quedó en el artículo de Suaita; saltado otra vez el 21 dic: solo FONTUR y Vanguardia de 2021 (129 km de Bucaramanga, 33 de San Gil), nada vigente del Hoyo; retomar leyendo primero mogotes-santander.gov.co/noticias/el-hoyo-de-los-pajaros) | mogotes santander (1.600; 1.900 en pico, comp. baja) · hoyo de los pajaros (720; 1.300 en ene, comp. baja) | /guia-local/escapadas |
+| [ ] | pueblos | Villanueva, Santander: qué hacer y cómo llegar desde Floridablanca (nueva, 19 dic; saltado el 20 y el 21 dic: solo una crónica de 2021 como fuente y la web de la Alcaldía no se pudo leer; retomar con fuente oficial) | villanueva santander (3.600; 6.600 en ago, comp. baja) | /guia-local/pueblos |
+| [ ] | escapadas | Ventanas de Tisquizoque: qué son, cómo llegar a Florián y cuántos días darle desde Floridablanca (nueva, 20 dic; saltado el 21 dic: la Alcaldía de Florián lo cerró temporalmente tras la muerte de una visitante en un puente colgante el 3 oct 2026 (Vanguardia, 4 y 6 oct 2026) y no hay noticia de reapertura; retomar solo cuando reabra oficialmente; queda a unos 275 km y 8 h de Bucaramanga) | ventanas de tisquizoque (6.600; 8.100 en abr y oct, comp. baja) · florian santander (2.900; 3.600 en ene y jun–jul, comp. baja; nueva, 21 dic) | /guia-local/escapadas |
+| [x] 2026-12-21 | pueblos | Pinchote, Santander: qué ver en el pueblo vecino de San Gil (nueva, 20 dic) | pinchote santander (1.000; 1.300 en nov, comp. baja) | /guia-local/pueblos |
+| [x] 2026-12-21 | pueblos | Gámbita, Santander: qué ver y cómo combinarlo con Suaita (nueva, 20 dic) | gambita santander (1.300; 1.600 en ene y abr, comp. baja) | /guia-local/pueblos |
+| [x] 2026-12-21 | pueblos | Los Santos, Santander: el municipio de la Mesa, qué hacer y cómo llegar desde Floridablanca (nueva, 20 dic; pico en agosto y diciembre; enlazar con el artículo de la Mesa sin repetirlo) | los santos santander (2.900; 9.900 en ago, 6.600 en dic, comp. baja) · salto del duende (390) | /guia-local/escapadas |
 | [ ] | gastronomia | Cafés en Bucaramanga y Floridablanca: dónde tomar café de origen santandereano (nueva, 19 dic) | cafes en bucaramanga (720; 1.000 en ene, comp. baja) · bares en bucaramanga (590, comp. baja) | /vertigo |
+| [ ] | escapadas | Parque acuático Los Trinitarios y Betulia: cómo llegar desde Floridablanca, qué hay y cómo combinarlo con Topocoro (nueva, 21 dic; abrió en 2026, ver Vanguardia 25 abr 2026; pico en vacaciones) | parque acuatico los trinitarios (1.600; 3.600 en abr–may, comp. baja) · betulia santander (2.400; 3.600 en abr y jun, comp. baja) | /guia-local/familias |
+| [ ] | escapadas | Laguna de Ortices: qué es, cómo llegar desde Floridablanca y qué saber antes de ir (nueva, 21 dic; pico en enero) | laguna de ortices (1.300; 1.900 en ene, comp. baja) | /guia-local/escapadas |
 | [x] 2026-12-20 | gastronomia | Obleas de Floridablanca: historia, dónde comerlas y cómo pedirlas (adelantado el 20 dic sobre Cafés: 6.600 vs. 720 búsquedas y es el municipio del hotel) | obleas floridablanca (6.600) | /guia-local/gastronomia |
 | [ ] | pueblos | San Gil: qué hacer, Parque El Gallineral y deportes de aventura | san gil santander (12.100) · parque gallineral (2.900) · rafting san gil (390) · pozo azul san gil (390) | /guia-local/escapadas |
 | [ ] | gastronomia | Mute y pepitoria: los platos santandereanos que tienes que probar | pepitoria (6.600) · mute santandereano (5.400) | /guia-local/gastronomia |
@@ -133,7 +137,7 @@ el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos
 | [ ] | que-hacer | Ruitoque: parapente, miradores y planes en la meseta | ruitoque (2.900) · parapente bucaramanga (720) | /guia-local/que-hacer |
 | [ ] | pueblos | Charalá: historia, cascadas y cómo llegar | charalá (4.400) | /guia-local/pueblos |
 | [ ] | escapadas | Glamping cerca de Bucaramanga: qué saber antes de reservar | glamping bucaramanga (1.900) | /guia-local/escapadas |
-| [ ] | pueblos | Curití y la Cueva del Indio: aventura cerca de San Gil | curití (1.600) · cueva del indio (880) | /guia-local/escapadas |
+| [ ] | pueblos | Curití y la Cueva del Indio: aventura cerca de San Gil | curití (1.600) · curiti santander (1.900; 2.900 en oct–nov, comp. baja; medido el 21 dic) · cueva del indio (880) | /guia-local/escapadas |
 | [ ] | pueblos | Guane y el Camino Real desde Barichara | guane santander (1.000) · camino real barichara guane (390) | /guia-local/escapadas |
 | [ ] | pueblos | San Vicente de Chucurí: cacao y naturaleza | san vicente de chucurí (4.400) | /guia-local/pueblos |
 | [ ] | gastronomia | Restaurantes con vista en Bucaramanga: comer en las alturas | rooftop bucaramanga (320) | /vertigo |
@@ -151,6 +155,7 @@ el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos
 | [ ] | que-hacer | Estadio Alfonso López: cómo ir a un partido del Atlético Bucaramanga desde Floridablanca | estadio alfonso lopez (880) · atletico bucaramanga partidos (590) | / (Home) |
 | [ ] | que-hacer | Parque La Flora de Bucaramanga: qué hacer y cómo combinarlo con Cabecera | parque la flora bucaramanga (390, comp. baja) · lugares turísticos de bucaramanga (210, comp. baja) | /guia-local/que-hacer |
 | [ ] | gastronomia | Mercado campesino de Bucaramanga: días, lugares y qué comprar | mercado campesino bucaramanga (390; 720 en jul–ago) | /guia-local/gastronomia |
+| [ ] | pueblos | Capitanejo, Santander: el pueblo del Chicamocha en la provincia de García Rovira, qué ver y cómo llegar (nueva, 21 dic) | capitanejo santander (1.900; 2.400 en ene, comp. baja) · cerrito santander (1.300, comp. baja) · enciso santander (880) | /guia-local/pueblos |
 | [ ] | noticias | Feria Bonita 2027: fechas y programación (publicar en agosto) | feria bonita bucaramanga (210 en ago–sep) | /reservar |
 
 ## Publicados
@@ -187,3 +192,6 @@ el Perfil de Empresa con reseñas reales y la autoridad que suman los artículos
 | 2026-12-20 | que-hacer/parque-san-pio-bucaramanga |
 | 2026-12-20 | pueblos/suaita-y-san-jose-de-suaita |
 | 2026-12-20 | gastronomia/obleas-de-floridablanca |
+| 2026-12-21 | pueblos/pinchote-santander-que-ver |
+| 2026-12-21 | pueblos/gambita-santander-que-ver |
+| 2026-12-21 | pueblos/los-santos-santander-que-hacer |
