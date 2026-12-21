@@ -81,7 +81,7 @@ export const HELP: HelpCat[] = [
     seoTitle: 'Qué incluye la reserva · Centro de ayuda Hotel Roseliere',
     seoDesc: 'Toda reserva en Hotel Roseliere incluye desayuno, 2 horas de coworking, piscina y acceso al Vértigo Sky Bar (piso 21) y al Restaurante Vértigo (piso 22).',
     items: [
-      { q: '¿El desayuno está incluido?', a: 'Sí. Todas las reservas incluyen desayuno.' },
+      { q: '¿El desayuno está incluido?', a: 'Sí. Todas las reservas incluyen desayuno, que se sirve desde las 6:00 a. m.' },
       { q: '¿Qué incluye mi reserva además de la habitación?', a: 'Desayuno, 2 horas de coworking, acceso a la piscina y la terraza del piso 6, wifi y parqueadero gratis (en fechas de alta ocupación, según disponibilidad). Los rooftops Vértigo, en los pisos 21 y 22, están en el mismo edificio y abiertos al público: no están incluidos y el consumo se paga aparte.' },
       { q: '¿El coworking tiene costo?', a: 'Cada reserva incluye 2 horas de coworking gratis, con wifi y sala de reuniones.', link: { text: 'Conocer el coworking', href: '/espacios/coworking' } },
       { q: '¿Puedo subir a los rooftops si me hospedo?', a: 'Sí. El Vértigo Sky Bar y el Restaurante Vértigo están abiertos al público, así que puedes subir cuando estén abiertos; no están incluidos en la tarifa y el consumo se paga aparte.' },

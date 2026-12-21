@@ -36,7 +36,7 @@ export const SITE = {
 
 // Incluido en cada reserva (confirmado por Felipe 13 dic 2026)
 export const INCLUDED = [
-  { icon: 'breakfast', title: 'Desayuno incluido', text: 'Empieza el día con calma, sin costo adicional.' },
+  { icon: 'breakfast', title: 'Desayuno incluido', text: 'Desde las 6:00 a. m., sin costo adicional.' },
   { icon: 'cowork', title: '2 h de coworking gratis', text: 'Un espacio para trabajar con buena conexión.' },
   { icon: 'pool', title: 'Piscina con vista', text: 'En el piso 6, con la ciudad de fondo.' },
   { icon: 'wifi', title: 'Wifi', text: 'Conexión en todo el edificio, también en el coworking.' },
