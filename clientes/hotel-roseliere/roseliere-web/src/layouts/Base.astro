@@ -41,6 +41,7 @@ const hotelSchema = {
   '@context': 'https://schema.org',
   '@type': 'Hotel',
   name: SITE.name,
+  alternateName: ['Hotel Roseliere Bucaramanga', 'Roseliere'],
   description: SITE.description,
   url: Astro.site?.toString(),
   image: [new URL(MEDIA.hero, Astro.site).toString(), new URL(MEDIA.piscina, Astro.site).toString(), new URL(MEDIA.vertigo, Astro.site).toString()],
@@ -56,7 +57,11 @@ const hotelSchema = {
     addressLocality: SITE.address.city,
     addressRegion: SITE.address.region,
     addressCountry: SITE.address.country,
+    postalCode: '681004', // Perfil de Empresa de Google (28 dic 2026)
   },
+  hasMap: 'https://maps.google.com/maps?cid=15732830722661171870', // ficha del Perfil de Empresa
+  areaServed: ['Floridablanca', 'Bucaramanga', 'Girón', 'Piedecuesta'].map((n) => ({ '@type': 'City', name: n })),
+  containedInPlace: { '@type': 'Place', name: 'Cañaveral, Floridablanca, área metropolitana de Bucaramanga' },
   amenityFeature: ['Desayuno incluido', 'Coworking', 'Piscina', 'Spa', 'Restaurante rooftop', 'Sky bar', 'Salones de eventos', 'Wifi'].map((n) => ({
     '@type': 'LocationFeatureSpecification', name: n, value: true,
   })),

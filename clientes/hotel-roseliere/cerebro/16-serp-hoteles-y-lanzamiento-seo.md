@@ -87,3 +87,18 @@ hreflang, Open Graph, schema y sitemap con el dominio principal.
 - SSH se encendió solo para la limpieza y se apagó al terminar.
 - **Pendiente (Felipe):** confirmar que los 3 administradores son legítimos (fmontoya, alemonve@gmail.com, fmontoya@globalassistgroup.com),
   cambiar sus contraseñas y activar 2FA de Wordfence; hay plugins sin uso que conviene desactivar hasta el lanzamiento.
+
+## 6. Revisión del top 10 (28 dic 2026, pedida por Felipe)
+Datos: SERP móvil DataForSEO (Colombia, español), Search Console y Perfil de Empresa vía Ryze.
+
+**Qué cambió desde el 16 dic:** ya hay sitios de hoteles en el top 10 orgánico: Sonesta (home propia, #11 "hoteles en Bucaramanga" y #10 "hoteles en Floridablanca"), Ayenda (#6, página-lista de su cadena), IHG y GHL. La Alcaldía de Floridablanca (#9) tiene una lista de hoteles donde Roseliere sale **primero pero como "Hotel Roselier"** y enlazado a `/contactenos/`.
+
+**Paquete de hoteles (arriba de todo):** "hoteles en Bucaramanga": Houston Bga (4,5; 42 reseñas), Guadalupe (4,4; 112), Riviera Plaza (4,2; 227), Vista Azul (4,4; 88). "hoteles en Floridablanca": Avenida el Bosque (4,1; 318), Carro Amarillo (4,2; 93), Oxford House (4,9; 66), Primavera (4,1; 319). **Todos muestran precio.** Roseliere tiene 579 reseñas y 4,6 en Google (más que todos) y no aparece: la diferencia es que no tiene precios conectados en Google Hotels (enlaces de reserva gratuitos vía SiteMinder). Es la palanca número uno.
+
+**Search Console (17–27 dic):** "hotel floridablanca" puesto 8,8 · "hoteles en floridablanca" 15 · "hoteles floridablanca" 12 · "hotel en floridablanca santander" 5,7 · "hoteles en bucaramanga": sin impresiones. La guía pilar "Dónde hospedarse" está indexada (23 dic), aún sin impresiones para el plural.
+
+**Por qué ganan:** (1) intención de comparar: listas con precio "desde" y n.º de hoteles (OTAs, Ayenda); (2) el paquete depende de precio + Perfil de Empresa; (3) autoridad: Ayenda 598 dominios de referencia, Sonesta 65, Roseliere 41 (con spam score 32 heredado del WordPress); (4) Sonesta usa "hotel en Bucaramanga" aunque está en Floridablanca y aparece en las dos búsquedas; (5) la Alcaldía, con autoridad .gov.co, enlaza hoteles locales.
+
+**Aplicado el 28 dic (staging):** schema `Hotel` con `alternateName`, `postalCode` 681004, `hasMap` a la ficha de Google, `areaServed` (Floridablanca, Bucaramanga, Girón, Piedecuesta) y `containedInPlace`; FAQ de la Home con las preguntas reales de Google (mejor zona, hoteles cerca del C.C. Cañaveral, noche en pareja); H1 de `/ubicacion` con "Hotel en Cañaveral, Floridablanca" y 2 FAQ nuevas (¿Floridablanca es parte de Bucaramanga?, hoteles cerca del C.C. Cañaveral).
+
+**Pendiente (Felipe):** activar enlaces de reserva gratuitos de Google Hotel Center con SiteMinder · pedir a la Secretaría de Turismo de Floridablanca corregir "Roselier" → "Hotel Roseliere" y enlazar a https://hotelroseliere.com/ · completar la descripción del Perfil de Empresa (vacía en la API) · seguir pidiendo reseñas · enlaces desde medios locales (Vanguardia, Cámara de Comercio, gremios) para subir autoridad.

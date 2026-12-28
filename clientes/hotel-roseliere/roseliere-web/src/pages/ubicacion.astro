@@ -15,13 +15,15 @@ const facts = [
 const faqs = [
   { q: '¿Cuál es la dirección del hotel?', a: SITE.address.full + ', frente al Parque La Pera.' },
   { q: '¿Cómo encuentro el hotel?', a: 'La referencia más fácil es el Parque La Pera, en Floridablanca: el hotel queda justo enfrente.' },
+  { q: '¿Floridablanca es parte de Bucaramanga?', a: 'Es un municipio distinto, pero forma parte del área metropolitana de Bucaramanga junto con Girón y Piedecuesta. En la práctica, las ciudades están unidas y comparten el sistema de transporte metropolitano.' },
+  { q: '¿Qué hoteles hay cerca del centro comercial Cañaveral?', a: 'Hotel Roseliere queda en Cañaveral, frente al Parque La Pera, con los centros comerciales de la zona a pie. En el primer piso de la torre hay además restaurantes, minimercado y droguería.' },
   { q: '¿Qué hay cerca del hotel?', a: 'En el primer piso de la torre hay restaurantes, minimercado, droguería y oficinas. A pie tienes tres centros comerciales, los restaurantes de Cañaveral y, muy cerca, el clúster de salud FOSCAL.' },
 ];
 import ProofStrip from '../components/ProofStrip.astro';
 import KeepReading from '../components/KeepReading.astro';
 ---
 <Base title="Hotel en Cañaveral, Floridablanca | Roseliere Bucaramanga" description="Hotel Roseliere está en Cañaveral, Floridablanca: la zona más tranquila del área metropolitana de Bucaramanga, con centros comerciales a pie." pageType="location" overlay>
-  <PageHero image="torre-01" alt="La torre de Hotel Roseliere en Cañaveral vista desde el dron" videoName="dron-torre-atardecer" kicker="Ubicación" title="Cañaveral, el lado tranquilo de la ciudad" lead={SITE.address.full} cta={{ text: 'Cómo llegar', href: SITE.mapsUrl, external: true }} size="tall" />
+  <PageHero image="torre-01" alt="La torre de Hotel Roseliere en Cañaveral vista desde el dron" videoName="dron-torre-atardecer" kicker="Ubicación" title="Hotel en Cañaveral, Floridablanca: el lado tranquilo de la ciudad" lead={SITE.address.full} cta={{ text: 'Cómo llegar', href: SITE.mapsUrl, external: true }} size="tall" />
   <section class="sec">
     <div class="wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
       {facts.map((p) => <div class="reveal"><Icon name={p.i} size={30} class="text-amatista" /><h2 class="mt-4 text-2xl text-amatista">{p.t}</h2><p class="mt-2 text-sm leading-relaxed text-tinta/75">{p.d}</p></div>)}
