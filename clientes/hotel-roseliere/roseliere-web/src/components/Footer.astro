@@ -45,9 +45,17 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <div class="ft-pay">
-    <p class="ft-h">Reserva segura · tarjetas aceptadas</p>
-    <ul class="card-tiles" set:html={cardTiles(CARDS_DEFAULT)}></ul>
-    <p class="ft-pay-note">Tu tarjeta solo garantiza la reserva: pagas en el hotel.</p>
+    <div class="ft-pay-in">
+      <p class="ft-h">Reserva segura · tarjetas aceptadas</p>
+      <ul class="card-tiles" set:html={cardTiles(CARDS_DEFAULT)}></ul>
+      <p class="ft-pay-note">Tu tarjeta solo garantiza la reserva: pagas en el hotel.</p>
+    </div>
+    <div class="ft-credit">
+      <a class="ft-biban" href="https://biban.co/?utm_source=hotelroseliere.com&utm_medium=referral&utm_campaign=credito-footer" target="_blank" rel="noopener" data-track="footer-biban" title="Biban · Hacemos crecer tu negocio">
+        <svg class="ft-bb" viewBox="0 0 32 42" width="14" height="18" aria-hidden="true"><path fill="currentColor" d="M23.22,42h-11.85c-2.65.01-3.2-1.66-3.05-2.79l1.31-9.61-7.59.07C.15,29.55,0,28.26,0,27.3L3.34,1.71C3.5.72,4.38-.11,5.35.02l12.14-.02c3.21,0,9.96,5.49,3.96,13.92,6.41,4.61.84,15.66-5.49,15.73l.52-4.08c3.63-.08,6.74-9.8-.11-10.08l.28-2.28c3.31-.18,5.8-9.46-1.13-9.48l-8.41.02-2.77,21.81h9.48s-1.69,12.64-1.69,12.64h11.39c5.35-.25,6.81-10.1,1.32-10.35l.27-2.27c3.81-.15,4.44-7.56,1.03-8.14l.56-4.18c2.89.37,7.84,6.75,2.76,13.1,5.47,4.64,1.09,15.63-6.23,15.62Z" /></svg>
+        <span>Diseñado para crecer por <b>Biban</b></span>
+      </a>
+    </div>
   </div>
   <div class="ft-legal">
     <p>© {year} Hotel Roseliere · {SITE.legalName} · NIT {SITE.nit} · RNT {SITE.rnt}</p>
@@ -55,13 +63,12 @@ const year = new Date().getFullYear();
       <a href="/legal/terminos-y-condiciones">Términos</a><a href="/legal/politica-de-privacidad">Privacidad</a>
       <a href="/legal/cookies">Cookies</a><a href="/legal/cookies" data-consent-open>Preferencias de cookies</a><a href="/legal/cancelacion-y-reservas">Cancelación</a><a href="/centro-de-ayuda">Centro de ayuda</a><a href="/pqr/">PQR</a><a href="/legal/escnna">ESCNNA</a><a href="/legal/proteccion-contra-el-fraude">Protección contra el fraude</a>
     </nav>
-    <p class="ft-biban">Sitio por <a href="https://biban.co" target="_blank" rel="noopener">Biban</a></p>
   </div>
 </footer>
 
 <style>
   .ft { background: var(--color-tinta); color: rgba(255,255,255,.82); padding: 64px 20px calc(96px + env(safe-area-inset-bottom)); }
-  @media (min-width: 1024px) { .ft { padding: 88px clamp(40px, 3.6vw, 72px) 32px; } }
+  @media (min-width: 1024px) { .ft { padding: 88px clamp(40px, 3.6vw, 72px) 112px; } }
   .ft-in { max-width: var(--maxw); margin: 0 auto; display: grid; gap: 40px; grid-template-columns: 1fr 1fr; }
   @media (min-width: 900px) { .ft-in { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; } }
   .ft-brand { grid-column: 1 / -1; }
@@ -80,11 +87,18 @@ const year = new Date().getFullYear();
   .ft-help:hover { color: #fff; }
   .ft-col b { color: #fff; font-weight: 500; }
   .ft-h { font-family: var(--font-cta); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--color-crema); margin-bottom: 4px; }
-  .ft-pay { max-width: var(--maxw); margin: 48px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .ft-pay { max-width: var(--maxw); margin: 48px auto 0; display: grid; gap: 28px 40px; align-items: center; }
+  @media (min-width: 900px) { .ft-pay { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; } .ft-pay-in { grid-column: 1 / 4; } .ft-credit { grid-column: 4; } }
+  .ft-pay-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
   .ft-pay .ft-h { margin: 0; }
   .ft-pay-note { font-size: 12px; color: rgba(255,255,255,.6); }
   .ft-legal { max-width: var(--maxw); margin: 56px auto 0; padding-top: 22px; border-top: 1px solid rgba(239,225,195,.18); display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,.6); }
   .ft-legal nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
   .ft-legal a:hover { color: #fff; }
-  .ft-biban a { color: var(--color-crema); }
+  .ft-credit { display: flex; }
+  .ft-biban { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: rgba(255,255,255,.5); transition: color .2s; }
+  .ft-biban b { font-weight: 600; color: var(--color-crema); }
+  .ft-bb { color: var(--color-crema); flex: none; }
+  .ft-biban:hover, .ft-biban:hover b { color: #fff; }
+  .ft-biban:hover .ft-bb { color: #fff; }
 </style>
